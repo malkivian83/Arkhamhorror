@@ -1610,6 +1610,8 @@ type MessageBody =
   /** `defeated`: it leaves play because it was defeated (Cherished Keepsake is exiled). */
   | {
       type: 'DiscardAsset'
+      byGameRule?: boolean
+      asCost?: boolean
       windowResolved?: boolean
       asset: AssetId
       defeated?: boolean
@@ -2698,6 +2700,13 @@ type MessageBody =
       kind: 'damage' | 'horror'
       by?: InvestigatorId
     }
+  /** A simultaneous allocation; check defeat only after all tokens have moved. */
+  | {
+      type: 'MoveDamageToAssets'
+      investigator: InvestigatorId
+      allocation: { asset: AssetId; damage: number; horror: number }[]
+      forEachDefeated?: Message[]
+    }
   /** El investigador elige uno de sus apoyos con ese rasgo y vuelve a su mano. */
   | { type: 'ReturnAssetWithTrait'; investigator: InvestigatorId; trait: string }
   /** Slippery: el enemigo no se prepara en la próxima fase de mantenimiento. */
@@ -2936,7 +2945,12 @@ export type Trigger =
       previous: string[]
     }
   | { type: 'afterAssetEntersPlay'; investigator: InvestigatorId; asset: AssetId }
-  | { type: 'afterAssetDiscarded'; asset: Asset }
+  | {
+      type: 'afterAssetDiscarded'
+      asset: Asset
+      byCardEffect?: boolean
+      discardedCopiesBefore?: number
+    }
   | { type: 'afterDrawCard'; investigator: InvestigatorId; card: CardCode }
   | { type: 'afterHandDiscard'; investigator: InvestigatorId; cards: CardCode[] }
   /** The last card left the investigator's deck, before any later reshuffle. */
@@ -2999,7 +3013,7 @@ export type Trigger =
   /** Un enemigo acaba de entrar en juego (tras enfrentarse, si le toca). */
   | { type: 'enemySpawned'; enemy: EnemyId; location: LocationId }
   | { type: 'afterTakeControlOfPlaced'; investigator: InvestigatorId; code: CardCode }
-  | { type: 'assetDefeated'; asset: Asset }
+  | { type: 'assetDefeated'; asset: Asset; discardedCopiesBefore?: number }
   | { type: 'whenAssetDefeated'; asset: Asset }
   | { type: 'afterTekeliliResolved'; investigator: InvestigatorId }
   | {

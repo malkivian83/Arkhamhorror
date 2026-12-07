@@ -1,0 +1,39 @@
+[
+  {
+    "code": "08102",
+    "name": "Protecting the Anirniq",
+    "type": "event",
+    "class": "seeker",
+    "classes": ["seeker", "mystic"],
+    "traits": ["Ritual"],
+    "cost": 1,
+    "xp": 2,
+    "icons": { "intellect": 1, "agility": 1 },
+    "slots": [],
+    "fast": true
+  },
+  {
+    "code": "09024",
+    "name": "Obsidian Bracelet",
+    "type": "asset",
+    "class": "guardian",
+    "traits": ["Item", "Charm"],
+    "cost": 3,
+    "xp": 0,
+    "icons": { "willpower": 1 },
+    "slots": ["hand"],
+    "health": 3,
+    "sanity": 3
+  },
+  {
+    "code": "10115",
+    "name": "Wrong Place, Right Time",
+    "type": "event",
+    "class": "survivor",
+    "traits": ["Spirit", "Double"],
+    "cost": 0,
+    "xp": 0,
+    "icons": { "willpower": 1, "agility": 1, "wild": 1 },
+    "slots": []
+  }
+]

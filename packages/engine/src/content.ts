@@ -1152,6 +1152,8 @@ export interface PlayerCardBehavior {
    * aunque no tenga dueño (Sargento Monroe).
    */
   soaksAtLocation?: boolean
+  /** A printed restriction on the source of assigned damage/horror. */
+  assignedOnlyFromTreacheries?: boolean
   /** Sin dueño: reacciones para los investigadores (las decide quien las active). */
   placedReactions?: (state: GameState, trigger: Trigger, self: PlacedAsset) => ReactionOption[]
   /** RR Bonded: when it leaves play, its bonded cards are set aside, out of play. */

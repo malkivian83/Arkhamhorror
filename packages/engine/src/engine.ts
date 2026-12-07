@@ -87,7 +87,7 @@ function run(initial: GameState, observer?: EngineObserver): GameState {
         releaseOrphanedSeals(
           discardOrphanedUpgrades(
             before,
-            settleStoredCards(before, handle({ ...state, queue: rest }, message)),
+            settleStoredCards(before, handle({ ...state, queue: rest }, message), message),
           ),
         ),
       ),

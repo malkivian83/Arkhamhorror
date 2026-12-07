@@ -3612,8 +3612,8 @@ export function handle(state: GameState, message: Message): GameState {
       const canSoak =
         !message.assignmentPart &&
         !message.assignmentAssets &&
-        soakers(state, message.investigator, 'damage', direct).length +
-          soakers(state, message.investigator, 'horror', direct).length +
+        soakers(state, message.investigator, 'damage', direct, source).length +
+          soakers(state, message.investigator, 'horror', direct, source).length +
           (direct
             ? 0
             : placedSoakers(state, message.investigator, 'damage').length +
@@ -3633,7 +3633,14 @@ export function handle(state: GameState, message: Message): GameState {
           ...(direct ? { direct: true } : {}),
           investigator: message.investigator,
           assignmentAssets: Object.values(state.assets).filter(
-            (a) => a.owner === message.investigator,
+            (a) =>
+              a.owner === message.investigator ||
+              soakers(state, message.investigator, 'damage', direct, source).some(
+                (x) => x.id === a.id,
+              ) ||
+              soakers(state, message.investigator, 'horror', direct, source).some(
+                (x) => x.id === a.id,
+              ),
           ),
           damage: message.damage,
           horror: message.horror,
@@ -3724,7 +3731,7 @@ export function handle(state: GameState, message: Message): GameState {
           params: { name: getInvestigator(state, investigator).name },
           target: { type: 'investigator' as const, id: investigator },
         },
-        ...soakers(state, investigator, 'horror').map((a) => ({
+        ...soakers(state, investigator, 'horror', false, source).map((a) => ({
           key: `asset:${a.id}`,
           capacity: assetVitals(a, state)!.sanity! - a.horror,
           label: 'choice.assignToAsset',
@@ -3880,7 +3887,9 @@ export function handle(state: GameState, message: Message): GameState {
         }
       }
       const focused = message.focus
-        ? soakers(state, investigator, kind, message.direct).filter((a) => a.id === message.focus)
+        ? soakers(state, investigator, kind, message.direct, message.source).filter(
+            (a) => a.id === message.focus,
+          )
         : []
       if (concentrated && message.focus === 'investigator')
         return push(state, {
@@ -3899,7 +3908,9 @@ export function handle(state: GameState, message: Message): GameState {
         .filter((a) => a.owner === investigator)
         .flatMap((a) => assetBehavior(state, a)?.assignmentTraitLimit ?? [])
       const available = (
-        focused.length ? focused : soakers(state, investigator, kind, message.direct)
+        focused.length
+          ? focused
+          : soakers(state, investigator, kind, message.direct, message.source)
       ).filter((a) =>
         limits.every((limit) => {
           if (!assetTraits(a).includes(limit.trait)) return true
@@ -4788,7 +4799,7 @@ export function handle(state: GameState, message: Message): GameState {
               label: 'choice.discard',
               params: { card: playerCardDef(a.code)?.name ?? a.code },
               target: { type: 'asset', id: a.id },
-              then: [{ type: 'DiscardAsset', asset: a.id }, message],
+              then: [{ type: 'DiscardAsset', asset: a.id, byGameRule: true }, message],
             })),
           },
         })
@@ -4967,7 +4978,26 @@ export function handle(state: GameState, message: Message): GameState {
         behavior?.interchangeableSlots
           ? push(discarded, { type: 'CheckSlots', investigator: asset.owner })
           : discarded
-      return message.onDiscard ? push(next, ...message.onDiscard) : next
+      // Keep the destination of this exact defeated instance on its pending window.
+      // A copy already in discard must not stand in for one recovered by Tommy.
+      const owner = getInvestigator(state, asset.originalOwner ?? asset.owner)
+      const observed = {
+        ...next,
+        queue: next.queue.map((m) =>
+          m.type === 'Forced' &&
+          m.trigger.type === 'assetDefeated' &&
+          m.trigger.asset.id === asset.id
+            ? {
+                ...m,
+                trigger: {
+                  ...m.trigger,
+                  discardedCopiesBefore: owner.discard.filter((c) => c === asset.code).length,
+                },
+              }
+            : m,
+        ),
+      }
+      return message.onDiscard ? push(observed, ...message.onDiscard) : observed
     }
 
     case 'CheckSlots': {
@@ -4987,7 +5017,7 @@ export function handle(state: GameState, message: Message): GameState {
             label: 'choice.discard',
             params: { card: playerCardDef(a.code)?.name ?? a.code },
             target: { type: 'asset', id: a.id },
-            then: [{ type: 'DiscardAsset', asset: a.id }, message],
+            then: [{ type: 'DiscardAsset', asset: a.id, byGameRule: true }, message],
           })),
         },
       })
@@ -8428,7 +8458,7 @@ export function handle(state: GameState, message: Message): GameState {
               choices: occupying.map((a) => ({
                 label: 'choice.discard',
                 params: { card: playerCardDef(a.code)?.name ?? a.code },
-                then: [{ type: 'DiscardAsset', asset: a.id }, message],
+                then: [{ type: 'DiscardAsset', asset: a.id, byGameRule: true }, message],
               })),
             },
           })
@@ -11568,7 +11598,9 @@ export function handle(state: GameState, message: Message): GameState {
       if (message.playFromDiscard)
         return push(
           paid,
-          ...(message.costs ?? []),
+          ...(message.costs ?? []).map((m) =>
+            m.type === 'DiscardAsset' ? { ...m, asCost: true } : m,
+          ),
           {
             type: 'DiscardToHand',
             investigator: investigator.id,
@@ -11588,7 +11620,9 @@ export function handle(state: GameState, message: Message): GameState {
       const host = Object.values(state.assets).find((a) => message.key.startsWith(`${a.id}:`))
       return push(
         paid,
-        ...(message.costs ?? []),
+        ...(message.costs ?? []).map((m) =>
+          m.type === 'DiscardAsset' ? { ...m, asCost: true } : m,
+        ),
         ...attacks,
         ...(host
           ? [
@@ -13593,6 +13627,78 @@ export function handle(state: GameState, message: Message): GameState {
         { type: 'RevealTreachery', treachery: id, investigator: investigator.id },
         { type: 'AfterRevelation', treachery: id, investigator: investigator.id },
       )
+    }
+
+    case 'MoveDamageToAssets': {
+      const i = getInvestigator(state, message.investigator)
+      const ids = new Set<string>()
+      let damage = 0,
+        horror = 0
+      for (const part of message.allocation) {
+        const a = state.assets[part.asset]
+        if (
+          !a ||
+          ids.has(a.id) ||
+          !Number.isSafeInteger(part.damage) ||
+          !Number.isSafeInteger(part.horror) ||
+          part.damage < 0 ||
+          part.horror < 0 ||
+          i.location === null ||
+          getInvestigator(state, a.owner).location !== i.location
+        )
+          return state
+        const v = assetVitals(a, state)
+        if (
+          (part.damage > 0 && v.health === undefined) ||
+          (part.horror > 0 && v.sanity === undefined)
+        )
+          return state
+        ids.add(a.id)
+        damage += part.damage
+        horror += part.horror
+      }
+      if (damage > i.damage || horror > i.horror) return state
+      let next = updateInvestigator(state, i.id, (owner) => ({
+        ...owner,
+        damage: owner.damage - damage,
+        horror: owner.horror - horror,
+      }))
+      const assets = { ...next.assets }
+      for (const p of message.allocation)
+        assets[p.asset] = {
+          ...assets[p.asset]!,
+          damage: assets[p.asset]!.damage + p.damage,
+          horror: assets[p.asset]!.horror + p.horror,
+        }
+      next = { ...next, assets }
+      const defeated = message.allocation
+        .filter((p) => p.damage + p.horror > 0)
+        .map((p) => assets[p.asset]!)
+        .filter((a) => {
+          const v = assetVitals(a, next)
+          return (
+            (v.health !== undefined && a.damage >= v.health) ||
+            (v.sanity !== undefined && a.horror >= v.sanity)
+          )
+        })
+      const effects: Message[] = defeated.flatMap((a) => [
+        { type: 'DiscardAsset', asset: a.id, defeated: true },
+        { type: 'Forced', trigger: { type: 'assetDefeated', asset: a } },
+      ])
+      for (const p of message.allocation)
+        for (const kind of ['damage', 'horror'] as const)
+          for (let n = 0; n < p[kind]; n++)
+            effects.push({
+              type: 'Forced',
+              trigger: {
+                type: 'afterDamageMoved',
+                from: { type: 'investigator', id: i.id },
+                to: { type: 'asset', id: p.asset },
+                kind,
+                owner: assets[p.asset]!.owner,
+              },
+            })
+      return push(next, ...effects, ...defeated.flatMap(() => message.forEachDefeated ?? []))
     }
 
     case 'MoveDamage': {
@@ -16278,9 +16384,29 @@ function soakers(
   investigator: string,
   kind: 'damage' | 'horror',
   direct = false,
+  source?: string,
 ): Asset[] {
   const here = getInvestigator(state, investigator).location
   return Object.values(state.assets).filter((a) => {
+    if (assetBehavior(state, a)?.assignedOnlyFromTreacheries) {
+      const treacheries = [
+        ...Object.values(state.treacheries),
+        ...state.encounterDeck,
+        ...state.encounterDiscard,
+      ]
+      if (
+        !source ||
+        !(
+          treacheries.some(
+            (t) => t.kind === 'treachery' && (t.name === source || t.code === source),
+          ) ||
+          allPlayerCardDefs().some(
+            (t) => t.type === 'treachery' && (t.name === source || t.code === source),
+          )
+        )
+      )
+        return false
+    }
     if (direct && (a.owner !== investigator || !assetBehavior(state, a)?.soaksDirect)) return false
     if (a.owner !== investigator) {
       const other = getInvestigator(state, a.owner)
