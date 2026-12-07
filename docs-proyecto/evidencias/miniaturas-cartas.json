@@ -48288,6 +48288,30 @@
       "sourceSha256": "78dfff0a7e60e8b319e5c312d16db3f1f56a66349a58d9fdd06782bcd2fd88d7",
       "path": "/local-assets/cards/es/thumbs/09024.webp",
       "sha256": "f210d55865943560f3b913196e3a7a23c7ef19657a8bec23c16d30b89c0c6e18"
+    },
+    {
+      "source": "/local-assets/cards/en/09045.avif",
+      "sourceSha256": "afb137717171d8c61d668c083e3fdb8bd41ae786bf42a94d50ab64f9cf927c59",
+      "path": "/local-assets/cards/en/thumbs/09045.webp",
+      "sha256": "91f61063258d9a525f1f5dd54068caf1d71f9760d4a97ce952e2156a4c7a88c7"
+    },
+    {
+      "source": "/local-assets/cards/en/09051.avif",
+      "sourceSha256": "064639cefd6c571f0b93acd5aa1332d1f4c998136a324621f5e5b0124d4c7404",
+      "path": "/local-assets/cards/en/thumbs/09051.webp",
+      "sha256": "23dce2ab911873a372928cccd630506e46a5e1678b02102f2e5add40c24f91de"
+    },
+    {
+      "source": "/local-assets/cards/es/09045.avif",
+      "sourceSha256": "45124ce9f41c18a3ad069c9e7388dc22dd6c0c5f0246ae83e2dc4ed3ee345a2d",
+      "path": "/local-assets/cards/es/thumbs/09045.webp",
+      "sha256": "2edeccf98d90d08e6e839d08402657d8bef6d39aec347720b7ab2601a2e051e4"
+    },
+    {
+      "source": "/local-assets/cards/es/09051.avif",
+      "sourceSha256": "171c33b238fde974442b0ca6f4dec76d4bdf88c1ce48614467032db066383832",
+      "path": "/local-assets/cards/es/thumbs/09051.webp",
+      "sha256": "a586ced199775bba919d1f99dcb72b8b24511d0cc5d3583881c702fd4679cc03"
     }
   ]
 }

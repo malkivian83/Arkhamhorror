@@ -1,0 +1,26 @@
+[
+  {
+    "code": "09045",
+    "name": "Research Notes",
+    "type": "asset",
+    "class": "seeker",
+    "traits": ["Item", "Tome", "Science"],
+    "cost": 1,
+    "xp": 0,
+    "icons": { "intellect": 1 },
+    "slots": ["hand"],
+    "uses": { "count": 0, "type": "evidence" }
+  },
+  {
+    "code": "09051",
+    "name": "Orphic Theory",
+    "type": "asset",
+    "class": "seeker",
+    "traits": ["Spell"],
+    "cost": 2,
+    "xp": 1,
+    "icons": { "intellect": 1 },
+    "slots": ["arcane"],
+    "uses": { "count": 4, "type": "secret" }
+  }
+]

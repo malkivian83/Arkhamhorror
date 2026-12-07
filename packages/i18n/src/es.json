@@ -84,6 +84,11 @@
     "preferences": "Preferencias",
     "privacySettings": "Privacidad · Analytics",
     "changelog": {
+      "fieldResearch": {
+        "title": "Notas y Teoría órfica",
+        "cards": "Notas de investigación y Teoría órfica ya se pueden jugar.",
+        "rules": "Registra pistas colocadas por capacidades de jugador, gasta pruebas y deja Traiciones válidas en blanco hasta el final de la ronda."
+      },
       "assetRescue": {
         "title": "Protección y sacrificio",
         "cards": "Proteger el anirniq, Pulsera de obsidiana y Lugar equivocado, momento adecuado ya se pueden jugar.",
@@ -669,6 +674,8 @@
     "playCopy": "Jugar {physical} como {card}"
   },
   "choice": {
+    "fieldEvidenceSpend": "Gastar {n} prueba para descubrir una pista",
+
     "rescueMoveDamage": "Mover 1 daño a {card}",
     "rescueMoveHorror": "Mover 1 horror a {card}",
     "rescueFinish": "Terminar de mover ({n})",
@@ -1483,6 +1490,10 @@
     "upkeep": "Fase de Mantenimiento"
   },
   "ability": {
+    "fieldNotes": "Prueba de intelecto (0) con Notas de investigación",
+    "fieldBlank": "Dejar {card} en blanco hasta el final de la ronda",
+    "fieldEvidence": "Añadir pruebas a {card}: {n}",
+
     "solemnMove": "Mover 1 {kind} de {from} a {to}",
     "tommyRecover": "Recuperar {card}: ganar {n} recursos",
     "buriedInvestigate": "Investigar para descartar Secretos enterrados",
@@ -4136,6 +4147,8 @@
       "scenario": "Escenario"
     },
     "traits": {
+      "09051": "Hechizo.",
+      "09045": "Objeto. Tomo. Ciencia.",
       "10115": "Espíritu. Doble.",
       "09024": "Objeto. Amuleto.",
       "08102": "Ritual.",
@@ -5231,6 +5244,8 @@
       "01013": "Hechizo."
     },
     "summary": {
+      "09051": "Usos (4 secretos).\n[free] Gasta 1 secreto: Elige cualquier Traición que no sea Debilidad y que no esté vinculada a un Enemigo [[Élite]]. Hasta el final de la ronda, considera el cuadro de texto de reglas de esa carta como si estuviera en blanco (excepto los [[Rasgos]]).",
+      "09045": "[reaction] Después de que una capacidad de una carta de Jugador coloque 1 o más de tus pistas sobre tu Lugar: Coloca esa misma cantidad de recursos sobre las Notas de investigación como pruebas.\n[action]: Realiza una prueba de [intellect] (0). Por cada punto que tengas por encima del valor mínimo de éxito, puedes gastar 1 prueba para descubrir 1 pista en tu Lugar.",
       "10115": "Como coste adicional para jugar Lugar equivocado, momento adecuado, gasta una acción.\nMueve hasta 5 puntos de daño y/u horror de tu investigador a Apoyos controlados por investigadores que estén en tu Lugar. Por cada Apoyo derrotado por este efecto, roba 1 carta. Retira Lugar equivocado, momento adecuado de la partida.",
       "09024": "Sólo puede asignarse a la Pulsera de obsidiana daño y/u horror infligidos por efectos de Traición.\nPuede asignarse a la Pulsera de obsidiana daño y/u horror infligidos a otros investigadores que estén en tu Lugar.",
       "08102": "Rápido. Juega esta carta después de que un Apoyo [[Aliado]] que esté en tu Lugar sea derrotado o descartado por el efecto de una carta.\nDevuelve ese Apoyo a la mano de su propietario o bien su propietario roba 3 cartas.",
@@ -6782,6 +6797,8 @@
     },
     "victory": "Victoria {n}",
     "names": {
+      "09051": "Teoría órfica",
+      "09045": "Notas de investigación",
       "10115": "Lugar equivocado, momento adecuado",
       "09024": "Pulsera de obsidiana",
       "08102": "Proteger el anirniq",

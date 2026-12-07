@@ -180,3 +180,4 @@ Documentos posteriores, por número:
 - [172 · Tommy Muldoon original](172-investigador-tommy-original.md): derrota de apoyos, Becky, Voto solemne y mazo oficial completo.
 
 - [173 · Protección y sacrificio](173-proteccion-y-sacrificio.md): recuperación de aliados, asignación de Traiciones y movimiento simultáneo de daño/horror.
+- [174 · Notas de investigación y Teoría órfica](174-notas-y-teoria-orfica.md): pruebas propias, colocación de pistas y texto de Traiciones en blanco.

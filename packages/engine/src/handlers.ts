@@ -1288,8 +1288,20 @@ export function handle(state: GameState, message: Message): GameState {
         : next
     }
 
+    case 'BlankTreacheryForRound': {
+      const t = state.treacheries[message.treachery]
+      return t
+        ? {
+            ...state,
+            treacheries: { ...state.treacheries, [t.id]: { ...t, blankedUntilRound: state.round } },
+          }
+        : state
+    }
     case 'DiscardTreachery':
-      if (treacheryBehavior(state.treacheries[message.treachery]?.code ?? '')?.cannotDiscard)
+      if (
+        state.treacheries[message.treachery] &&
+        activeTreacheryBehavior(state, state.treacheries[message.treachery]!)?.cannotDiscard
+      )
         return state
       // Oculto: solo se descarta de la mano por lo que describe la propia carta.
       if (state.treacheries[message.treachery]?.hidden && !message.own) return state
@@ -12178,7 +12190,7 @@ export function handle(state: GameState, message: Message): GameState {
               (t) =>
                 t.placement.type === 'threatArea' &&
                 t.placement.investigator === target.id &&
-                treacheryBehavior(t.code)?.healsAs === kind,
+                activeTreacheryBehavior(state, t)?.healsAs === kind,
             )
             .slice(0, Math.max(0, amount))
         const damage = damageHealingBlocked(state, target.id)
@@ -14826,6 +14838,7 @@ function discardTreachery(state: GameState, id: string): GameState {
   const {
     id: _id,
     placement: _placement,
+    blankedUntilRound: _blankedUntilRound,
     owner: _owner,
     canceled: _canceled,
     tokens: _tokens,

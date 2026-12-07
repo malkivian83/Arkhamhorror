@@ -378,6 +378,8 @@ export type TreacheryPlacement =
   | { type: 'act'; code: CardCode }
 
 export interface Treachery extends TreacheryCard {
+  /** Printed text is blank through this round, retaining traits and physical placement. */
+  blankedUntilRound?: number
   physicalCopy?: { id: string; code: CardCode }
   abilityState?: Record<string, string | number | boolean>
   id: TreacheryId
@@ -2201,6 +2203,7 @@ type MessageBody =
       /** Oculto: va en secreto a la mano del investigador de la zona de amenaza. */
       hidden?: boolean
     }
+  | { type: 'BlankTreacheryForRound'; treachery: TreacheryId }
   /** `own`: lo hace la propia carta (lo único que descarta una carta Oculta). */
   | { type: 'DiscardTreachery'; treachery: TreacheryId; own?: boolean }
   | {
@@ -2874,7 +2877,12 @@ export type Trigger =
       amount: number
     }
   | { type: 'enemyExhausted'; enemy: EnemyId }
-  | { type: 'afterCluesSpentOrPlaced'; investigator: InvestigatorId; amount: number }
+  | {
+      type: 'afterCluesSpentOrPlaced'
+      investigator: InvestigatorId
+      amount: number
+      playerCardPlacement?: LocationId
+    }
   | { type: 'investigationPhaseEnds' }
   /** Al final de la fase de Mitos (Buscador de Carcosa, Mago de la Orden). */
   | { type: 'mythosPhaseEnds' }

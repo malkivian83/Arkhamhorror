@@ -631,7 +631,8 @@ export function activeTreacheryBehavior(
   state: GameState,
   card: Treachery,
 ): TreacheryBehavior | undefined {
-  return scenarioBehavior(state.scenarioId)?.blanksTreachery?.(state, card)
+  return card.blankedUntilRound === state.round ||
+    scenarioBehavior(state.scenarioId)?.blanksTreachery?.(state, card)
     ? undefined
     : treacheryBehavior(card.code)
 }

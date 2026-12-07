@@ -3,6 +3,10 @@ import { dirname, relative, resolve } from 'node:path'
 
 // Opt in only boundaries with explicit dynamic consumers. A new module stays broad.
 const modules = {
+  'field-research': [
+    'apps/web/src/game/field-research',
+    'scripts/cards-import/field-research.test.mjs',
+  ],
   'asset-rescue': ['apps/web/src/game/asset-rescue', 'scripts/cards-import/asset-rescue.test.mjs'],
   'tommy-original': [
     'apps/web/src/game/tommy-original',
