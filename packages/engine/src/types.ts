@@ -2945,7 +2945,12 @@ export type Trigger =
       previous: string[]
     }
   | { type: 'afterAssetEntersPlay'; investigator: InvestigatorId; asset: AssetId }
-  | { type: 'afterAssetDiscarded'; asset: Asset; byCardEffect?: boolean }
+  | {
+      type: 'afterAssetDiscarded'
+      asset: Asset
+      byCardEffect?: boolean
+      discardedCopiesBefore?: number
+    }
   | { type: 'afterDrawCard'; investigator: InvestigatorId; card: CardCode }
   | { type: 'afterHandDiscard'; investigator: InvestigatorId; cards: CardCode[] }
   /** The last card left the investigator's deck, before any later reshuffle. */

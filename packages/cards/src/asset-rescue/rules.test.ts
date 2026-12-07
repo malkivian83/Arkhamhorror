@@ -295,15 +295,23 @@ it('never returns an older discarded copy in place of Tommy’s recovered ally',
   s = choose(s, 'choice.drawCards')
   expect(s.investigators[0]!.discard).toEqual(['01018'])
 })
-it('two copies cannot return the same defeated ally twice when an older copy is discarded', () => {
-  let s = patch({ hand: ['08102', '08102'], discard: ['01018'] })(ally(game()))
-  s = run(s, { type: 'DamageAsset', asset: 'ally', damage: 2, horror: 0 })
-  s = choose(reaction(s), 'choice.returnToHand')
-  s = reaction(s)
-  expect(options(s).some((c) => c.label === 'choice.returnToHand')).toBe(false)
-  s = choose(s, 'choice.drawCards')
-  expect(me(s).hand.filter((c) => c === '01018')).toHaveLength(1)
-})
+it.each([false, true])(
+  'two copies cannot return the same ally twice (defeated: %s) when an older copy is discarded',
+  (defeated) => {
+    let s = patch({ hand: ['08102', '08102'], discard: ['01018'] })(ally(game()))
+    s = run(
+      s,
+      defeated
+        ? { type: 'DamageAsset', asset: 'ally', damage: 2, horror: 0 }
+        : { type: 'DiscardAsset', asset: 'ally' },
+    )
+    s = choose(reaction(s), 'choice.returnToHand')
+    s = reaction(s)
+    expect(options(s).some((c) => c.label === 'choice.returnToHand')).toBe(false)
+    s = choose(s, 'choice.drawCards')
+    expect(me(s).hand.filter((c) => c === '01018')).toHaveLength(1)
+  },
+)
 
 it.each(['a', 'b'])(
   'assigns the full simultaneous damage/horror batch to a Bracelet controlled by %s before defeating it',
@@ -326,3 +334,19 @@ it.each(['a', 'b'])(
     expect(s.investigators.find((i) => i.id === owner)!.discard).toContain('09024')
   },
 )
+it('can play a second copy drawn by the first copy within the same discard window', () => {
+  let s = patch({
+    hand: ['08102'],
+    deck: ['08102', '01088', '01087', '01089', '01090', '01093', '01088'],
+  })(ally(game()))
+  s = run(s, { type: 'DiscardAsset', asset: 'ally' })
+  s = choose(reaction(s), 'choice.drawCards')
+  expect(me(s).hand).toContain('08102')
+  s = choose(reaction(s), 'choice.drawCards')
+  expect(me(s).discard.filter((c) => c === '08102')).toHaveLength(2)
+  expect(me(s).resources).toBe(8)
+})
+it('cannot play Anirniq during setup', () => {
+  const s = run({ ...ally(game()), phase: 'setup' }, { type: 'DiscardAsset', asset: 'ally' })
+  expect(options(s).some((c) => c.label === 'ability.playCard')).toBe(false)
+})

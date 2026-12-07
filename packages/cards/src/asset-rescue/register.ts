@@ -109,6 +109,7 @@ export function registerAssetRescue(code: string): void {
       canPlay: () => false,
       observesAssetDiscards: true,
       handReactions: (s, t, by) => {
+        if (s.phase === 'setup') return []
         if (t.type !== 'assetDefeated' && !(t.type === 'afterAssetDiscarded' && t.byCardEffect))
           return []
         const a = t.asset,
@@ -124,9 +125,8 @@ export function registerAssetRescue(code: string): void {
           return []
         const choices = [
           ...(!discardLocked(s, owner.id) &&
-          (t.type !== 'assetDefeated' ||
-            (t.discardedCopiesBefore !== undefined &&
-              owner.discard.filter((c) => c === a.code).length > t.discardedCopiesBefore)) &&
+          t.discardedCopiesBefore !== undefined &&
+          owner.discard.filter((c) => c === a.code).length > t.discardedCopiesBefore &&
           owner.discard.includes(a.code)
             ? [
                 {
@@ -149,7 +149,13 @@ export function registerAssetRescue(code: string): void {
         return choices.length
           ? [
               {
-                key: 'hand:' + code + ':' + i.hand.filter((c) => c === code).length,
+                key:
+                  'hand:' +
+                  code +
+                  ':' +
+                  (i.roundPlays?.round === s.round
+                    ? i.roundPlays.codes.filter((c) => c === code).length
+                    : 0),
                 investigator: by,
                 label: 'ability.playCard',
                 params: { card: cardName(code) },

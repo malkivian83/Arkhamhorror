@@ -310,6 +310,7 @@ export function settleStoredCards(
         trigger: {
           type: 'afterAssetDiscarded',
           asset: a,
+          discardedCopiesBefore: count(before),
           byCardEffect:
             message?.type === 'DiscardAsset' &&
             !message.byGameRule &&
