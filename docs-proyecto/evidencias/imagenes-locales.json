@@ -64337,6 +64337,54 @@
       "source": "https://assets.arkhamhorror.app/img/arkham/es/cards/06020.avif",
       "bytes": 67451,
       "sha256": "dbf8f16bcea8ee2578ca213cf8151c35ea0c66f1bbf77400c6c9b0e586f9a922"
+    },
+    {
+      "art": "08102",
+      "language": "en",
+      "path": "/local-assets/cards/en/08102.avif",
+      "source": "https://assets.arkhamhorror.app/img/arkham/cards/08102.avif",
+      "bytes": 113086,
+      "sha256": "f58e43156e3fab2443e320fbf5b82cd8b7898fa455072a025a39c6429d423ca0"
+    },
+    {
+      "art": "09024",
+      "language": "en",
+      "path": "/local-assets/cards/en/09024.avif",
+      "source": "https://assets.arkhamhorror.app/img/arkham/cards/09024.avif",
+      "bytes": 77281,
+      "sha256": "a35eac9c9fe3e03ee3c384f4c2455c43c84bffeabcc9e25a1384b22ed685aa29"
+    },
+    {
+      "art": "10115",
+      "language": "en",
+      "path": "/local-assets/cards/en/10115.avif",
+      "source": "https://assets.arkhamhorror.app/img/arkham/cards/10115.avif",
+      "bytes": 118042,
+      "sha256": "7e38917b246a47c8e272cbc29f9f2d5d96991c064aba7fef30b33116b3d44b06"
+    },
+    {
+      "art": "08102",
+      "language": "es",
+      "path": "/local-assets/cards/es/08102.avif",
+      "source": "https://assets.arkhamhorror.app/img/arkham/es/cards/08102.avif",
+      "bytes": 85715,
+      "sha256": "96a5e90b05897066c2ac01ff9c418d98639763ab185904f79c5930b11cf154e4"
+    },
+    {
+      "art": "09024",
+      "language": "es",
+      "path": "/local-assets/cards/es/09024.avif",
+      "source": "https://assets.arkhamhorror.app/img/arkham/es/cards/09024.avif",
+      "bytes": 89761,
+      "sha256": "78dfff0a7e60e8b319e5c312d16db3f1f56a66349a58d9fdd06782bcd2fd88d7"
+    },
+    {
+      "art": "10115",
+      "language": "es",
+      "path": "/local-assets/cards/es/10115.avif",
+      "source": "https://assets.arkhamhorror.app/img/arkham/es/cards/10115.avif",
+      "bytes": 91961,
+      "sha256": "8105b97225c447f2cb98e0847d9bd00a4eac850f3a9ec48aada744a17071eaf4"
     }
   ],
   "missing": [

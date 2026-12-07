@@ -271,7 +271,11 @@ export function handleStored(s: GameState, m: Message): GameState | undefined {
 }
 
 /** Attached face-up assets leave only when their host leaves play, never on detachment. */
-export function settleStoredCards(before: GameState, after: GameState): GameState {
+export function settleStoredCards(
+  before: GameState,
+  after: GameState,
+  message?: Message,
+): GameState {
   if (before.assets === after.assets) return after
   let next = after
   const messages: Message[] = []
@@ -296,9 +300,29 @@ export function settleStoredCards(before: GameState, after: GameState): GameStat
       s.investigators.find((i) => i.id === owner)?.discard.filter((c) => c === a.code).length ?? 0
     if (
       count(after) > count(before) &&
-      Object.values(after.assets).some((x) => assetBehavior(after, x)?.observesAssetDiscards)
+      (Object.values(after.assets).some((x) => assetBehavior(after, x)?.observesAssetDiscards) ||
+        after.investigators.some((i) =>
+          i.hand.some((code) => playerCardBehavior(code)?.observesAssetDiscards),
+        ))
     )
-      messages.push({ type: 'Forced', trigger: { type: 'afterAssetDiscarded', asset: a } })
+      messages.push({
+        type: 'Forced',
+        trigger: {
+          type: 'afterAssetDiscarded',
+          asset: a,
+          byCardEffect:
+            message?.type === 'DiscardAsset' &&
+            !message.byGameRule &&
+            !message.asCost &&
+            !message.defeated &&
+            !after.queue.some(
+              (m) =>
+                m.type === 'Forced' &&
+                m.trigger.type === 'assetDefeated' &&
+                m.trigger.asset.id === a.id,
+            ),
+        },
+      })
   }
   return messages.length ? push(next, ...messages) : next
 }

@@ -1218,5 +1218,15 @@
     "typeCode": "investigator",
     "flavor": "\"Eyes up, Tommy.\"",
     "backFlavor": "Most members of the Muldoon family are part of the Boston police force in some way or another. Not long ago, the youngest Muldoon brother, Tommy, got his badge. Armed with an eye for detail, fierce courage, and his trusty rifle, Becky, Tommy is dedicated to law enforcement... but when he was loaned out to the Sheriff's Department in Arkham, he found that he was not prepared for the bizarre crimes cropping up in this strange town. Even so, whether the crime scene is a smoky speakeasy or a bloodstained altar, Tommy will not rest until he can bring the culprit to justice."
+  },
+  "08102": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "All living things have breath.\nBe careful they do not curse you with theirs."
+  },
+  "09024": {
+    "group": "player",
+    "typeCode": "asset",
+    "flavor": "You're not about to question why it works. All you know is that you're never taking it off again."
   }
 }

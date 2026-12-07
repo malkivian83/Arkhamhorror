@@ -84,6 +84,11 @@
     "preferences": "Preferences",
     "privacySettings": "Privacy · Analytics",
     "changelog": {
+      "assetRescue": {
+        "title": "Protection and sacrifice",
+        "cards": "Protecting the Anirniq, Obsidian Bracelet and Wrong Place, Right Time are now playable.",
+        "rules": "Move damage and horror, protect nearby investigators and recover defeated allies."
+      },
       "tommyOriginal": {
         "title": "Original Tommy Muldoon",
         "cards": "The Rookie Cop arrives with Becky, Rookie Mistake, Solemn Vow and his official starter deck.",
@@ -664,6 +669,9 @@
     "playCopy": "Play {physical} as {card}"
   },
   "choice": {
+    "rescueMoveDamage": "Move 1 damage to {card}",
+    "rescueMoveHorror": "Move 1 horror to {card}",
+    "rescueFinish": "Finish moving ({n})",
     "solemnController": "Play under {name}’s control",
     "tommyMove": "Move 1 {kind} involving {card}",
     "tommyFromAsset": "Move damage/horror from {card}",
@@ -4128,6 +4136,9 @@
       "scenario": "Scenario"
     },
     "traits": {
+      "10115": "Spirit. Double.",
+      "09024": "Item. Charm.",
+      "08102": "Ritual.",
       "06020": "Spirit.",
       "06007": "Blunder. Flaw.",
       "06006": "Item. Weapon. Firearm.",
@@ -5220,6 +5231,9 @@
       "01013": "Spell."
     },
     "summary": {
+      "10115": "As an additional cost to play Wrong Place, Right Time, spend an action.\nMove up to 5 damage and/or horror from your investigator to assets controlled by investigators at your location. For each asset defeated by this effect, draw 1 card. Remove Wrong Place, Right Time from the game.",
+      "09024": "Obsidian Bracelet may only be assigned damage and/or horror dealt by treachery effects.\nObsidian Bracelet may be assigned damage and/or horror dealt to other investigators at your location.",
+      "08102": "Fast. Play after an [[Ally]] asset at your location is discarded by a card effect or is defeated.\nEither return that asset to its owner's hand, or its owner draws 3 cards.",
       "06020": "Myriad. Fast.\nPlay Solemn Vow under the control of another investigator at your location.\n[fast] If the owner of Solemn Vow is at your location, exhaust Solemn Vow: Move 1 damage or horror from a card you control to a card that investigator controls.",
       "06007": "<b>Revelation</b> - Discard each asset you control with damage or horror on it. If no assets are discarded by this effect, shuffle Rookie Mistake back into your deck.",
       "06006": "Tommy Muldoon deck only. Uses (2 ammo).\nEach resource gained from Tommy Muldoon's [reaction] ability may instead be placed on Becky, as ammo.\n[action] Spend 1 ammo: <b>Fight.</b> You get +2 [combat] and deal +1 damage for this attack.",
@@ -6768,6 +6782,9 @@
     },
     "victory": "Victory {n}",
     "names": {
+      "10115": "Wrong Place, Right Time",
+      "09024": "Obsidian Bracelet",
+      "08102": "Protecting the Anirniq",
       "06020": "Solemn Vow",
       "06007": "Rookie Mistake",
       "06006": "Becky",

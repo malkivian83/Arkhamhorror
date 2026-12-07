@@ -204,6 +204,7 @@ export function registerTrishDexterCard(code: string): void {
                   then: [
                     {
                       type: 'DiscardAsset' as const,
+                      asCost: true,
                       asset: a.id,
                       onDiscard: [
                         {

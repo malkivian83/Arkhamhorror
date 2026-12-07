@@ -48252,6 +48252,42 @@
       "sourceSha256": "dbf8f16bcea8ee2578ca213cf8151c35ea0c66f1bbf77400c6c9b0e586f9a922",
       "path": "/local-assets/cards/es/thumbs/06020.webp",
       "sha256": "ec7670c331c19ade114fa96b54bb07e1a2208a5e086ba28aaf2fb51bbbb2aebd"
+    },
+    {
+      "source": "/local-assets/cards/en/10115.avif",
+      "sourceSha256": "7e38917b246a47c8e272cbc29f9f2d5d96991c064aba7fef30b33116b3d44b06",
+      "path": "/local-assets/cards/en/thumbs/10115.webp",
+      "sha256": "4bcaf8489a634239bfecfcabbb5247aa8c4e44ebb1d0d461be5a854f42a92f0f"
+    },
+    {
+      "source": "/local-assets/cards/en/08102.avif",
+      "sourceSha256": "f58e43156e3fab2443e320fbf5b82cd8b7898fa455072a025a39c6429d423ca0",
+      "path": "/local-assets/cards/en/thumbs/08102.webp",
+      "sha256": "9001f5bb8f164b533e73f33751c9340f05ef5c5238a4d2b27b963a64b5132c97"
+    },
+    {
+      "source": "/local-assets/cards/en/09024.avif",
+      "sourceSha256": "a35eac9c9fe3e03ee3c384f4c2455c43c84bffeabcc9e25a1384b22ed685aa29",
+      "path": "/local-assets/cards/en/thumbs/09024.webp",
+      "sha256": "cccb2bcd3198deafbf38aa4e904baa2576fe2cf68026c5dcd3c3c48207a55ab9"
+    },
+    {
+      "source": "/local-assets/cards/es/10115.avif",
+      "sourceSha256": "8105b97225c447f2cb98e0847d9bd00a4eac850f3a9ec48aada744a17071eaf4",
+      "path": "/local-assets/cards/es/thumbs/10115.webp",
+      "sha256": "c6b84b8f5ad166cea40ef5834498b0504cec80c0dea61b178cbf8be48a28f9e0"
+    },
+    {
+      "source": "/local-assets/cards/es/08102.avif",
+      "sourceSha256": "96a5e90b05897066c2ac01ff9c418d98639763ab185904f79c5930b11cf154e4",
+      "path": "/local-assets/cards/es/thumbs/08102.webp",
+      "sha256": "bba61d65a44dcfcec8f8dcfd3d2aec5f04807756e43a1ecc83df6369a1a4b402"
+    },
+    {
+      "source": "/local-assets/cards/es/09024.avif",
+      "sourceSha256": "78dfff0a7e60e8b319e5c312d16db3f1f56a66349a58d9fdd06782bcd2fd88d7",
+      "path": "/local-assets/cards/es/thumbs/09024.webp",
+      "sha256": "f210d55865943560f3b913196e3a7a23c7ef19657a8bec23c16d30b89c0c6e18"
     }
   ]
 }

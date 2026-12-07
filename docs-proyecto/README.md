@@ -178,3 +178,5 @@ Documentos posteriores, por número:
 - [171 · Amanda Sharpe](171-investigadora-amanda-sharpe.md): mazo oficial, cartas bajo la investigadora y compromisos obligatorios revisados.
 
 - [172 · Tommy Muldoon original](172-investigador-tommy-original.md): derrota de apoyos, Becky, Voto solemne y mazo oficial completo.
+
+- [173 · Protección y sacrificio](173-proteccion-y-sacrificio.md): recuperación de aliados, asignación de Traiciones y movimiento simultáneo de daño/horror.
