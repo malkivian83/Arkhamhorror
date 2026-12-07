@@ -5,6 +5,7 @@ import { messageController, messageSource, withEffectSource } from './effect-sou
 import { discardOrphanedUpgrades } from './asset-upgrades'
 import { settleSetAside } from './bonded'
 import { observeDoom } from './doom-observation'
+import { observePlayerCluePlacement } from './clue-observation'
 import { settleStoredCards } from './stored-cards'
 import { EngineError } from './errors'
 import { handle } from './handlers'
@@ -119,6 +120,7 @@ function run(initial: GameState, observer?: EngineObserver): GameState {
       }
     }
     state = observeDoom(before, state)
+    state = observePlayerCluePlacement(before, state, message)
     const source = messageSource(before, message)
     if (source) {
       const controller = messageController(message)

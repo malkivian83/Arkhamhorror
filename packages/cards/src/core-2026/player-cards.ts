@@ -1,3 +1,4 @@
+import fieldResearchCards from '../data/field-research.json'
 import assetRescueCards from '../data/asset-rescue.json'
 import tommyOriginalCards from '../data/tommy-original.json'
 import tommyOriginalPublished from '../tommy-original/decklist-50689.json'
@@ -108,6 +109,7 @@ export const playerCards: PlayerCardDef[] = (data as PlayerCardDef[]).map((card)
     : card
 })
 registerPlayerCards([
+  ...(fieldResearchCards as PlayerCardDef[]),
   ...(assetRescueCards as PlayerCardDef[]),
   ...(tommyOriginalCards as PlayerCardDef[]),
   ...(amandaCards as PlayerCardDef[]),
