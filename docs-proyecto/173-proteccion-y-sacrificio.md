@@ -12,7 +12,7 @@ Referencias: [08102](https://arkhamdb.com/card/08102), [09024](https://arkhamdb.
 
 ## Integración y validación
 
-Registro temprano, catálogo y compra sin duplicados, presentación oficial EN/ES, changelog, caché v25, seis escaneos y seis miniaturas nuevos. Fuentes con huellas y generador reproducible. Revisados directamente los escaneos ES de 08102/10115, sin navegador.
+Registro temprano, catálogo y compra sin duplicados, presentación oficial EN/ES, changelog, caché v25, seis escaneos y seis miniaturas nuevos. Fuentes con huellas y generador reproducible. Revisados directamente los escaneos ES de 08102/09024/10115, sin navegador.
 
 Pruebas de reglas, descartes por costes/ranuras, propiedad y derrota, asignaciones simultáneas, límites de movimiento, interacción con Tommy, compra/inicio de campaña, fuentes y guardados de una distribución pendiente. Suite del motor y consumidores de daño/descarte; tipos de engine/cards/server y bundle web. Huellas de los 8048 originales y 8048 miniaturas. Resultados y alcance vigentes en el resumen de continuación; registros locales en tmp/lot170-worktree/tmp/lot173/.
 
