@@ -133,3 +133,37 @@ it('skipping the reaction still places the full assignment and defeats normally'
   const s = choose(hit(fatal(), 2), 'choice.skip')
   expect(me(s).eliminated).toBe(true)
 })
+
+it('opens the lethal-assignment window for an event playable from discard through Wendy’s Amulet', () => {
+  let s = withAsset(patch({ hand: [], discard: ['04111'] })(fatal()), '01014', { id: 'amulet' })
+  s = hit(s, 3)
+  expect(labels(s)).toContain('ability.playCard')
+  s = cancel(choose(s, 'ability.playCard'), 3)
+  expect(me(s).eliminated).toBe(false)
+  expect(me(s).deck).toContain('04111')
+})
+it('opens the lethal-assignment window for Painted World copying a stored Perseverance', () => {
+  let s: GameState = {
+    ...base(['a', 'b']),
+    queue: [],
+    pending: null,
+    interactive: true,
+    phase: 'investigation' as const,
+    activeTurn: '03003',
+  }
+  s = { ...s, investigators: s.investigators.map((i, n) => (n === 0 ? { ...i, id: '03003' } : i)) }
+  s = patch(
+    {
+      hand: ['03012'],
+      beneath: ['04111'],
+      resources: 8,
+      damage: effectiveVitals(s, s.investigators[0]!).health - 1,
+    },
+    '03003',
+  )(s)
+  s = dispatch(s, { type: 'TakeDamage', investigator: '03003', damage: 3, horror: 0, direct: true })
+  expect(labels(s)).toContain('ability.playEventCopy')
+  s = cancel(choose(s, 'ability.playEventCopy'), 3)
+  expect(me(s)).toMatchObject({ eliminated: false, resources: 6, beneath: ['04111'] })
+  expect(me(s).discard).not.toContain('03012')
+})

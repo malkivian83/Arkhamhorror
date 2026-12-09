@@ -67,7 +67,13 @@ export function registerButterflyEffect(c: string): void {
   if (c !== code) throw Error(c)
   registerPlayerCard({
     code,
-    canPlay: () => false,
+    canPlay: (s, by) =>
+      s.phase !== 'setup' &&
+      s.skillTest?.revealing !== undefined &&
+      typeof s.skillTest.revealing.face !== 'number' &&
+      getInvestigator(s, by).location !== null &&
+      getInvestigator(s, by).location === getInvestigator(s, s.skillTest.investigator).location &&
+      availableActors(s, by).length > 0,
     handReactions: (s, t, by) => {
       if (
         s.phase === 'setup' ||

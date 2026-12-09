@@ -46,7 +46,7 @@ export function registerLastResort(code: string): void {
     registerPlayerCard({
       code,
       observesLethalAssignments: true,
-      canPlay: () => false,
+      canPlay: (s, by) => s.phase !== 'setup' && !!lethal(s, by),
       handReactions: (s, t, by) =>
         s.phase !== 'setup' &&
         t.type === 'whenAssignedLethalDamage' &&

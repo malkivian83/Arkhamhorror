@@ -16843,7 +16843,13 @@ function abilitySkill(messages: Message[]): { skill?: SkillType } {
 function lethalAssignmentObservers(s: GameState): boolean {
   return (
     s.investigators.some((i) =>
-      i.hand.some((c) => playerCardBehavior(c)?.observesLethalAssignments),
+      playableHand(s, i.id).some((c) => {
+        const b = playerCardBehavior(c)
+        return (
+          b?.observesLethalAssignments ||
+          b?.copyEvents?.(s, i.id).some((as) => playerCardBehavior(as)?.observesLethalAssignments)
+        )
+      }),
     ) || Object.values(s.assets).some((a) => assetBehavior(s, a)?.observesLethalAssignments)
   )
 }

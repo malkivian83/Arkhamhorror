@@ -6,7 +6,7 @@ Lote last-resort: 04111 Perseverancia (0) y 08116 Talismán de protección (0). 
 
 La ventana nueva se abre después de elegir la asignación al investigador, antes de colocarle fichas. Se reúne la asignación completa aunque tenga apoyos disponibles. Solo se puede cancelar la parte asignada al investigador, nunca daño anterior ni fichas asignadas a apoyos. Los límites de cuatro/dos son conjuntos entre daño y horror. Se puede cancelar más que el exceso letal. Si una primera cancelación vuelve segura la asignación, deja de ofrecerse otra reacción letal.
 
-Perseverancia se juega desde la ventana adecuada pagando dos recursos. Talismán se descarta como coste; puede entrar bajo el control de cualquier investigador del mismo Lugar, conserva su propietario original y consume las ranuras de su controlador. Solo se juega durante el turno de quien lo juega. No se confunde cancelar con curar ni se disparan reacciones por daño cancelado.
+Perseverancia se juega desde la ventana adecuada pagando dos recursos. Talismán se descarta como coste; puede entrar bajo el control de cualquier investigador del mismo Lugar, conserva su propietario original y consume las ranuras de su controlador. Solo se juega durante el turno de quien lo juega. La ventana también reconoce eventos disponibles mediante el Amuleto de Wendy o como copia de El mundo pintado; no exige que la impresión original esté en la mano. No se confunde cancelar con curar ni se disparan reacciones por daño cancelado.
 
 Referencias: [Perseverancia y FAQ oficial](https://arkhamdb.com/card/04111), [Talismán de protección](https://arkhamdb.com/card/08116), [Daño y horror](https://arkhamdb.com/rules#Damage_Horror).
 
