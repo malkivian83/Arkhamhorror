@@ -1,6 +1,12 @@
 /** Newest first. Add translated copy under app.changelog when publishing an update. */
 export const changelog = [
   {
+    id: 'last-resort',
+    date: '2026-12-09',
+    title: 'app.changelog.lastResort.title',
+    items: ['app.changelog.lastResort.cards', 'app.changelog.lastResort.rules'],
+  },
+  {
     id: 'field-research',
     date: '2026-12-07',
     title: 'app.changelog.fieldResearch.title',

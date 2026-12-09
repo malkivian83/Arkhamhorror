@@ -1228,5 +1228,10 @@
     "group": "player",
     "typeCode": "asset",
     "flavor": "You're not about to question why it works. All you know is that you're never taking it off again."
+  },
+  "04111": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "Calloused hands and a determined heart were all she needed."
   }
 }

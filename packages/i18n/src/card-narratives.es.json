@@ -1358,5 +1358,10 @@
     "group": "player",
     "typeCode": "asset",
     "flavor": "No te vas a poner a cuestionar por qué funciona. Sólo sabes que no te la vas a quitar nunca."
+  },
+  "04111": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "Unas manos encallecidas y un corazón decidido eran todo lo que necesitaba."
   }
 }

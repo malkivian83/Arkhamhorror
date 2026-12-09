@@ -84,6 +84,11 @@
     "preferences": "Preferences",
     "privacySettings": "Privacy · Analytics",
     "changelog": {
+      "lastResort": {
+        "title": "Last resort",
+        "cards": "Perseverance and Talisman of Protection are now playable.",
+        "rules": "Cancel lethal damage and horror after assignment, before placement."
+      },
       "fieldResearch": {
         "title": "Notes and Orphic Theory",
         "cards": "Research Notes and Orphic Theory are now playable.",
@@ -1490,6 +1495,7 @@
     "upkeep": "Upkeep phase"
   },
   "ability": {
+    "lastResort": "Discard {card} to cancel a lethal assignment",
     "fieldNotes": "Test intellect (0) with Research Notes",
     "fieldBlank": "Blank {card} until the end of the round",
     "fieldEvidence": "Place {n} evidence on {card}",
@@ -4147,6 +4153,8 @@
       "scenario": "Scenario"
     },
     "traits": {
+      "08116": "Item. Charm.",
+      "04111": "Spirit.",
       "09051": "Spell.",
       "09045": "Item. Tome. Science.",
       "10115": "Spirit. Double.",
@@ -5244,6 +5252,8 @@
       "01013": "Spell."
     },
     "summary": {
+      "08116": "Fast. Play only during your turn.\nPlay Talisman of Protection under the control of any investigator at your location.\n[reaction] When you assign damage and/or horror that would defeat you, discard Talisman of Protection: Cancel up to 2 of that damage and/or horror.",
+      "04111": "Fast. Play when you are assigned damage and/or horror that would defeat you.\nCancel up to 4 of that damage and/or horror.",
       "09051": "Uses (4 secrets).\n[fast] Spend 1 secret: Choose any non-weakness treachery not attached to an [[Elite]] enemy. Until the end of the round, treat that card's printed text box as if it were blank (except for [[Traits]]).",
       "09045": "[reaction] After a player card ability places 1 or more of your clues on your location: Place that many resources on Research Notes, as evidence.\n[action]: Test [intellect] (0). For each point you succeed by, you may spend 1 evidence to discover 1 clue at your location.",
       "10115": "As an additional cost to play Wrong Place, Right Time, spend an action.\nMove up to 5 damage and/or horror from your investigator to assets controlled by investigators at your location. For each asset defeated by this effect, draw 1 card. Remove Wrong Place, Right Time from the game.",
@@ -6797,6 +6807,8 @@
     },
     "victory": "Victory {n}",
     "names": {
+      "08116": "Talisman of Protection",
+      "04111": "Perseverance",
       "09051": "Orphic Theory",
       "09045": "Research Notes",
       "10115": "Wrong Place, Right Time",

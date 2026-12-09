@@ -1643,6 +1643,7 @@ type MessageBody =
   | { type: 'MoveAssetCluesToEnemy'; asset: AssetId; enemy: EnemyId; amount: number }
   | {
       type: 'AssignDamage'
+      deferInvestigator?: boolean
       /** Only assets explicitly accepting direct damage/horror may receive it. */
       direct?: boolean
       killInstead?: boolean
@@ -1668,6 +1669,12 @@ type MessageBody =
       deferDefeat: boolean
       windowResolved?: true
       canceled?: true
+    }
+  | {
+      type: 'ReduceAssignedInvestigatorDamage'
+      investigator: InvestigatorId
+      damage: number
+      horror: number
     }
   | { type: 'CancelAssignedAssetDamage'; asset: AssetId }
   | { type: 'DamageAsset'; asset: AssetId; damage: number; horror: number; deferDefeat?: boolean }
@@ -2093,6 +2100,8 @@ type MessageBody =
   /** `direct`: solo puede asignarse a la carta de investigador. */
   | {
       type: 'TakeDamage'
+      deferInvestigator?: boolean
+      assignmentWindowResolved?: boolean
       scenarioChecked?: boolean
       damageWindowResolved?: boolean
       killInstead?: boolean
@@ -2982,6 +2991,12 @@ export type Trigger =
       enemy?: EnemyId
     }
   | { type: 'whenDamageAssignedToAsset'; asset: AssetId }
+  | {
+      type: 'whenAssignedLethalDamage'
+      investigator: InvestigatorId
+      damage: number
+      horror: number
+    }
   | {
       type: 'whenWouldBeDefeated'
       investigator: InvestigatorId

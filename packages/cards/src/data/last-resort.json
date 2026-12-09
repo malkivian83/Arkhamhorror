@@ -1,0 +1,27 @@
+[
+  {
+    "code": "04111",
+    "name": "Perseverance",
+    "type": "event",
+    "class": "survivor",
+    "traits": ["Spirit"],
+    "cost": 2,
+    "xp": 0,
+    "icons": { "willpower": 2 },
+    "slots": [],
+    "fast": true
+  },
+  {
+    "code": "08116",
+    "name": "Talisman of Protection",
+    "type": "asset",
+    "class": "mystic",
+    "classes": ["mystic", "survivor"],
+    "traits": ["Item", "Charm"],
+    "cost": 2,
+    "xp": 0,
+    "icons": { "willpower": 1 },
+    "slots": ["arcane"],
+    "fast": true
+  }
+]
