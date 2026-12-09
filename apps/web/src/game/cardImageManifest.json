@@ -4213,7 +4213,8 @@
     "09045": "/local-assets/cards/en/09045.avif",
     "09051": "/local-assets/cards/en/09051.avif",
     "04111": "/local-assets/cards/en/04111.avif",
-    "08116": "/local-assets/cards/en/08116.avif"
+    "08116": "/local-assets/cards/en/08116.avif",
+    "07160": "/local-assets/cards/en/07160.avif"
   },
   "es": {
     "10019": "/local-assets/cards/es/10019.avif",
@@ -8057,6 +8058,7 @@
     "09045": "/local-assets/cards/es/09045.avif",
     "09051": "/local-assets/cards/es/09051.avif",
     "04111": "/local-assets/cards/es/04111.avif",
-    "08116": "/local-assets/cards/es/08116.avif"
+    "08116": "/local-assets/cards/es/08116.avif",
+    "07160": "/local-assets/cards/es/07160.avif"
   }
 }

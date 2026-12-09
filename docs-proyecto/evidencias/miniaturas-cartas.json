@@ -48336,6 +48336,18 @@
       "sourceSha256": "2189a8fc30713ad7c350c07a153798b5b326862b1e2dc8c5f9d5f7815706e57c",
       "path": "/local-assets/cards/es/thumbs/08116.webp",
       "sha256": "d9a88653055538bade6443ea9c67c7dd54a357bc7c461ea1f33d794779a6e0a7"
+    },
+    {
+      "source": "/local-assets/cards/en/07160.avif",
+      "sourceSha256": "410a5a2c1450c4481cbf71ba92b5f22ef3fa07f40e0cc9619bb78fa1c732fd9c",
+      "path": "/local-assets/cards/en/thumbs/07160.webp",
+      "sha256": "cdf49911bd5254199f67679430584d25ab28f4f371d5f8b7869ccddb99bd681c"
+    },
+    {
+      "source": "/local-assets/cards/es/07160.avif",
+      "sourceSha256": "e4d041984d7cff185121caf8b0942a26fdfb952d188dcb055a43f954d03175e8",
+      "path": "/local-assets/cards/es/thumbs/07160.webp",
+      "sha256": "5581d3fac839d229ddc3e3ef6cc7e82998b74544d0096fe9230bd4bba386dc57"
     }
   ]
 }

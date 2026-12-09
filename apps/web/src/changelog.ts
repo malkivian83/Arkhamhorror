@@ -1,6 +1,12 @@
 /** Newest first. Add translated copy under app.changelog when publishing an update. */
 export const changelog = [
   {
+    id: 'butterfly-effect',
+    date: '2026-12-09',
+    title: 'app.changelog.butterflyEffect.title',
+    items: ['app.changelog.butterflyEffect.cards', 'app.changelog.butterflyEffect.rules'],
+  },
+  {
     id: 'last-resort',
     date: '2026-12-09',
     title: 'app.changelog.lastResort.title',

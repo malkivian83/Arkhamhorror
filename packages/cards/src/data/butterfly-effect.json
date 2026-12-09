@@ -1,0 +1,14 @@
+[
+  {
+    "code": "07160",
+    "name": "Butterfly Effect",
+    "type": "event",
+    "class": "survivor",
+    "traits": ["Paradox", "Blessed", "Cursed"],
+    "cost": 0,
+    "xp": 1,
+    "icons": { "wild": 1 },
+    "slots": [],
+    "fast": true
+  }
+]

@@ -1,0 +1,33 @@
+[
+  {
+    "pack_code": "def",
+    "pack_name": "Arrecife del Diablo",
+    "type_code": "event",
+    "type_name": "Evento",
+    "faction_code": "survivor",
+    "faction_name": "Superviviente",
+    "position": 160,
+    "exceptional": false,
+    "myriad": false,
+    "code": "07160",
+    "name": "Efecto mariposa",
+    "real_name": "Butterfly Effect",
+    "cost": 0,
+    "text": "Rápido. Juega esta carta cuando sea revelada una ficha de Caos con un símbolo durante una prueba de habilidad realizada en tu Lugar <i>(antes de resolver sus efectos)</i>.\nEl investigador que realiza la prueba o tú podéis asignar una carta a esta prueba de habilidad o bien devolver a la mano una carta que hayáis asignado a esta prueba.",
+    "real_text": "Fast. Play when a chaos token with a symbol is revealed during a skill test at your location <i>(before resolving its effects)</i>.\nYou or the performing investigator may either commit a card to this skill test, or return a card they committed to this test to their hand.",
+    "quantity": 2,
+    "skill_wild": 1,
+    "xp": 1,
+    "health_per_investigator": false,
+    "deck_limit": 2,
+    "traits": "Paradoja. Bendecido. Maldito.",
+    "real_traits": "Paradox. Blessed. Cursed.",
+    "illustrator": "Adam S. Doyle",
+    "is_unique": false,
+    "permanent": false,
+    "double_sided": false,
+    "octgn_id": "65d59ffc-6991-4fe0-ad29-b0253a85e50a",
+    "url": "https://es.arkhamdb.com/card/07160",
+    "imagesrc": "/bundles/cards/07160.png"
+  }
+]

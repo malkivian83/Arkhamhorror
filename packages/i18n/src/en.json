@@ -84,6 +84,11 @@
     "preferences": "Preferences",
     "privacySettings": "Privacy · Analytics",
     "changelog": {
+      "butterflyEffect": {
+        "title": "Butterfly Effect",
+        "cards": "Butterfly Effect is now playable.",
+        "rules": "Commit or recover a card after revealing a symbol, respecting the tester’s choice and Peril."
+      },
       "lastResort": {
         "title": "Last resort",
         "cards": "Perseverance and Talisman of Protection are now playable.",
@@ -4153,6 +4158,7 @@
       "scenario": "Scenario"
     },
     "traits": {
+      "07160": "Paradox. Blessed. Cursed.",
       "08116": "Item. Charm.",
       "04111": "Spirit.",
       "09051": "Spell.",
@@ -5252,6 +5258,7 @@
       "01013": "Spell."
     },
     "summary": {
+      "07160": "Fast. Play when a chaos token with a symbol is revealed during a skill test at your location <i>(before resolving its effects)</i>.\nYou or the performing investigator may either commit a card to this skill test, or return a card they committed to this test to their hand.",
       "08116": "Fast. Play only during your turn.\nPlay Talisman of Protection under the control of any investigator at your location.\n[reaction] When you assign damage and/or horror that would defeat you, discard Talisman of Protection: Cancel up to 2 of that damage and/or horror.",
       "04111": "Fast. Play when you are assigned damage and/or horror that would defeat you.\nCancel up to 4 of that damage and/or horror.",
       "09051": "Uses (4 secrets).\n[fast] Spend 1 secret: Choose any non-weakness treachery not attached to an [[Elite]] enemy. Until the end of the round, treat that card's printed text box as if it were blank (except for [[Traits]]).",
@@ -6807,6 +6814,7 @@
     },
     "victory": "Victory {n}",
     "names": {
+      "07160": "Butterfly Effect",
       "08116": "Talisman of Protection",
       "04111": "Perseverance",
       "09051": "Orphic Theory",
