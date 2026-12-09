@@ -67,6 +67,7 @@ describe('Pete integration', () => {
     const candidate = purchaseOptions(c, PETE).find(
       (o) =>
         playerCardDef(o.code)?.class === 'mystic' &&
+        !playerCardDef(o.code)?.classes?.includes('survivor') &&
         o.level === 0 &&
         !o.replaces &&
         !isPermanent(o.code),
@@ -75,6 +76,17 @@ describe('Pete integration', () => {
     expect(() => purchase(c, PETE, candidate.code, { remove: '12094' })).toThrow('Máximo 5')
     expect(c.log.investigators[PETE]!.xp).toBe(5)
     const bought = purchase(c, PETE, candidate.code, { remove: offClass[0]! })
+    expect(validateDeck({ ...deck, cards: bought.investigators[0]!.deck }, false).problems).toEqual(
+      [],
+    )
+  })
+  it('a Mystic/Survivor card does not spend Pete’s five-card off-class allowance', () => {
+    const deck = starter()
+    deck.cards.splice(3, 5, ...offClass.slice(0, 5))
+    const c = newCampaign('brethren-of-ash', [{ investigator: PETE, cards: deck.cards }], 'easy')
+    c.log.investigators[PETE]!.xp = 5
+    expect(purchaseOptions(c, PETE).some((o) => o.code === '08116')).toBe(true)
+    const bought = purchase(c, PETE, '08116', { remove: '12094' })
     expect(validateDeck({ ...deck, cards: bought.investigators[0]!.deck }, false).problems).toEqual(
       [],
     )
