@@ -1,3 +1,7 @@
+import butterflyEffect from '../data/butterfly-effect.json'
+registerPlayerCards(butterflyEffect as PlayerCardDef[])
+import lastResort from '../data/last-resort.json'
+registerPlayerCards(lastResort as PlayerCardDef[])
 import fieldResearchCards from '../data/field-research.json'
 import assetRescueCards from '../data/asset-rescue.json'
 import tommyOriginalCards from '../data/tommy-original.json'

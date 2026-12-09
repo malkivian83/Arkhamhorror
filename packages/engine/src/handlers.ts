@@ -472,6 +472,27 @@ export function handle(state: GameState, message: Message): GameState {
         }),
       }
     }
+    case 'ReduceAssignedInvestigatorDamage': {
+      let changed = false
+      return {
+        ...state,
+        queue: state.queue.map((m) => {
+          if (
+            changed ||
+            m.type !== 'TakeDamage' ||
+            m.investigator !== message.investigator ||
+            !m.assignmentWindowResolved
+          )
+            return m
+          changed = true
+          return {
+            ...m,
+            damage: Math.max(0, m.damage - Math.max(0, message.damage)),
+            horror: Math.max(0, m.horror - Math.max(0, message.horror)),
+          }
+        }),
+      }
+    }
     case 'ReducePendingDamage': {
       let adjusted = false
       return {
@@ -3642,6 +3663,7 @@ export function handle(state: GameState, message: Message): GameState {
           })
         return push(state, {
           type: 'AssignDamage',
+          ...(lethalAssignmentObservers(state) ? { deferInvestigator: true } : {}),
           ...(direct ? { direct: true } : {}),
           investigator: message.investigator,
           assignmentAssets: Object.values(state.assets).filter(
@@ -3662,10 +3684,37 @@ export function handle(state: GameState, message: Message): GameState {
           ...(source ? { source } : {}),
         })
       }
+      if (
+        !message.assignmentWindowResolved &&
+        lethalAssignmentObservers(state) &&
+        (message.damage > 0 || message.horror > 0)
+      ) {
+        const i = getInvestigator(state, message.investigator),
+          v = effectiveVitals(state, i)
+        if (
+          i.damage + message.damage >= v.health ||
+          (!scenarioBehavior(state.scenarioId)?.noHorrorDefeat &&
+            i.horror + message.horror >= v.sanity)
+        )
+          return push(
+            state,
+            {
+              type: 'Forced',
+              trigger: {
+                type: 'whenAssignedLethalDamage',
+                investigator: i.id,
+                damage: message.damage,
+                horror: message.horror,
+              },
+            },
+            { ...message, assignmentWindowResolved: true },
+          )
+      }
       const assigned: Message[] =
         !message.assignmentPart && (message.dealt?.length || message.damage || message.horror)
           ? [
-              ...(simultaneousAssignment(state, message.assignmentAssets) &&
+              ...((message.deferInvestigator ||
+                simultaneousAssignment(state, message.assignmentAssets)) &&
               message.dealt?.some((d) => d.asset || d.placed)
                 ? [{ type: 'FinalizeAssignedAssets' as const, dealt: message.dealt }]
                 : []),
@@ -3838,10 +3887,27 @@ export function handle(state: GameState, message: Message): GameState {
       const kind = damage > 0 ? 'damage' : horror > 0 ? 'horror' : null
       const dealt = message.dealt ?? []
       if (kind === null) {
+        const own = dealt.find((d) => d.investigator === investigator)
+        if (message.deferInvestigator && own)
+          return push(state, {
+            type: 'TakeDamage',
+            investigator,
+            damage: own.damage,
+            horror: own.horror,
+            direct: true,
+            damageWindowResolved: true,
+            deferInvestigator: true,
+            ...(message.assignmentAssets ? { assignmentAssets: message.assignmentAssets } : {}),
+            dealt: dealt.filter((d) => d.investigator !== investigator),
+            ...(message.source ? { source: message.source } : {}),
+            ...(message.enemy ? { enemy: message.enemy } : {}),
+            ...(message.killInstead ? { killInstead: true } : {}),
+          })
         return dealt.length
           ? push(
               state,
-              ...(simultaneousAssignment(state, message.assignmentAssets)
+              ...(message.deferInvestigator ||
+              simultaneousAssignment(state, message.assignmentAssets)
                 ? [{ type: 'FinalizeAssignedAssets' as const, dealt }]
                 : []),
               {
@@ -3885,6 +3951,7 @@ export function handle(state: GameState, message: Message): GameState {
             : [...dealt, { ...to, ...point }]
         return {
           type: 'AssignDamage',
+          ...(message.deferInvestigator ? { deferInvestigator: true } : {}),
           investigator,
           ...(message.direct ? { direct: true } : {}),
           ...(message.assignmentAssets ? { assignmentAssets: message.assignmentAssets } : {}),
@@ -3907,14 +3974,31 @@ export function handle(state: GameState, message: Message): GameState {
         return push(state, {
           type: 'TakeDamage',
           investigator,
-          damage,
-          horror,
+          damage:
+            damage +
+            (message.deferInvestigator
+              ? (dealt.find((d) => d.investigator === investigator)?.damage ?? 0)
+              : 0),
+          horror:
+            horror +
+            (message.deferInvestigator
+              ? (dealt.find((d) => d.investigator === investigator)?.horror ?? 0)
+              : 0),
+          ...(message.deferInvestigator
+            ? { deferInvestigator: true, damageWindowResolved: true }
+            : {}),
           direct: true,
           ...(message.assignmentAssets ? { assignmentAssets: message.assignmentAssets } : {}),
           ...(message.enemy ? { enemy: message.enemy } : {}),
           ...(message.killInstead ? { killInstead: true } : {}),
           ...(message.source ? { source: message.source } : {}),
-          ...(dealt.length ? { dealt } : {}),
+          ...(dealt.length
+            ? {
+                dealt: message.deferInvestigator
+                  ? dealt.filter((d) => d.investigator !== investigator)
+                  : dealt,
+              }
+            : {}),
         })
       const limits = Object.values(state.assets)
         .filter((a) => a.owner === investigator)
@@ -3975,14 +4059,31 @@ export function handle(state: GameState, message: Message): GameState {
         return push(state, {
           type: 'TakeDamage',
           investigator,
-          damage,
-          horror,
+          damage:
+            damage +
+            (message.deferInvestigator
+              ? (dealt.find((d) => d.investigator === investigator)?.damage ?? 0)
+              : 0),
+          horror:
+            horror +
+            (message.deferInvestigator
+              ? (dealt.find((d) => d.investigator === investigator)?.horror ?? 0)
+              : 0),
+          ...(message.deferInvestigator
+            ? { deferInvestigator: true, damageWindowResolved: true }
+            : {}),
           direct: true,
           ...(message.assignmentAssets ? { assignmentAssets: message.assignmentAssets } : {}),
           ...(message.enemy ? { enemy: message.enemy } : {}),
           ...(message.killInstead ? { killInstead: true } : {}),
           ...(message.source ? { source: message.source } : {}),
-          ...(dealt.length ? { dealt } : {}),
+          ...(dealt.length
+            ? {
+                dealt: message.deferInvestigator
+                  ? dealt.filter((d) => d.investigator !== investigator)
+                  : dealt,
+              }
+            : {}),
         })
       }
       return push(state, {
@@ -4001,7 +4102,7 @@ export function handle(state: GameState, message: Message): GameState {
                     label: 'choice.assignToInvestigator',
                     params: { name: getInvestigator(state, investigator).name },
                     target: { type: 'investigator' as const, id: investigator },
-                    then: [toInvestigator, rest(null)],
+                    then: [...(message.deferInvestigator ? [] : [toInvestigator]), rest(null)],
                   },
                 ]),
             ...options.map((a): Choice => ({
@@ -4014,7 +4115,9 @@ export function handle(state: GameState, message: Message): GameState {
                       {
                         type: 'ResolveAssetDamageAssignment',
                         asset: a.id,
-                        deferDefeat: simultaneousAssignment(state, message.assignmentAssets),
+                        deferDefeat:
+                          message.deferInvestigator ||
+                          simultaneousAssignment(state, message.assignmentAssets),
                         then: rest({ asset: a.id }),
                         ifCanceled: rest({ asset: a.id }, true),
                       },
@@ -4023,7 +4126,9 @@ export function handle(state: GameState, message: Message): GameState {
                       {
                         type: 'DamageAsset',
                         asset: a.id,
-                        deferDefeat: simultaneousAssignment(state, message.assignmentAssets),
+                        deferDefeat:
+                          message.deferInvestigator ||
+                          simultaneousAssignment(state, message.assignmentAssets),
                         damage: 0,
                         horror: 1,
                       },
@@ -4038,7 +4143,9 @@ export function handle(state: GameState, message: Message): GameState {
                 {
                   type: 'DamagePlacedAsset',
                   placed: p.id,
-                  deferDefeat: simultaneousAssignment(state, message.assignmentAssets),
+                  deferDefeat:
+                    message.deferInvestigator ||
+                    simultaneousAssignment(state, message.assignmentAssets),
                   damage: kind === 'damage' ? 1 : 0,
                   horror: kind === 'horror' ? 1 : 0,
                 },
@@ -16730,4 +16837,19 @@ export function successChance(state: GameState): number | null {
 function abilitySkill(messages: Message[]): { skill?: SkillType } {
   const test = messages.find((m) => m.type === 'BeginSkillTest')
   return test?.type === 'BeginSkillTest' ? { skill: test.skill } : {}
+}
+
+/** Only games containing a card that can cancel a lethal assignment need to defer investigator placement. */
+function lethalAssignmentObservers(s: GameState): boolean {
+  return (
+    s.investigators.some((i) =>
+      playableHand(s, i.id).some((c) => {
+        const b = playerCardBehavior(c)
+        return (
+          b?.observesLethalAssignments ||
+          b?.copyEvents?.(s, i.id).some((as) => playerCardBehavior(as)?.observesLethalAssignments)
+        )
+      }),
+    ) || Object.values(s.assets).some((a) => assetBehavior(s, a)?.observesLethalAssignments)
+  )
 }

@@ -713,6 +713,7 @@ export interface PlayerCardBehavior {
   attachmentSlots?: 'all' | 'hand'
   blanksAttachedAsset?: boolean
   attachedDoomDiscount?: number
+  observesLethalAssignments?: boolean
   observesAssetDiscards?: boolean
   attachedExtraSlots?: SlotType[]
   attachedTraits?: string[]
