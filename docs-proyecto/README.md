@@ -185,6 +185,7 @@ Documentos posteriores, por número:
 - [184 · Navaja multiusos de bolsillo y Refinar](184-navaja-refinar.md)
 - [185 · El libro de la guerra](185-libro-guerra.md)
 - [186 y 187 · Primera guardia y Observar las estrellas](186-187-guardia-estrellas.md)
+- [188 y 189 · Llave de Ys, La sangre trae sangre y Aquinnah](188-189-ys-sangre.md)
 - [182 y 183 · Interpretar las señales e Influencia hipnótica](182-183-senales-influencia.md)
 - [179–181 · Pruebas, acciones y trauma](179-181-pruebas-acciones-trauma.md)
 - [177 y 178 · Memoria eidética y Fortuna o destino](177-178-memoria-fortuna.md)

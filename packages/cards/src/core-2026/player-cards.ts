@@ -1,4 +1,5 @@
 import spiritualHealing from '../data/spiritual-healing.json'
+import ysBlood from '../data/ys-blood.json'
 import watchStars from '../data/watch-stars.json'
 import bookOfWar from '../data/book-of-war.json'
 import pocketRefine from '../data/pocket-refine.json'
@@ -7,6 +8,7 @@ import sprintLifeline from '../data/sprint-lifeline.json'
 import memoryFortune from '../data/memory-fortune.json'
 import butterflyEffect from '../data/butterfly-effect.json'
 registerPlayerCards(spiritualHealing as PlayerCardDef[])
+registerPlayerCards(ysBlood as PlayerCardDef[])
 registerPlayerCards(watchStars as PlayerCardDef[])
 registerPlayerCards(bookOfWar as PlayerCardDef[])
 registerPlayerCards(pocketRefine as PlayerCardDef[])

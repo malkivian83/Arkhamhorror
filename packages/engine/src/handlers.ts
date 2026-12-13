@@ -1482,7 +1482,40 @@ export function handle(state: GameState, message: Message): GameState {
           drewTreacheryRound: state.round,
         }))
       // Retribution: what an enemy attack dealt in total, for effects resolving after it.
-      if (t.type === 'afterDamageAssigned' && t.enemy)
+      if (t.type === 'afterDamageAssigned' && t.enemy) {
+        // Bind the result to this attack's pending window, never a later attack by the same enemy.
+        const taken = t.dealt.find((d) => d.investigator === t.investigator)
+        if (
+          taken &&
+          !t.dealt.some((d) => {
+            const a = d.asset
+              ? (t.assignmentAssets?.find((x) => x.id === d.asset) ?? state.assets[d.asset])
+              : undefined
+            return a
+              ? assetTraits(a).includes('Ally')
+              : !!d.placed &&
+                  !!playerCardDef(state.placedAssets?.[d.placed]?.code ?? '')?.traits.includes(
+                    'Ally',
+                  )
+          })
+        ) {
+          const at = state.queue.findIndex(
+            (m) =>
+              m.type === 'Forced' &&
+              m.trigger.type === 'afterEnemyAttack' &&
+              m.trigger.enemy === t.enemy &&
+              m.trigger.investigator === t.investigator,
+          )
+          const pending = state.queue[at]
+          if (pending?.type === 'Forced' && pending.trigger.type === 'afterEnemyAttack') {
+            const queue = state.queue.slice()
+            queue[at] = {
+              ...pending,
+              trigger: { ...pending.trigger, takenWithoutAlly: taken.damage + taken.horror },
+            }
+            state = { ...state, queue }
+          }
+        }
         state = {
           ...state,
           lastAttackDamage: {
@@ -1493,6 +1526,7 @@ export function handle(state: GameState, message: Message): GameState {
             horror: t.dealt.reduce((n, d) => n + d.horror, 0),
           },
         }
+      }
       // Primero lo obligatorio; después, las reacciones que quieran usar los jugadores.
       return push(state, ...forcedAbilities(state, message.trigger), {
         type: 'Reactions',
@@ -3844,7 +3878,14 @@ export function handle(state: GameState, message: Message): GameState {
           })
         return push(state, {
           type: 'AssignDamage',
-          ...(lethalAssignmentObservers(state) ? { deferInvestigator: true } : {}),
+          ...(lethalAssignmentObservers(state) ||
+          (!direct &&
+            message.horror > 0 &&
+            Object.values(state.assets).some(
+              (a) => a.owner === message.investigator && assetBehavior(state, a)?.takesOwnerHorror,
+            ))
+            ? { deferInvestigator: true }
+            : {}),
           ...(direct ? { direct: true } : {}),
           investigator: message.investigator,
           assignmentAssets: Object.values(state.assets).filter(
@@ -3864,6 +3905,38 @@ export function handle(state: GameState, message: Message): GameState {
           ...(message.killInstead ? { killInstead: true } : {}),
           ...(source ? { source } : {}),
         })
+      }
+      // Resolve once after allocation and before checking lethal horror. Direct horror
+      // without a normal assignment cannot be reassigned to an asset.
+      if (
+        message.horror > 0 &&
+        !message.ownerHorrorMoved &&
+        message.assignmentAssets &&
+        !message.assignmentPart
+      ) {
+        const recipient = Object.values(state.assets).find(
+          (a) =>
+            a.owner === message.investigator &&
+            assetBehavior(state, a)?.takesOwnerHorror &&
+            a.horror < (assetVitals(a, state).sanity ?? 0),
+        )
+        if (recipient) {
+          const dealt = message.dealt ?? []
+          return push(
+            state,
+            { type: 'DamageAsset', asset: recipient.id, damage: 0, horror: 1, deferDefeat: true },
+            {
+              ...message,
+              ownerHorrorMoved: true,
+              horror: message.horror - 1,
+              deferInvestigator: true,
+              damageWindowResolved: true,
+              dealt: dealt.some((d) => d.asset === recipient.id)
+                ? dealt.map((d) => (d.asset === recipient.id ? { ...d, horror: d.horror + 1 } : d))
+                : [...dealt, { asset: recipient.id, damage: 0, horror: 1 }],
+            },
+          )
+        }
       }
       if (
         !message.assignmentWindowResolved &&
@@ -4236,6 +4309,14 @@ export function handle(state: GameState, message: Message): GameState {
         ...(message.source ? { source: message.source } : {}),
       }
       if (options.length === 0 && placedOptions.length === 0) {
+        // A lack of damage soak does not remove choices for the horror of the same attack.
+        if (
+          kind === 'damage' &&
+          horror > 0 &&
+          (soakers(state, investigator, 'horror', message.direct, message.source).length ||
+            (!message.direct && placedSoakers(state, investigator, 'horror').length))
+        )
+          return push(state, ...(message.deferInvestigator ? [] : [toInvestigator]), rest(null))
         // Lo que queda va al investigador de una vez.
         return push(state, {
           type: 'TakeDamage',

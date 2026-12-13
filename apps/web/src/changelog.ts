@@ -1,6 +1,12 @@
 /** Newest first. Add translated copy under app.changelog when publishing an update. */
 export const changelog = [
   {
+    id: 'ys-blood',
+    date: '2026-12-13',
+    title: 'app.changelog.ysBlood.title',
+    items: ['app.changelog.ysBlood.cards', 'app.changelog.ysBlood.rules'],
+  },
+  {
     id: 'watch-stars',
     date: '2026-12-13',
     title: 'app.changelog.watchStars.title',

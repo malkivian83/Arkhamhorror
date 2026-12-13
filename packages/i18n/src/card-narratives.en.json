@@ -1253,5 +1253,15 @@
     "group": "player",
     "typeCode": "asset",
     "flavor": "But wait - there's more!"
+  },
+  "01582": {
+    "group": "player",
+    "typeCode": "asset",
+    "flavor": "\"Do not be frightened by what you see. Be frightened by what you cannot see.\""
+  },
+  "01691": {
+    "group": "player",
+    "typeCode": "asset",
+    "flavor": "\"Do not be frightened by what you see.\nBe frightened by what you cannot see.\""
   }
 }

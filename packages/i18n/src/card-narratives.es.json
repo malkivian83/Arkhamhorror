@@ -1383,5 +1383,15 @@
     "group": "player",
     "typeCode": "asset",
     "flavor": "Espera, ¡que hay más!"
+  },
+  "01582": {
+    "group": "player",
+    "typeCode": "asset",
+    "flavor": "\"Que no te asuste lo que ves. Asústate por lo que no puedes ver.\""
+  },
+  "01691": {
+    "group": "player",
+    "typeCode": "asset",
+    "flavor": "\"Que no te asuste lo que ves. Asústate por lo que no puedes ver.\""
   }
 }

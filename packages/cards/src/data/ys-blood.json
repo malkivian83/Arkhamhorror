@@ -1,0 +1,58 @@
+[
+  {
+    "code": "03315",
+    "name": "Key of Ys",
+    "type": "asset",
+    "class": "neutral",
+    "traits": ["Item", "Relic"],
+    "cost": 3,
+    "unique": true,
+    "subname": "Let the Storm Rage",
+    "xp": 5,
+    "icons": { "willpower": 1, "wild": 1 },
+    "slots": ["accessory"],
+    "sanity": 4
+  },
+  {
+    "code": "08079",
+    "name": "Blood Will Have Blood",
+    "type": "event",
+    "class": "survivor",
+    "traits": ["Pact", "Cursed"],
+    "cost": 1,
+    "xp": 2,
+    "icons": { "willpower": 1, "combat": 1 },
+    "slots": [],
+    "fast": true
+  },
+  {
+    "code": "01582",
+    "name": "Aquinnah",
+    "type": "asset",
+    "class": "survivor",
+    "traits": ["Ally"],
+    "cost": 5,
+    "unique": true,
+    "subname": "The Forgotten Daughter",
+    "xp": 1,
+    "icons": { "willpower": 1 },
+    "slots": ["ally"],
+    "health": 1,
+    "sanity": 4
+  },
+  {
+    "code": "01691",
+    "name": "Aquinnah",
+    "type": "asset",
+    "class": "survivor",
+    "traits": ["Ally"],
+    "cost": 4,
+    "unique": true,
+    "subname": "The Forgotten Daughter",
+    "xp": 3,
+    "icons": { "willpower": 1, "agility": 1 },
+    "slots": ["ally"],
+    "health": 1,
+    "sanity": 4
+  }
+]

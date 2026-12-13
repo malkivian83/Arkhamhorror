@@ -44,11 +44,13 @@ function attack(code: string, includeOther = true, scenarioId?: string): GameSta
 it.each([
   ['01082', 'other'],
   ['02308', 'foe'],
+  ['01582', 'other'],
+  ['01691', 'foe'],
 ] as const)('Aquinnah %s sends the damage to %s and leaves the attack horror', (code, id) => {
   const s = attack(code)
   const options = s.pending!.question.choices.filter((c) => c.label === 'ability.aquinnahRedirect')
   expect(options.map((c) => (c.target?.type === 'enemy' ? c.target.id : undefined))).toEqual(
-    code === '01082' ? ['other'] : ['foe', 'other'],
+    id === 'other' ? ['other'] : ['foe', 'other'],
   )
   const reacted = choose(s, 'ability.aquinnahRedirect', { enemy: s.enemies[id]!.name })
   const resolved = choose(reacted, 'choice.assignToInvestigator')

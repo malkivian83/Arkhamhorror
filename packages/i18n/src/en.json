@@ -84,6 +84,11 @@
     "preferences": "Preferences",
     "privacySettings": "Privacy · Analytics",
     "changelog": {
+      "ysBlood": {
+        "title": "Key of Ys and Blood Will Have Blood",
+        "cards": "Horror on the Key boosts your skills. Blood Will Have Blood lets you draw after an attack.",
+        "rules": "Both Revised Core printings of Aquinnah use the rules of their original levels."
+      },
       "watchStars": {
         "title": "First Watch and Stargazing",
         "cards": "Deal encounter cards before investigators draw them.",
@@ -3988,6 +3993,9 @@
   },
   "offlineCard": {
     "subnames": {
+      "01691": "The Forgotten Daughter",
+      "01582": "The Forgotten Daughter",
+      "03315": "Let the Storm Rage",
       "11020": "Sun Tzu's Legacy",
       "06006": "Custom Marlin Model 1894",
       "06001": "The Rookie Cop",
@@ -4212,6 +4220,10 @@
       "scenario": "Scenario"
     },
     "traits": {
+      "01691": "Ally.",
+      "01582": "Ally.",
+      "08079": "Pact. Cursed.",
+      "03315": "Item. Relic.",
       "06028": "Augury.",
       "06027": "Insight. Augury.",
       "06110": "Tactic.",
@@ -5326,6 +5338,10 @@
       "01013": "Spell."
     },
     "summary": {
+      "01691": "[reaction] When an enemy attacks you, exhaust Aquinnah and deal 1 horror to her: Deal that enemy's damage to any enemy at your location, instead. (You still take horror dealt by the attack.)",
+      "01582": "[reaction] When an enemy attacks you, exhaust Aquinnah and deal 1 horror to her: Deal that enemy's damage to another enemy at your location, instead. (You still take horror dealt by the attack.)",
+      "08079": "Fast. Play after an enemy attacks you. Max 1 per attack.\nDamage/horror from this attack cannot be assigned to [[Ally]] assets. For each point of damage and/or horror you took from this attack, draw 1 card.",
+      "03315": "You get +1 to each of your skills for each horror on Key of Ys.\n<b>Forced</b> - When any amount of horror would be placed on you: Place 1 of that horror on Key of Ys.\n<b>Forced</b> - When Key of Ys leaves play: Discard the top 10 cards of your deck.",
       "06028": "Bonded (Stargazing).\n<b>Revelation</b> - Remove The Stars Are Right from the game. Choose an investigator. That investigator draws 1 card, gains 1 resource, and may take an immediate action as if it were their turn (this action does not count toward the number of actions that investigator can take each turn).",
       "06027": "Max twice per game.\nPlay only if there are 10 or more cards in the encounter deck.\nSearch your bonded cards for 1 copy of The Stars Are Right and shuffle it into the top 10 cards of the encounter deck.",
       "06110": "Fast. Play when the \"draw encounter cards\" step of the mythos phase would begin.\nInstead of resolving that step, look at the top X cards of the encounter deck, where X is the number of investigators. Deal those cards among the investigators as you wish, dealing no more than 1 card to each investigator other than yourself. Then, one at a time, each investigator draws the card(s) dealt to them.",
@@ -6896,6 +6912,10 @@
     },
     "victory": "Victory {n}",
     "names": {
+      "01691": "Aquinnah",
+      "01582": "Aquinnah",
+      "08079": "Blood Will Have Blood",
+      "03315": "Key of Ys",
       "06028": "The Stars Are Right",
       "06027": "Stargazing",
       "06110": "First Watch",
