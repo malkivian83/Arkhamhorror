@@ -607,6 +607,77 @@ export function handle(state: GameState, message: Message): GameState {
           investigator: i.id,
         })),
       )
+    // First Watch, FAQ 2.0. Keep the dealt cards out of every searchable zone
+    // until the entire allocation is complete, including during surge draws.
+    case 'DealEncounterCards': {
+      const players = activeInvestigators(state)
+      const remaining = message.remaining ?? state.encounterDeck.slice(0, players.length)
+      const dealt = message.dealt ?? []
+      const next = message.remaining
+        ? state
+        : { ...state, encounterDeck: state.encounterDeck.slice(remaining.length) }
+      if (!remaining.length)
+        return push(
+          next,
+          ...dealt.map(({ investigator, card }): Message => ({
+            type: 'ResolveEncounterCard',
+            investigator,
+            card,
+          })),
+        )
+      const recipients = players.filter(
+        (i) => i.id === message.investigator || !dealt.some((d) => d.investigator === i.id),
+      )
+      return push(next, {
+        type: 'Ask',
+        investigator: message.investigator,
+        question: {
+          kind: 'chooseOne',
+          prompt: 'prompt.searchDeck',
+          choices: remaining.flatMap((card, index) =>
+            recipients.map((i) => ({
+              label: 'choice.watchDeal',
+              params: { card: card.name, name: i.name },
+              then: [
+                {
+                  ...message,
+                  remaining: remaining.filter((_, n) => n !== index),
+                  dealt: [...dealt, { investigator: i.id, card }],
+                },
+              ],
+            })),
+          ),
+        },
+      })
+    }
+    case 'ShuffleBondedEncounter': {
+      const { investigator, code, top, max } = message
+      const def = playerCardDef(code)
+      const aside = getInvestigator(state, investigator).outOfPlay ?? []
+      const at = aside.indexOf(code)
+      const used = state.bondedEncounterPlays?.[code] ?? 0
+      if (!def?.bondedCard || at < 0 || used >= max || state.encounterDeck.length < top)
+        return state
+      const card: EncounterCard = {
+        kind: 'treachery',
+        bondedOwner: investigator,
+        code,
+        name: def.name,
+        traits: def.traits,
+        keywords: [],
+      }
+      const [cards, rng] = shuffle([...state.encounterDeck.slice(0, top), card], state.rng)
+      return updateInvestigator(
+        {
+          ...state,
+          rng,
+          encounterDeck: [...cards, ...state.encounterDeck.slice(top)],
+          bondedEncounterPlays: { ...state.bondedEncounterPlays, [code]: used + 1 },
+        },
+        investigator,
+        (i) => ({ ...i, outOfPlay: aside.filter((_, n) => n !== at) }),
+      )
+    }
     case 'SkipMythosEncounterStep': {
       const index = state.queue.findIndex((m) => m.type === 'MythosEncounterStep')
       return index < 0 ? state : { ...state, queue: state.queue.filter((_, n) => n !== index) }
@@ -953,7 +1024,9 @@ export function handle(state: GameState, message: Message): GameState {
       }
       queue.splice(at, 1)
       const next =
-        message.replacesDraw || pending.card.kind === 'location'
+        message.replacesDraw ||
+        pending.card.kind === 'location' ||
+        (pending.card.kind === 'treachery' && pending.card.bondedOwner !== undefined)
           ? state
           : updateInvestigator(state, pending.investigator, (i) => ({
               ...i,
@@ -1034,6 +1107,13 @@ export function handle(state: GameState, message: Message): GameState {
             resolve,
           )
         }
+      }
+      if (card.kind === 'treachery' && card.bondedOwner !== undefined) {
+        const next = recordRemovedBonded(state, card.bondedOwner, card.code)
+        return push(
+          next,
+          ...(playerCardBehavior(card.code)?.revelation?.(next, investigator.id) ?? []),
+        )
       }
       if (card.kind === 'location')
         return push(state, {

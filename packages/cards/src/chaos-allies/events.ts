@@ -111,6 +111,7 @@ export function registerChaosEvents(code: string): boolean {
               if (
                 draw?.type !== 'ResolveEncounterCard' ||
                 draw.card.kind !== 'treachery' ||
+                draw.card.bondedOwner !== undefined ||
                 playerCardDef(draw.card.code)?.weakness ||
                 !s.chaosBag.length ||
                 (draw.card.keywords.includes('peril') && draw.investigator !== by) ||

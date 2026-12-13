@@ -210,7 +210,8 @@ export function registerArchive(code: string): void {
           (m): m is Extract<Message, { type: 'ResolveEncounterCard' }> =>
             m.type === 'ResolveEncounterCard' && m.draw?.id === t.draw,
         )
-        if (!draw || draw.card.kind !== 'treachery') return []
+        if (!draw || draw.card.kind !== 'treachery' || draw.card.bondedOwner !== undefined)
+          return []
         const here = getInvestigator(s, draw.investigator).location
         if (!here || shroudOf(s, here) > a.uses) return []
         return [
