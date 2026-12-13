@@ -556,6 +556,31 @@ describe('private online lobbies', () => {
     ).rejects.toMatchObject({ code: 'invalid_purchase' })
     expect(data.get(id)).toBe(before)
   })
+  it('asks the buyer to choose trauma online and heals only the chosen type', async () => {
+    const { service, data, id, revision } = await ended()
+    await service.progress(id, 'host', progressCommand(revision, { action: 'finish' }))
+    const lobby = JSON.parse(data.get(id)!) as Lobby
+    const owner = deck('joe').investigator
+    lobby.campaign!.log.investigators[owner]!.mentalTrauma = 1
+    data.set(id, JSON.stringify(lobby))
+    const view = await service.game(id, 'host')
+    expect(view.campaign!.own!.options.find((o) => o.code === '11098')?.chooseTrauma).toBe(true)
+    const buy = { action: 'purchase' as const, card: '11098', upgrade: false }
+    await expect(
+      service.progress(id, 'host', progressCommand(view.revision, buy)),
+    ).rejects.toMatchObject({ code: 'invalid_purchase' })
+    const next = await service.progress(
+      id,
+      'host',
+      progressCommand(view.revision, { ...buy, healTrauma: 'mental' }),
+    )
+    expect(next.campaign!.members.find((m) => m.investigator === owner)).toMatchObject({
+      physicalTrauma: 1,
+      mentalTrauma: 0,
+      xp: 1,
+    })
+    expect(next.campaign!.own!.deck).toContain('11098')
+  })
   it('exposes campaign progress through authenticated HTTP and rejects malformed purchases', async () => {
     const { db, id, revision } = await ended()
     const app = Fastify()

@@ -676,6 +676,7 @@ export interface PlayerCardBehavior {
   ) => Message[]
   /** Play this physical event as one of these events; it is removed instead of discarded. */
   copyFromDiscard?: boolean
+  observesTurnEnding?: boolean
   observesScenarioDoom?: boolean
   copyEvents?: (state: GameState, investigator: InvestigatorId) => CardCode[]
   /** Subscribe to doom placed on a previously doom-free card. */

@@ -84,6 +84,16 @@
     "preferences": "Preferences",
     "privacySettings": "Privacy · Analytics",
     "changelog": {
+      "spiritualHealing": {
+        "title": "Spiritual Healing",
+        "cards": "Purchase this permanent asset for 4 experience.",
+        "rules": "Remove one physical or mental trauma when purchasing it."
+      },
+      "sprintLifeline": {
+        "title": "Testing Sprint and Lifeline",
+        "cards": "Investigate in ascending shroud order until the first failure.",
+        "rules": "Give the active investigator one extra action per failed test as their turn would end."
+      },
       "memoryFortune": {
         "title": "Eidetic Memory and Fortune or Fate",
         "cards": "Copy an Insight event from any investigator’s discard pile.",
@@ -3471,6 +3481,11 @@
     "horror": "horror"
   },
   "campaign": {
+    "healTrauma": {
+      "choose": "Choose which trauma to remove",
+      "physical": "Physical trauma",
+      "mental": "Mental trauma"
+    },
     "title": "Campaign: {name}",
     "new": "New campaign",
     "open": "View campaign",
@@ -4163,6 +4178,9 @@
       "scenario": "Scenario"
     },
     "traits": {
+      "11098": "Condition. Blessed.",
+      "09110": "Fortune.",
+      "10047": "Insight. Double.",
       "05237": "Fortune. Blessed.",
       "03306": "Spirit.",
       "07160": "Paradox. Blessed. Cursed.",
@@ -5265,6 +5283,9 @@
       "01013": "Spell."
     },
     "summary": {
+      "11098": "Permanent. Limit 1 per deck.\nWhen you purchase Spiritual Healing, remove 1 point of physical or mental trauma from your investigator.",
+      "09110": "Max 1 per turn.\nFast. Play when an investigator's turn would end.\nThat investigator may take X additional actions during their turn. X is the number of skill tests they failed during their turn. Exile Lifeline.",
+      "10047": "As an additional cost to play Testing Sprint, spend an action.\n<b>Investigate.</b> One at a time, investigate your location and each connecting location once each in ascending order of shroud, until you either fail to investigate or successfully investigate each eligible location.",
       "05237": "Fast. Play when doom would be placed on any scenario card.\nMax 1 per game.\nCancel 1 doom just placed on that card. Exile Fortune or Fate.",
       "03306": "Play Eidetic Memory as an exact copy of an [[Insight]] event in any investigator's discard pile <i>(including its resource cost)</i>. Remove that event from the game. Remove Eidetic Memory from the game instead of discarding it.",
       "07160": "Fast. Play when a chaos token with a symbol is revealed during a skill test at your location <i>(before resolving its effects)</i>.\nYou or the performing investigator may either commit a card to this skill test, or return a card they committed to this test to their hand.",
@@ -6823,6 +6844,9 @@
     },
     "victory": "Victory {n}",
     "names": {
+      "11098": "Spiritual Healing",
+      "09110": "Lifeline",
+      "10047": "Testing Sprint",
       "05237": "Fortune or Fate",
       "03306": "Eidetic Memory",
       "07160": "Butterfly Effect",

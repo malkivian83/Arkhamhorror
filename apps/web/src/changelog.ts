@@ -1,6 +1,18 @@
 /** Newest first. Add translated copy under app.changelog when publishing an update. */
 export const changelog = [
   {
+    id: 'spiritual-healing',
+    date: '2026-12-13',
+    title: 'app.changelog.spiritualHealing.title',
+    items: ['app.changelog.spiritualHealing.cards', 'app.changelog.spiritualHealing.rules'],
+  },
+  {
+    id: 'sprint-lifeline',
+    date: '2026-12-13',
+    title: 'app.changelog.sprintLifeline.title',
+    items: ['app.changelog.sprintLifeline.cards', 'app.changelog.sprintLifeline.rules'],
+  },
+  {
     id: 'memory-fortune',
     date: '2026-12-13',
     title: 'app.changelog.memoryFortune.title',

@@ -13,6 +13,7 @@ import { localName } from '../game/localized'
 import { useDecksStore } from '../stores/decks'
 
 const props = defineProps<{ campaign: OnlineCampaignView; disabled: boolean }>()
+const trauma = ref<'' | 'physical' | 'mental'>('')
 const emit = defineEmits<{ action: [action: OnlineProgressAction] }>()
 const { t } = useI18n()
 function decideCheckpoint(decision: 'search' | 'leave' | 'fight' | 'flee') {
@@ -67,6 +68,7 @@ function buy() {
   if (!option.value) return
   emit('action', {
     action: 'purchase',
+    ...(option.value.chooseTrauma && trauma.value ? { healTrauma: trauma.value } : {}),
     card: option.value.code,
     upgrade: !!(option.value.replaces || option.value.exchange),
     ...(option.value.replaces ? { replaces: option.value.replaces } : {}),
@@ -222,6 +224,14 @@ function buy() {
           </select>
         </label>
         <GameCard v-if="option" :code="option.code" :name="name(option.code)" :width="240" />
+        <label v-if="option?.chooseTrauma"
+          >{{ t('campaign.healTrauma.choose') }}
+          <select v-model="trauma">
+            <option disabled value="">{{ t('campaign.healTrauma.choose') }}</option>
+            <option value="physical">{{ t('campaign.healTrauma.physical') }}</option>
+            <option value="mental">{{ t('campaign.healTrauma.mental') }}</option>
+          </select></label
+        >
         <label v-if="option?.needsRemoval"
           >{{ t('online.campaignPlay.remove') }}
           <select v-model="remove">
@@ -238,7 +248,11 @@ function buy() {
           </select>
         </label>
         <button
-          :disabled="!option || (option.needsRemoval && !campaign.own.removable.includes(remove))"
+          :disabled="
+            !option ||
+            (option.chooseTrauma && !trauma) ||
+            (option.needsRemoval && !campaign.own.removable.includes(remove))
+          "
           @click="buy"
         >
           {{ t('online.campaignPlay.buy') }}

@@ -48372,6 +48372,42 @@
       "sourceSha256": "f1201fda8d8acdf6e8effc8309c000903196372f7ea84d78035cb64401265781",
       "path": "/local-assets/cards/es/thumbs/05237.webp",
       "sha256": "9251ec8b5242592b93510eeefb1722a6622882b8f168a12e082999dc576285fe"
+    },
+    {
+      "source": "/local-assets/cards/en/10047.avif",
+      "sourceSha256": "90c5a806aad0af917fead83a8834130f0987b4f34307f9a314a5fedbd941c153",
+      "path": "/local-assets/cards/en/thumbs/10047.webp",
+      "sha256": "3fa0dbfa3958619a649591198007dc5072986d20173b2d0bdbe1615c64ae5cf0"
+    },
+    {
+      "source": "/local-assets/cards/en/09110.avif",
+      "sourceSha256": "27126b196ff478444d2f670a2a931d22e529fb409919e84b607946bc0378d02d",
+      "path": "/local-assets/cards/en/thumbs/09110.webp",
+      "sha256": "df75a71d29dc85c34b2cfee63abe9b718049d5398cb76c242a5078784478f593"
+    },
+    {
+      "source": "/local-assets/cards/es/10047.avif",
+      "sourceSha256": "2d8e1dfc3f3cbe2b32e6be22294b78b5cfe6ae0437581e53ad81374297c81161",
+      "path": "/local-assets/cards/es/thumbs/10047.webp",
+      "sha256": "0f4cc5a61f593510882b9fc7a8020d85844428e549934e7b10dc5750903d992e"
+    },
+    {
+      "source": "/local-assets/cards/es/09110.avif",
+      "sourceSha256": "02f08676ea8d68686a61778e43f26da122637c8f49562f25071cc30891df422c",
+      "path": "/local-assets/cards/es/thumbs/09110.webp",
+      "sha256": "224ea7755f78a48dc6e4032f9bc2491c46fe993a8af5a90bbe8d6f057cac0cf9"
+    },
+    {
+      "source": "/local-assets/cards/en/11098.avif",
+      "sourceSha256": "1f939dc4a0b2b0ae0443c07fc321afea0e6c02bc79956091316527601361c7b0",
+      "path": "/local-assets/cards/en/thumbs/11098.webp",
+      "sha256": "d2d285cc2f6f8cdb3d32dd893fee00863a497c004d2a1fccd6deed299965407d"
+    },
+    {
+      "source": "/local-assets/cards/es/11098.avif",
+      "sourceSha256": "21817924bd974cfa57e1b72e452696049245db937be14ae192824543cc0534e5",
+      "path": "/local-assets/cards/es/thumbs/11098.webp",
+      "sha256": "aeed7d07a5f07db28be982ff78d0389fd5dd5416f687ca9204d3dc461b1823fa"
     }
   ]
 }

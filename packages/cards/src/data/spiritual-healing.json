@@ -1,0 +1,13 @@
+[
+  {
+    "code": "11098",
+    "name": "Spiritual Healing",
+    "type": "asset",
+    "class": "neutral",
+    "traits": ["Condition", "Blessed"],
+    "deckLimit": 1,
+    "xp": 4,
+    "icons": {},
+    "slots": []
+  }
+]

@@ -908,6 +908,7 @@ const countsForSize = (card: CardCode) =>
 export const deckSize = (deck: CardCode[]) => deck.filter(countsForSize).length
 
 export interface PurchaseOption {
+  chooseTrauma?: boolean
   code: CardCode
   name: string
   level: number
@@ -978,6 +979,11 @@ export function purchaseOptions(
         name: card.name,
         level: card.xp ?? 0,
         implemented: isImplemented(card.code),
+        ...(card.code === '11098' &&
+        (campaign.log.investigators[investigator]?.physicalTrauma ?? 0) > 0 &&
+        (campaign.log.investigators[investigator]?.mentalTrauma ?? 0) > 0
+          ? { chooseTrauma: true }
+          : {}),
       }
       const copies = deck.filter(
         (c) =>
@@ -1102,7 +1108,12 @@ export function purchase(
   campaign: Campaign,
   investigator: InvestigatorId,
   card: CardCode,
-  options: { remove?: CardCode; upgrade?: boolean; replaces?: CardCode } = {},
+  options: {
+    remove?: CardCode
+    upgrade?: boolean
+    replaces?: CardCode
+    healTrauma?: 'physical' | 'mental'
+  } = {},
 ): Campaign {
   // Sin indicar qué versión se mejora, la más barata (la de mayor nivel).
   const [option] = purchaseOptions(campaign, investigator)
@@ -1136,6 +1147,18 @@ export function purchase(
     throw new Error(`Máximo ${offClassLimit} cartas de otras clases`)
   const record = campaign.log.investigators[investigator]
   if (!record) throw new Error(`Sin registro de campaña: ${investigator}`)
+  const healing = card === '11098'
+  const choice = options.healTrauma
+  if (
+    (option.chooseTrauma && !choice) ||
+    (choice !== undefined &&
+      (!healing ||
+        !['physical', 'mental'].includes(choice) ||
+        (choice === 'physical' ? record.physicalTrauma : record.mentalTrauma) <= 0))
+  )
+    throw new Error('campaign.healTrauma.choose')
+  const physical = healing && record.physicalTrauma > 0 && choice !== 'mental'
+  const mental = healing && !physical && record.mentalTrauma > 0
   const self = member(campaign, investigator)
   const customizations = self.customizations
     ? retainedCustomizations(deck, self.customizations)
@@ -1209,7 +1232,8 @@ export function purchase(
         [investigator]: {
           ...record,
           xp: record.xp - option.cost,
-          mentalTrauma: record.mentalTrauma + (card === '04109' ? 1 : 0),
+          physicalTrauma: record.physicalTrauma - Number(physical),
+          mentalTrauma: record.mentalTrauma + (card === '04109' ? 1 : 0) - Number(mental),
           ...(card === '04109' &&
           record.mentalTrauma + 1 >= (byCode(investigator)?.sanity ?? Infinity)
             ? { insane: true }

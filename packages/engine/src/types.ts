@@ -1266,7 +1266,8 @@ type MessageBody =
   | { type: 'BeginTurn'; investigator: InvestigatorId }
   | { type: 'PlayerWindow'; investigator: InvestigatorId }
   | { type: 'InvestigatorFastWindow' }
-  | { type: 'EndTurn'; investigator: InvestigatorId }
+  | { type: 'EndTurn'; investigator: InvestigatorId; windowResolved?: boolean }
+  | { type: 'ExtendTurn'; investigator: InvestigatorId; amount: number; code: CardCode }
   | { type: 'TakeAction'; investigator: InvestigatorId; action: Action }
   | {
       type: 'CompleteAction'
@@ -2913,6 +2914,7 @@ export type Trigger =
   | { type: 'upkeepPhaseEnds' }
   | { type: 'enemyDefeated'; enemy: Enemy; by?: InvestigatorId; attachments?: Treachery[] }
   | { type: 'afterEnemyPhaseAttack'; enemy: EnemyId; investigator: InvestigatorId }
+  | { type: 'whenTurnWouldEnd'; investigator: InvestigatorId }
   | { type: 'whenScenarioDoom' }
   | { type: 'afterDoomPlaced'; agenda?: AgendaDeck }
   | { type: 'afterDoomOnEmptyCard' }
@@ -3366,6 +3368,8 @@ export interface GameState {
   /** Scenario deck. Copies in investigator decks persist as campaign story cards. */
   tekeliliDeck?: CardCode[]
   playSkillBonuses?: { id: string; investigator: InvestigatorId; amount: number }[]
+  failedTestsThisTurn?: number
+  turnExtensions?: CardCode[]
   defeatedEnemyHealthThisTurn?: Record<InvestigatorId, number>
   /** Versión del motor que creó la partida, para migraciones futuras. */
   boons?: Boon[]

@@ -23,6 +23,7 @@
     "10044": "/local-assets/cards/en/10044.avif",
     "10045": "/local-assets/cards/en/10045.avif",
     "10046": "/local-assets/cards/en/10046.avif",
+    "10047": "/local-assets/cards/en/10047.avif",
     "10048": "/local-assets/cards/en/10048.avif",
     "10051": "/local-assets/cards/en/10051.avif",
     "10052": "/local-assets/cards/en/10052.avif",
@@ -374,6 +375,7 @@
     "11095": "/local-assets/cards/en/11095.avif",
     "11096": "/local-assets/cards/en/11096.avif",
     "11097": "/local-assets/cards/en/11097.avif",
+    "11098": "/local-assets/cards/en/11098.avif",
     "11099": "/local-assets/cards/en/11099.avif",
     "11100": "/local-assets/cards/en/11100.avif",
     "11101": "/local-assets/cards/en/11101.avif",
@@ -4216,7 +4218,8 @@
     "08116": "/local-assets/cards/en/08116.avif",
     "07160": "/local-assets/cards/en/07160.avif",
     "03306": "/local-assets/cards/en/03306.avif",
-    "05237": "/local-assets/cards/en/05237.avif"
+    "05237": "/local-assets/cards/en/05237.avif",
+    "09110": "/local-assets/cards/en/09110.avif"
   },
   "es": {
     "10019": "/local-assets/cards/es/10019.avif",
@@ -4242,6 +4245,7 @@
     "10044": "/local-assets/cards/es/10044.avif",
     "10045": "/local-assets/cards/es/10045.avif",
     "10046": "/local-assets/cards/es/10046.avif",
+    "10047": "/local-assets/cards/es/10047.avif",
     "10048": "/local-assets/cards/es/10048.avif",
     "10051": "/local-assets/cards/es/10051.avif",
     "10052": "/local-assets/cards/es/10052.avif",
@@ -4593,6 +4597,7 @@
     "11095": "/local-assets/cards/es/11095.avif",
     "11096": "/local-assets/cards/es/11096.avif",
     "11097": "/local-assets/cards/es/11097.avif",
+    "11098": "/local-assets/cards/es/11098.avif",
     "11099": "/local-assets/cards/es/11099.avif",
     "11100": "/local-assets/cards/es/11100.avif",
     "11101": "/local-assets/cards/es/11101.avif",
@@ -8063,6 +8068,7 @@
     "08116": "/local-assets/cards/es/08116.avif",
     "07160": "/local-assets/cards/es/07160.avif",
     "03306": "/local-assets/cards/es/03306.avif",
-    "05237": "/local-assets/cards/es/05237.avif"
+    "05237": "/local-assets/cards/es/05237.avif",
+    "09110": "/local-assets/cards/es/09110.avif"
   }
 }

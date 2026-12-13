@@ -312,7 +312,12 @@ export const useGameStore = defineStore('game', () => {
   function buy(
     investigator: string,
     card: CardCode,
-    options: { remove?: CardCode; upgrade?: boolean; replaces?: CardCode } = {},
+    options: {
+      remove?: CardCode
+      upgrade?: boolean
+      replaces?: CardCode
+      healTrauma?: 'physical' | 'mental'
+    } = {},
   ) {
     if (!campaign.value || latest) return
     try {

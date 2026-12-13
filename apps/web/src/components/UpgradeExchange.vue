@@ -16,7 +16,11 @@ const props = defineProps<{
   disabled: boolean
   deck?: string[] | undefined
 }>()
-const emit = defineEmits<{ buy: [option: PurchaseOption, remove?: string]; close: [] }>()
+const trauma = ref<'' | 'physical' | 'mental'>('')
+const emit = defineEmits<{
+  buy: [option: PurchaseOption, remove?: string, healTrauma?: 'physical' | 'mental']
+  close: []
+}>()
 const { t, locale } = useI18n()
 const uid = useId()
 const removalList = ref<HTMLElement>()
@@ -38,7 +42,12 @@ const blocker = computed(() => {
     return t('campaign.shop.needRemoval')
   return ''
 })
-const canBuy = computed(() => !blocker.value && props.option.cost <= props.xp)
+const canBuy = computed(
+  () =>
+    (!props.option.chooseTrauma || !!trauma.value) &&
+    !blocker.value &&
+    props.option.cost <= props.xp,
+)
 watch(removals, (cards) => {
   if (!cards.includes(removal.value)) removal.value = ''
 })
@@ -49,7 +58,10 @@ async function changeRemoval() {
   removalList.value?.querySelector<HTMLInputElement>('input')?.focus()
 }
 function buy() {
-  if (canBuy.value) emit('buy', props.option, choosesRemoval.value ? removal.value : undefined)
+  if (!canBuy.value) return
+  const remove = choosesRemoval.value ? removal.value : undefined
+  if (props.option.chooseTrauma && trauma.value) emit('buy', props.option, remove, trauma.value)
+  else emit('buy', props.option, remove)
 }
 </script>
 
@@ -105,6 +117,14 @@ function buy() {
       </div>
     </section>
   </div>
+  <label v-if="option?.chooseTrauma"
+    >{{ t('campaign.healTrauma.choose') }}
+    <select v-model="trauma">
+      <option disabled value="">{{ t('campaign.healTrauma.choose') }}</option>
+      <option value="physical">{{ t('campaign.healTrauma.physical') }}</option>
+      <option value="mental">{{ t('campaign.healTrauma.mental') }}</option>
+    </select></label
+  >
   <footer class="purchase-footer">
     <dl>
       <div>

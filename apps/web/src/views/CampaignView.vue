@@ -180,11 +180,12 @@ const customizableFor = (deck: string[]) =>
     .filter((c) => c.customizable)
     .map((c) => c.code)
     .filter((code) => deck.includes(code) || options.value.some((o) => o.code === code))
-function buy(o: PurchaseOption, remove?: string) {
+function buy(o: PurchaseOption, remove?: string, healTrauma?: 'physical' | 'mental') {
   if (!shopping.value) return
   game.buy(shopping.value, o.code, {
     upgrade: !!(o.replaces || o.exchange),
     ...(o.replaces ? { replaces: o.replaces } : {}),
+    ...(healTrauma ? { healTrauma } : {}),
     ...(remove ? { remove } : {}),
   })
 }

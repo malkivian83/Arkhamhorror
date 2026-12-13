@@ -108,3 +108,30 @@ it('explains why a purchase is blocked and when no card has to leave', async () 
   expect(html).toContain(messages.es.customization.unavailable)
   expect(html).toContain('aria-disabled="true"')
 })
+
+it.each(['es', 'en'] as const)(
+  'shows both trauma choices before buying Spiritual Healing in %s',
+  async (locale) => {
+    const html = await mount(
+      UpgradeExchange,
+      {
+        option: {
+          ...option,
+          code: '11098',
+          name: 'Spiritual Healing',
+          needsRemoval: false,
+          chooseTrauma: true,
+          cost: 4,
+          level: 4,
+        },
+        removable: [],
+        xp: 4,
+        disabled: false,
+      },
+      locale,
+    )
+    expect(html).toContain(messages[locale].campaign.healTrauma.physical)
+    expect(html).toContain(messages[locale].campaign.healTrauma.mental)
+    expect(html).toContain('aria-disabled="true"')
+  },
+)

@@ -1,0 +1,18 @@
+[
+  {
+    "art": "11098",
+    "language": "en",
+    "path": "/local-assets/cards/en/11098.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/cards/11098.avif",
+    "bytes": 166596,
+    "sha256": "1f939dc4a0b2b0ae0443c07fc321afea0e6c02bc79956091316527601361c7b0"
+  },
+  {
+    "art": "11098",
+    "language": "es",
+    "path": "/local-assets/cards/es/11098.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/es/cards/11098.avif",
+    "bytes": 78092,
+    "sha256": "21817924bd974cfa57e1b72e452696049245db937be14ae192824543cc0534e5"
+  }
+]
