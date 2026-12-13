@@ -1,0 +1,50 @@
+[
+  {
+    "art": "06110",
+    "language": "en",
+    "path": "/local-assets/cards/en/06110.jpg",
+    "source": "local:watch-stars/en",
+    "bytes": 181791,
+    "sha256": "2520a969d6840624527e35d43b991faaf33618f3868a456aa3e82cb4e25fbc7e"
+  },
+  {
+    "art": "06110",
+    "language": "es",
+    "path": "/local-assets/cards/es/06110.jpg",
+    "source": "local:watch-stars/es",
+    "bytes": 196772,
+    "sha256": "e3bf72926c9697519983a1cd2b8c7cd139229c1bfbe9f2da6ee27d5841ed4825"
+  },
+  {
+    "art": "06027",
+    "language": "en",
+    "path": "/local-assets/cards/en/06027.jpg",
+    "source": "local:watch-stars/en",
+    "bytes": 128283,
+    "sha256": "1b68d3374556f3c4fe26e03ad0287c904b8c29516b5ef0ff7940927457c76723"
+  },
+  {
+    "art": "06027",
+    "language": "es",
+    "path": "/local-assets/cards/es/06027.jpg",
+    "source": "local:watch-stars/es",
+    "bytes": 146762,
+    "sha256": "b471bdf41e649726f2b530500c684c039a9bad6718f8bb7fb6c4e1c1758b09cb"
+  },
+  {
+    "art": "06028",
+    "language": "en",
+    "path": "/local-assets/cards/en/06028.jpg",
+    "source": "local:watch-stars/en",
+    "bytes": 156576,
+    "sha256": "2362926f98529dd93896550d6e94147279e21d23989caef4480bf1019808f9da"
+  },
+  {
+    "art": "06028",
+    "language": "es",
+    "path": "/local-assets/cards/es/06028.jpg",
+    "source": "local:watch-stars/es",
+    "bytes": 166834,
+    "sha256": "fea60493db276d6e1099344d04358e2de6d9d484355db7b7c03646cc00a54595"
+  }
+]

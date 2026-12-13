@@ -352,6 +352,8 @@ export interface EnemyModifier {
 export type TreacheryKeyword = 'peril' | 'surge' | 'hidden'
 
 export interface TreacheryCard {
+  /** Player event carried in the encounter deck. Resolves its own revelation instead of entering play. */
+  bondedOwner?: InvestigatorId
   kind: 'treachery'
   code: CardCode
   name: string
@@ -1257,6 +1259,19 @@ type MessageBody =
   | { type: 'BeginMythosEncounterStep' }
   | { type: 'MythosEncounterStep' }
   | { type: 'SkipMythosEncounterStep' }
+  | {
+      type: 'DealEncounterCards'
+      investigator: InvestigatorId
+      remaining?: EncounterCard[]
+      dealt?: { investigator: InvestigatorId; card: EncounterCard }[]
+    }
+  | {
+      type: 'ShuffleBondedEncounter'
+      investigator: InvestigatorId
+      code: CardCode
+      top: number
+      max: number
+    }
   /** Empieza un paso de fase: la mesa lo resalta y queda en el registro. */
   | { type: 'Step'; step: PhaseStep; investigator?: InvestigatorId }
   | { type: 'InvestigationPhase' }
@@ -3339,6 +3354,7 @@ export interface TurnActionGrant {
 }
 
 export interface GameState {
+  bondedEncounterPlays?: Record<CardCode, number>
   /** Actual removed bonded copies, retrievable by "find ... even if out of play". */
   removedBondedCards?: { code: CardCode; owner: InvestigatorId }[]
   /** Tokens held out of the bag by an unfinished non-test reveal (still in play). */

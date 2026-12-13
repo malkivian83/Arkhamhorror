@@ -84,6 +84,11 @@
     "preferences": "Preferences",
     "privacySettings": "Privacy · Analytics",
     "changelog": {
+      "watchStars": {
+        "title": "First Watch and Stargazing",
+        "cards": "Deal encounter cards before investigators draw them.",
+        "rules": "The Stars Are Right lets one investigator draw a card, gain a resource and optionally take an immediate action."
+      },
       "bookOfWar": {
         "title": "The Book of War",
         "cards": "A new Guardian tome with three secrets.",
@@ -715,6 +720,8 @@
     "playCopy": "Play {physical} as {card}"
   },
   "choice": {
+    "takeStarAction": "Take an immediate action",
+    "watchDeal": "{card} → {name}",
     "fieldEvidenceSpend": "Spend {n} evidence to discover a clue",
 
     "rescueMoveDamage": "Move 1 damage to {card}",
@@ -4205,6 +4212,9 @@
       "scenario": "Scenario"
     },
     "traits": {
+      "06028": "Augury.",
+      "06027": "Insight. Augury.",
+      "06110": "Tactic.",
       "11020": "Item. Tome.",
       "09121": "Supply. Double.",
       "09099": "Item. Tool.",
@@ -5316,6 +5326,9 @@
       "01013": "Spell."
     },
     "summary": {
+      "06028": "Bonded (Stargazing).\n<b>Revelation</b> - Remove The Stars Are Right from the game. Choose an investigator. That investigator draws 1 card, gains 1 resource, and may take an immediate action as if it were their turn (this action does not count toward the number of actions that investigator can take each turn).",
+      "06027": "Max twice per game.\nPlay only if there are 10 or more cards in the encounter deck.\nSearch your bonded cards for 1 copy of The Stars Are Right and shuffle it into the top 10 cards of the encounter deck.",
+      "06110": "Fast. Play when the \"draw encounter cards\" step of the mythos phase would begin.\nInstead of resolving that step, look at the top X cards of the encounter deck, where X is the number of investigators. Deal those cards among the investigators as you wish, dealing no more than 1 card to each investigator other than yourself. Then, one at a time, each investigator draws the card(s) dealt to them.",
       "11020": "Uses (3 secrets).\n[reaction] After you play a [[Tactic]] event, spend 1 secret and exhaust The Book of War: When your turn ends, return that event to your hand.",
       "09121": "As an additional cost to play Refine, spend an action.\nImmediately mark a checkbox on an upgrade sheet for a customizable card you own, even if it is not in play.\nMax once per game for each investigator.",
       "09099": "Customizable. Limit 1 per investigator.\n[fast] During a skill test you are performing, exhaust Pocket Multi Tool: You get +1 skill value for this test.",
@@ -6883,6 +6896,9 @@
     },
     "victory": "Victory {n}",
     "names": {
+      "06028": "The Stars Are Right",
+      "06027": "Stargazing",
+      "06110": "First Watch",
       "11020": "The Book of War",
       "09121": "Refine",
       "09099": "Pocket Multi Tool",

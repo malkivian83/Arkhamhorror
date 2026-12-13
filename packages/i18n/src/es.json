@@ -84,6 +84,11 @@
     "preferences": "Preferencias",
     "privacySettings": "Privacidad · Analytics",
     "changelog": {
+      "watchStars": {
+        "title": "Primera guardia y Observar las estrellas",
+        "cards": "Reparte cartas de Encuentro antes de que los investigadores las roben.",
+        "rules": "Las estrellas son propicias permite que un investigador robe una carta, gane un recurso y realice una acción inmediata opcional."
+      },
       "bookOfWar": {
         "title": "El libro de la guerra",
         "cards": "Nuevo tomo de Guardián con tres secretos.",
@@ -715,6 +720,8 @@
     "playCopy": "Jugar {physical} como {card}"
   },
   "choice": {
+    "takeStarAction": "Realizar una acción inmediata",
+    "watchDeal": "{card} → {name}",
     "fieldEvidenceSpend": "Gastar {n} prueba para descubrir una pista",
 
     "rescueMoveDamage": "Mover 1 daño a {card}",
@@ -4205,6 +4212,9 @@
       "scenario": "Escenario"
     },
     "traits": {
+      "06028": "Presagio.",
+      "06027": "Inspiración. Presagio.",
+      "06110": "Táctica.",
       "11020": "Objeto. Tomo.",
       "09121": "Suministros. Doble.",
       "09099": "Objeto. Herramienta.",
@@ -5316,6 +5326,9 @@
       "01013": "Hechizo."
     },
     "summary": {
+      "06028": "Enlazada (Observar las estrellas).\n<b>Revelación</b> - Retira de la partida Las estrellas son propicias. Elige un investigador. Ese investigador roba 1 carta, obtiene 1 recurso y puede realizar una acción inmediatamente como si fuera su turno (esta acción no cuenta para el número de acciones que ese investigador puede realizar en cada turno).",
+      "06027": "Máximo dos veces por partida.\nJuega esta carta sólo si hay 10 o más cartas en el mazo de Encuentros.\nBusca 1 copia de Las estrellas son propicias entre tus cartas enlazadas, añádela a las 10 primeras cartas del mazo de Encuentro y baraja éstas.",
+      "06110": "Rápido. Juega esta carta cuando fuese a comenzar el paso de \"robar cartas de Encuentro\" de la fase de Mitos.\nEn lugar de resolver ese paso, mira las X primeras cartas del mazo de Encuentros, donde X es la cantidad de investigadores. Reparte esas cartas entre los investigadores como quieras, sin repartir más de 1 carta a cada investigador que no seas tú. A continuación, de una en una, cada investigador roba las cartas que le han sido repartidas.",
       "11020": "Usos (3 secretos).\n[reaction] Después de que juegues un Evento [[Táctica]], gasta 1 secreto y agota El libro de la guerra: Cuando acabe tu turno, devuelve ese Evento a tu mano.",
       "09121": "Como coste adicional para jugar Refinar, gasta una acción.\nMarca inmediatamente una casilla de una lista de mejoras de una carta Personalizable que poseas, incluso si no está en juego.\nMáximo de una vez por partida por cada investigador.",
       "09099": "Personalizable. Límite de 1 por investigador\n[free] Durante una prueba de habilidad que estés realizando, agota la Navaja multiusos de bolsillo: Recibes +1 a tu valor de habilidad para esta prueba.",
@@ -6883,6 +6896,9 @@
     },
     "victory": "Victoria {n}",
     "names": {
+      "06028": "Las estrellas son propicias",
+      "06027": "Observar las estrellas",
+      "06110": "Primera guardia",
       "11020": "El libro de la guerra",
       "09121": "Refinar",
       "09099": "Navaja multiusos de bolsillo",

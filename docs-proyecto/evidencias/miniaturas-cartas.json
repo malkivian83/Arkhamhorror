@@ -48480,6 +48480,42 @@
       "sourceSha256": "32f15cd7a6512db71801b0324ea6ecd3858571f703cb39b7f1e6cb03890c58ca",
       "path": "/local-assets/cards/es/thumbs/11020.webp",
       "sha256": "0618764e07bb8fbbcab121b326957b7c6df69fc1317ca8910ac86da099d3a3a2"
+    },
+    {
+      "source": "/local-assets/cards/en/06110.jpg",
+      "sourceSha256": "2520a969d6840624527e35d43b991faaf33618f3868a456aa3e82cb4e25fbc7e",
+      "path": "/local-assets/cards/en/thumbs/06110.webp",
+      "sha256": "df33d0f770a147add70334e41dce3046a616daec01788eebdeb39c49b567df45"
+    },
+    {
+      "source": "/local-assets/cards/en/06027.jpg",
+      "sourceSha256": "1b68d3374556f3c4fe26e03ad0287c904b8c29516b5ef0ff7940927457c76723",
+      "path": "/local-assets/cards/en/thumbs/06027.webp",
+      "sha256": "10f9e7bd26a4b67c959a838313560e5aedb8d9494dae5974db019b6e9e1ed5d0"
+    },
+    {
+      "source": "/local-assets/cards/en/06028.jpg",
+      "sourceSha256": "2362926f98529dd93896550d6e94147279e21d23989caef4480bf1019808f9da",
+      "path": "/local-assets/cards/en/thumbs/06028.webp",
+      "sha256": "f07f6a0f669d25847e5d8c744323b26174c7e058a27e8c38695633038f5ca1c9"
+    },
+    {
+      "source": "/local-assets/cards/es/06110.jpg",
+      "sourceSha256": "e3bf72926c9697519983a1cd2b8c7cd139229c1bfbe9f2da6ee27d5841ed4825",
+      "path": "/local-assets/cards/es/thumbs/06110.webp",
+      "sha256": "c67332f88631478b7ddae2d3cc17d6906404cf040c8a68c77ee1ac01892e4daa"
+    },
+    {
+      "source": "/local-assets/cards/es/06027.jpg",
+      "sourceSha256": "b471bdf41e649726f2b530500c684c039a9bad6718f8bb7fb6c4e1c1758b09cb",
+      "path": "/local-assets/cards/es/thumbs/06027.webp",
+      "sha256": "a4a1ff51bb3052dd7f082a6a065e9c91ac6762e3da4c3834dd918c5a191642e6"
+    },
+    {
+      "source": "/local-assets/cards/es/06028.jpg",
+      "sourceSha256": "fea60493db276d6e1099344d04358e2de6d9d484355db7b7c03646cc00a54595",
+      "path": "/local-assets/cards/es/thumbs/06028.webp",
+      "sha256": "ef9362b1cb9ffbc3650bd4390ef07df34c7d14a930e02566960603b510f39c3f"
     }
   ]
 }

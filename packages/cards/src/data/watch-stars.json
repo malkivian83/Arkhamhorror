@@ -1,0 +1,37 @@
+[
+  {
+    "code": "06110",
+    "name": "First Watch",
+    "type": "event",
+    "class": "guardian",
+    "traits": ["Tactic"],
+    "cost": 1,
+    "xp": 0,
+    "icons": { "intellect": 1, "agility": 1 },
+    "slots": [],
+    "fast": true
+  },
+  {
+    "code": "06027",
+    "name": "Stargazing",
+    "type": "event",
+    "class": "mystic",
+    "traits": ["Insight", "Augury"],
+    "cost": 0,
+    "bonded": [{ "code": "06028", "count": 2 }],
+    "xp": 1,
+    "icons": { "wild": 1 },
+    "slots": []
+  },
+  {
+    "code": "06028",
+    "name": "The Stars Are Right",
+    "type": "event",
+    "class": "mystic",
+    "traits": ["Augury"],
+    "bondedCard": true,
+    "xp": 0,
+    "icons": {},
+    "slots": []
+  }
+]
