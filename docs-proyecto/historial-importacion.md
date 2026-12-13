@@ -388,3 +388,4 @@
 
 - Lotes 179–181, 175b9560, Sprint de pruebas, Cuerda salvavidas y Sanación espiritual. 119 códigos estándar pendientes. 340 pruebas locales y tipos correctos. Cierre 4cbfd615.
 - Lotes 182 y 183, bfdcaec6. Interpretar las señales (0 y 2) e Influencia hipnótica. 116 pendientes. Cierre a21ef168.
+- Lote 184, a37ab265. Navaja multiusos de bolsillo y Refinar. 114 pendientes. Cierre fc0f7368.
