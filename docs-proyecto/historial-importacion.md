@@ -381,3 +381,5 @@
 - 2026-12-09: cierre 174, feature 7d75e13c y cierre 2c0976f0. Dos diseños nuevos (09045/09051), 127 estándar pendientes, 43 perfiles habilitados/25 pendientes. CI 47861743548 y Deploy 47865962707 correctos sobre 9de89b0e, dominio/JS/API y ocho recursos comprobados. Evidencia en tmp/lot170-worktree/tmp/lot174/deployment-final.json.
 
 - 2026-12-09: lote 175, feature 8d76d0e9 y resumen ee5edc1a, preparado y publicado junto a 176. Dos diseños/códigos nuevos (04111/08116), cero reediciones/perfiles/exclusivas; 125 estándar pendientes, 43 perfiles habilitados/25 pendientes. 364 casos del motor y consumidores de daño/protección/Tommy/Calvin; tipos completos engine/cards, formato/lint y 8056 originales/miniaturas verificados. Registros tmp/lot170-worktree/tmp/lot175/.
+
+- Lotes 175/176: 8d76d0e9 y 27b5a58f, tres cartas nuevas (04111, 08116, 07160). Correcciones de copias 9f94f28a y Pete 7068d8a8. CI 48298825835 y Deploy 48299712940 correctos sobre 56158e9c, dominio y doce recursos comprobados. Cierre db3f3f61, 124 códigos estándar pendientes.
