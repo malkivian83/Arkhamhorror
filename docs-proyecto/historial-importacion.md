@@ -387,3 +387,4 @@
 - Lotes 177/178, 2633f066, Memoria eidética y Fortuna o destino. 122 códigos estándar pendientes. CI paralela 4865f84a, 49099758979 en 10 min 28 s y Deploy 49100708416 en 3 min 5 s. Cierre 31ec2994.
 
 - Lotes 179–181, 175b9560, Sprint de pruebas, Cuerda salvavidas y Sanación espiritual. 119 códigos estándar pendientes. 340 pruebas locales y tipos correctos. Cierre 4cbfd615.
+- Lotes 182 y 183, bfdcaec6. Interpretar las señales (0 y 2) e Influencia hipnótica. 116 pendientes. Cierre a21ef168.
