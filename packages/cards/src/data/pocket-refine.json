@@ -1,0 +1,33 @@
+[
+  {
+    "code": "09099",
+    "name": "Pocket Multi Tool",
+    "type": "asset",
+    "class": "survivor",
+    "traits": ["Item", "Tool"],
+    "cost": 3,
+    "customizable": {
+      "detachable": 1,
+      "pryBar": 1,
+      "sharpenedKnife": 2,
+      "signalMirror": 2,
+      "magnifyingLens": 2,
+      "luckyCharm": 3,
+      "springLoaded": 4
+    },
+    "xp": 0,
+    "icons": { "wild": 1 },
+    "slots": ["hand"]
+  },
+  {
+    "code": "09121",
+    "name": "Refine",
+    "type": "event",
+    "class": "neutral",
+    "traits": ["Supply", "Double"],
+    "cost": 3,
+    "xp": 0,
+    "icons": { "willpower": 1, "agility": 1 },
+    "slots": []
+  }
+]

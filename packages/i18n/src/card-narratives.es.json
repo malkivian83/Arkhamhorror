@@ -1373,5 +1373,10 @@
     "group": "player",
     "typeCode": "event",
     "flavor": "Ante ti se presenta un espeluznante futuro. ¿Te das media vuelta? ¿O lo aceptas?"
+  },
+  "09099": {
+    "group": "player",
+    "typeCode": "asset",
+    "flavor": "Espera, ¡que hay más!"
   }
 }

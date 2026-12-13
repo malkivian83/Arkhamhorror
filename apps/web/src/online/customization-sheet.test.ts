@@ -57,3 +57,30 @@ it('requires the card that leaves when a new copy enters a full deck', async () 
   const room = await sheet({ copies: 0, full: false })
   expect(room).toContain(messages.es.customization.noRemoval)
 })
+
+it.each(['en', 'es'] as const)(
+  'shows all seven Pocket Multi Tool upgrades in %s',
+  async (locale) => {
+    const html = await renderToString(
+      createSSRApp(CustomizationSheet, {
+        code: '09099',
+        copies: 1,
+        xp: 4,
+        sheet: { magnifyingLens: 1 },
+      }).use(createI18n({ legacy: false, locale, messages })),
+    )
+    for (const key of [
+      'detachable',
+      'pryBar',
+      'sharpenedKnife',
+      'signalMirror',
+      'magnifyingLens',
+      'luckyCharm',
+      'springLoaded',
+    ] as const) {
+      expect(html).toContain(messages[locale].customization[key])
+    }
+    expect(html).toContain(messages[locale].customization.description.detachable)
+    expect(html).toContain(locale === 'es' ? '1 PX marcados · nivel 1' : '1 XP marked · level 1')
+  },
+)

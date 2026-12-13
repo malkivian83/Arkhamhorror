@@ -102,6 +102,7 @@ export { attackDamage } from './combat'
 export { releaseOrphanedSeals } from './seals'
 export {
   customizationCost,
+  refinableOptions,
   customizedCard,
   validCustomizations,
   retainedCustomizations,

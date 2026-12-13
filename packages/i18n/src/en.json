@@ -84,6 +84,11 @@
     "preferences": "Preferences",
     "privacySettings": "Privacy · Analytics",
     "changelog": {
+      "pocketRefine": {
+        "title": "Pocket Multi Tool and Refine",
+        "cards": "Customize Pocket Multi Tool with seven upgrades.",
+        "rules": "Use Refine to mark a checkbox during play and keep it for the campaign."
+      },
       "signsInfluence": {
         "title": "Read the Signs and Mesmeric Influence",
         "cards": "Add your willpower while investigating and discover an extra clue on success.",
@@ -1259,6 +1264,7 @@
     "fineTuning": "Fine Tuning: ready {card}",
     "crossroadsAction": "{name}: take an action, then discard 1 random card",
     "crossroadsCards": "{name}: lose 1 action next turn, draw 3 cards now",
+    "pocketBoost": "Exhaust {card} for +{amount}",
     "readyAsset": "Ready {card}",
     "gainResource": "Gain 1 resource",
     "drawCards": "Draw {n} card(s)",
@@ -4193,6 +4199,8 @@
       "scenario": "Scenario"
     },
     "traits": {
+      "09121": "Supply. Double.",
+      "09099": "Item. Tool.",
       "10096": "Practiced.",
       "10101": "Spell.",
       "06117": "Spell.",
@@ -5301,6 +5309,8 @@
       "01013": "Spell."
     },
     "summary": {
+      "09121": "As an additional cost to play Refine, spend an action.\nImmediately mark a checkbox on an upgrade sheet for a customizable card you own, even if it is not in play.\nMax once per game for each investigator.",
+      "09099": "Customizable. Limit 1 per investigator.\n[fast] During a skill test you are performing, exhaust Pocket Multi Tool: You get +1 skill value for this test.",
       "10096": "While this card is committed to a skill test, the performing investigator may ignore all keyword or location effects that would trigger during this test.",
       "10101": "<b>Investigate.</b> Add your [willpower] value to your skill value for this investigation. You may ignore any effect or keyword on your location which would trigger during this investigation. If you succeed, discover 1 additional clue at this location. If a symbol was revealed during this investigation, return Read the Signs to your hand at the end of your turn.",
       "06117": "<b>Investigate.</b> Add your [willpower] value to your skill value for this investigation. You may ignore any effect or keyword on your location which would trigger during this investigation. If you succeed, discover 1 additional clue at this location.",
@@ -6865,6 +6875,8 @@
     },
     "victory": "Victory {n}",
     "names": {
+      "09121": "Refine",
+      "09099": "Pocket Multi Tool",
       "10096": "Mesmeric Influence",
       "10101": "Read the Signs",
       "06117": "Read the Signs",
@@ -8733,6 +8745,13 @@
     "markBox": "Check at least one new box.",
     "pay": "Pay for upgrades ({xp} XP)",
     "save": "Save upgrades",
+    "detachable": "Detachable",
+    "pryBar": "Pry Bar",
+    "sharpenedKnife": "Sharpened Knife",
+    "signalMirror": "Signal Mirror",
+    "magnifyingLens": "Magnifying Lens",
+    "luckyCharm": "Lucky Charm",
+    "springLoaded": "Spring-Loaded",
     "railshooter": "Railshooter",
     "telescanner": "Telescanner",
     "translocator": "Translocator",
@@ -8745,6 +8764,13 @@
     "permanent": "Purchased upgrades cannot be removed.",
     "unavailable": "Upgrades are not available now.",
     "description": {
+      "detachable": "Other investigators at your location may use the ability on Pocket Multi Tool.",
+      "pryBar": "You get an additional +1 skill value if this is during a skill test on a treachery.",
+      "sharpenedKnife": "You get an additional +1 skill value if this is during an attack.",
+      "signalMirror": "You get an additional +1 skill value if this is during an evasion attempt.",
+      "magnifyingLens": "You get an additional +1 skill value if this is during an investigation.",
+      "luckyCharm": "After you fail a skill test, ready Pocket Multi Tool.",
+      "springLoaded": "Pocket Multi Tool's ability is now a [reaction] ability with the trigger: \"When you would fail a skill test you are performing, exhaust Pocket Multi Tool...\"",
       "railshooter": "Fight using any skill; deal +1 damage.",
       "telescanner": "Investigate using any skill; discover the basic clue at any revealed location.",
       "translocator": "Evade using any skill. Before or after, optionally move an investigator or non-Elite enemy between your location and a connected location.",

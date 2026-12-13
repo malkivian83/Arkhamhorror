@@ -1,10 +1,16 @@
 /** Newest first. Add translated copy under app.changelog when publishing an update. */
 export const changelog = [
   {
-    id: 'spiritual-healing',
+    id: 'pocket-refine',
     date: '2026-12-13',
-    title: 'app.changelog.spiritualHealing.title',
-    items: ['app.changelog.spiritualHealing.cards', 'app.changelog.spiritualHealing.rules'],
+    title: 'app.changelog.pocketRefine.title',
+    items: ['app.changelog.pocketRefine.cards', 'app.changelog.pocketRefine.rules'],
+  },
+  {
+    id: 'signs-influence',
+    date: '2026-12-13',
+    title: 'app.changelog.signsInfluence.title',
+    items: ['app.changelog.signsInfluence.cards', 'app.changelog.signsInfluence.rules'],
   },
   {
     id: 'spiritual-healing',

@@ -182,6 +182,7 @@ Documentos posteriores, por número:
 - [173 · Protección y sacrificio](173-proteccion-y-sacrificio.md): recuperación de aliados, asignación de Traiciones y movimiento simultáneo de daño/horror.
 - [174 · Notas de investigación y Teoría órfica](174-notas-y-teoria-orfica.md): pruebas propias, colocación de pistas y texto de Traiciones en blanco.
 - [175 · Último recurso](175-ultimo-recurso.md): Perseverancia y Talismán de protección, cancelación de asignaciones letales.
+- [184 · Navaja multiusos de bolsillo y Refinar](184-navaja-refinar.md)
 - [182 y 183 · Interpretar las señales e Influencia hipnótica](182-183-senales-influencia.md)
 - [179–181 · Pruebas, acciones y trauma](179-181-pruebas-acciones-trauma.md)
 - [177 y 178 · Memoria eidética y Fortuna o destino](177-178-memoria-fortuna.md)

@@ -1,3 +1,4 @@
+import { refinableOptions } from './customizations'
 import {
   actualDiscard,
   eventDiscardIndex,
@@ -5290,6 +5291,23 @@ export function handle(state: GameState, message: Message): GameState {
         },
       }
 
+    case 'RefineCard': {
+      const { investigator, code, option } = message
+      const i = getInvestigator(state, investigator),
+        sheet = i.customizations?.[code]
+      if (i.refinedCard || !sheet || !refinableOptions(i.id, code, sheet).includes(option))
+        return state
+      const updated = { ...sheet, [option]: (sheet[option] ?? 0) + 1 }
+      const assets = { ...state.assets }
+      for (const a of Object.values(assets))
+        if (a.code === code && (a.originalOwner ?? a.owner) === i.id)
+          assets[a.id] = { ...a, customization: { ...updated } }
+      return updateInvestigator({ ...state, assets }, i.id, (owner) => ({
+        ...owner,
+        refinedCard: code,
+        customizations: { ...owner.customizations, [code]: updated },
+      }))
+    }
     case 'SetAssetForm': {
       const asset = state.assets[message.asset]
       return asset

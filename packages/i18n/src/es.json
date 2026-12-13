@@ -84,6 +84,11 @@
     "preferences": "Preferencias",
     "privacySettings": "Privacidad · Analytics",
     "changelog": {
+      "pocketRefine": {
+        "title": "Navaja multiusos de bolsillo y Refinar",
+        "cards": "Personaliza la Navaja con siete mejoras.",
+        "rules": "Refinar permite marcar una casilla durante la partida y conservarla en la campaña."
+      },
       "signsInfluence": {
         "title": "Interpretar las señales e Influencia hipnótica",
         "cards": "Investiga sumando tu voluntad y descubre una pista adicional si tienes éxito.",
@@ -1259,6 +1264,7 @@
     "fineTuning": "Ajuste de precisión: preparar {card}",
     "crossroadsAction": "{name}: realiza una acción y descarta 1 carta al azar",
     "crossroadsCards": "{name}: pierde 1 acción en el próximo turno y roba 3 cartas ahora",
+    "pocketBoost": "Agotar {card} para obtener +{amount}",
     "readyAsset": "Preparar {card}",
     "gainResource": "Obtener 1 recurso",
     "drawCards": "Robar {n} carta(s)",
@@ -4193,6 +4199,8 @@
       "scenario": "Escenario"
     },
     "traits": {
+      "09121": "Suministros. Doble.",
+      "09099": "Objeto. Herramienta.",
       "10096": "Experimentado.",
       "10101": "Hechizo.",
       "06117": "Hechizo.",
@@ -5301,6 +5309,8 @@
       "01013": "Hechizo."
     },
     "summary": {
+      "09121": "Como coste adicional para jugar Refinar, gasta una acción.\nMarca inmediatamente una casilla de una lista de mejoras de una carta Personalizable que poseas, incluso si no está en juego.\nMáximo de una vez por partida por cada investigador.",
+      "09099": "Personalizable. Límite de 1 por investigador\n[free] Durante una prueba de habilidad que estés realizando, agota la Navaja multiusos de bolsillo: Recibes +1 a tu valor de habilidad para esta prueba.",
       "10096": "Mientras esta carta esté asignada a una prueba de habilidad, el investigador que la realiza puede ignorar todas las palabras clave o efectos de su Lugar que fuesen a activarse durante esa prueba.",
       "10101": "<b>Investigar.</b> Añade tu valor de [willpower] a tu valor de habilidad para esta investigación. Puedes ignorar cualquier efecto o palabra clave de tu Lugar que fuese a activarse durante esta investigación. Si tienes éxito, descubre 1 pista adicional en este Lugar. Si fue revelado un símbolo durante esta investigación, devuelve Interpretar las señales a tu mano al final de tu turno.",
       "06117": "<b>Investigar.</b> Añade tu valor de [willpower] a tu valor de habilidad para esta investigación. Puedes ignorar cualquier efecto o palabra clave de tu Lugar que fuese a activarse durante esta investigación. Si tienes éxito, descubre 1 pista adicional en este Lugar.",
@@ -6865,6 +6875,8 @@
     },
     "victory": "Victoria {n}",
     "names": {
+      "09121": "Refinar",
+      "09099": "Navaja multiusos de bolsillo",
       "10096": "Influencia hipnótica",
       "10101": "Interpretar las señales",
       "06117": "Interpretar las señales",
@@ -8733,6 +8745,13 @@
     "markBox": "Marca al menos una casilla nueva.",
     "pay": "Pagar mejoras ({xp} exp.)",
     "save": "Guardar mejoras",
+    "detachable": "Extraíble",
+    "pryBar": "Palanca",
+    "sharpenedKnife": "Navaja afilada",
+    "signalMirror": "Espejo de señales",
+    "magnifyingLens": "Lente de aumento",
+    "luckyCharm": "Amuleto de la suerte",
+    "springLoaded": "Con resorte",
     "railshooter": "Lanzador de riel",
     "telescanner": "Teleescáner",
     "translocator": "Translocador",
@@ -8745,6 +8764,13 @@
     "permanent": "Las mejoras compradas no se pueden retirar.",
     "unavailable": "Ahora no se pueden comprar mejoras.",
     "description": {
+      "detachable": "Otros investigadores que estén en tu Lugar pueden usar la capacidad de la Navaja multiusos de bolsillo.",
+      "pryBar": "Recibes un +1 adicional a tu valor de habilidad si es durante una prueba de habilidad de una Traición.",
+      "sharpenedKnife": "Recibes un +1 adicional a tu valor de habilidad si es durante un ataque.",
+      "signalMirror": "Recibes un +1 adicional a tu valor de habilidad si es durante un intento de evitar.",
+      "magnifyingLens": "Recibes un +1 adicional a tu valor de habilidad si es durante una investigación.",
+      "luckyCharm": "Después de que fracases en una prueba de habilidad, prepara la Navaja multiusos de bolsillo.",
+      "springLoaded": "La capacidad de la Navaja multiusos de bolsillo ahora es una capacidad [reaction] con el activador: \"Cuando fueses a fracasar en una prueba de habilidad que estés realizando, agota la Navaja multiusos de bolsillo...\".",
       "railshooter": "Combate con cualquier habilidad e inflige +1 de daño.",
       "telescanner": "Investiga con cualquier habilidad; descubre la pista básica en cualquier Lugar revelado.",
       "translocator": "Evita con cualquier habilidad. Antes o después, puedes mover un investigador o Enemigo no Élite entre tu Lugar y uno conectado.",
