@@ -39,8 +39,10 @@ if (mode !== '--types') {
     for (let i = 0; i < code.length; i += 100)
       pnpm('exec', 'eslint', '--no-warn-ignored', '--', ...code.slice(i, i + 100))
   }
-  if (plan.full) pnpm('test')
-  else if (plan.tests.length) pnpm('test', ...plan.tests)
+  // Local --all and --tests must remain self-contained.
+  const project =
+    plan.parallelWeb && process.argv.includes('--parallel-web') ? ['--project', '!@lcg/web'] : []
+  if (plan.full || plan.tests.length) pnpm('test', ...project, ...plan.tests)
   if (plan.images) {
     const result = spawnSync(process.execPath, ['scripts/verify-card-images.mjs'], {
       stdio: 'inherit',

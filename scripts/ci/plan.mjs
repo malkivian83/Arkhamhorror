@@ -114,6 +114,9 @@ export function planChanges(files, { fallback = false, event = 'push' } = {}) {
     files,
     full,
     tests,
+    // Keep individual web files in the main job. Split only a whole web suite
+    // with other projects to run alongside it.
+    parallelWeb: full || cards || server,
     sql,
     images: images || full,
     types: full || typePackages.size > 0,
@@ -168,7 +171,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   if (process.env.GITHUB_OUTPUT)
     appendFileSync(
       process.env.GITHUB_OUTPUT,
-      `types=${plan.types}\nsql=${plan.sql}\nsql-matrix=${JSON.stringify(plan.sqlMatrix)}\n`,
+      `types=${plan.types}\nparallel-web=${plan.parallelWeb}\nsql=${plan.sql}\nsql-matrix=${JSON.stringify(plan.sqlMatrix)}\n`,
     )
   if (process.env.GITHUB_STEP_SUMMARY && !process.argv.includes('--quiet'))
     appendFileSync(

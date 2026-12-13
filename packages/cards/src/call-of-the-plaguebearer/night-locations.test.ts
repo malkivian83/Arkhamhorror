@@ -1,5 +1,5 @@
 import {
-  allPlayerCardDefs,
+  playerCardDef,
   applyInput,
   availableAbilities,
   dispatch,
@@ -40,18 +40,11 @@ const use = (s: GameState, label: string) => {
 }
 const react = (s: GameState, trigger: Trigger) =>
   dispatch({ ...s, pending: null, queue: [] }, { type: 'Reactions', trigger })
-const asset = (ally = false) =>
-  allPlayerCardDefs().find(
-    (d) =>
-      d.type === 'asset' &&
-      !d.story &&
-      !d.unique &&
-      (d.cost ?? 0) > 0 &&
-      d.traits.includes('Ally') === ally,
-  )!
+// Fixed fixtures keep new registrations and per-title limits out of location tests.
+const flashlight = () => playerCardDef('01087')!
 // Cartas ES 023–039 y 353–360; RR «Triggered Abilities», «Search», «Limits».
 it('el Colmado pone en juego un Apoyo entre las 2X primeras cartas pagando X recursos', () => {
-  const card = asset()
+  const card = flashlight()
   let s = patch(located('78025'), { deck: [card.code, '01089'], resources: 5 })
   s = use(s, 'ability.plaguebearer.night.store')
   expect(me(s).resources).toBe(4)
@@ -61,14 +54,11 @@ it('el Colmado pone en juego un Apoyo entre las 2X primeras cartas pagando X rec
   ).toBe(false)
 })
 it('la Pensión busca un Aliado en todo el mazo y la tienda pone un Hechizo/Relic tras robar encuentro', () => {
-  const ally = asset(true)
+  const ally = playerCardDef('01033')!
   let s = patch(located('78027'), { deck: [ally.code] })
   s = use(s, 'ability.plaguebearer.night.boarding')
   expect(me(s).hand).toContain(ally.code)
-  const spell = allPlayerCardDefs().find(
-    (d) =>
-      d.type === 'asset' && !d.story && (d.traits.includes('Spell') || d.traits.includes('Relic')),
-  )!
+  const spell = playerCardDef('01060')!
   s = patch(located('78030'), { deck: [spell.code] })
   s = { ...s, encounterDeck: [ENCOUNTER_SETS.ancientEvils[0]!], encounterDiscard: [] }
   s = use(s, 'ability.plaguebearer.night.shop')
@@ -78,7 +68,7 @@ it('la Pensión busca un Aliado en todo el mazo y la tienda pone un Hechizo/Reli
 it('Advertiser da carta y recurso tras jugar un evento', () => {
   let s = located('78023')
   const before = me(s)
-  const event = allPlayerCardDefs().find((d) => d.type === 'event')!
+  const event = playerCardDef('01023')!
   s = settle(
     choose(
       react(s, { type: 'afterPlayCard', investigator: 'a', code: event.code }),
@@ -137,7 +127,7 @@ it('Biblioteca en Ruinas descarta hasta tres cartas', () => {
   expect(me(s).hand).toHaveLength(3)
 })
 it('Colmado en Ruinas descarta dos Apoyos cuando hay cinco', () => {
-  const card = asset()
+  const card = flashlight()
   let s = located('78277')
   s = emit(
     s,
@@ -148,8 +138,10 @@ it('Colmado en Ruinas descarta dos Apoyos cuando hay cinco', () => {
       noSlot: true,
     })),
   )
+  const owned = (state: GameState) => Object.values(state.assets).filter((a) => a.owner === 'a')
+  expect(owned(s)).toHaveLength(5)
   s = turn(s)
-  expect(Object.values(s.assets).filter((a) => a.owner === 'a')).toHaveLength(3)
+  expect(owned(s)).toHaveLength(3)
 })
 it('Motel en Ruinas reduce la habilidad más alta durante la fase', () => {
   const s = turn(
@@ -158,9 +150,7 @@ it('Motel en Ruinas reduce la habilidad más alta durante la fase', () => {
   expect(me(s).untilPhaseSkills?.find((b) => b.skill === 'willpower')?.amount).toBe(-4)
 })
 it('Pensión en Ruinas inflige el valor no nulo de salud o cordura del Aliado más caro', () => {
-  const ally = allPlayerCardDefs().find(
-    (d) => d.type === 'asset' && !d.story && d.traits.includes('Ally') && (d.health ?? 0) > 0,
-  )!
+  const ally = playerCardDef('01033')!
   let s = emit(located('78279'), {
     type: 'PutAssetIntoPlay',
     investigator: 'a',
@@ -174,7 +164,7 @@ it('Pensión en Ruinas inflige el valor no nulo de salud o cordura del Aliado m�
 it('Muelles en Ruinas permite descartar la habilidad revelada y la tienda puede descartar el Apoyo más caro', () => {
   let s = turn(patch(located('78281'), { hand: ['01089'] }))
   expect(me(s).hand).toHaveLength(0)
-  const card = asset()
+  const card = flashlight()
   s = emit(located('78282'), {
     type: 'PutAssetIntoPlay',
     investigator: 'a',
@@ -186,12 +176,10 @@ it('Muelles en Ruinas permite descartar la habilidad revelada y la tienda puede 
   expect(Object.values(s.assets).some((a) => a.code === card.code)).toBe(false)
 })
 it('Advertiser en Ruinas recibe el coste del evento y retira de la partida uno de coste cero', () => {
-  const event = allPlayerCardDefs().find(
-    (d) => d.type === 'event' && (d.cost ?? 0) === 1 && !d.weakness,
-  )!
+  const event = playerCardDef('01023')!
   let s = turn(patch(located('78275'), { hand: [event.code] }))
   expect(me(s).damage + me(s).horror).toBe(1)
-  const zero = allPlayerCardDefs().find((d) => d.type === 'event' && d.cost === 0 && !d.weakness)!
+  const zero = playerCardDef('01088')!
   s = turn(patch(located('78275'), { hand: [zero.code] }))
   expect(me(s).hand).not.toContain(zero.code)
   expect(me(s).discard).not.toContain(zero.code)

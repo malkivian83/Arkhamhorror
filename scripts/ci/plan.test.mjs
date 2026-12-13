@@ -7,6 +7,29 @@ import { tmpdir } from 'node:os'
 import { changedFiles, planChanges } from './plan.mjs'
 import { isolatedCardTests, importedPaths } from './card-scopes.mjs'
 
+test('parallel web job only takes complete web suites with other projects', () => {
+  for (const file of [
+    'packages/cards/src/index.ts',
+    'apps/server/src/main.ts',
+    'packages/engine/src/types.ts',
+  ]) {
+    const plan = planChanges([file])
+    assert.ok(plan.parallelWeb)
+    assert.ok(plan.full || plan.tests.includes('apps/web'))
+  }
+  assert.ok(planChanges([], { fallback: true }).parallelWeb)
+  for (const file of [
+    'apps/web/src/game/cards.ts',
+    'apps/web/src/game/book-of-war.test.ts',
+    'apps/web/src/game/cardImageManifest.json',
+    'packages/cards/src/book-of-war/rules.test.ts',
+  ]) {
+    const plan = planChanges([file])
+    assert.equal(plan.parallelWeb, false)
+    assert.ok(plan.tests.length)
+  }
+})
+
 test('relative imports, reexports, side effects and literal dynamic imports expose cross-module links', () => {
   const paths = importedPaths(
     'packages/cards/src/another-module/card.ts',

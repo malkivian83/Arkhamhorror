@@ -47,7 +47,26 @@ jobs:
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
       - name: Formato, lint, imágenes y pruebas del alcance afectado
-        run: node scripts/ci/check.mjs --tests
+        run: node scripts/ci/check.mjs --tests --parallel-web
+
+  web-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - id: plan
+        run: node scripts/ci/plan.mjs --quiet
+      - if: steps.plan.outputs.parallel-web == 'true'
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+          pnpm test --project @lcg/web --passWithNoTests=false
 
   # El cálculo local evita transferir listas de rutas entre runners.
   types:
