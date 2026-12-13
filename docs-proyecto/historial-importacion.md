@@ -383,3 +383,5 @@
 - 2026-12-09: lote 175, feature 8d76d0e9 y resumen ee5edc1a, preparado y publicado junto a 176. Dos diseños/códigos nuevos (04111/08116), cero reediciones/perfiles/exclusivas; 125 estándar pendientes, 43 perfiles habilitados/25 pendientes. 364 casos del motor y consumidores de daño/protección/Tommy/Calvin; tipos completos engine/cards, formato/lint y 8056 originales/miniaturas verificados. Registros tmp/lot170-worktree/tmp/lot175/.
 
 - Lotes 175/176: 8d76d0e9 y 27b5a58f, tres cartas nuevas (04111, 08116, 07160). Correcciones de copias 9f94f28a y Pete 7068d8a8. CI 48298825835 y Deploy 48299712940 correctos sobre 56158e9c, dominio y doce recursos comprobados. Cierre db3f3f61, 124 códigos estándar pendientes.
+
+- Lotes 177/178, 2633f066, Memoria eidética y Fortuna o destino. 122 códigos estándar pendientes. CI paralela 4865f84a, 49099758979 en 10 min 28 s y Deploy 49100708416 en 3 min 5 s. Cierre 31ec2994.
