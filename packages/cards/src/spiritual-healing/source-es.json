@@ -1,0 +1,31 @@
+[
+  {
+    "pack_code": "tdcp",
+    "pack_name": "La ciudad sumergida Expansión de investigadores",
+    "type_code": "asset",
+    "type_name": "Apoyo",
+    "faction_code": "neutral",
+    "faction_name": "Neutral",
+    "position": 98,
+    "exceptional": false,
+    "myriad": false,
+    "code": "11098",
+    "name": "Sanación espiritual",
+    "real_name": "Spiritual Healing",
+    "text": "Permanente. Límite de 1 por mazo.\nCuando adquieras la Sanación espiritual, retira 1 punto de trauma físico o mental de tu investigador.",
+    "real_text": "Permanent. Limit 1 per deck.\nWhen you purchase Spiritual Healing, remove 1 point of physical or mental trauma from your investigator.",
+    "quantity": 1,
+    "xp": 4,
+    "health_per_investigator": false,
+    "deck_limit": 1,
+    "traits": "Estado. Bendecido.",
+    "real_traits": "Condition. Blessed.",
+    "illustrator": "Lin Hsiang",
+    "is_unique": false,
+    "permanent": true,
+    "double_sided": false,
+    "octgn_id": "e9110b15-35ac-4ccb-9f29-eacf22df4c87",
+    "url": "https://es.arkhamdb.com/card/11098",
+    "imagesrc": "/bundles/cards/11098.jpg"
+  }
+]

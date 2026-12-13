@@ -1,0 +1,24 @@
+[
+  {
+    "code": "10047",
+    "name": "Testing Sprint",
+    "type": "event",
+    "class": "seeker",
+    "traits": ["Insight", "Double"],
+    "cost": 1,
+    "xp": 0,
+    "icons": { "willpower": 1, "intellect": 1, "agility": 1 },
+    "slots": []
+  },
+  {
+    "code": "09110",
+    "name": "Lifeline",
+    "type": "event",
+    "class": "survivor",
+    "traits": ["Fortune"],
+    "cost": 1,
+    "xp": 1,
+    "icons": { "wild": 1 },
+    "slots": []
+  }
+]

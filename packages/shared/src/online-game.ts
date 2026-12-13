@@ -74,7 +74,14 @@ export type OnlineProgressAction =
     }
   | { action: 'nightFinish'; route: 'mirage' | 'peaks' }
   | { action: 'ready'; ready: boolean }
-  | { action: 'purchase'; card: string; upgrade: boolean; replaces?: string; remove?: string }
+  | {
+      action: 'purchase'
+      healTrauma?: 'physical' | 'mental'
+      card: string
+      upgrade: boolean
+      replaces?: string
+      remove?: string
+    }
   | {
       action: 'customize'
       card: string
@@ -141,6 +148,7 @@ export interface OnlineCampaignView {
       cost: number
       replaces?: string
       exchange?: boolean
+      chooseTrauma?: boolean
       needsRemoval: boolean
     }[]
   } | null

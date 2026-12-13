@@ -265,7 +265,13 @@ export class LobbyService {
         command.revision,
         command.action,
         command.action === 'purchase'
-          ? [command.card, command.upgrade, command.replaces ?? null, command.remove ?? null]
+          ? [
+              command.card,
+              command.upgrade,
+              command.replaces ?? null,
+              command.remove ?? null,
+              ...(command.healTrauma ? [command.healTrauma] : []),
+            ]
           : command.action === 'customize'
             ? [command.card, command.sheet, command.copies ?? null, command.removals ?? null]
             : command.action === 'heir'
@@ -408,6 +414,7 @@ export class LobbyService {
                       upgrade: command.upgrade,
                       ...(command.replaces ? { replaces: command.replaces } : {}),
                       ...(command.remove ? { remove: command.remove } : {}),
+                      ...(command.healTrauma ? { healTrauma: command.healTrauma } : {}),
                     })
             } catch {
               requireValue(false, 'invalid_purchase')
@@ -705,6 +712,7 @@ export function onlineLobbies(
             },
             card: { type: 'string', minLength: 1, maxLength: 30 },
             upgrade: { type: 'boolean' },
+            healTrauma: { type: 'string', enum: ['physical', 'mental'] },
             replaces: { type: 'string', minLength: 1, maxLength: 30 },
             sheet: {
               type: 'object',

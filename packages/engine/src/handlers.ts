@@ -1530,7 +1530,12 @@ export function handle(state: GameState, message: Message): GameState {
         osirisProtected: true,
       }))
     case 'BeginTurn': {
-      state = { ...state, defeatedEnemyHealthThisTurn: {} }
+      state = {
+        ...state,
+        failedTestsThisTurn: 0,
+        turnExtensions: [],
+        defeatedEnemyHealthThisTurn: {},
+      }
       state = updateInvestigator(state, message.investigator, (i) => ({
         ...i,
         fightActionsThisTurn: 0,
@@ -1729,7 +1734,49 @@ export function handle(state: GameState, message: Message): GameState {
       })
     }
 
+    case 'ExtendTurn': {
+      const at = state.queue.findIndex(
+        (m) => m.type === 'EndTurn' && m.windowResolved && m.investigator === message.investigator,
+      )
+      if (
+        at < 0 ||
+        message.amount < 1 ||
+        state.activeTurn !== message.investigator ||
+        state.turnExtensions?.includes(message.code)
+      )
+        return state
+      const queue = [...state.queue]
+      queue[at] = { type: 'PlayerWindow', investigator: message.investigator }
+      return push(
+        { ...state, queue, turnExtensions: [...(state.turnExtensions ?? []), message.code] },
+        { type: 'GainActions', investigator: message.investigator, amount: message.amount },
+      )
+    }
     case 'EndTurn': {
+      if (
+        !message.windowResolved &&
+        state.activeTurn === message.investigator &&
+        !state.immediateActions?.length &&
+        (state.failedTestsThisTurn ?? 0) > 0 &&
+        !getInvestigator(state, message.investigator).eliminated &&
+        state.investigators.some((i) =>
+          playableHand(state, i.id).some((c) => {
+            const b = playerCardBehavior(c)
+            return (
+              b?.observesTurnEnding ||
+              b?.copyEvents?.(state, i.id).some((as) => playerCardBehavior(as)?.observesTurnEnding)
+            )
+          }),
+        )
+      )
+        return push(
+          state,
+          {
+            type: 'Forced',
+            trigger: { type: 'whenTurnWouldEnd', investigator: message.investigator },
+          },
+          { ...message, windowResolved: true },
+        )
       if (state.bonusActionGrants?.some((g) => g.investigator === message.investigator))
         state = {
           ...state,
@@ -1739,6 +1786,8 @@ export function handle(state: GameState, message: Message): GameState {
         }
       state = {
         ...state,
+        failedTestsThisTurn: 0,
+        turnExtensions: [],
         defeatedEnemyHealthThisTurn: {},
       }
       const frames = state.immediateActions
@@ -8034,6 +8083,10 @@ export function handle(state: GameState, message: Message): GameState {
       const next = log(
         {
           ...state,
+          ...(!succeeded &&
+          (state.immediateActions?.[0]?.activeTurn ?? state.activeTurn) === test.investigator
+            ? { failedTestsThisTurn: (state.failedTestsThisTurn ?? 0) + 1 }
+            : {}),
           skillTest: {
             ...test,
             modifiedSkill: succeeded
