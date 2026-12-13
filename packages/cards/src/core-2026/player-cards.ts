@@ -1,8 +1,10 @@
 import spiritualHealing from '../data/spiritual-healing.json'
+import signsInfluence from '../data/signs-influence.json'
 import sprintLifeline from '../data/sprint-lifeline.json'
 import memoryFortune from '../data/memory-fortune.json'
 import butterflyEffect from '../data/butterfly-effect.json'
 registerPlayerCards(spiritualHealing as PlayerCardDef[])
+registerPlayerCards(signsInfluence as PlayerCardDef[])
 registerPlayerCards(sprintLifeline as PlayerCardDef[])
 registerPlayerCards(memoryFortune as PlayerCardDef[])
 registerPlayerCards(butterflyEffect as PlayerCardDef[])

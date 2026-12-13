@@ -1085,7 +1085,12 @@ export function handle(state: GameState, message: Message): GameState {
       const behavior = enemyBehavior(card.code)
       const after: Message[] =
         card.keywords.includes('surge') || behavior?.surge?.(state)
-          ? [{ type: 'DrawEncounterCard', investigator: investigator.id }]
+          ? optionalTestTrigger(
+              state,
+              card.name,
+              [{ type: 'DrawEncounterCard', investigator: investigator.id }],
+              'surge',
+            )
           : []
       if (behavior?.spawn) {
         // Instrucción de aparición variable: si no hay sitio, se descarta; con empate, decide el jefe.
@@ -1308,7 +1313,12 @@ export function handle(state: GameState, message: Message): GameState {
             ]
           : []),
         ...(surge
-          ? [{ type: 'DrawEncounterCard' as const, investigator: message.investigator }]
+          ? optionalTestTrigger(
+              state,
+              treachery?.name ?? message.treachery,
+              [{ type: 'DrawEncounterCard', investigator: message.investigator }],
+              'surge',
+            )
           : []),
       )
     }
@@ -3494,7 +3504,13 @@ export function handle(state: GameState, message: Message): GameState {
           ) ?? [])
       return push(
         revealed,
-        ...onReveal,
+        ...optionalTestTrigger(
+          revealed,
+          getLocation(revealed, message.location).name,
+          onReveal,
+          'location',
+          message.location,
+        ),
         ...(!wasRevealed
           ? [
               {
@@ -10586,7 +10602,12 @@ export function handle(state: GameState, message: Message): GameState {
       if (!enemy || getInvestigator(state, target).eliminated) return state
       const elusive: Message[] =
         state.enemies[enemy.id] && enemyHasKeyword(state, enemy, 'elusive')
-          ? [{ type: 'ElusiveRetreat', enemy: enemy.id }]
+          ? optionalTestTrigger(
+              state,
+              enemy.name,
+              [{ type: 'ElusiveRetreat', enemy: enemy.id }],
+              'elusive',
+            )
           : []
       const damage = Math.max(
         0,
@@ -10830,7 +10851,12 @@ export function handle(state: GameState, message: Message): GameState {
       if (message.withoutWindows) return next
       // RR "Doomed": al ser derrotado (no descartado), 1 perdición en el plan.
       const doomed: Message[] = enemy.keywords.includes('doomed')
-        ? [{ type: 'PlaceDoom', amount: 1 }, { type: 'CheckAgenda' }]
+        ? optionalTestTrigger(
+            state,
+            enemy.name,
+            [{ type: 'PlaceDoom', amount: 1 }, { type: 'CheckAgenda' }],
+            'doomed',
+          )
         : []
       const trigger: Trigger = {
         type: 'enemyDefeated',
@@ -11998,8 +12024,14 @@ export function handle(state: GameState, message: Message): GameState {
           ? []
           : revelationMessages(
               location.id,
-              locationBehavior(card.code)?.revelation?.(placed, location, message.investigator) ??
-                [],
+              optionalTestTrigger(
+                placed,
+                location.name,
+                locationBehavior(card.code)?.revelation?.(placed, location, message.investigator) ??
+                  [],
+                'location',
+                location.id,
+              ),
             )),
         ...(message.moveAfter
           ? [
@@ -12016,7 +12048,12 @@ export function handle(state: GameState, message: Message): GameState {
           trigger: { type: 'afterPutLocation', investigator: message.investigator, location: id },
         },
         ...(message.drawn && card.keywords.includes('surge')
-          ? [{ type: 'DrawEncounterCard' as const, investigator: message.investigator }]
+          ? optionalTestTrigger(
+              placed,
+              location.name,
+              [{ type: 'DrawEncounterCard', investigator: message.investigator }],
+              'surge',
+            )
           : []),
       )
     }
@@ -15183,6 +15220,43 @@ function toOwnerDiscard(state: GameState, owner: string, code: string): GameStat
   )
 }
 
+function optionalTestTrigger(
+  state: GameState,
+  source: string,
+  messages: Message[],
+  kind: 'location' | 'alert' | 'retaliate' | 'elusive' | 'doomed' | 'surge',
+  location?: string,
+): Message[] {
+  const test = state.skillTest
+  if (!test || !messages.length) return messages
+  const local =
+    kind === 'location' &&
+    test.kind.type === 'investigate' &&
+    test.kind.location === location &&
+    test.effectSource &&
+    playerCardBehavior(test.effectSource)?.ignoreLocalTriggersDuringInvestigation
+  if (
+    !local &&
+    !activeCommitted(test).some((c) => playerCardBehavior(c.code)?.ignoreTriggersWhileCommitted)
+  )
+    return messages
+  return [
+    {
+      type: 'Ask',
+      investigator: test.investigator,
+      question: {
+        kind: 'chooseOne',
+        alwaysAsk: true,
+        prompt: 'prompt.optionalTestTrigger',
+        choices: [
+          { label: 'choice.ignoreTestTrigger.' + kind, params: { source }, then: [] },
+          { label: 'choice.resolveTestTrigger', params: { source }, then: messages },
+        ],
+      },
+    },
+  ]
+}
+
 /** Habilidades forzadas de las cartas en juego que responden a `trigger`. */
 /** Da origen al daño que inflige directamente una carta (sin tocar el que ya lo tiene). */
 function sourced(messages: Message[] | undefined, source: string): Message[] {
@@ -15694,7 +15768,13 @@ function forcedAbilities(state: GameState, trigger: Trigger): Message[] {
   const act = state.acts[state.actIndex]
   const fromAct = act ? sourced(actBehavior(act.code)?.forced?.(state, trigger, act), act.name) : []
   const fromLocations = Object.values(state.locations).flatMap((l) =>
-    sourced(locationBehavior(l.id)?.forced?.(state, trigger, l), l.name),
+    optionalTestTrigger(
+      state,
+      l.name,
+      sourced(locationBehavior(l.id)?.forced?.(state, trigger, l), l.name),
+      'location',
+      l.id,
+    ),
   )
   const assets = Object.values(state.assets)
   if (trigger.type === 'assetDefeated' && !state.assets[trigger.asset.id])
@@ -15986,7 +16066,12 @@ function skillTestResults(state: GameState, succeeded: boolean, failBy: number):
             ? [{ type: 'IfEnemyDefeated', enemy: enemy.id, then: kind.onDefeat } as Message]
             : []),
           ...(testEnemyHasKeyword(state, test, enemy, 'elusive') && !enemy.exhausted
-            ? [{ type: 'ElusiveRetreat', enemy: enemy.id } as Message]
+            ? optionalTestTrigger(
+                state,
+                enemy.name,
+                [{ type: 'ElusiveRetreat', enemy: enemy.id }],
+                'elusive',
+              )
             : []),
         ]
       }
@@ -16001,10 +16086,24 @@ function skillTestResults(state: GameState, succeeded: boolean, failBy: number):
       }
       results.push(...(kind.onFail ?? []))
       if (!enemy.exhausted && testEnemyHasKeyword(state, test, enemy, 'retaliate')) {
-        results.push({ type: 'EnemyAttack', enemy: enemy.id, investigator, exhaustAfter: false })
+        results.push(
+          ...optionalTestTrigger(
+            state,
+            enemy.name,
+            [{ type: 'EnemyAttack', enemy: enemy.id, investigator, exhaustAfter: false }],
+            'retaliate',
+          ),
+        )
       }
       if (testEnemyHasKeyword(state, test, enemy, 'elusive') && !enemy.exhausted) {
-        results.push({ type: 'ElusiveRetreat', enemy: enemy.id })
+        results.push(
+          ...optionalTestTrigger(
+            state,
+            enemy.name,
+            [{ type: 'ElusiveRetreat', enemy: enemy.id }],
+            'elusive',
+          ),
+        )
       }
       return results
     }
@@ -16025,7 +16124,12 @@ function skillTestResults(state: GameState, succeeded: boolean, failBy: number):
       }
       return [
         ...(testEnemyHasKeyword(state, test, enemy, 'alert') && !enemy.exhausted
-          ? [{ type: 'EnemyAttack', enemy: enemy.id, investigator, exhaustAfter: false } as const]
+          ? optionalTestTrigger(
+              state,
+              enemy.name,
+              [{ type: 'EnemyAttack', enemy: enemy.id, investigator, exhaustAfter: false }],
+              'alert',
+            )
           : []),
         ...(kind.onFail ?? []),
       ]
