@@ -84,6 +84,11 @@
     "preferences": "Preferencias",
     "privacySettings": "Privacidad · Analytics",
     "changelog": {
+      "bookOfWar": {
+        "title": "El libro de la guerra",
+        "cards": "Nuevo tomo de Guardián con tres secretos.",
+        "rules": "Tras jugar un evento Táctica, puedes gastar un secreto y agotar el tomo para recuperar el evento al final de tu turno."
+      },
       "pocketRefine": {
         "title": "Navaja multiusos de bolsillo y Refinar",
         "cards": "Personaliza la Navaja con siete mejoras.",
@@ -3976,6 +3981,7 @@
   },
   "offlineCard": {
     "subnames": {
+      "11020": "El legado de Sun Tzu",
       "06006": "Marlin model 1894 personalizado",
       "06001": "El poli novato",
       "07002": "La estudiante",
@@ -4199,6 +4205,7 @@
       "scenario": "Escenario"
     },
     "traits": {
+      "11020": "Objeto. Tomo.",
       "09121": "Suministros. Doble.",
       "09099": "Objeto. Herramienta.",
       "10096": "Experimentado.",
@@ -5309,6 +5316,7 @@
       "01013": "Hechizo."
     },
     "summary": {
+      "11020": "Usos (3 secretos).\n[reaction] Después de que juegues un Evento [[Táctica]], gasta 1 secreto y agota El libro de la guerra: Cuando acabe tu turno, devuelve ese Evento a tu mano.",
       "09121": "Como coste adicional para jugar Refinar, gasta una acción.\nMarca inmediatamente una casilla de una lista de mejoras de una carta Personalizable que poseas, incluso si no está en juego.\nMáximo de una vez por partida por cada investigador.",
       "09099": "Personalizable. Límite de 1 por investigador\n[free] Durante una prueba de habilidad que estés realizando, agota la Navaja multiusos de bolsillo: Recibes +1 a tu valor de habilidad para esta prueba.",
       "10096": "Mientras esta carta esté asignada a una prueba de habilidad, el investigador que la realiza puede ignorar todas las palabras clave o efectos de su Lugar que fuesen a activarse durante esa prueba.",
@@ -6875,6 +6883,7 @@
     },
     "victory": "Victoria {n}",
     "names": {
+      "11020": "El libro de la guerra",
       "09121": "Refinar",
       "09099": "Navaja multiusos de bolsillo",
       "10096": "Influencia hipnótica",

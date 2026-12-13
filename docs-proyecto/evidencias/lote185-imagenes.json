@@ -1,0 +1,18 @@
+[
+  {
+    "art": "11020",
+    "language": "en",
+    "path": "/local-assets/cards/en/11020.jpg",
+    "source": "local:book-of-war/en",
+    "bytes": 128390,
+    "sha256": "0e3b6c5fefcdada5db90be24a73b66780d41f78e2490b84a9b16aeae21190d5f"
+  },
+  {
+    "art": "11020",
+    "language": "es",
+    "path": "/local-assets/cards/es/11020.jpg",
+    "source": "local:book-of-war/es",
+    "bytes": 137050,
+    "sha256": "32f15cd7a6512db71801b0324ea6ecd3858571f703cb39b7f1e6cb03890c58ca"
+  }
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "code": "11020",
+    "name": "The Book of War",
+    "type": "asset",
+    "class": "guardian",
+    "traits": ["Item", "Tome"],
+    "cost": 4,
+    "unique": true,
+    "uses": { "type": "secret", "count": 3 },
+    "xp": 0,
+    "icons": { "intellect": 1 },
+    "slots": ["hand"]
+  }
+]

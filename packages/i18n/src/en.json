@@ -84,6 +84,11 @@
     "preferences": "Preferences",
     "privacySettings": "Privacy · Analytics",
     "changelog": {
+      "bookOfWar": {
+        "title": "The Book of War",
+        "cards": "A new Guardian tome with three secrets.",
+        "rules": "After playing a Tactic event, spend a secret and exhaust the tome to return the event to your hand when your turn ends."
+      },
       "pocketRefine": {
         "title": "Pocket Multi Tool and Refine",
         "cards": "Customize Pocket Multi Tool with seven upgrades.",
@@ -3976,6 +3981,7 @@
   },
   "offlineCard": {
     "subnames": {
+      "11020": "Sun Tzu's Legacy",
       "06006": "Custom Marlin Model 1894",
       "06001": "The Rookie Cop",
       "07002": "The Student",
@@ -4199,6 +4205,7 @@
       "scenario": "Scenario"
     },
     "traits": {
+      "11020": "Item. Tome.",
       "09121": "Supply. Double.",
       "09099": "Item. Tool.",
       "10096": "Practiced.",
@@ -5309,6 +5316,7 @@
       "01013": "Spell."
     },
     "summary": {
+      "11020": "Uses (3 secrets).\n[reaction] After you play a [[Tactic]] event, spend 1 secret and exhaust The Book of War: When your turn ends, return that event to your hand.",
       "09121": "As an additional cost to play Refine, spend an action.\nImmediately mark a checkbox on an upgrade sheet for a customizable card you own, even if it is not in play.\nMax once per game for each investigator.",
       "09099": "Customizable. Limit 1 per investigator.\n[fast] During a skill test you are performing, exhaust Pocket Multi Tool: You get +1 skill value for this test.",
       "10096": "While this card is committed to a skill test, the performing investigator may ignore all keyword or location effects that would trigger during this test.",
@@ -6875,6 +6883,7 @@
     },
     "victory": "Victory {n}",
     "names": {
+      "11020": "The Book of War",
       "09121": "Refine",
       "09099": "Pocket Multi Tool",
       "10096": "Mesmeric Influence",

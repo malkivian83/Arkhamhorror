@@ -4,6 +4,11 @@
     "typeCode": "skill",
     "flavor": "La mente que sueña es tan profunda como cualquier mar."
   },
+  "11020": {
+    "group": "player",
+    "typeCode": "asset",
+    "flavor": "\"Quien desea combatir primero debe valorar el coste.\""
+  },
   "12106": {
     "group": "ceniza",
     "typeCode": "agenda",

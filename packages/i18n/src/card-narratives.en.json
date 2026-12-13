@@ -4,6 +4,11 @@
     "typeCode": "skill",
     "flavor": "The dreaming mind is as deep as any sea."
   },
+  "11020": {
+    "group": "player",
+    "typeCode": "asset",
+    "flavor": "\"Who wishes to fight must first count the cost.\""
+  },
   "12106": {
     "group": "ceniza",
     "typeCode": "agenda",

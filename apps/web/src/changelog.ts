@@ -1,6 +1,12 @@
 /** Newest first. Add translated copy under app.changelog when publishing an update. */
 export const changelog = [
   {
+    id: 'book-of-war',
+    date: '2026-12-13',
+    title: 'app.changelog.bookOfWar.title',
+    items: ['app.changelog.bookOfWar.cards', 'app.changelog.bookOfWar.rules'],
+  },
+  {
     id: 'pocket-refine',
     date: '2026-12-13',
     title: 'app.changelog.pocketRefine.title',
