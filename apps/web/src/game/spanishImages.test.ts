@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { cardImages, cardThumbnail } from './cards'
 import manifest from './cardImageManifest.json'
-import { existsSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
+import { readdirSync } from 'node:fs'
 import { fallbackCards } from './fallbackCards'
 import { RENDERED_PLAYER_CARD_CODES } from '@lcg/cards'
 import {
@@ -12,6 +11,18 @@ import {
   playerCardBehavior,
   playerCardDef,
 } from '@lcg/engine'
+
+// Read each directory once instead of performing a filesystem lookup for every card.
+function localFiles(subdirectory: '' | 'thumbs/') {
+  const files = new Set<string>()
+  for (const language of ['en', 'es']) {
+    const prefix = '/local-assets/cards/' + language + '/' + subdirectory
+    const dir = new URL('../../public' + prefix, import.meta.url)
+    for (const file of readdirSync(dir, { withFileTypes: true }))
+      if (file.isFile()) files.add(prefix + file.name)
+  }
+  return files
+}
 
 describe('imágenes españolas de referencia y alternativas', () => {
   it('shows the player back for a dimensional duplicate instead of the Duplicator scan', () => {
@@ -84,14 +95,13 @@ describe('imágenes españolas de referencia y alternativas', () => {
   })
 
   it('cada original tiene una miniatura local independiente, también las dos caras', () => {
+    const files = localFiles('thumbs/')
     for (const paths of Object.values(manifest))
       for (const original of Object.values(paths)) {
         const thumbnail = cardThumbnail(original)
         expect(thumbnail).toMatch(/^\/local-assets\/cards\/(en|es)\/thumbs\/\d{5}[a-f]?b?\.webp$/)
         expect(thumbnail).not.toBe(original)
-        expect(
-          existsSync(fileURLToPath(new URL(`../../public${thumbnail}`, import.meta.url))),
-        ).toBe(true)
+        expect(files.has(thumbnail!), thumbnail ?? original).toBe(true)
       }
     expect(cardThumbnail(cardImages('12116', false, 'es')[0]!)).toBe(
       '/local-assets/cards/es/thumbs/12116.webp',
@@ -100,12 +110,11 @@ describe('imágenes españolas de referencia y alternativas', () => {
     expect(cardThumbnail('https://example.com/12017.jpg')).toBeNull()
   })
   it('el manifiesto solo contiene archivos presentes que se sirven desde nuestra web', () => {
+    const files = localFiles('')
     for (const paths of Object.values(manifest))
       for (const path of Object.values(paths)) {
         expect(path).toMatch(/^\/local-assets\/cards\/(en|es)\/\d{5}[a-f]?b?\.(avif|jpg)$/)
-        expect(existsSync(fileURLToPath(new URL(`../../public${path}`, import.meta.url)))).toBe(
-          true,
-        )
+        expect(files.has(path), path).toBe(true)
       }
   })
   it('cubre cada carta con imagen local y conserva los datos de la presentación renderizada', () => {
