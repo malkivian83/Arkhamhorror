@@ -4,7 +4,14 @@ import { canPlayByEffect, copyChoices } from './actions'
 import { copyPreview, copyTargets } from './event-copy-source'
 export { resolvingCopy } from './event-copy-source'
 export { copyChoices }
-import { getInvestigator, newId, push, updateInvestigator } from './state'
+import {
+  actualDiscard,
+  discardLocked,
+  getInvestigator,
+  newId,
+  push,
+  updateInvestigator,
+} from './state'
 import type { GameState, Message, ReactionOption, Trigger } from './types'
 export function copyHandReactions(
   s: GameState,
@@ -115,6 +122,30 @@ export function handleCopy(s: GameState, m: Message): GameState | undefined {
       !copyTargets(s, m.investigator, m.physical).includes(m.as)
     )
       return s
+    if (playerCardBehavior(m.physical)?.copyFromDiscard) {
+      const owners = s.investigators.filter(
+        (i) => !i.eliminated && !discardLocked(s, i.id) && actualDiscard(s, i.id).includes(m.as),
+      )
+      if (!m.discardOwner) {
+        if (!owners.length) return s
+        if (owners.length === 1) return push(s, { ...m, discardOwner: owners[0]!.id })
+        return push(s, {
+          type: 'Ask',
+          investigator: m.investigator,
+          question: {
+            kind: 'chooseOne',
+            alwaysAsk: true,
+            prompt: 'prompt.chooseEventCopy',
+            choices: owners.map((i) => ({
+              label: 'choice.investigator',
+              params: { name: i.name },
+              then: [{ ...m, discardOwner: i.id }],
+            })),
+          },
+        })
+      }
+      if (!owners.some((i) => i.id === m.discardOwner)) return s
+    }
     const [id, next] = newId(copyPreview(s, m.investigator, m.physical, m.as), 'event-copy-')
     return push(
       {
@@ -122,7 +153,14 @@ export function handleCopy(s: GameState, m: Message): GameState | undefined {
         hasEventCopies: true,
         eventCopies: [
           ...(s.eventCopies ?? []),
-          { id, investigator: m.investigator, physical: m.physical, as: m.as, paid: false },
+          {
+            id,
+            investigator: m.investigator,
+            physical: m.physical,
+            as: m.as,
+            paid: false,
+            ...(m.discardOwner ? { discardOwner: m.discardOwner } : {}),
+          },
         ],
       },
       ...rebaseSource(m.then, m.physical, m.as),
