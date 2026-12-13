@@ -385,3 +385,5 @@
 - Lotes 175/176: 8d76d0e9 y 27b5a58f, tres cartas nuevas (04111, 08116, 07160). Correcciones de copias 9f94f28a y Pete 7068d8a8. CI 48298825835 y Deploy 48299712940 correctos sobre 56158e9c, dominio y doce recursos comprobados. Cierre db3f3f61, 124 códigos estándar pendientes.
 
 - Lotes 177/178, 2633f066, Memoria eidética y Fortuna o destino. 122 códigos estándar pendientes. CI paralela 4865f84a, 49099758979 en 10 min 28 s y Deploy 49100708416 en 3 min 5 s. Cierre 31ec2994.
+
+- Lotes 179–181, 175b9560, Sprint de pruebas, Cuerda salvavidas y Sanación espiritual. 119 códigos estándar pendientes. 340 pruebas locales y tipos correctos. Cierre 4cbfd615.
