@@ -48408,6 +48408,42 @@
       "sourceSha256": "21817924bd974cfa57e1b72e452696049245db937be14ae192824543cc0534e5",
       "path": "/local-assets/cards/es/thumbs/11098.webp",
       "sha256": "aeed7d07a5f07db28be982ff78d0389fd5dd5416f687ca9204d3dc461b1823fa"
+    },
+    {
+      "source": "/local-assets/cards/en/10096.avif",
+      "sourceSha256": "37ab3fc7631ced33c3c6a1713ea823e5a1387e6bc8601268077062c3c8398e41",
+      "path": "/local-assets/cards/en/thumbs/10096.webp",
+      "sha256": "957cf6fe3c08aee23e367cd85494d1e519e7c098d107e71c04b05c822608e405"
+    },
+    {
+      "source": "/local-assets/cards/en/10101.avif",
+      "sourceSha256": "cd4b2a4badfc854a677df73eb3ba396fa6ca91af193bf17c68295d5772f31fd6",
+      "path": "/local-assets/cards/en/thumbs/10101.webp",
+      "sha256": "0e40f13e173b93701c4111705692a1e3bbc213bd92fc59002a4144f931efc89f"
+    },
+    {
+      "source": "/local-assets/cards/en/06117.avif",
+      "sourceSha256": "02b4baf77687b1d61a81454a59c0ae8584f97b2a19e7b0f61384619d616876ec",
+      "path": "/local-assets/cards/en/thumbs/06117.webp",
+      "sha256": "e72a42457d457dc9a8a460191caab3bbd1e47fbc003fd75fb5998b9924004c9a"
+    },
+    {
+      "source": "/local-assets/cards/es/10096.avif",
+      "sourceSha256": "e26aa449a166785571fd2013b1794eaf53fc30b4a50db682947bf7e98437d003",
+      "path": "/local-assets/cards/es/thumbs/10096.webp",
+      "sha256": "866ca411fbeeb8cf2586c1ee789ab3f5f77485f1f9111faf9f7d9fce3bc4b0bc"
+    },
+    {
+      "source": "/local-assets/cards/es/10101.avif",
+      "sourceSha256": "76dee9a60c476d065c7a94a1b753e7bc1bb450f8e61fe4a47a5f05ae40aabf0d",
+      "path": "/local-assets/cards/es/thumbs/10101.webp",
+      "sha256": "cdd7d48b36613de4e40d3a58ac68e8ae5767762565e2715f45e5c438637cb73c"
+    },
+    {
+      "source": "/local-assets/cards/es/06117.avif",
+      "sourceSha256": "ea5ac98300a9fd1a3fba557456a03c9a5bd9b60d6894b79413bee208738dd29d",
+      "path": "/local-assets/cards/es/thumbs/06117.webp",
+      "sha256": "1f0f99e2b6db6cf9faea0d91a5f95bbe09fbcfb9e24427a1c90179d49b6b6f0b"
     }
   ]
 }

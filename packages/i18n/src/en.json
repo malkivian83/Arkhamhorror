@@ -84,6 +84,11 @@
     "preferences": "Preferences",
     "privacySettings": "Privacy · Analytics",
     "changelog": {
+      "signsInfluence": {
+        "title": "Read the Signs and Mesmeric Influence",
+        "cards": "Add your willpower while investigating and discover an extra clue on success.",
+        "rules": "Choose which effects to ignore during the test. The upgraded Read the Signs returns to your hand at the end of your turn if you revealed a symbol."
+      },
       "spiritualHealing": {
         "title": "Spiritual Healing",
         "cards": "Purchase this permanent asset for 4 experience.",
@@ -430,6 +435,7 @@
     "agility": "Agility"
   },
   "prompt": {
+    "optionalTestTrigger": "Ignore this effect?",
     "placeInvestigatorBeneath": "Choose a card from your hand to place beneath your investigator.",
     "attackProtector": "Choose who receives the attack",
     "commitFinished": "Player window after committing cards",
@@ -1450,6 +1456,15 @@
     "payWithUses": "Spend {n} secret(s)",
     "playFromHand": "Your hand",
     "playFromDiscard": "Your discard pile",
+    "ignoreTestTrigger": {
+      "doomed": "Ignore Doomed on {source}",
+      "surge": "Ignore Surge on {source}",
+      "location": "Ignore the effect of {source}",
+      "retaliate": "Ignore Retaliate on {source}",
+      "alert": "Ignore Alert on {source}",
+      "elusive": "Ignore Elusive on {source}"
+    },
+    "resolveTestTrigger": "Resolve the effect of {source}",
     "resolveTestConsequences": "Resolve the test's consequences",
     "resolveTokenConsequences": "Resolve the chaos tokens' consequences",
     "cancelRemainingTestResults": "Neither Rain nor Snow: cancel all remaining results",
@@ -4178,6 +4193,9 @@
       "scenario": "Scenario"
     },
     "traits": {
+      "10096": "Practiced.",
+      "10101": "Spell.",
+      "06117": "Spell.",
       "11098": "Condition. Blessed.",
       "09110": "Fortune.",
       "10047": "Insight. Double.",
@@ -5283,6 +5301,9 @@
       "01013": "Spell."
     },
     "summary": {
+      "10096": "While this card is committed to a skill test, the performing investigator may ignore all keyword or location effects that would trigger during this test.",
+      "10101": "<b>Investigate.</b> Add your [willpower] value to your skill value for this investigation. You may ignore any effect or keyword on your location which would trigger during this investigation. If you succeed, discover 1 additional clue at this location. If a symbol was revealed during this investigation, return Read the Signs to your hand at the end of your turn.",
+      "06117": "<b>Investigate.</b> Add your [willpower] value to your skill value for this investigation. You may ignore any effect or keyword on your location which would trigger during this investigation. If you succeed, discover 1 additional clue at this location.",
       "11098": "Permanent. Limit 1 per deck.\nWhen you purchase Spiritual Healing, remove 1 point of physical or mental trauma from your investigator.",
       "09110": "Max 1 per turn.\nFast. Play when an investigator's turn would end.\nThat investigator may take X additional actions during their turn. X is the number of skill tests they failed during their turn. Exile Lifeline.",
       "10047": "As an additional cost to play Testing Sprint, spend an action.\n<b>Investigate.</b> One at a time, investigate your location and each connecting location once each in ascending order of shroud, until you either fail to investigate or successfully investigate each eligible location.",
@@ -6844,6 +6865,9 @@
     },
     "victory": "Victory {n}",
     "names": {
+      "10096": "Mesmeric Influence",
+      "10101": "Read the Signs",
+      "06117": "Read the Signs",
       "11098": "Spiritual Healing",
       "09110": "Lifeline",
       "10047": "Testing Sprint",

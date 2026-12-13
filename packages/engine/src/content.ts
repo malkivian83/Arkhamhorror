@@ -676,6 +676,9 @@ export interface PlayerCardBehavior {
   ) => Message[]
   /** Play this physical event as one of these events; it is removed instead of discarded. */
   copyFromDiscard?: boolean
+  /** Optional triggered effects during a test. Static restrictions remain in force. */
+  ignoreLocalTriggersDuringInvestigation?: boolean
+  ignoreTriggersWhileCommitted?: boolean
   observesTurnEnding?: boolean
   observesScenarioDoom?: boolean
   copyEvents?: (state: GameState, investigator: InvestigatorId) => CardCode[]

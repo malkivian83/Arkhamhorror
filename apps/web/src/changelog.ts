@@ -7,6 +7,12 @@ export const changelog = [
     items: ['app.changelog.spiritualHealing.cards', 'app.changelog.spiritualHealing.rules'],
   },
   {
+    id: 'spiritual-healing',
+    date: '2026-12-13',
+    title: 'app.changelog.spiritualHealing.title',
+    items: ['app.changelog.spiritualHealing.cards', 'app.changelog.spiritualHealing.rules'],
+  },
+  {
     id: 'sprint-lifeline',
     date: '2026-12-13',
     title: 'app.changelog.sprintLifeline.title',

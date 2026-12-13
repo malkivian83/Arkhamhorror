@@ -1,4 +1,9 @@
 {
+  "10096": {
+    "group": "player",
+    "typeCode": "skill",
+    "flavor": "The dreaming mind is as deep as any sea."
+  },
   "12106": {
     "group": "ceniza",
     "typeCode": "agenda",
@@ -1233,5 +1238,10 @@
     "group": "player",
     "typeCode": "event",
     "flavor": "Calloused hands and a determined heart were all she needed."
+  },
+  "06117": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "A grisly future is laid before you.\nDo you turn away? Or do you embrace it?"
   }
 }

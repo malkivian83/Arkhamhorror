@@ -1,4 +1,9 @@
 {
+  "10096": {
+    "group": "player",
+    "typeCode": "skill",
+    "flavor": "La mente que sueña es tan profunda como cualquier mar."
+  },
   "12106": {
     "group": "ceniza",
     "typeCode": "agenda",
@@ -1363,5 +1368,10 @@
     "group": "player",
     "typeCode": "event",
     "flavor": "Unas manos encallecidas y un corazón decidido eran todo lo que necesitaba."
+  },
+  "06117": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "Ante ti se presenta un espeluznante futuro. ¿Te das media vuelta? ¿O lo aceptas?"
   }
 }

@@ -84,6 +84,11 @@
     "preferences": "Preferencias",
     "privacySettings": "Privacidad · Analytics",
     "changelog": {
+      "signsInfluence": {
+        "title": "Interpretar las señales e Influencia hipnótica",
+        "cards": "Investiga sumando tu voluntad y descubre una pista adicional si tienes éxito.",
+        "rules": "Elige qué efectos ignorar durante la prueba. La versión mejorada de Interpretar las señales vuelve a tu mano al final del turno si revelaste un símbolo."
+      },
       "spiritualHealing": {
         "title": "Sanación espiritual",
         "cards": "Compra este apoyo permanente por 4 puntos de experiencia.",
@@ -430,6 +435,7 @@
     "agility": "Agilidad"
   },
   "prompt": {
+    "optionalTestTrigger": "¿Quieres ignorar este efecto?",
     "placeInvestigatorBeneath": "Elige una carta de tu mano para colocarla bajo tu investigador.",
     "attackProtector": "Elige quién recibe el ataque",
     "commitFinished": "Ventana tras comprometer cartas",
@@ -1450,6 +1456,15 @@
     "payWithUses": "Gastar {n} secreto(s)",
     "playFromHand": "Tu mano",
     "playFromDiscard": "Tu pila de descartes",
+    "ignoreTestTrigger": {
+      "doomed": "Ignorar Condenado de {source}",
+      "surge": "Ignorar Oleada de {source}",
+      "location": "Ignorar el efecto de {source}",
+      "retaliate": "Ignorar Represalia de {source}",
+      "alert": "Ignorar Alerta de {source}",
+      "elusive": "Ignorar Escurridizo de {source}"
+    },
+    "resolveTestTrigger": "Resolver el efecto de {source}",
     "resolveTestConsequences": "Resolver las consecuencias de la prueba",
     "resolveTokenConsequences": "Resolver las consecuencias de las fichas de Caos",
     "cancelRemainingTestResults": "Ni la lluvia ni la nieve: cancelar todos los resultados pendientes",
@@ -4178,6 +4193,9 @@
       "scenario": "Escenario"
     },
     "traits": {
+      "10096": "Experimentado.",
+      "10101": "Hechizo.",
+      "06117": "Hechizo.",
       "11098": "Estado. Bendecido.",
       "09110": "Fortuna.",
       "10047": "Inspiración. Doble.",
@@ -5283,6 +5301,9 @@
       "01013": "Hechizo."
     },
     "summary": {
+      "10096": "Mientras esta carta esté asignada a una prueba de habilidad, el investigador que la realiza puede ignorar todas las palabras clave o efectos de su Lugar que fuesen a activarse durante esa prueba.",
+      "10101": "<b>Investigar.</b> Añade tu valor de [willpower] a tu valor de habilidad para esta investigación. Puedes ignorar cualquier efecto o palabra clave de tu Lugar que fuese a activarse durante esta investigación. Si tienes éxito, descubre 1 pista adicional en este Lugar. Si fue revelado un símbolo durante esta investigación, devuelve Interpretar las señales a tu mano al final de tu turno.",
+      "06117": "<b>Investigar.</b> Añade tu valor de [willpower] a tu valor de habilidad para esta investigación. Puedes ignorar cualquier efecto o palabra clave de tu Lugar que fuese a activarse durante esta investigación. Si tienes éxito, descubre 1 pista adicional en este Lugar.",
       "11098": "Permanente. Límite de 1 por mazo.\nCuando adquieras la Sanación espiritual, retira 1 punto de trauma físico o mental de tu investigador.",
       "09110": "Máximo 1 por turno.\nRápido. Juega esta carta cuando fuese a terminar el turno de un investigador.\nEse investigador puede realizar X acciones adicionales durante su turno. X es la cantidad de pruebas de habilidad que ha fracasado durante su turno. Exilia la Cuerda salvavidas.",
       "10047": "Como coste adicional para jugar Sprint de pruebas gasta una acción.\n<b>Investigar.</b> De uno en uno, investiga tu Lugar y cada Lugar conectado una vez cada uno en orden de velo ascendente, hasta que fracases al investigar o investigues con éxito cada Lugar válido.",
@@ -6844,6 +6865,9 @@
     },
     "victory": "Victoria {n}",
     "names": {
+      "10096": "Influencia hipnótica",
+      "10101": "Interpretar las señales",
+      "06117": "Interpretar las señales",
       "11098": "Sanación espiritual",
       "09110": "Cuerda salvavidas",
       "10047": "Sprint de pruebas",
