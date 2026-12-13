@@ -1,0 +1,18 @@
+[
+  {
+    "art": "03306",
+    "language": "en",
+    "path": "/local-assets/cards/en/03306.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/cards/03306.avif",
+    "bytes": 112287,
+    "sha256": "2edd1cbdac77eb5ce4761ed3c699d0c92e6023587faaf4867482ed25973c8628"
+  },
+  {
+    "art": "03306",
+    "language": "es",
+    "path": "/local-assets/cards/es/03306.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/es/cards/03306.avif",
+    "bytes": 81470,
+    "sha256": "99a3c72cb76577c2d33e3b6fa4eba8466783524d694afddcf4693f9d290f7961"
+  }
+]

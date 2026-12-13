@@ -1,6 +1,12 @@
 /** Newest first. Add translated copy under app.changelog when publishing an update. */
 export const changelog = [
   {
+    id: 'memory-fortune',
+    date: '2026-12-13',
+    title: 'app.changelog.memoryFortune.title',
+    items: ['app.changelog.memoryFortune.cards', 'app.changelog.memoryFortune.rules'],
+  },
+  {
     id: 'butterfly-effect',
     date: '2026-12-09',
     title: 'app.changelog.butterflyEffect.title',

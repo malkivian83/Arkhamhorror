@@ -182,4 +182,5 @@ Documentos posteriores, por número:
 - [173 · Protección y sacrificio](173-proteccion-y-sacrificio.md): recuperación de aliados, asignación de Traiciones y movimiento simultáneo de daño/horror.
 - [174 · Notas de investigación y Teoría órfica](174-notas-y-teoria-orfica.md): pruebas propias, colocación de pistas y texto de Traiciones en blanco.
 - [175 · Último recurso](175-ultimo-recurso.md): Perseverancia y Talismán de protección, cancelación de asignaciones letales.
+- [177 y 178 · Memoria eidética y Fortuna o destino](177-178-memoria-fortuna.md)
 - [176 · Efecto mariposa](176-efecto-mariposa.md): aportaciones y devoluciones tras revelar un símbolo.

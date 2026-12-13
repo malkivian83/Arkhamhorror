@@ -1,4 +1,6 @@
+import memoryFortune from '../data/memory-fortune.json'
 import butterflyEffect from '../data/butterfly-effect.json'
+registerPlayerCards(memoryFortune as PlayerCardDef[])
 registerPlayerCards(butterflyEffect as PlayerCardDef[])
 import lastResort from '../data/last-resort.json'
 registerPlayerCards(lastResort as PlayerCardDef[])

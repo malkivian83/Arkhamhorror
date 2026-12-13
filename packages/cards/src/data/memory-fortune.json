@@ -1,0 +1,24 @@
+[
+  {
+    "code": "03306",
+    "name": "Eidetic Memory",
+    "type": "event",
+    "class": "seeker",
+    "traits": ["Spirit"],
+    "xp": 3,
+    "icons": { "intellect": 1, "agility": 1 },
+    "slots": []
+  },
+  {
+    "code": "05237",
+    "name": "Fortune or Fate",
+    "type": "event",
+    "class": "survivor",
+    "traits": ["Fortune", "Blessed"],
+    "cost": 2,
+    "xp": 2,
+    "icons": { "wild": 1 },
+    "slots": [],
+    "fast": true
+  }
+]

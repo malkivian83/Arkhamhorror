@@ -1124,11 +1124,13 @@ type MessageBody =
   | { type: 'EndEventResolution'; code: CardCode }
   | {
       type: 'BeginEventCopy'
+      discardOwner?: InvestigatorId
       investigator: InvestigatorId
       physical: CardCode
       as: CardCode
       then: Message[]
     }
+  | { type: 'CancelScenarioDoom'; code: CardCode }
   | { type: 'EndEventCopy'; id: string }
   | { type: 'ChooseOpeningBeneath'; investigator: InvestigatorId; keep: number; maximum: number }
   | { type: 'DiscardOpeningExcess'; investigator: InvestigatorId; keep: number }
@@ -1853,7 +1855,13 @@ type MessageBody =
    * RR "Mythos phase" 1.3: the agenda only advances at the doom check unless the card says
    * it can. `checkAgenda: true` is for those cards; the same applies to assets and investigators.
    */
-  | { type: 'PlaceDoomOnEnemy'; enemy: EnemyId; amount: number; checkAgenda?: boolean }
+  | {
+      type: 'PlaceDoomOnEnemy'
+      doomWindowResolved?: boolean
+      enemy: EnemyId
+      amount: number
+      checkAgenda?: boolean
+    }
   /** Pistas (pruebas) sobre un enemigo: recursos de la reserva como "pistas" del códex. */
   | { type: 'AddLead'; enemy: EnemyId }
   /** El enemigo sale del juego y queda debajo del acto. */
@@ -2137,7 +2145,7 @@ type MessageBody =
    * Perdición en "el plan en curso". Con dos mazos de Plan (Surgen estrellas negras) el
    * jefe elige en cuál, salvo que se indique.
    */
-  | { type: 'PlaceDoom'; amount: number; agenda?: AgendaDeck }
+  | { type: 'PlaceDoom'; doomWindowResolved?: boolean; amount: number; agenda?: AgendaDeck }
   /** `windowResolved`: the "agenda would advance" reactions were offered (Mystifying Song). */
   | { type: 'CheckAgenda'; windowResolved?: boolean }
   /** Avanza el plan en curso del segundo mazo de Plan. */
@@ -2427,7 +2435,13 @@ type MessageBody =
   /** Return these tokens from the chaos bag to the token pool (those present). */
   | { type: 'RemoveChaosTokens'; tokens: ChaosToken[] }
   /** Coloca (o retira, con valores negativos) horror y perdición en una localización. */
-  | { type: 'PlaceLocationTokens'; location: LocationId; horror?: number; doom?: number }
+  | {
+      type: 'PlaceLocationTokens'
+      doomWindowResolved?: boolean
+      location: LocationId
+      horror?: number
+      doom?: number
+    }
   | { type: 'EarnReward'; code: CardCode }
   | { type: 'Ask'; investigator: InvestigatorId; question: Question }
   // ----- Cartas de jugador -----
@@ -2899,6 +2913,7 @@ export type Trigger =
   | { type: 'upkeepPhaseEnds' }
   | { type: 'enemyDefeated'; enemy: Enemy; by?: InvestigatorId; attachments?: Treachery[] }
   | { type: 'afterEnemyPhaseAttack'; enemy: EnemyId; investigator: InvestigatorId }
+  | { type: 'whenScenarioDoom' }
   | { type: 'afterDoomPlaced'; agenda?: AgendaDeck }
   | { type: 'afterDoomOnEmptyCard' }
   | { type: 'wouldDrawTopEncounter'; investigator: InvestigatorId }
@@ -3335,7 +3350,9 @@ export interface GameState {
     provisional: boolean
   }[]
   hasEventCopies?: boolean
+  scenarioDoomCancellations?: CardCode[]
   eventCopies?: {
+    discardOwner?: InvestigatorId
     id: string
     investigator: InvestigatorId
     physical: CardCode

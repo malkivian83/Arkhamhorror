@@ -84,6 +84,11 @@
     "preferences": "Preferencias",
     "privacySettings": "Privacidad · Analytics",
     "changelog": {
+      "memoryFortune": {
+        "title": "Memoria eidética y Fortuna o destino",
+        "cards": "Copia un evento de Inspiración de cualquier descarte de investigador.",
+        "rules": "Cancela una ficha de perdición sobre una carta de escenario y exilia el evento."
+      },
       "butterflyEffect": {
         "title": "Efecto mariposa",
         "cards": "Efecto mariposa ya se puede jugar.",
@@ -4158,6 +4163,8 @@
       "scenario": "Escenario"
     },
     "traits": {
+      "05237": "Fortuna. Bendecido.",
+      "03306": "Espíritu.",
       "07160": "Paradoja. Bendecido. Maldito.",
       "08116": "Objeto. Amuleto.",
       "04111": "Espíritu.",
@@ -5258,6 +5265,8 @@
       "01013": "Hechizo."
     },
     "summary": {
+      "05237": "Rápido. Juega esta carta cuando fuese a colocarse perdición sobre cualquier carta de escenario.\nMáximo 1 por partida.\nCancela 1 ficha de Perdición que acabe de ser colocada sobre esa carta. Exilia Fortuna o destino.",
+      "03306": "Juega la Memoria eidética como una copia exacta de un Evento [[Inspiración]] de la pila de descartes de cualquier investigador <em>(incluyendo su coste de recursos)</em>. Retira ese Evento de la partida. Retira la Memoria eidética de la partida en lugar de descartarla.",
       "07160": "Rápido. Juega esta carta cuando sea revelada una ficha de Caos con un símbolo durante una prueba de habilidad realizada en tu Lugar <i>(antes de resolver sus efectos)</i>.\nEl investigador que realiza la prueba o tú podéis asignar una carta a esta prueba de habilidad o bien devolver a la mano una carta que hayáis asignado a esta prueba.",
       "08116": "Rápido. Juega esta carta sólo durante tu turno.\nJuega el Talismán de protección bajo el control de cualquier investigador que esté en tu Lugar.\n[reaction] Cuando se te asigne daño y/u horror que fuese a derrotarte, descarta el Talismán de protección: Cancela hasta 2 puntos de ese daño y/u horror.",
       "04111": "Rápido. Juega esta carta cuando se te asigne daño y/u horror que fuese a derrotarte.\nCancela hasta 4 puntos de ese daño y/u horror.",
@@ -6814,6 +6823,8 @@
     },
     "victory": "Victoria {n}",
     "names": {
+      "05237": "Fortuna o destino",
+      "03306": "Memoria eidética",
       "07160": "Efecto mariposa",
       "08116": "Talismán de protección",
       "04111": "Perseverancia",

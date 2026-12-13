@@ -84,6 +84,11 @@
     "preferences": "Preferences",
     "privacySettings": "Privacy · Analytics",
     "changelog": {
+      "memoryFortune": {
+        "title": "Eidetic Memory and Fortune or Fate",
+        "cards": "Copy an Insight event from any investigator’s discard pile.",
+        "rules": "Cancel one doom on a scenario card and exile the event."
+      },
       "butterflyEffect": {
         "title": "Butterfly Effect",
         "cards": "Butterfly Effect is now playable.",
@@ -4158,6 +4163,8 @@
       "scenario": "Scenario"
     },
     "traits": {
+      "05237": "Fortune. Blessed.",
+      "03306": "Spirit.",
       "07160": "Paradox. Blessed. Cursed.",
       "08116": "Item. Charm.",
       "04111": "Spirit.",
@@ -5258,6 +5265,8 @@
       "01013": "Spell."
     },
     "summary": {
+      "05237": "Fast. Play when doom would be placed on any scenario card.\nMax 1 per game.\nCancel 1 doom just placed on that card. Exile Fortune or Fate.",
+      "03306": "Play Eidetic Memory as an exact copy of an [[Insight]] event in any investigator's discard pile <i>(including its resource cost)</i>. Remove that event from the game. Remove Eidetic Memory from the game instead of discarding it.",
       "07160": "Fast. Play when a chaos token with a symbol is revealed during a skill test at your location <i>(before resolving its effects)</i>.\nYou or the performing investigator may either commit a card to this skill test, or return a card they committed to this test to their hand.",
       "08116": "Fast. Play only during your turn.\nPlay Talisman of Protection under the control of any investigator at your location.\n[reaction] When you assign damage and/or horror that would defeat you, discard Talisman of Protection: Cancel up to 2 of that damage and/or horror.",
       "04111": "Fast. Play when you are assigned damage and/or horror that would defeat you.\nCancel up to 4 of that damage and/or horror.",
@@ -6814,6 +6823,8 @@
     },
     "victory": "Victory {n}",
     "names": {
+      "05237": "Fortune or Fate",
+      "03306": "Eidetic Memory",
       "07160": "Butterfly Effect",
       "08116": "Talisman of Protection",
       "04111": "Perseverance",

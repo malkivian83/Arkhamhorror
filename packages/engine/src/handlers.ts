@@ -364,7 +364,11 @@ export function handle(state: GameState, message: Message): GameState {
     scenarioBehavior(state.scenarioId)?.isAttackableLocation?.(state, message.enemy)
   )
     return state
-  if (message.type === 'PlaceLocationTokens' && (message.doom ?? 0) > 0) {
+  if (
+    message.type === 'PlaceLocationTokens' &&
+    !message.doomWindowResolved &&
+    (message.doom ?? 0) > 0
+  ) {
     const replacement = scenarioBehavior(state.scenarioId)?.replaceDoom?.(state, message)
     if (replacement)
       return push(state, ...replacement, ...(message.horror ? [{ ...message, doom: 0 }] : []))
@@ -374,12 +378,37 @@ export function handle(state: GameState, message: Message): GameState {
       message.type === 'PlaceDoomOnEnemy' ||
       message.type === 'PlaceDoomOnAsset' ||
       message.type === 'PlaceDoomOnInvestigator') &&
+    !('doomWindowResolved' in message && message.doomWindowResolved) &&
     message.amount > 0
   ) {
     const replacement = scenarioBehavior(state.scenarioId)?.replaceDoom?.(state, message)
     if (replacement) return push(state, ...replacement)
   }
   switch (message.type) {
+    case 'CancelScenarioDoom': {
+      const at = state.queue.findIndex(
+        (m) =>
+          (m.type === 'PlaceDoom' ||
+            m.type === 'PlaceDoomOnEnemy' ||
+            m.type === 'PlaceLocationTokens') &&
+          m.doomWindowResolved,
+      )
+      if (at < 0) return state
+      const queue = [...state.queue],
+        m = queue[at]!
+      if (m.type === 'PlaceLocationTokens')
+        queue[at] = { ...m, doom: Math.max(0, (m.doom ?? 0) - 1) }
+      else if (m.type === 'PlaceDoom' || m.type === 'PlaceDoomOnEnemy') {
+        if (m.amount > 1) queue[at] = { ...m, amount: m.amount - 1 }
+        else if (m.type === 'PlaceDoomOnEnemy' && m.checkAgenda) queue[at] = { type: 'CheckAgenda' }
+        else queue.splice(at, 1)
+      }
+      return {
+        ...state,
+        queue,
+        scenarioDoomCancellations: [...(state.scenarioDoomCancellations ?? []), message.code],
+      }
+    }
     case 'BeginEventCopy':
     case 'EndEventCopy':
       return handleCopy(state, message) ?? state
@@ -675,6 +704,12 @@ export function handle(state: GameState, message: Message): GameState {
             },
           })
       }
+      if (!message.doomWindowResolved && message.amount > 0 && scenarioDoomObservers(state))
+        return push(
+          state,
+          { type: 'Forced', trigger: { type: 'whenScenarioDoom' } },
+          { ...message, doomWindowResolved: true },
+        )
       if (message.agenda === 'second' && second)
         return push(
           { ...state, secondAgenda: { ...second, doom: second.doom + message.amount } },
@@ -4720,6 +4755,17 @@ export function handle(state: GameState, message: Message): GameState {
             },
           ],
         }
+      const sourceOwner =
+        message.copyId && state.eventCopies?.find((f) => f.id === message.copyId)?.discardOwner
+      if (sourceOwner) {
+        const at = actualDiscardIndex(state, sourceOwner, message.code)
+        if (at < 0 || discardLocked(state, sourceOwner)) return state
+        paid = updateInvestigator(
+          recordRemovedBonded(paid, sourceOwner, message.code),
+          sourceOwner,
+          (i) => ({ ...i, discard: i.discard.filter((_, n) => n !== at) }),
+        )
+      }
       if (message.copyId)
         paid = {
           ...paid,
@@ -6521,6 +6567,12 @@ export function handle(state: GameState, message: Message): GameState {
 
     case 'PlaceLocationTokens': {
       if (!state.locations[message.location]) return state
+      if (!message.doomWindowResolved && (message.doom ?? 0) > 0 && scenarioDoomObservers(state))
+        return push(
+          state,
+          { type: 'Forced', trigger: { type: 'whenScenarioDoom' } },
+          { ...message, doomWindowResolved: true },
+        )
       const next = updateLocation(state, message.location, (l) => ({
         ...l,
         horror: Math.max(0, (l.horror ?? 0) + (message.horror ?? 0)),
@@ -9463,6 +9515,25 @@ export function handle(state: GameState, message: Message): GameState {
     }
 
     case 'ExileCard': {
+      const copy =
+        message.playedEvent &&
+        resolvingCopy(state, message.investigator, message.code, message.eventCopy)
+      if (copy)
+        return log(
+          {
+            ...state,
+            exiled: [
+              ...(state.exiled ?? []),
+              { investigator: copy.investigator, code: copy.physical },
+            ],
+          },
+          'log.exiled',
+          {
+            name: getInvestigator(state, copy.investigator).name,
+            card: playerCardDef(copy.physical)?.name ?? copy.physical,
+          },
+        )
+
       // RR Exile: removed from the game and from the owner's deck for the campaign.
       const owner = getInvestigator(state, message.investigator)
       let next: GameState
@@ -9641,6 +9712,17 @@ export function handle(state: GameState, message: Message): GameState {
     case 'PlaceDoomOnEnemy':
       if (state.doomBecomesDamage) return push(state, ...doomAsDamage(state, message.amount))
       if (enemyRefusesDoom(state, message.enemy)) return state
+      if (
+        !message.doomWindowResolved &&
+        message.amount > 0 &&
+        findEnemy(state, message.enemy) &&
+        scenarioDoomObservers(state)
+      )
+        return push(
+          state,
+          { type: 'Forced', trigger: { type: 'whenScenarioDoom' } },
+          { ...message, doomWindowResolved: true },
+        )
       return push(
         updateEnemy(state, message.enemy, (e) => ({ ...e, doom: (e.doom ?? 0) + message.amount })),
         ...(message.checkAgenda ? [{ type: 'CheckAgenda' } as Message] : []),
@@ -16851,5 +16933,20 @@ function lethalAssignmentObservers(s: GameState): boolean {
         )
       }),
     ) || Object.values(s.assets).some((a) => assetBehavior(s, a)?.observesLethalAssignments)
+  )
+}
+
+function scenarioDoomObservers(s: GameState) {
+  return (
+    s.phase !== 'setup' &&
+    s.investigators.some((i) =>
+      playableHand(s, i.id).some((c) => {
+        const b = playerCardBehavior(c)
+        return (
+          b?.observesScenarioDoom ||
+          b?.copyEvents?.(s, i.id).some((as) => playerCardBehavior(as)?.observesScenarioDoom)
+        )
+      }),
+    )
   )
 }

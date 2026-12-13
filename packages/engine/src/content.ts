@@ -675,6 +675,8 @@ export interface PlayerCardBehavior {
     entry: Extract<Message, { type: 'PutAssetIntoPlay' }>,
   ) => Message[]
   /** Play this physical event as one of these events; it is removed instead of discarded. */
+  copyFromDiscard?: boolean
+  observesScenarioDoom?: boolean
   copyEvents?: (state: GameState, investigator: InvestigatorId) => CardCode[]
   /** Subscribe to doom placed on a previously doom-free card. */
   observesDoomPlacement?: boolean
