@@ -26,7 +26,6 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    # The full checks already take ~13 minutes; allow the Plesk build and upload to finish.
     timeout-minutes: 30
     outputs:
       sql: ${{ steps.plan.outputs.sql }}
@@ -47,8 +46,43 @@ jobs:
       - run: node --test scripts/ci/*.test.mjs
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
-      - name: Formato, lint, tipos y pruebas del alcance afectado
-        run: node scripts/ci/check.mjs
+      - name: Formato, lint, imágenes y pruebas del alcance afectado
+        run: node scripts/ci/check.mjs --tests
+
+  # El cálculo local evita transferir listas de rutas entre runners.
+  types:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          # The plan only needs commits and trees (merge-base, diff --name-only); old
+          # versions of images and audio are not downloaded (doc 100, R1).
+          filter: blob:none
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - id: plan
+        run: node scripts/ci/plan.mjs --quiet
+      - if: steps.plan.outputs.types == 'true'
+        run: corepack enable
+      - if: steps.plan.outputs.types == 'true'
+        run: pnpm install --frozen-lockfile
+      - if: steps.plan.outputs.types == 'true'
+        run: node scripts/ci/check.mjs --types
+
+  # El despliegue sigue exigiendo que finalicen correctamente todos los jobs.
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
       - name: Construir una sola vez el paquete de Plesk
         run: pnpm build:plesk
         env:
@@ -66,7 +100,7 @@ jobs:
           overwrite: true
 
   sql:
-    needs: check
+    needs: [check, package]
     if: needs.check.outputs.sql == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15

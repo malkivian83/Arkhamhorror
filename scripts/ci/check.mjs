@@ -11,32 +11,40 @@ function pnpm(...args) {
   if (result.error) throw result.error
   if (result.status !== 0) process.exit(result.status ?? 1)
 }
-if (plan.full) {
-  pnpm('format:check')
-  pnpm('lint')
-} else {
-  const files = plan.files.filter((file) => existsSync(file))
-  // Bounded argument lists also handle large image imports and filenames containing spaces.
-  for (let i = 0; i < files.length; i += 100)
-    pnpm('exec', 'prettier', '--check', '--ignore-unknown', '--', ...files.slice(i, i + 100))
-  const code = files.filter((file) => /\.(?:[cm]?[jt]s|tsx|jsx|vue)$/.test(file))
-  for (let i = 0; i < code.length; i += 100)
-    pnpm('exec', 'eslint', '--no-warn-ignored', '--', ...code.slice(i, i + 100))
+const mode = process.argv[2] ?? '--all'
+if (!['--all', '--types', '--tests'].includes(mode)) throw new Error('Unknown CI mode: ' + mode)
+if (mode !== '--tests') {
+  // build:plesk checks web types, so do not run that typecheck twice.
+  if (plan.types)
+    pnpm(
+      '-r',
+      ...(plan.typePackages?.length
+        ? plan.typePackages.flatMap((pkg) => ['--filter', pkg])
+        : ['--filter', '!@lcg/web']),
+      'typecheck',
+    )
 }
-// build:plesk checks web types, so do not run that typecheck twice.
-if (plan.types)
-  pnpm(
-    '-r',
-    ...(plan.typePackages?.length
-      ? plan.typePackages.flatMap((pkg) => ['--filter', pkg])
-      : ['--filter', '!@lcg/web']),
-    'typecheck',
-  )
-if (plan.full) pnpm('test')
-else if (plan.tests.length) pnpm('test', ...plan.tests)
-if (plan.images) {
-  const result = spawnSync(process.execPath, ['scripts/verify-card-images.mjs'], {
-    stdio: 'inherit',
-  })
-  if (result.status !== 0) process.exit(result.status ?? 1)
+if (mode !== '--types') {
+  if (plan.full) {
+    pnpm('format:check')
+    pnpm('lint')
+  } else {
+    const files = plan.files.filter(
+      (file) => !/\.(?:avif|webp|mp3|png|jpe?g)$/i.test(file) && existsSync(file),
+    )
+    // Bounded argument lists also handle large image imports and filenames containing spaces.
+    for (let i = 0; i < files.length; i += 100)
+      pnpm('exec', 'prettier', '--check', '--ignore-unknown', '--', ...files.slice(i, i + 100))
+    const code = files.filter((file) => /\.(?:[cm]?[jt]s|tsx|jsx|vue)$/.test(file))
+    for (let i = 0; i < code.length; i += 100)
+      pnpm('exec', 'eslint', '--no-warn-ignored', '--', ...code.slice(i, i + 100))
+  }
+  if (plan.full) pnpm('test')
+  else if (plan.tests.length) pnpm('test', ...plan.tests)
+  if (plan.images) {
+    const result = spawnSync(process.execPath, ['scripts/verify-card-images.mjs'], {
+      stdio: 'inherit',
+    })
+    if (result.status !== 0) process.exit(result.status ?? 1)
+  }
 }

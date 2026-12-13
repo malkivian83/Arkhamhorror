@@ -10,8 +10,12 @@ export function planChanges(files, { fallback = false, event = 'push' } = {}) {
   const scopes = new Set()
   const selected = new Set()
   const typePackages = new Set()
+  const reviewed = new Set()
+  const changed = new Set(files)
   let images = false
   function isolated(module) {
+    if (reviewed.has(module)) return
+    reviewed.add(module)
     const tests = isolatedCardTests(module)
     if (!tests) {
       scopes.add('cards')
@@ -51,6 +55,17 @@ export function planChanges(files, { fallback = false, event = 'push' } = {}) {
       /^apps\/web\/public\/local-assets\/story\/audio\/(?:en|es)\/hemlock-vale-.*\.mp3$/.test(file)
     ) {
       isolated('hemlock-vale')
+    } else if (/^scripts\/prepare-[a-z0-9-]+\.mjs$/.test(file)) {
+      const module = file.slice('scripts/prepare-'.length, -4)
+      // A new generator only qualifies alongside its complete batch in this diff.
+      if (['memory-fortune', 'last-resort', 'butterfly-effect'].includes(module)) isolated(module)
+      else if (
+        changed.has(`packages/cards/src/${module}/approvals.json`) &&
+        changed.has(`packages/cards/src/data/${module}.json`) &&
+        changed.has(`scripts/cards-import/${module}.test.mjs`)
+      )
+        scopes.add('cards')
+      else scopes.add('full')
     } else if (file.startsWith('docs-proyecto/evidencias/')) {
       scopes.add('cards')
       images = true
@@ -153,9 +168,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   if (process.env.GITHUB_OUTPUT)
     appendFileSync(
       process.env.GITHUB_OUTPUT,
-      `sql=${plan.sql}\nsql-matrix=${JSON.stringify(plan.sqlMatrix)}\n`,
+      `types=${plan.types}\nsql=${plan.sql}\nsql-matrix=${JSON.stringify(plan.sqlMatrix)}\n`,
     )
-  if (process.env.GITHUB_STEP_SUMMARY)
+  if (process.env.GITHUB_STEP_SUMMARY && !process.argv.includes('--quiet'))
     appendFileSync(
       process.env.GITHUB_STEP_SUMMARY,
       `### Selección de CI\n- Suite: ${plan.full ? 'completa' : plan.tests.join(', ') || 'sin pruebas de lógica'}\n- SQL: ${plan.sql}\n- Imágenes: ${plan.images}\n- Tipos adicionales: ${plan.types}\n\nLa web se compila una sola vez para generar el paquete de despliegue.\n`,

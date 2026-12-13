@@ -3,6 +3,31 @@ import { dirname, relative, resolve } from 'node:path'
 
 // Opt in only boundaries with explicit dynamic consumers. A new module stays broad.
 const modules = {
+  'memory-fortune': [
+    'apps/web/src/game/memory-fortune.test.ts',
+    'scripts/cards-import/memory-fortune.test.mjs',
+    'packages/cards/src/sefina-rousseau/',
+    'packages/engine/src/discard-lock.test.ts',
+  ],
+  'last-resort': [
+    'apps/web/src/game/last-resort',
+    'scripts/cards-import/last-resort.test.mjs',
+    'packages/cards/src/ashcan-pete/integration.test.ts',
+    'packages/cards/src/sefina-rousseau/',
+    'packages/cards/src/damage-reactions/',
+    'packages/cards/src/protection-tools/',
+    'packages/cards/src/asset-rescue/',
+    'packages/cards/src/tommy-original/',
+    'packages/cards/src/finn-calvin/',
+  ],
+  'butterfly-effect': [
+    'apps/web/src/game/butterfly-effect',
+    'scripts/cards-import/butterfly-effect.test.mjs',
+    'packages/cards/src/silas-winifred/',
+    'packages/cards/src/amanda-sharpe/',
+    'packages/cards/src/conditional-commit/',
+    'packages/cards/src/advanced-tests/',
+  ],
   'field-research': [
     'apps/web/src/game/field-research',
     'scripts/cards-import/field-research.test.mjs',

@@ -28,6 +28,9 @@ test('relative imports, reexports, side effects and literal dynamic imports expo
 
 test('reviewed modules keep dynamic contracts and saves/online consumers without unrelated suites', () => {
   for (const module of [
+    'memory-fortune',
+    'last-resort',
+    'butterfly-effect',
     'hemlock-vale',
     'edge-of-the-earth',
     'finn-calvin',
@@ -303,4 +306,52 @@ test('real git range catches an earlier server edit and a rename into documentat
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
+})
+
+test('recent batches merge consumers once and preserve the broad engine fallback', () => {
+  const files = [
+    'scripts/prepare-memory-fortune.mjs',
+    'packages/cards/src/last-resort/register.ts',
+    'packages/cards/src/butterfly-effect/register.ts',
+  ]
+  const p = planChanges(files)
+  assert.equal(p.full, false)
+  assert.equal(p.sql, false)
+  assert.equal(p.tests.filter((t) => t === 'packages/cards/src/sefina-rousseau/').length, 1)
+  for (const target of [
+    'packages/cards/src/ashcan-pete/integration.test.ts',
+    'packages/cards/src/amanda-sharpe/',
+    'packages/engine/src/discard-lock.test.ts',
+    'scripts/cards-import/memory-fortune.test.mjs',
+  ])
+    assert.ok(p.tests.includes(target), target)
+  for (const file of ['packages/engine/src/handlers.ts', 'scripts/prepare-unknown.mjs']) {
+    const broad = planChanges([...files, file])
+    assert.equal(broad.full, true)
+    assert.equal(broad.sql, true)
+  }
+})
+
+test('a complete card batch keeps dynamic consumers and only requests SQL for shared changes', () => {
+  const files = [
+    'scripts/prepare-new-wave.mjs',
+    'packages/cards/src/new-wave/approvals.json',
+    'packages/cards/src/data/new-wave.json',
+    'scripts/cards-import/new-wave.test.mjs',
+  ]
+  const p = planChanges(files)
+  assert.equal(p.full, false)
+  assert.equal(p.sql, false)
+  for (const consumer of [
+    'packages/cards',
+    'packages/saves',
+    'apps/web',
+    'apps/server',
+    'scripts/cards-import',
+  ])
+    assert.ok(p.tests.includes(consumer))
+  for (const missing of files.slice(1))
+    assert.equal(planChanges(files.filter((f) => f !== missing)).full, true)
+  assert.equal(planChanges([...files, 'apps/server/src/accounts/store.ts']).sql, true)
+  assert.equal(planChanges([...files, 'packages/engine/src/types.ts']).full, true)
 })
