@@ -804,6 +804,12 @@ export function finishScenario(campaign: Campaign, game: GameState): Campaign {
         const exiled = (game.exiled ?? []).filter((e) => e.investigator === i.id).map((e) => e.code)
         const deck = i.deck.filter((code) => !log.removedCards?.includes(code))
         for (const code of exiled) if (deck.includes(code)) deck.splice(deck.indexOf(code), 1)
+        const played = game.investigators.find((player) => player.id === i.id)
+        const refined = played?.refinedCard
+        const sheets =
+          refined && played.customizations?.[refined]
+            ? { ...i.customizations, [refined]: played.customizations[refined] }
+            : i.customizations
         return {
           ...i,
           deck,
@@ -820,9 +826,7 @@ export function finishScenario(campaign: Campaign, game: GameState): Campaign {
                 },
               }
             : {}),
-          ...(i.customizations
-            ? { customizations: retainedCustomizations(deck, i.customizations) }
-            : {}),
+          ...(sheets ? { customizations: retainedCustomizations(deck, sheets) } : {}),
           ...(exiled.length ? { exiled } : {}),
         }
       },

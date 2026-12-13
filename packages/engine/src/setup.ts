@@ -189,15 +189,19 @@ export function prepareGame({
       ),
       rng,
     )
+    // Even an unmarked sheet belongs to the player when all copies leave play.
+    const sheets = Object.fromEntries(
+      setup.deck.filter((c) => playerCardDef(c)?.customizable).map((c) => [c, {}]),
+    )
     return {
       id: setup.id,
       ...(setup.deck.some((code) => playerCardBehavior(code)?.cannotEarnExperience)
         ? { cannotEarnExperience: true }
         : {}),
-      ...(setup.customizations
+      ...(setup.customizations || Object.keys(sheets).length
         ? {
             customizations: Object.fromEntries(
-              Object.entries(setup.customizations).map(([c, s]) => [c, { ...s }]),
+              Object.entries({ ...sheets, ...setup.customizations }).map(([c, s]) => [c, { ...s }]),
             ),
           }
         : {}),

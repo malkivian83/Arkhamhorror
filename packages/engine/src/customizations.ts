@@ -1,4 +1,4 @@
-import { playerCardDef } from './content'
+import { deckOptionAllows, playerCardDef } from './content'
 import type { CardCode, PlayerCardDef } from './types'
 
 export type Customizations = Record<CardCode, Record<string, number>>
@@ -38,4 +38,20 @@ export function retainedCustomizations(
   sheets: Customizations = {},
 ): Customizations {
   return Object.fromEntries(Object.entries(sheets).filter(([code]) => cards.includes(code)))
+}
+
+// Refine pays no XP but the new level must still be legal for this investigator.
+export function refinableOptions(
+  investigator: string,
+  code: string,
+  sheet: Record<string, number>,
+): string[] {
+  const card = playerCardDef(code)
+  if (!card?.customizable || customizationCost(sheet) >= 10) return []
+  const level = Math.ceil((customizationCost(sheet) + 1) / 2)
+  const pool = playerCardDef(investigator)?.deckOptions
+  if (pool && !pool.some((o) => deckOptionAllows(o, { ...card, xp: level }))) return []
+  return Object.entries(card.customizable)
+    .filter(([key, max]) => (sheet[key] ?? 0) < max)
+    .map(([key]) => key)
 }

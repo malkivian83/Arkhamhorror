@@ -81,6 +81,7 @@ export interface Investigator {
   fightActionsThisTurn?: number
   roundSkillAdditions?: { from: SkillType; skills: SkillType[]; code: CardCode; round: number }[]
   /** Purchased checkboxes, shared by this investigator's copies of each customizable card. */
+  refinedCard?: CardCode
   customizations?: Record<CardCode, Record<string, number>>
   /** Lola Hayes: papel elegido (una clase o `neutral`). */
   role?: string
@@ -1638,6 +1639,7 @@ type MessageBody =
   | { type: 'SpendUses'; asset: AssetId; amount: number; own?: boolean; forAsset?: AssetId }
   | { type: 'BoostTestFromAsset'; asset: AssetId; amount: number }
   | { type: 'RemoveUses'; asset: AssetId; amount: number }
+  | { type: 'RefineCard'; investigator: InvestigatorId; code: CardCode; option: string }
   | { type: 'SetAssetForm'; asset: AssetId; form: string }
   | { type: 'ReplaceSkillTestResults'; then: Message[] }
   | { type: 'NextAssetFast'; investigator: InvestigatorId }
