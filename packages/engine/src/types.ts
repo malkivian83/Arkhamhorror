@@ -2126,6 +2126,7 @@ type MessageBody =
   /** `direct`: solo puede asignarse a la carta de investigador. */
   | {
       type: 'TakeDamage'
+      ownerHorrorMoved?: boolean
       deferInvestigator?: boolean
       assignmentWindowResolved?: boolean
       scenarioChecked?: boolean
@@ -2946,6 +2947,8 @@ export type Trigger =
   | { type: 'agendaWouldAdvance' }
   | {
       type: 'afterEnemyAttack' | 'afterCanceledEnemyAttack'
+      /** Actual points taken by the attacked investigator, absent if any went to Allies. */
+      takenWithoutAlly?: number
       opportunityProvoker?: InvestigatorId
       enemy: EnemyId
       investigator: InvestigatorId

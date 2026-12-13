@@ -12,7 +12,7 @@ import { handle } from './handlers'
 import { prepareGame, type NewGameOptions } from './setup'
 import { releaseOrphanedSeals } from './seals'
 import { effectiveVitals, push } from './state'
-import { playerCardBehavior, treacheryBehavior } from './content'
+import { assetBehavior, playerCardBehavior, treacheryBehavior } from './content'
 import type { GameState, Message, PlayerInput } from './types'
 
 /** Límite de seguridad contra bucles infinitos de mensajes. */
@@ -117,6 +117,13 @@ function run(initial: GameState, observer?: EngineObserver): GameState {
         ...(state.pending && state.pending !== before.pending
           ? { pending: visit(state.pending) as NonNullable<GameState['pending']> }
           : {}),
+      }
+    }
+    if (before.assets !== state.assets) {
+      for (const asset of Object.values(before.assets)) {
+        if (state.assets[asset.id]) continue
+        const effects = assetBehavior(before, asset)?.afterLeavingPlay?.(before, asset)
+        if (effects?.length) state = push(state, ...effects)
       }
     }
     state = observeDoom(before, state)

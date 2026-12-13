@@ -799,6 +799,10 @@ export interface PlayerCardBehavior {
     from?: 'hand' | 'discard',
   ) => number
   requiredResearch?: string
+  /** Move one point only from horror about to be placed on the controller. */
+  takesOwnerHorror?: boolean
+  /** Forced consequences of leaving play, independent of the actual destination. */
+  afterLeavingPlay?: (state: GameState, self: Asset) => Message[]
   assignmentTraitLimit?: { trait: string; amount: number }
   /** Replace a controlled asset's departure; terminal removals mark leavingResolved. */
   leavesPlay?: (
