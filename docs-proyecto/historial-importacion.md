@@ -390,3 +390,4 @@
 - Lotes 182 y 183, bfdcaec6. Interpretar las señales (0 y 2) e Influencia hipnótica. 116 pendientes. Cierre a21ef168.
 - Lote 184, a37ab265. Navaja multiusos de bolsillo y Refinar. 114 pendientes. Cierre fc0f7368.
 - Lote 185, b30acf3a. El libro de la guerra. 113 pendientes. Cierre 50f7629b.
+- Lotes 186 y 187, 168358e0. Primera guardia, Observar las estrellas y su enlazada. 111 pendientes. Cierre 49e15725.
