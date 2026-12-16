@@ -88,6 +88,12 @@ export function uniqueAssetInPlay(state: GameState, code: CardCode): boolean {
   )
 }
 
+export function printedFast(state: GameState, id: InvestigatorId, code: CardCode) {
+  return (
+    !!playerCardDef(code)?.fast && !(code === '60563' && getInvestigator(state, id).taboo === '1.2')
+  )
+}
+
 /** Playable assets/events matching the requested fast or action window. */
 export function playableCards(
   state: GameState,
@@ -103,7 +109,8 @@ export function playableCards(
     const def = playerCardDef(code)
     if (
       !def ||
-      ((def.fast ?? false) || (def.type === 'asset' && !!investigator.nextAssetFast)) !== fast
+      (printedFast(state, id, code) || (def.type === 'asset' && !!investigator.nextAssetFast)) !==
+        fast
     )
       return false
     if (def.type !== 'asset' && def.type !== 'event') return false
@@ -371,7 +378,7 @@ export function availableActions(state: GameState, id: InvestigatorId): Action[]
   const here = investigator.location
   const enemiesHere = enemiesAt(state, here)
 
-  const trait = traitActionAvailable(state, id)
+  const trait = traitActionAvailable(state, id) || handPlayActionAvailable(state, id)
   // Sin acciones normales, solo las adicionales: evitar (Trish Scarborough) o jugar cartas
   // de un rasgo (Marie Lambeau: Hechizos).
   if (
@@ -392,7 +399,8 @@ export function availableActions(state: GameState, id: InvestigatorId): Action[]
       ? playActions(state, id).filter(
           (a) =>
             a.kind === 'play' &&
-            traitActionCard(state, id, a.as ?? a.card) &&
+            (traitActionCard(state, id, a.as ?? a.card) ||
+              handPlayActionAvailable(state, id, a.as ?? a.card)) &&
             !evades.some((e) => e.kind === 'play' && e.card === a.card && e.as === a.as) &&
             actionCost(state, id, a) <= 1,
         )
@@ -447,7 +455,11 @@ export function availableActions(state: GameState, id: InvestigatorId): Action[]
           (isFightAction(a) && state.activeTurn === id
             ? (investigator.fightActionsThisTurn ?? 0)
             : 0) +
-          (trait && a.kind === 'play' && traitActionCard(state, id, a.card) ? 1 : 0),
+          (trait &&
+          a.kind === 'play' &&
+          (traitActionCard(state, id, a.card) || handPlayActionAvailable(state, id, a.as ?? a.card))
+            ? 1
+            : 0),
   )
 }
 
@@ -511,6 +523,30 @@ export function traitActionAvailable(state: GameState, id: InvestigatorId): bool
     !investigator.eliminated &&
     state.activeTurn === id &&
     extra.active(state, investigator)
+  )
+}
+
+export function handPlayActionAvailable(
+  state: GameState,
+  id: InvestigatorId,
+  code?: CardCode,
+): boolean {
+  if (state.activeTurn !== id) return false
+  const i = getInvestigator(state, id)
+  if (i.eliminated) return false
+  if (code) {
+    const def = playerCardDef(code)
+    if (
+      def?.type !== 'asset' ||
+      !def.slots?.includes('hand') ||
+      playerCardBehavior(code)?.slotFree?.(state, id)
+    )
+      return false
+  }
+  return (
+    Object.values(state.assets).filter(
+      (a) => a.owner === id && assetBehavior(state, a)?.handPlayAction,
+    ).length > (i.handPlayActionsUsed ?? 0)
   )
 }
 
@@ -1123,7 +1159,7 @@ export function cardCost(
     0,
   )
   const options = optionalModifiers
-    ? playModifierOptions(state, id, code, asFast || !!playerCardDef(code)?.fast)
+    ? playModifierOptions(state, id, code, asFast || printedFast(state, id, code))
     : []
   const optional = optionalModifiers
     ? controlled.reduce(
@@ -1155,7 +1191,7 @@ export function playModifierOptions(
   state: GameState,
   id: InvestigatorId,
   code: CardCode,
-  fast = !!playerCardDef(code)?.fast,
+  fast = printedFast(state, id, code),
 ) {
   if (assetsBlocked(state, id)) return []
   return Object.values(state.assets)

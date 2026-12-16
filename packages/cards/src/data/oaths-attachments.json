@@ -1,0 +1,70 @@
+[
+  {
+    "code": "09065",
+    "name": "Hidden Pocket",
+    "type": "event",
+    "class": "rogue",
+    "traits": ["Upgrade", "Illicit"],
+    "cost": 1,
+    "xp": 0,
+    "icons": { "intellect": 1, "agility": 1 },
+    "slots": [],
+    "fast": true
+  },
+  {
+    "code": "11121",
+    "name": "Sacred Oath",
+    "type": "asset",
+    "class": "neutral",
+    "traits": ["Pact"],
+    "cost": 1,
+    "subname": "Oath of Loyalty",
+    "xp": 5,
+    "icons": { "willpower": 1, "agility": 1, "wild": 1 },
+    "slots": ["arcane"],
+    "fast": true,
+    "myriad": true,
+    "deckLimit": 1
+  },
+  {
+    "code": "11122",
+    "name": "Sacred Oath",
+    "type": "asset",
+    "class": "neutral",
+    "traits": ["Pact"],
+    "cost": 1,
+    "subname": "Oath of Order",
+    "xp": 5,
+    "icons": { "willpower": 1, "combat": 1, "wild": 1 },
+    "slots": ["arcane"],
+    "fast": true,
+    "myriad": true,
+    "deckLimit": 1
+  },
+  {
+    "code": "11123",
+    "name": "Sacred Oath",
+    "type": "asset",
+    "class": "neutral",
+    "traits": ["Pact"],
+    "cost": 1,
+    "subname": "Oath of Wisdom",
+    "xp": 5,
+    "icons": { "willpower": 1, "intellect": 1, "wild": 1 },
+    "slots": ["arcane"],
+    "fast": true,
+    "myriad": true,
+    "deckLimit": 1
+  },
+  {
+    "code": "50004",
+    "name": "Barricade",
+    "type": "event",
+    "class": "seeker",
+    "traits": ["Insight", "Tactic"],
+    "cost": 0,
+    "xp": 3,
+    "icons": { "willpower": 1, "intellect": 1, "agility": 1 },
+    "slots": []
+  }
+]

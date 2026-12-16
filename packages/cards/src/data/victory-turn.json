@@ -1,0 +1,13 @@
+[
+  {
+    "code": "06160",
+    "name": "\"Let God sort them out...\"",
+    "type": "event",
+    "class": "rogue",
+    "traits": ["Tactic", "Fated"],
+    "cost": 0,
+    "xp": 0,
+    "icons": { "combat": 1 },
+    "slots": []
+  }
+]

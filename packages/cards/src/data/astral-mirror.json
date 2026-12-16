@@ -1,0 +1,13 @@
+[
+  {
+    "code": "09091",
+    "name": "Astral Mirror",
+    "type": "asset",
+    "class": "mystic",
+    "traits": ["Ritual"],
+    "cost": 3,
+    "xp": 2,
+    "icons": { "combat": 1 },
+    "slots": ["body"]
+  }
+]

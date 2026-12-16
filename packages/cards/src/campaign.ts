@@ -135,8 +135,15 @@ import {
   IN_THE_THICK_OF_IT,
   startingExperience,
   startingExperienceSpent,
+  tabooSurcharge,
 } from './survivor-deck/card-08125'
-import { code, investigatorSetup, starterDeck, STARTER_DECKS } from './core-2026/player-cards'
+import {
+  code,
+  investigatorSetup,
+  starterInvestigator,
+  starterDeck,
+  STARTER_DECKS,
+} from './core-2026/player-cards'
 // Campañas registradas.
 import './brethren-of-ash/definition'
 import './night-of-the-zealot/definition'
@@ -189,6 +196,7 @@ import './miguel-de-la-cruz'
 export type DeckKey = keyof typeof STARTER_DECKS
 
 export interface CampaignInvestigator {
+  taboo?: '1.2'
   planning?: PlanningPeriod | undefined
   customizations?: Customizations
   id: InvestigatorId
@@ -256,6 +264,7 @@ export function newCampaign(
   rewards: CardCode[] = [],
   openingScenario?: string,
   encounterSetVariant?: EncounterSetVariant,
+  taboo12: readonly string[] = [],
 ): Campaign {
   assertEncounterSetVariant(campaignId, encounterSetVariant)
   const definition = campaignDefinition(campaignId)
@@ -289,6 +298,7 @@ export function newCampaign(
     if (!list) throw new Error(`Mazo desconocido: ${member}`)
     return { id: list.investigatorCode ?? code(list.investigator), deck: starterDeck(member) }
   })
+  for (const i of investigators) if (taboo12.includes(i.id)) i.taboo = '1.2'
   if (boons.includes('morrigan')) {
     for (const [n, i] of investigators.entries()) {
       const member = members[n]!
@@ -320,7 +330,8 @@ export function newCampaign(
       throw new Error('deck.problem.campaignOnly')
     record.xp +=
       startingExperience(investigator.deck) -
-      startingExperienceSpent(investigator.deck, investigator.customizations)
+      startingExperienceSpent(investigator.deck, investigator.customizations, investigator.taboo)
+    if (investigator.taboo && record.xp < 0) throw new Error('setup.tabooBudget')
     if (!investigator.deck.includes(IN_THE_THICK_OF_IT)) continue
     const source = members[n]!
     const trauma = typeof source === 'string' ? undefined : source.startingTrauma
@@ -552,6 +563,7 @@ export function startScenario(campaign: Campaign, seed: number, interactive = tr
         physicalTrauma: record?.physicalTrauma ?? 0,
         ...(carry?.[i.id] ? { carried: carry[i.id] } : {}),
         ...(i.customizations ? { customizations: i.customizations } : {}),
+        ...(i.taboo ? { taboo: i.taboo } : {}),
         mentalTrauma: record?.mentalTrauma ?? 0,
       }
     }),
@@ -683,6 +695,7 @@ export function replaceInvestigator(
   leaving: InvestigatorId,
   member: CampaignMember,
   seed = 1,
+  taboo12 = false,
 ): Campaign {
   if (!replaceableMembers(campaign).includes(leaving))
     throw new Error(`${leaving} no necesita sustituto`)
@@ -693,6 +706,11 @@ export function replaceInvestigator(
     seed,
     [],
     campaign.log.rewards ?? [],
+    undefined,
+    undefined,
+    taboo12
+      ? [typeof member === 'string' ? starterInvestigator(member).id : member.investigator]
+      : [],
   )
   const joining = fresh.investigators[0]!
   if (
@@ -1010,7 +1028,8 @@ export function purchaseOptions(
       // RR Exceptional: twice the printed level in experience.
       const price = (code: CardCode) =>
         (customizedCard(byCode(code)!, self.customizations).xp ?? 0) *
-        (byCode(code)?.exceptional ? 2 : 1)
+          (byCode(code)?.exceptional ? 2 : 1) +
+        tabooSurcharge(code, self.taboo)
       const upgrade: PurchaseOption[] = lower.map((replaces) => ({
         ...base,
         cost: myriadCreditSource(self, card.code)

@@ -41,6 +41,7 @@ import {
   cardCost,
   maximumCostX,
   playModifierOptions,
+  printedFast,
   spendableFor,
   commitBlocked,
   damageHealingBlocked,
@@ -65,6 +66,7 @@ import {
   provokesAttacksOfOpportunity,
   traitAbility,
   traitActionTrait,
+  handPlayActionAvailable,
   traitActionAvailable,
   traitActionCard,
   immuneToPlayerCards,
@@ -1253,6 +1255,46 @@ export function handle(state: GameState, message: Message): GameState {
     }
 
     case 'SpawnEnemy': {
+      // Barricade (3) replaces spawning before opening the window at the final destination.
+      const barred = (location: string) =>
+        attachmentsAt(state, location).some(
+          (a) => playerCardBehavior(a.code)?.locationAttachmentRedirectsSpawn,
+        )
+      if (!message.card.traits?.includes('Elite') && barred(message.location)) {
+        const places = getLocation(state, message.location).connections.filter(
+          (l) => state.locations[l] && !barred(l),
+        )
+        const lead = leadInvestigator(state)
+        const spawn = (location: string): Message => ({
+          ...message,
+          location,
+          engageWith: null,
+          windowResolved: false,
+        })
+        const first = places[0]
+        if (!first) {
+          const discarded = message.owner
+            ? toOwnerDiscard(state, message.owner, message.card.code)
+            : { ...state, encounterDiscard: [...state.encounterDiscard, message.card] }
+          return push(discarded, ...(message.after ?? []))
+        }
+        if (!lead || !state.interactive || places.length === 1) return push(state, spawn(first))
+        return push(state, {
+          type: 'Ask',
+          investigator: lead.id,
+          question: {
+            kind: 'chooseOne',
+            prompt: 'prompt.chooseSpawnLocation',
+            promptParams: { enemy: message.card.name },
+            choices: places.map((l) => ({
+              label: 'choice.location',
+              params: { location: getLocation(state, l).name },
+              target: { type: 'location', id: l },
+              then: [spawn(l)],
+            })),
+          },
+        })
+      }
       if (!message.windowResolved)
         return push(
           state,
@@ -1694,6 +1736,7 @@ export function handle(state: GameState, message: Message): GameState {
             actionsTaken: 0,
             engageActionsUsed: 0,
             extraEvade: investigatorBehavior(i.id)?.extraEvadeAction ?? false,
+            ...(i.handPlayActionsUsed ? { handPlayActionsUsed: 0 } : {}),
             ...(i.traitActionUsed ? { traitActionUsed: false } : {}),
           }),
         ),
@@ -1762,7 +1805,8 @@ export function handle(state: GameState, message: Message): GameState {
         investigator.extraEvade ||
         engageActionsAvailable(state, id) > 0 ||
         (investigator.fightActionsThisTurn ?? 0) > 0 ||
-        traitActionAvailable(state, id)
+        traitActionAvailable(state, id) ||
+        handPlayActionAvailable(state, id)
           ? availableActions(state, id).map((action): Choice => {
               const choice = describeAction(state, id, action)
               return { ...choice, then: [{ type: 'TakeAction', investigator: id, action }, again] }
@@ -2010,7 +2054,14 @@ export function handle(state: GameState, message: Message): GameState {
             )
           : 0
       // Marie Lambeau (Spell) / Miguel (event): the restricted additional action is spent first.
+      const useHand =
+        !useExtra &&
+        !useMove &&
+        actionCost(state, investigator.id, message.action) > useFight &&
+        message.action.kind === 'play' &&
+        handPlayActionAvailable(state, investigator.id, message.action.as ?? message.action.card)
       const useTrait =
+        !useHand &&
         !useExtra &&
         !useMove &&
         actionCost(state, investigator.id, message.action) > useFight &&
@@ -2020,6 +2071,7 @@ export function handle(state: GameState, message: Message): GameState {
         !useExtra &&
         !useMove &&
         !useTrait &&
+        !useHand &&
         !useFight &&
         !useEngage &&
         investigator.actionsRemaining <= 0
@@ -2032,7 +2084,7 @@ export function handle(state: GameState, message: Message): GameState {
         (playerCardBehavior(message.action.card)?.additionalPlayActions ?? 0) > 0 &&
         cost >
           investigator.actionsRemaining +
-            (useTrait ? 1 : 0) +
+            (useTrait || useHand ? 1 : 0) +
             useFight +
             (useExtra ? 1 : 0) +
             (useMove ? 1 : 0) +
@@ -2054,12 +2106,13 @@ export function handle(state: GameState, message: Message): GameState {
                 engageActionsUsed: (i.engageActionsUsed ?? 0) + useEngage,
                 ...(useMove ? { extraMove: false } : {}),
                 ...(useTrait ? { traitActionUsed: true } : {}),
+                ...(useHand ? { handPlayActionsUsed: (i.handPlayActionsUsed ?? 0) + 1 } : {}),
                 actionsRemaining: Math.max(
                   0,
                   i.actionsRemaining -
                     cost +
                     (useMove ? 1 : 0) +
-                    (useTrait ? 1 : 0) +
+                    (useTrait || useHand ? 1 : 0) +
                     useFight +
                     useEngage,
                 ),
@@ -2359,6 +2412,29 @@ export function handle(state: GameState, message: Message): GameState {
       )
     }
 
+    case 'ChooseRevealedPile': {
+      // Remove every revealed card before any draw can start another revelation.
+      const draws: Message[] = [],
+        returns: Message[] = []
+      let next = state
+      for (const player of activeInvestigators(state)) {
+        const shown = player.deck.slice(0, message.count)
+        const chosen = shown[message.index]
+        next = updateInvestigator(next, player.id, (i) => ({
+          ...i,
+          deck: i.deck.slice(shown.length),
+        }))
+        if (chosen)
+          draws.push({ type: 'DrawCards', investigator: player.id, amount: 1, fromPile: chosen })
+        const weaknesses = shown.filter((c, n) => n !== message.index && playerCardDef(c)?.weakness)
+        if (weaknesses.length)
+          returns.push({ type: 'ShuffleCardsIntoDeck', investigator: player.id, cards: weaknesses })
+        for (const [n, c] of shown.entries())
+          if (n !== message.index && !playerCardDef(c)?.weakness)
+            next = recordRemovedBonded(next, player.id, c)
+      }
+      return push(next, ...draws, ...returns)
+    }
     case 'DrawCards': {
       if (scenarioBehavior(state.scenarioId)?.cannotDrawCards?.(state, message.investigator))
         return state
@@ -2408,7 +2484,7 @@ export function handle(state: GameState, message: Message): GameState {
           : []),
       ]
       if (message.amount <= 0) return push(state, ...finish(message.revelations ?? []))
-      if (investigator.deck.length === 0) {
+      if (!message.fromPile && investigator.deck.length === 0) {
         const [deck, rng] = discardLocked(state, investigator.id)
           ? ([[], state.rng] as [string[], typeof state.rng])
           : shuffle(actualDiscard(state, investigator.id), state.rng)
@@ -2433,7 +2509,9 @@ export function handle(state: GameState, message: Message): GameState {
           ? push(reshuffled, horror, ...finish(message.revelations ?? []))
           : push(reshuffled, horror, message)
       }
-      const [card, ...deck] = investigator.deck as [string, ...string[]]
+      const [card, ...deck] = (
+        message.fromPile ? [message.fromPile, ...investigator.deck] : investigator.deck
+      ) as [string, ...string[]]
       const discardTekelili = message.discardTekelili && Object.hasOwn(tekeliliCopies, card)
       const unresolved = !!message.shuffleWeaknesses && !!playerCardDef(card)?.weakness
       const weaknesses = [...(message.drawnWeaknesses ?? []), ...(unresolved ? [card] : [])]
@@ -2476,7 +2554,7 @@ export function handle(state: GameState, message: Message): GameState {
                   type: 'whenPlayerCardDrawn' as const,
                   investigator: investigator.id,
                   card,
-                  fromDeck: true,
+                  fromDeck: !message.fromPile,
                 },
               },
             ]
@@ -4683,7 +4761,7 @@ export function handle(state: GameState, message: Message): GameState {
           state,
           investigator.id,
           message.code,
-          message.asFast || def.fast || false,
+          message.asFast || printedFast(state, investigator.id, message.code),
         ).filter((o) => !message.consideredModifiers?.includes(o.asset))
         if (options.length) {
           const actual = cardCost(
@@ -5367,6 +5445,8 @@ export function handle(state: GameState, message: Message): GameState {
         behavior?.restrictedSlots ||
         behavior?.extraSlots ||
         behavior?.flexibleSlots ||
+        attachedSlots(asset).length ||
+        behavior?.emptyArcaneHands ||
         behavior?.interchangeableSlots
           ? push(discarded, { type: 'CheckSlots', investigator: asset.owner })
           : discarded
@@ -6709,7 +6789,12 @@ export function handle(state: GameState, message: Message): GameState {
 
     case 'EarnExperience': {
       const victory = message.victory ? victoryTotal(state) : 0
-      const amount = message.amount + victory
+      // Group awards can replace victory scoring in some resolutions. Ignore personal mid-game awards.
+      const resolution =
+        message.victory ||
+        (message.amount >= 0 && state.queue.some((m) => m.type === 'EndScenario'))
+      const extra = (id: string) =>
+        resolution ? Number(state.scenarioMeta?.['resolutionXP:' + id] ?? 0) : 0
       const blocked = (id: string) =>
         getInvestigator(state, id).cannotEarnExperience ||
         Object.values(state.assets).some(
@@ -6717,11 +6802,15 @@ export function handle(state: GameState, message: Message): GameState {
         )
       let next = updateRecords(state, message.investigator, (r, i) => ({
         ...r,
-        xp: r.xp + (blocked(i.id) ? 0 : amount),
+        xp: r.xp + (blocked(i.id) ? 0 : message.amount + victory + extra(i.id)),
       }))
       for (const i of state.investigators.filter(
         (i) => !message.investigator || i.id === message.investigator,
       )) {
+        const bonus = message.amount + extra(i.id)
+        const amount = bonus + victory
+        if (extra(i.id))
+          next = { ...next, scenarioMeta: { ...next.scenarioMeta, ['resolutionXP:' + i.id]: 0 } }
         next = log(
           {
             ...next,
@@ -6729,7 +6818,7 @@ export function handle(state: GameState, message: Message): GameState {
               ...(next.experience ?? []),
               {
                 investigator: i.id,
-                bonus: blocked(i.id) ? 0 : message.amount,
+                bonus: blocked(i.id) ? 0 : bonus,
                 victory: blocked(i.id) ? 0 : victory,
                 amount: blocked(i.id) ? 0 : amount,
               },
@@ -6738,7 +6827,7 @@ export function handle(state: GameState, message: Message): GameState {
           'log.experience',
           {
             name: i.name,
-            bonus: message.amount,
+            bonus,
             victory,
             amount,
           },
@@ -8909,6 +8998,35 @@ export function handle(state: GameState, message: Message): GameState {
       const tokens = test
         ? withoutEach(returnedTokens(test), withoutEach(pooledTokens(test), test.keepInBag ?? []))
         : []
+      // One physical Blood token per failed test, regardless of how many were revealed.
+      if (
+        test?.succeeded === false &&
+        tokens.includes('blood') &&
+        resolvedTokens(state, test).some(
+          (t) => !t.virtual && t.token === 'blood' && t.face === 'blood',
+        ) &&
+        !getInvestigator(state, test.investigator).eliminated &&
+        (state.sealed ?? []).filter(
+          (e) =>
+            e.holder?.type === 'investigator' &&
+            e.holder.id === test.investigator &&
+            e.token === 'blood',
+        ).length < 3
+      ) {
+        tokens.splice(tokens.indexOf('blood'), 1)
+        state = {
+          ...state,
+          sealed: [
+            ...(state.sealed ?? []),
+            {
+              token: 'blood',
+              investigator: test.investigator,
+              code: test.investigator,
+              holder: { type: 'investigator', id: test.investigator },
+            },
+          ],
+        }
+      }
       const {
         nextTokenReplacement: _unused,
         nextTokenPenalty: _penalty,
@@ -10144,6 +10262,12 @@ export function handle(state: GameState, message: Message): GameState {
     }
 
     case 'HealEnemy':
+      if (
+        !state.legacyReplay &&
+        message.effectController &&
+        damageHealingBlocked(state, message.effectController)
+      )
+        return state
       return updateEnemy(state, message.enemy, (e) => ({
         ...e,
         damageTaken: Math.max(0, e.damageTaken - message.amount),
@@ -11167,12 +11291,68 @@ export function handle(state: GameState, message: Message): GameState {
         { type: 'Step', step: 'huntersMove' },
         { type: 'HuntersMove' },
         { type: 'Forced', trigger: { type: 'huntersMoveEnds' } },
+        ...(state.legacyReplay ? [] : [{ type: 'Predators' as const }]),
         { type: 'Step', step: 'resolveAttacks' },
         { type: 'EnemiesAttack' },
         { type: 'Step', step: 'enemyEnds' },
         { type: 'Forced', trigger: { type: 'enemyPhaseEnds' } },
       )
 
+    // Grimoire 1.2 p.19. Re-evaluate the prey after each predator's damage resolves.
+    case 'Predators': {
+      const ready = (e: Enemy) =>
+        !e.exhausted &&
+        !e.hasNoStats &&
+        e.engagedWith === null &&
+        enemyHasKeyword(state, e, 'predator') &&
+        !state.investigators.some(
+          (i) =>
+            i.location === e.location && engagedEnemies(state, i.id).some((x) => x.id === e.id),
+        )
+      const ids =
+        message.remaining ??
+        Object.values(state.enemies)
+          .filter(ready)
+          .map((e) => e.id)
+      const [id, ...remaining] = ids
+      if (!id) return state
+      const next: Message = { type: 'Predators', remaining }
+      const predator = state.enemies[id]
+      if (!predator || !ready(predator)) return push(state, next)
+      const fight = (e: Enemy) =>
+        Math.max(0, e.fight + enemyStatBonus(state, { type: 'fight', enemy: e.id }))
+      const health = (e: Enemy) => enemyMaxHealth(state, e) - e.damageTaken
+      const prey = enemiesAt(state, predator.location).filter(
+        (e) => !e.hasNoStats && !e.traits?.includes('Elite') && fight(e) < fight(predator),
+      )
+      const minimum = Math.min(...prey.map(health))
+      const choices = prey
+        .filter((e) => health(e) === minimum)
+        .map((e): Choice => ({
+          label: 'choice.enemy',
+          params: { enemy: e.name },
+          target: { type: 'enemy', id: e.id },
+          then: [{ type: 'DamageEnemy', enemy: e.id, amount: 1 }],
+        }))
+      const lead = leadInvestigator(state)
+      if (!choices.length) return push(state, next)
+      if (choices.length === 1 || !lead || !state.interactive)
+        return push(state, ...choices[0]!.then, next)
+      return push(
+        state,
+        {
+          type: 'Ask',
+          investigator: lead.id,
+          question: {
+            kind: 'chooseOne',
+            prompt: 'prompt.predator',
+            promptParams: { enemy: predator.name },
+            choices,
+          },
+        },
+        next,
+      )
+    }
     case 'HuntersMove': {
       // Preserve recorded decision streams for scenarios not using the new windows.
       if (!scenarioBehavior(state.scenarioId)?.sequentialEnemyMovement) {
@@ -11645,7 +11825,7 @@ export function handle(state: GameState, message: Message): GameState {
       const upgrades = asset.upgrades!.filter((_, n) => n !== message.index)
       const { upgrades: _all, ...bare } = asset
       const toBottom = eventsToDeckBottom(state, upgrade.owner)
-      return updateInvestigator(
+      const detached = updateInvestigator(
         {
           ...state,
           assets: { ...state.assets, [asset.id]: upgrades.length ? { ...asset, upgrades } : bare },
@@ -11658,6 +11838,9 @@ export function handle(state: GameState, message: Message): GameState {
               ? { ...i, deck: [...i.deck, upgrade.code] }
               : { ...i, discard: [...i.discard, upgrade.code] },
       )
+      return playerCardBehavior(upgrade.code)?.attachedFlexibleSlots?.length
+        ? push(detached, { type: 'CheckSlots', investigator: asset.owner })
+        : detached
     }
     case 'PrimeNextFight': {
       const asset = state.assets[message.asset]
@@ -12640,6 +12823,9 @@ export function handle(state: GameState, message: Message): GameState {
     case 'Heal': {
       const target = getInvestigator(state, message.investigator)
       if (target.eliminated) return state
+      // Grimoire 1.2 pp.13,42. Called to Guinée restricts the healer, not the recipient.
+      const healer = state.legacyReplay ? target.id : (message.healer ?? message.effectController)
+      const blocked = healer !== undefined && damageHealingBlocked(state, healer)
       // Treacheries healed as a single point of damage or horror on you (Frostbitten, Possessed).
       if (!message.treacheriesHealed) {
         const healable = (kind: 'damage' | 'horror', amount: number) =>
@@ -12651,9 +12837,7 @@ export function handle(state: GameState, message: Message): GameState {
                 activeTreacheryBehavior(state, t)?.healsAs === kind,
             )
             .slice(0, Math.max(0, amount))
-        const damage = damageHealingBlocked(state, target.id)
-          ? []
-          : healable('damage', message.damage)
+        const damage = blocked ? [] : healable('damage', message.damage)
         const horror = healable('horror', message.horror)
         if (damage.length || horror.length)
           return push(
@@ -12671,9 +12855,7 @@ export function handle(state: GameState, message: Message): GameState {
           )
       }
       // Called to Guinée: the investigator cannot heal damage (horror still heals).
-      const healed = damageHealingBlocked(state, target.id)
-        ? 0
-        : Math.min(target.damage, message.damage)
+      const healed = blocked ? 0 : Math.min(target.damage, message.damage)
       const next = updateInvestigator(state, message.investigator, (i) => ({
         ...i,
         damage: i.damage - healed,
@@ -12688,7 +12870,7 @@ export function handle(state: GameState, message: Message): GameState {
       return horrorHealed(
         damageHealed(
           slotsChange ? push(next, { type: 'CheckSlots', investigator: target.id }) : next,
-          message.healer ?? target.id,
+          healer ?? target.id,
           healed,
         ),
         message.healer ?? message.effectController ?? target.id,
@@ -13034,6 +13216,11 @@ export function handle(state: GameState, message: Message): GameState {
       )
 
     case 'HealAsset': {
+      const by = message.healer ?? message.effectController
+      const amount =
+        !state.legacyReplay && by !== undefined && damageHealingBlocked(state, by)
+          ? 0
+          : message.damage
       const asset = state.assets[message.asset]
       if (!asset) {
         const placed = state.placedAssets?.[message.asset]
@@ -13045,7 +13232,7 @@ export function handle(state: GameState, message: Message): GameState {
             ...state.placedAssets,
             [placed.id]: {
               ...placed,
-              damage: Math.max(0, placed.damage - message.damage),
+              damage: Math.max(0, placed.damage - amount),
               horror: Math.max(0, placed.horror - message.horror),
             },
           },
@@ -13064,13 +13251,13 @@ export function handle(state: GameState, message: Message): GameState {
           ...state.assets,
           [asset.id]: {
             ...asset,
-            damage: Math.max(0, asset.damage - message.damage),
+            damage: Math.max(0, asset.damage - amount),
             horror: Math.max(0, asset.horror - message.horror),
           },
         },
       }
       return horrorHealed(
-        damageHealed(next, message.healer ?? asset.owner, Math.min(asset.damage, message.damage)),
+        damageHealed(next, by ?? asset.owner, Math.min(asset.damage, amount)),
         message.healer ?? message.effectController ?? asset.owner,
         Math.min(asset.horror, message.horror),
         { type: 'asset', id: asset.id, code: asset.code },
@@ -15646,14 +15833,18 @@ const MAX_FROST_TOKENS = 8
 
 export function withinFrostLimit(state: GameState, tokens: ChaosToken[]): ChaosToken[] {
   const test = state.skillTest
-  let frost = [
+  const inPlay = [
     ...state.chaosBag,
     ...(state.sealed ?? []).map((e) => e.token),
     ...Object.values(state.heldChaosTokens ?? {}).flat(),
     ...(state.tokenReveal ? [state.tokenReveal.token, ...(state.tokenReveal.ignored ?? [])] : []),
     ...(test ? returnedTokens(test) : []),
-  ].filter((t) => t === 'frost').length
-  return tokens.filter((t) => t !== 'frost' || frost++ < MAX_FROST_TOKENS)
+  ]
+  let frost = inPlay.filter((t) => t === 'frost').length
+  let blood = inPlay.filter((t) => t === 'blood').length
+  return tokens.filter((t) =>
+    t === 'blood' ? blood++ < 12 : t !== 'frost' || frost++ < MAX_FROST_TOKENS,
+  )
 }
 
 /** RR Seal: assets whose sealed token may be resolved instead of revealing one (Codex of Ages). */
@@ -16144,6 +16335,8 @@ function resolveBaseToken(state: GameState, token: ChaosToken, investigator: str
   switch (token) {
     case 'autoFail':
       return { modifier: 0 }
+    case 'blood':
+      return state.skillTest ? { modifier: -1, revealAnother: true } : { modifier: 0 }
     case 'frost':
       // Outside a skill test Frost has no value (FAQ: 21 or Nothing). The second one
       // revealed from the bag during the same test stops the reveals and fails it.
@@ -16650,6 +16843,22 @@ export function slotCapacity(
   investigator: InvestigatorId,
   slot: SlotType,
 ): number {
+  const base = baseSlotCapacity(state, investigator, slot)
+  if (slot !== 'hand') return base
+  const owned = Object.values(state.assets).filter((a) => a.owner === investigator)
+  if (!owned.some((a) => assetBehavior(state, a)?.emptyArcaneHands)) return base
+  const used = owned
+    .filter((a) => !a.noSlot && !slotFree(state, investigator, a.code))
+    .flatMap((a) => assetSlots(a, state))
+    .filter((t) => t === 'arcane').length
+  const restricted = restrictedSlotCapacity(state, investigator, 'arcane').reduce(
+    (n, r) => n + (r.flexible ? 0 : r.count),
+    0,
+  )
+  return base + Math.max(0, baseSlotCapacity(state, investigator, 'arcane') + restricted - used)
+}
+
+function baseSlotCapacity(state: GameState, investigator: InvestigatorId, slot: SlotType): number {
   // Camisa de fuerza: en la zona de amenaza ocupa ranuras como un apoyo.
   const occupied = Object.values(state.treacheries)
     .filter((t) => t.placement.type === 'threatArea' && t.placement.investigator === investigator)
@@ -16694,6 +16903,9 @@ export function restrictedSlotCapacity(
 }
 
 /** The asset does not take up its slots right now (Sacrificial Doll). */
+// Each upgrade grants one independent choice of slot. It follows the host's controller.
+const attachedSlots = (a: Asset) =>
+  (a.upgrades ?? []).flatMap((u) => playerCardBehavior(u.code)?.attachedFlexibleSlots ?? [])
 const slotFree = (state: GameState, investigator: InvestigatorId, code: CardCode) =>
   !!playerCardBehavior(code)?.slotFree?.(state, investigator)
 
@@ -16719,6 +16931,7 @@ function slotsFit(
       horror: 0,
       uses: 0,
     })
+  const mirror = owned.some((a) => assetBehavior(state, a)?.emptyArcaneHands)
   const exchange = owned.flatMap((a) => assetBehavior(state, a)?.interchangeableSlots ?? [])
   const cards = owned
     .filter((a) => !a.noSlot && !slotFree(state, investigator, a.code))
@@ -16727,6 +16940,8 @@ function slotsFit(
   const component = new Set<SlotType>([slot])
   const links = [
     exchange,
+    ...(mirror ? [['arcane', 'hand'] as SlotType[]] : []),
+    ...owned.flatMap((a) => attachedSlots(a).map((f) => f.slots)),
     ...owned.flatMap((a) => assetBehavior(state, a)?.flexibleSlots?.map((f) => f.slots) ?? []),
   ]
   for (let changed = true; changed;) {
@@ -16756,7 +16971,8 @@ function slotsFit(
   )
   const tokens: { slots: SlotType[]; traits?: string[]; nonUnique?: boolean }[] = []
   for (const slot of Object.keys(SLOT_CAPACITY) as SlotType[]) {
-    for (let n = 0; n < slotCapacity(state, investigator, slot); n++) tokens.push({ slots: [slot] })
+    for (let n = 0; n < baseSlotCapacity(state, investigator, slot); n++)
+      tokens.push({ slots: [slot] })
     for (const r of restrictedSlotCapacity(state, investigator, slot).filter((r) => !r.flexible))
       for (let n = 0; n < r.count; n++)
         tokens.push({
@@ -16769,18 +16985,24 @@ function slotsFit(
     for (const f of assetBehavior(state, a)?.flexibleSlots ?? [])
       for (let n = 0; n < f.count; n++)
         tokens.push({ ...f, slots: !adding && a.flexibleSlot ? [a.flexibleSlot] : f.slots })
+  for (const a of owned)
+    for (const f of attachedSlots(a)) for (let n = 0; n < f.count; n++) tokens.push(f)
   // Bipartite matching allocates each shared/restricted slot exactly once.
   const occupied = new Map<number, number>()
   const place = (n: number, seen: Set<number>): boolean => {
     const u = units[n]!
     for (const [k, token] of tokens.entries()) {
+      // The generated hand slot has no trait restriction, even if the empty arcane slot does.
+      const converted =
+        mirror && u.slot === 'hand' && token.slots.length === 1 && token.slots[0] === 'arcane'
       if (
         seen.has(k) ||
-        (token.traits && !token.traits.some((t) => u.traits.includes(t))) ||
-        (token.nonUnique && u.unique) ||
-        !token.slots.some(
-          (slot) => slot === u.slot || (exchange.includes(slot) && exchange.includes(u.slot)),
-        )
+        (!converted &&
+          ((token.traits && !token.traits.some((t) => u.traits.includes(t))) ||
+            (token.nonUnique && u.unique) ||
+            !token.slots.some(
+              (slot) => slot === u.slot || (exchange.includes(slot) && exchange.includes(u.slot)),
+            )))
       )
         continue
       seen.add(k)
@@ -16811,6 +17033,8 @@ function slotOccupants(
     .flatMap((a) => {
       const b = assetBehavior(state, a)
       return [
+        ...attachedSlots(a).map((f) => f.slots),
+        ...(b?.emptyArcaneHands ? [['arcane', 'hand'] as SlotType[]] : []),
         ...(b?.interchangeableSlots ? [b.interchangeableSlots] : []),
         ...(b?.flexibleSlots?.map((f) => f.slots) ?? []),
       ]
@@ -16859,6 +17083,10 @@ export function commitIcons(
   bonus?: Partial<Record<string, number>>,
   wildIcons = false,
 ): number {
+  const printedIcons =
+    (code === '60370' || code === '60373') && getInvestigator(state, by).taboo === '1.2'
+      ? { ...playerCardDef(code)?.icons, wild: 0 }
+      : playerCardDef(code)?.icons
   const tarot =
     !playerCardDef(code)?.weakness &&
     playerCardDef(code)?.traits.includes('Tarot') &&
@@ -16879,7 +17107,7 @@ export function commitIcons(
       tarot +
         (wildIcons
           ? [
-              playerCardDef(code)?.icons,
+              printedIcons,
               bonus,
               zone === 'beneath'
                 ? undefined
@@ -16888,7 +17116,7 @@ export function commitIcons(
               (sum, icons) => sum + Object.values(icons ?? {}).reduce((n, v) => n + (v ?? 0), 0),
               0,
             )
-          : matchingIcons(playerCardDef(code)?.icons, test.skill) +
+          : matchingIcons(printedIcons, test.skill) +
             matchingIcons(bonus, test.skill) +
             matchingIcons(
               zone === 'beneath'

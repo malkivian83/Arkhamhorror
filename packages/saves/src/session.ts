@@ -85,6 +85,7 @@ function jsonTree(value: unknown, depth = 0): void {
 
 function game(value: unknown): asserts value is GameState {
   if (!object(value)) fail()
+  if (value.legacyReplay !== undefined) fail()
   if (value.engineVersion !== ENGINE_VERSION) fail('incompatible')
   const rulesVersion = scenarioBehavior(String(value.scenarioId))?.rulesVersion
   if (rulesVersion !== undefined && value.scenarioRulesVersion !== rulesVersion)
@@ -111,6 +112,7 @@ function game(value: unknown): asserts value is GameState {
   for (const i of value.investigators) {
     if (!object(i) || typeof i.id !== 'string' || ids.has(i.id) || typeof i.name !== 'string')
       fail()
+    if (i.taboo !== undefined && i.taboo !== '1.2') fail()
     ids.add(i.id)
     const skills = i.skills
     if (
@@ -390,6 +392,7 @@ function campaign(value: unknown): asserts value is Campaign {
   const ids = new Set<string>()
   for (const i of value.investigators) {
     if (!object(i) || typeof i.id !== 'string' || ids.has(i.id) || !strings(i.deck)) fail()
+    if (i.taboo !== undefined && i.taboo !== '1.2') fail()
     ids.add(i.id)
     if (i.planning !== undefined) {
       const p = i.planning
@@ -454,9 +457,13 @@ export function replay(
   base: GameState,
   inputs: readonly PlayerInput[],
 ): { state: GameState; history: History } {
+  return replayInputs(base, inputs, false)
+}
+
+function replayInputs(base: GameState, inputs: readonly PlayerInput[], legacy: boolean) {
   game(base)
   if (inputs.length > MAX_INPUTS) fail()
-  let state = base
+  let state: GameState = legacy ? { ...base, legacyReplay: true } : base
   const marks = [markOf(base)]
   for (const input of inputs) {
     if (
@@ -473,6 +480,7 @@ export function replay(
     }
     marks.push(markOf(state))
   }
+  if (legacy) delete state.legacyReplay
   return { state, history: { base, inputs: [...inputs], marks } }
 }
 
@@ -528,12 +536,23 @@ export function decodeSession(raw: string, verifyHistory = true): Session {
     game(value.state)
     if (!object(value.history) || !Array.isArray(value.history.inputs)) fail()
     if (verifyHistory) {
-      const restored = replay(
-        value.history.base as GameState,
-        value.history.inputs as PlayerInput[],
-      )
-      if (canonical(restored.state) !== canonical(value.state)) fail()
-      value.history = restored.history
+      const base = value.history.base as GameState
+      const inputs = value.history.inputs as PlayerInput[]
+      const expected = canonical(value.state)
+      try {
+        const restored = replay(base, inputs)
+        if (canonical(restored.state) !== expected) fail()
+        value.history = restored.history
+      } catch (error) {
+        // Old forced decisions have different indices. Only checkpoint an exact replay.
+        if (!(error instanceof SessionError) || value.state.investigators.some((i) => i.taboo))
+          throw error
+        game(base)
+        if (base.investigators.some((i) => i.taboo)) throw error
+        const restored = replayInputs(base, inputs, true)
+        if (canonical(restored.state) !== expected) throw error
+        value.history = { base: value.state, inputs: [], marks: [markOf(value.state)] }
+      }
     } else {
       // Cloud storage validates structure, never executes untrusted histories in the HTTP loop.
       game(value.history.base)
@@ -557,7 +576,9 @@ export function decodeSession(raw: string, verifyHistory = true): Session {
         value.state.difficulty !== c.difficulty ||
         (value.state.scenarioMeta?.chapterTwoEncounters === 1) !==
           (c.encounterSetVariant === 'chapter-two') ||
-        !value.state.investigators.every((i) => c.investigators.some((m) => m.id === i.id))
+        !value.state.investigators.every((i) =>
+          c.investigators.some((m) => m.id === i.id && m.taboo === i.taboo),
+        )
       )
         fail()
     }

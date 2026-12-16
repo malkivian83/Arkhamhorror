@@ -20,6 +20,7 @@ interface UpgradeOptions {
     | 'afterHostDiscarded'
     | 'afterHostExhausted'
     | 'effect'
+    | 'attachedFlexibleSlots'
     | 'attachedExtraSlots'
     | 'attachedTraits'
     | 'attachedTestOptions'

@@ -180,6 +180,7 @@ export function validateDeck(
   deck: DeckList,
   campaignStart = true,
   rewards: CardCode[] = [],
+  taboo?: '1.2',
 ): DeckCheck {
   const investigator = byCode(deck.investigator)
   if (!investigator?.deckOptions || !isImplemented(investigator.code)) {
@@ -199,7 +200,7 @@ export function validateDeck(
   }
   const overStartingBudget =
     campaignStart &&
-    startingExperienceSpent(deck.cards, deck.customizations) > startingExperience(deck.cards)
+    startingExperienceSpent(deck.cards, deck.customizations, taboo) > startingExperience(deck.cards)
   const name = (code: CardCode) => byCode(code)?.name ?? code
   const own = new Set(investigator.signatures ?? [])
   // Opciones adicionales (Collector): cuántas cartas fuera de clase puede llevar.
