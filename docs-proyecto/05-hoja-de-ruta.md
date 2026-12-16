@@ -1,114 +1,130 @@
-# 05 · Hoja de ruta
+# 05 · Hoja de ruta de Arkham Online
 
-Principio: **corte vertical primero**. Un escenario jugable de principio a fin
-vale más que muchos sistemas a medias.
+**16 de diciembre de 2026 · Plan de trabajo local**
 
-Referencia de reglas: el reglamento de la **nueva caja básica (2026)**, cuya
-campaña es **Brethren of Ash** y cuyo primer escenario es **"Spreading Flames"**
-(investigadores: Daniela Reyes, Joe Diamond, Trish Scarborough, Dexter Drake,
-Isabelle Barnes). Sustituye a Night of the Zealot como contenido inicial.
+El primer objetivo es **incorporar diez cartas y niveles de mejora relacionados con pruebas de habilidad**. Empezaría por las dos versiones de El dinero habla. Obligan a distinguir quién juega la carta, quién realiza la prueba y de quién se cuentan los recursos. Esa separación también sirve para Abnegación y para mostrar una explicación fiable en la mesa.
 
-**Estado actualizado el 20/10/2026:** Arkham Online cuenta con motor y mesa local,
-la campaña Brethren of Ash con cierre técnico, La Gala jugable con aceptación
-pendiente, cuentas y bibliotecas privadas con MySQL, y herramientas de despliegue
-de web y API en Plesk. Implementación y aceptación se distinguen en la tabla.
+[Estado de los lotes](continuacion-importacion.md) · [Referencia de diciembre](15-referencia-2026-12-16.md) · [Índice por carta](15-referencia-2026-12-16.csv) · [Plan anterior](05-hoja-de-ruta-2026-10-20.md)
 
-| Área                      | Estado y evidencia                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Brethren of Ash           | Tres escenarios cerrados para juego local; dos campañas completas con equipos distintos en normal. Ver [auditoría 16](16-auditoria-cierre-brethren-of-ash.md) y [base estable](17-version-estable-brethren-of-ash.md).                                                                                                                                                                                                                                              |
-| La Gala                   | Fases 1–3 completadas y G17 cerrado con siete victorias completas reproducibles en normal: cinco facciones y dos equipos de dos investigadores. Contratos principales de 62 códigos, caras y persistencia especial verificados. Quedan la aceptación visual de fase 4 y la publicación estable de fase 5. Ver [auditoría 18](18-auditoria-cierre-la-gala.md). Cerrar los 21 trabajos no equivale a cerrar la aceptación visual ni acredita todas las interacciones. |
-| Cuentas y guardado remoto | Implementados con biblioteca privada, revisiones y sincronización. Ver [documento 22](22-implementacion-cuentas-mysql.md). No equivalen a multijugador online.                                                                                                                                                                                                                                                                                                      |
-| Despliegue                | Workflow y paquete completo para Plesk implementados, incluidas correcciones de rutas API. Ver [guía 23](23-despliegue-plesk.md). La verificación operativa del servidor se registra por separado.                                                                                                                                                                                                                                                                  |
-| Teléfono físico           | Pendiente y diferido por el propietario; las comprobaciones adaptables disponibles usan una ventana de 390×640.                                                                                                                                                                                                                                                                                                                                                     |
+## Punto de partida
 
-## Fase 0 · Decisiones y preparación
+El corte corresponde al lote 194 sobre `fa989852`, incluidos los lotes locales 190–194. El [resumen de continuación](continuacion-importacion.md) mantiene el último resultado y los bloqueos. Las cifras de esta página sirven para medir el avance desde ese corte.
 
-- [ ] Completar las decisiones y comprobaciones aún abiertas del [registro de decisiones](07-dudas-abiertas.md), especialmente operación y apertura al público.
-- [x] Elegir nombre del producto: **Arkham Online**, incorporado en la interfaz.
-- [x] Mover el código original fuera del repositorio (copia actual: `D:\referencia\ArkhamHorror-main`).
-- [x] Disponer de los reglamentos y guías en `docs-proyecto/reglas/` (ver su [inventario](reglas/README.md)).
-- [x] Conseguir la guía de campaña de Brethren of Ash (preparación y resoluciones de los escenarios).
-- [x] Conexiones de las localizaciones de Spreading Flames (tomadas del proyecto de referencia).
-- [x] Crear el monorepo, CI y `docker-compose`; la base de cuentas actual usa MySQL 8.4, con comprobaciones también para MariaDB.
+| Indicador | Situación al corte | Objetivo |
+| --- | --- | --- |
+| Códigos estándar del inventario | 1.432 de 1.530 jugables en local, 98 pendientes | Cero pendientes y ninguna impresión duplicada en la tienda |
+| Investigadores | 25 perfiles pendientes, contados aparte | Cada perfil con mazo válido, exclusivas y preparación verificadas |
+| Relaciones entre cartas pendientes | Ocho cartas con enlazadas y una con otra cara | Comprobar cantidades, destino y recuperación sin ofrecer las enlazadas en la tienda |
+| Material de referencia | 97 módulos para 98 códigos y 17 archivos de pruebas específicos para 18 códigos | Cubrir cada regla con pruebas propias, incluidas las que carecen de ejemplo externo |
 
-## Fase 1 · Motor mínimo
+## Orden de trabajo
 
-Objetivo: jugar **"Spreading Flames"** con 1–4 investigadores.
-Estado detallado del motor: [08-motor.md](08-motor.md).
+| Prioridad | Entrega | Cuándo se da por terminada |
+| --- | --- | --- |
+| 1 · Ahora | Cartas, motor y revisión de reglas | Los nueve grupos pasan las comprobaciones de cada lote. El inventario identifica por separado cualquier bloqueo que siga abierto. |
+| 2 · Al desbloquear cada mecánica | Investigadores y mazos | Un perfil se puede elegir, importar, preparar y mejorar sin perder sus restricciones al recargar la campaña. |
+| 3 · Entre lotes estables | Claridad de la mesa y diagnóstico | Un jugador puede entender una decisión, encontrar la carta que busca y reproducir un problema sin revelar información privada. |
+| 4 · Antes de ampliar el catálogo de campañas | Terminar rutas parciales y comprobar la experiencia compartida | Hay recorridos reproducibles hasta una resolución y la misma contabilidad de experiencia en local y online. |
+| 5 · Después de medir el uso | Práctica, ayuda al construir mazos y accesibilidad | Cada mejora resuelve uno de los casos de uso descritos abajo y se puede desactivar sin afectar a la partida. |
 
-- [x] Estado, cola de mensajes, RNG con semilla, serialización.
-- [x] Ronda: mitos (salvo ronda 1), investigación, enemigos, mantenimiento.
-- [x] Turnos: el grupo elige el orden; 3 acciones; terminar turno.
-- [x] Acciones básicas: robar, recurso, moverse, investigar, luchar, evadir, enfrentarse.
-- [x] Ataques de oportunidad.
-- [x] Prueba de habilidad: bolsa del caos, símbolos, fallo automático, resultados.
-- [x] Enemigos: aparición, enfrentamiento, cazador, distante, represalia, alerta, victoria.
-- [x] Daño/horror, derrota y eliminación.
-- [x] Plan (perdición) y acto (pistas, en cualquier momento o al final de la ronda).
-- [x] Mantenimiento: preparar, robar, recurso, límite de mano.
-- [x] Comprometer cartas a pruebas de habilidad, también otros investigadores de la misma localización (1 carta cada uno).
-- [x] Jugar cartas (apoyos y eventos), recursos, ranuras, usos, asignar daño a apoyos.
-- [x] Traiciones en el mazo de encuentros (revelación, peligro, oleada, colocación).
-- [x] Pruebas exigidas por efectos y efectos de las fichas de escenario.
-- [x] Habilidades forzadas (primeras ventanas).
-- [x] Habilidades activadas y rápidas, con límites; parlamento y retirarse.
-- [x] Ventanas de reacción necesarias para las cartas del contenido actual (eventos "cuando…/tras…").
-- [x] Habilidades de los cinco investigadores y efectos completos de su signo arcano.
-- [x] Palabras clave: presa, condenado.
-- [x] Patrulla, Masivo y Esquivo para el contenido implementado; regresiones de enfrentamiento implícito de Masivo.
-- [x] Análisis de "Spreading Flames": [09-spreading-flames.md](09-spreading-flames.md).
-- [x] Bolsas del caos de Brethren of Ash por dificultad.
-- [x] Cartas de encuentro de "Spreading Flames": datos, revelaciones, forzados y tarjeta de referencia.
-- [x] "Spreading Flames": planes, actos, localizaciones, Dr. Armitage y resoluciones de campaña.
-- [x] Datos de las 104 cartas de jugador (sin texto) y los 5 mazos iniciales.
-- [x] Efectos de las 104 cartas de jugador, debilidades y habilidades de investigador; contratos principales y regresiones dirigidas, con los límites de cobertura de la auditoría.
+La protección de partidas guardadas y la corrección de fallos que impidan jugar tienen prioridad en cualquier fase. Las ideas de producto quedan como propuestas. La planificación no autoriza publicar cambios.
 
-## Fase 2 · Jugable en navegador (local)
+## 1 · Cartas y motor
 
-- [x] Demo jugable en el navegador con un escenario inventado (EN/ES).
-- Fuera del alcance local: servidor de partidas y WebSocket.
-- [x] Mesa de juego: mapa con conexiones, plan/acto/mazos/bolsa, zona de cada investigador, mano jugable, registro, opciones con clic sobre la mesa, imágenes servidas desde nuestra web con plantilla de respaldo, partida guardada en el navegador.
-- [x] Deshacer paso, acción, turno y ronda, también después de recargar.
-- [x] Guardado validado, copia previa, importación/exportación y diagnóstico local.
+### Antes del próximo lote · Reglas 1.2
 
-## Fase 3 · Plataforma
+**Revisión local del [Grimorio 1.2](reglas/Arkham-Grimoire-v1.2-web.pdf), posterior al lote 194.** La página 42 distingue las ediciones anteriores a 2026. Para esas cartas se mantiene la FAQ de su edición.
 
-- [x] Cuentas: registro, verificación de correo, acceso, recuperación y vinculación con Google; integración real de correo y Google pendiente de acreditar en producción.
-- [x] Bibliotecas privadas de mazos y campañas, revisiones recuperables, importación de datos de invitado y sincronización con MySQL.
-- Fuera del alcance actual: lobby, multijugador online, reconexión a partidas compartidas y espectador. El motor se ejecuta en el navegador.
-- [x] Constructor de mazos con validación de reglas de construcción (en el navegador).
-- [x] Importar mazo desde ArkhamDB (API pública, mazos publicados o compartidos).
+- [x] Páginas 4 y 24. Las habilidades de los actos y planes actuales ya figuran entre las fuentes de activación.
+- [x] Páginas 6 y 19. El motor admite Sangre y Depredador. Las pruebas cubren revelaciones encadenadas, sellado, límites, liberación y elección de presa. La campaña Children of Blood y sus cartas específicas siguen fuera de esta entrega.
+- [x] Páginas 13 y 42. La debilidad de Marie restringe a quien cura el daño. Refugio oculto ofrece obligatoriamente el beneficio y cada jugador puede pasar. Daniela 12001 puede omitir el daño del signo arcano y su reacción solo cubre la primera acción. Revisados también los textos de Miguel en español.
+- [x] La partida de Spreading Flames con semilla 278 reproduce las 245 decisiones previas a las dos elecciones nuevas de Daniela. Si falla la reproducción normal, solo se recupera una partida sin Tabú cuando las reglas antiguas reproducen exactamente el estado guardado. En ese caso el historial de deshacer comienza en el punto recuperado. Las partidas compatibles mantienen su historial. No se modificaron partidas personales.
 
-## Fase 4 · Campaña
+- [x] La [lista opcional de Tabú 1.2](reglas/AHC-Grimoire-1.2-Taboo-Cards-web.pdf) se elige por investigador al preparar una campaña local o incorporar un sustituto. La elección se conserva en equipos mixtos. Los guardados sin ella mantienen el modo normal. Quedan fuera el selector en línea y Chosen of Zburamoarte, de Children of Blood.
+- [x] Scrape By (12082) conserva el nivel 1 y el margen cero. Con Tabú cuesta 3 PX en el mazo inicial y la tienda. El cálculo de mejoras comparte el recargo, aunque no hay otro nivel de este título para probar el intercambio. Glassing (60563) pierde Rápido, Por la puerta (60370 y 60373) pierde el comodín y Marcus (60362 y 60375) puede agotarse en lugar de recibir horror.
 
-- [x] Registro de campaña, experiencia, traumas y mejoras de mazo (entre escenarios).
-- [x] Cartas de nivel 1–5 de la caja básica.
-- [x] Escenario II: Smoke and Mirrors ([11-smoke-and-mirrors.md](11-smoke-and-mirrors.md)).
-- [x] Escenario III: Queen of Ash ([12-queen-of-ash.md](12-queen-of-ash.md)). Brethren of Ash completa.
-- [x] Recompensa Collector en los mazos.
-- [x] Niveles de dificultad (bolsas del caos).
+### Primera entrega propuesta · Grupo A
 
-- [x] Implementación del escenario independiente: La gala del ecuador del invierno ([14-la-gala.md](14-la-gala.md)), con fases 1–3 completadas.
-- [x] Contratos principales de los 62 códigos y caras, cinco interludios, veinte parejas de facciones, trece tareas de puntuación, umbrales de XP, recompensas R1 y persistencia en ventanas especiales. Son mesas dirigidas, sin afirmar exhaustividad ni victorias completas.
-- [x] Respaldo completo de datos y resúmenes de Gala EN/ES, con fallo de carga, respuesta parcial, cambio de idioma y recursos ausentes (G18). Las imágenes locales ya estaban incorporadas.
-- [x] Partidas completas de La Gala: una victoria legal por cada facción y dos equipos de dos investigadores en normal (G17). Siete grabaciones reproducidas por `gala-playthrough.test.ts`, con mazos válidos, decisiones legales, finales, guardado y deshacer.
-- [ ] Aceptación visual de Gala EN/ES en escritorio y ventana móvil, comprobaciones finales y etiqueta estable propia. El modo historia secundaria dentro de otra campaña queda fuera de este cierre.
-- [x] Pasos de las fases en pantalla y textos oficiales en español.
+- [ ] **El dinero habla (0 y 2).** Con siete recursos de quien juega el evento y dos del compañero que realiza la prueba, la base del nivel 2 es tres. Roba quien juega el evento. El nivel 0 exige prueba propia. Probar también el redondeo, los comodines y los iconos que dejan de contribuir.
+- [ ] **Abnegación y El ojo de la verdad.** Distinguir al ejecutor de quien sufre el fallo. Identificar qué copia física está vinculada en victoria y qué otras copias del mismo título reciben los iconos.
+- [ ] **Avezado.** Guardar los dos rasgos elegidos y las mejoras, recargar y verificar el bono sin contar el mismo rasgo dos veces. Aprovechar esa persistencia en el grupo D.
+- [ ] **Escrito en las estrellas, Sexto sentido, Tirador de primera e Inspiración esotérica (0 y 1).** Cubrir compromisos desde otras zonas, cambios de habilidad y efectos al revelar fichas. Comprobar que la modificación termina con la prueba.
+- [ ] **Regresión del lote 194.** Comprobar Barricada cuando sale otro investigador y los Juramentos cuando se descarta una copia distinta. Contrastar el coste de agotamiento con el texto y las erratas antes de cambiarlo. Mostrar qué espacio aporta Bolsillo oculto si hay varias asignaciones legales.
 
-## Fase 5 · Crecimiento
+Si se completan los diez códigos de A, quedarán **88** del inventario de partida. Si la elección de rasgos retrasa Avezado, avanzar con las cartas independientes de B y dejar identificada la dependencia.
 
-- [ ] Más campañas, una a una, con sus tests.
-- [ ] Editor de cartas propias (homebrew), herramientas de depuración.
-- [x] Preparar despliegue de web y API en servidor propio mediante Plesk, con migraciones y alta del administrador.
-- [ ] Registrar la aceptación operativa en producción: salud de API y base, cuentas, correo real, Google si se habilita, sincronización entre dispositivos, copias externas y ensayo de restauración. Ver [límites operativos](22-implementacion-cuentas-mysql.md#guardados-límites-y-operación).
+### Grupos siguientes
 
-## Siguiente bloque de desarrollo
+| Grupo | Mecánica compartida | Caso que debe quedar cubierto |
+| --- | --- | --- |
+| B | Cartas enlazadas, descarte y repetición de eventos | Repetir un evento y vincular solo la copia correcta. Respetar las tres copias físicas de 06019 y 06331. Reutilizar 10045, ya registrada. |
+| C | Prevención, curación y cancelaciones | Resolver daño y horror simultáneos sin duplicar efectos. Para 05021 comparar saldos de uno, dos y tres recursos. |
+| D | Trece personalizables restantes tras Avezado | Guardar selecciones, experiencia invertida y combinaciones de mejoras. Recargar una partida anterior y volver a abrir la hoja de mejora. |
+| E | Enemigos, lugares, espacios y efectos temporales | Restaurar el texto al final de fase. Ignorar Distante solo durante el ataque concedido. Preservar fichas y vínculos al apartar un enemigo. |
+| F | Búsqueda, préstamos y juego desde otras zonas | Separar propietario, controlador y pagador. Al cancelar, devolver cada carta a su zona sin exponer manos ajenas. |
+| G | Ataques, costes y apoyos que cambian de zona | Comprobar el último uso, los efectos tras derrotar al enemigo y el destino del apoyo en éxito y fallo. |
+| H | Fases, acciones adicionales, pagos alternativos y fichas | Al omitir o repetir un paso, conservar los límites por turno y ronda. Reanudar una elección pendiente sin repetir el coste. |
+| I | Preparación, identidad y experiencia de campaña | Conservar las elecciones de compra y los límites por campaña. Restaurar el perfil original al terminar un efecto temporal. |
 
-La prioridad es completar la **aceptación visual de la fase 4 de La Gala**:
-recorridos EN/ES en escritorio y ventana de 390×640, avisos, ampliaciones,
-recompensas y puntuación final. Las siete victorias legales completas ya tienen
-regresión automática; no sustituyen una comprobación visible de la interfaz.
-Después sigue el cierre de publicación de la fase 5. Los criterios concretos están en la
-[auditoría de Gala](18-auditoria-cierre-la-gala.md#fases-y-puertas-de-cierre).
-Las pruebas en teléfono físico siguen abiertas por separado; no bloquean el
-trabajo de código y aceptación en escritorio.
+Los grupos organizan el trabajo por dependencia principal. Se pueden reunir varios en una entrega de 30–50 cartas si comparten infraestructura y pruebas. Si requieren reglas distintas, conviene avanzar en bloques de 10–20 y mantener abierto el lote hasta completar al menos cinco variantes nuevas mientras queden suficientes cartas viables. Las reediciones se cuentan aparte.
+
+### Distribución de los 98 códigos
+
+Cada código figura en un solo grupo. Consultar el [CSV de referencia](15-referencia-2026-12-16.csv) por código para ver título, nivel, vínculos y rutas. Antes de empezar, excluir lo ya implementado desde este corte. Borrado mental 01068 y 01568 comparten módulo y cuentan como una sola variante si se confirma su equivalencia.
+
+| Grupo | Códigos | Identificadores |
+| --- | ---: | --- |
+| A | 10 | `05029` `08054` `06157` `06325` `09101` `08034` `05322` `60327` `05033` `60420` |
+| B | 12 | `06018` `06024` `06282` `06330` `10035` `10038` `10061` `10062` `05235` `10128` `05320` `05279` |
+| C | 11 | `05021` `05032` `05280` `07189` `11071` `09056` `09058` `09123` `03310` `06156` `08064` |
+| D | 13 | `09041` `09040` `09042` `09059` `09060` `09061` `09079` `09080` `09081` `09100` `09021` `09022` `09023` |
+| E | 13 | `01068` `01568` `50008` `02031` `10050` `09073` `04270` `09089` `11124` `07310` `11075` `09087` `11058` |
+| F | 13 | `02115` `03149` `05231` `05319` `08051` `08055` `10026` `10049` `10070` `10080` `10113` `11116` `11125` |
+| G | 12 | `04104` `05230` `09029` `10110` `10117` `11022` `11023` `11032` `11051` `11062` `11064` `11114` |
+| H | 8 | `02305` `03311` `06329` `07019` `07262` `08070` `11079` `11108` |
+| I | 6 | `04106` `05196` `11068a` `11076` `11080` `54013` |
+
+### Cierre de cada lote
+
+1. Contrastar texto EN/ES, reglas y erratas. Utilizar la referencia para encontrar interacciones y diseñar casos propios. Si hay discrepancias, documentar la decisión y el caso que la demuestra.
+2. Probar el efecto principal, una restricción y las diferencias entre niveles. Reutilizar pruebas parametrizadas. Al cambiar una regla común, incluir las cartas anteriores que dependen de ella.
+3. Verificar catálogo, compra, mazo, vínculos y presentación. Al cambiar estado persistente, guardar durante una decisión, recargar y comparar el resultado con una ejecución continua.
+4. Agrupar formato, lint, tipos y pruebas comunes al final. Registrar duración y alcance para detectar comprobaciones duplicadas. Actualizar el changelog EN/ES y el resumen de continuación con los recuentos separados.
+
+## 2 · Investigadores por dependencias
+
+- [ ] **Charlie y Carson.** Resolver sus opciones de clase y comprobar que el editor, la importación y la tienda aceptan las mismas cartas al crear y mejorar el mazo.
+- [ ] **Preston.** Separar la reserva personal de los recursos disponibles para pagar. Usar El dinero habla como prueba de que ambos conceptos se distinguen.
+- [ ] **Resto de perfiles.** Agrupar por mecánica disponible. Seguir la [guía de importación de listas](59-guia-importar-lista-arkhamdb.md) y cruzar las exclusivas y debilidades con el inventario antes de añadirlas. Registrar por separado perfiles, cartas nuevas y cartas reutilizadas.
+
+Para cerrar un perfil, jugar su preparación, habilidad, signo arcano y debilidad. Probar una mejora legal, una rechazada y una recarga. Verificar el funcionamiento con otro investigador cuando la habilidad afecte al grupo.
+
+## 3 · Mejoras de mesa y diagnóstico
+
+| Mejora | Qué verá el jugador | Criterio de aceptación |
+| --- | --- | --- |
+| **¿Por qué no puedo jugarla?** | Al tocar una carta propia, se muestra el requisito que falta y qué lo origina. | Distingue coste, ventana, objetivo y espacio. El motivo procede del mismo cálculo que habilita la acción y respeta la información oculta. |
+| **Origen de la prueba** | Ampliar el [desglose existente](../apps/web/src/components/SkillTestPanel.vue) para explicar sustituciones. Por ejemplo, «El dinero habla usa tus 7 recursos. La base de la prueba de tu compañero pasa a 3». | Al cambiar una aportación se recalcula el total y coincide con el motor, incluso en una prueba de recursos. |
+| **Buscador en elecciones largas** | Filtrar por texto, rasgo y tipo, con subtítulo, nivel y zona visibles. | Dos cartas homónimas siguen enviando la opción original tras ordenar o filtrar. Se puede elegir con teclado. |
+| **Reanudar sin perder el hilo** | Al volver, un resumen de ronda, turno, objetivo visible, cambios recientes y decisión pendiente. | Reabrir tras una interrupción devuelve el control a quien debía decidir sin ejecutar otra acción ni mostrar cartas privadas. |
+| **Compartir una incidencia** | Elegir entre relato legible EN/ES y diagnóstico técnico con vista previa. | Reutilizar la [reproducción de sesiones](../packages/saves/src/session.ts). Mantener el diagnóstico íntegro en local y permitir exportar un relato filtrado por jugador. Nada se envía automáticamente. |
+
+## 4 · Campañas y juego online
+
+1. **Cerrar el siguiente tramo del Valle de la Cicuta.** La [definición actual](../packages/cards/src/hemlock-vale/definition.ts) ya incluye La segunda tarde. La noche más larga figura en la ruta sin constructor jugable. Empezar por la [entrega 7c](165-la-fiesta-del-valle-de-la-cicuta.md), probar la ruta alternativa de esa noche y continuar con el tercer día y las resoluciones.
+2. **Revisar las campañas por recorrido.** Para cada una, distinguir escenarios jugables, transiciones, interludios, finales y revisión manual. Conservar como regresión las siete victorias de [La Gala](18-auditoria-cierre-la-gala.md). Mantener separadas la aceptación visual, la escucha de [Confines](106-confines-de-la-tierra.md) y la revisión en teléfono físico.
+3. **Historias secundarias.** Extraer el coste y la disponibilidad de Carnevale a un cálculo compartido por selector, validación y cobro. Probar que cada investigador activo paga los tres puntos una sola vez y que una ruta que prohíbe historias secundarias no las ofrece.
+4. **Continuidad online.** Sobre la [mesa compartida existente](74-campanas-online-y-mejoras.md), simular una desconexión durante una reacción y otra durante una compra. Tras reconectar, ambos jugadores deben ver el mismo resultado público, mantener sus manos privadas y recuperar una sola decisión válida.
+
+## 5 · Ideas para probar después
+
+- **Mesa de práctica.** Ensayar una mano inicial, una ronda o una interacción en una copia local aislada. Salir del ensayo debe dejar intactos la campaña, la bolsa, el historial y la experiencia. Empezar por una situación guiada de cooperación.
+- **Planificador de mejoras para el grupo.** Probar rutas de gasto de experiencia sin comprar todavía. Comparar dos planes y avisar si una retirada invalida otro requisito del mazo. Validar de nuevo al confirmar.
+- **Informe de compatibilidad de mazos.** Llevar a la pantalla de importación los resultados del [comprobador de listas](59-guia-importar-lista-arkhamdb.md). Separar cartas jugables, impresiones equivalentes, exclusivas ya incluidas y reglas pendientes. Mostrar alternativas legales sin sustituir cartas por cuenta propia.
+- **Modo de lectura tranquila.** Ofrecer texto ampliado, símbolos acompañados de palabras, menos movimiento y foco visible. Poder resolver una prueba completa con teclado y sin depender solo del color.
+
+## Seguimiento
+
+Medir códigos pendientes, perfiles completos, rutas reproducibles, tiempo de verificación por lote y errores reproducibles aún abiertos. Tomar la primera medición de duración antes de fijar un objetivo de rendimiento. Si el mismo error aparece en varias cartas, priorizar la regla común y conservar un caso de regresión.
+
+Las comprobaciones de publicación y operación se mantienen en la [guía de despliegue](23-despliegue-plesk.md). El estado local de esta hoja no acredita un despliegue.
