@@ -38,6 +38,7 @@ export type ChaosSymbol =
   | 'autoFail'
   /** Los confines de la Tierra: −1 y revela otra; la segunda en la misma prueba, fracaso automático. */
   | 'frost'
+  | 'blood'
   /** RR Bless/Curse: +2 / -2 and reveal another; returned to the token pool after the test. */
   | 'bless'
   | 'curse'
@@ -47,7 +48,10 @@ export type ChaosToken = number | ChaosSymbol
 
 /** Modificador de los símbolos de escenario (skull, cultist, tablet, elderThing). */
 export type ScenarioTokenValues = Partial<
-  Record<Exclude<ChaosSymbol, 'elderSign' | 'autoFail' | 'frost' | 'bless' | 'curse'>, number>
+  Record<
+    Exclude<ChaosSymbol, 'elderSign' | 'autoFail' | 'frost' | 'blood' | 'bless' | 'curse'>,
+    number
+  >
 >
 
 // ---------------------------------------------------------------------------
@@ -55,6 +59,7 @@ export type ScenarioTokenValues = Partial<
 // ---------------------------------------------------------------------------
 
 export interface Investigator {
+  taboo?: '1.2'
   /** Opt-in history, including canceled attacks, cleared after this investigator's turn. */
   enemiesAttackedSinceTurnEnd?: EnemyId[]
   attackInterception?: { phase: Phase; round: number; code: CardCode }
@@ -151,6 +156,7 @@ export interface Investigator {
   engageActionsUsed?: number
   /** The trait-restricted additional action was used this turn (Marie Lambeau). */
   traitActionUsed?: boolean
+  handPlayActionsUsed?: number
   /** Actions spent in the tagged round, including additional actions (Center Stage). */
   spentActions?: { round: number; count: number }
   /** Skill value bonus for their next skill test (The Red Clock: +4). */
@@ -234,7 +240,15 @@ export interface Location {
 }
 
 export type EnemyKeyword =
-  'hunter' | 'aloof' | 'retaliate' | 'alert' | 'doomed' | 'elusive' | 'massive' | 'surge'
+  | 'predator'
+  | 'hunter'
+  | 'aloof'
+  | 'retaliate'
+  | 'alert'
+  | 'doomed'
+  | 'elusive'
+  | 'massive'
+  | 'surge'
 
 /** Prey (presa): a quién prefiere enfrentarse el enemigo. */
 export type Prey =
@@ -812,6 +826,7 @@ export type TokenRevealTree =
 
 /** Card a chaos token is sealed on; a committed skill card holds it until the test ends. */
 export type SealHolder =
+  | { type: 'investigator'; id: InvestigatorId }
   | { type: 'asset'; id: AssetId }
   | { type: 'enemy'; id: EnemyId }
   | { type: 'committed'; code: CardCode; by: InvestigatorId }
@@ -1305,8 +1320,11 @@ type MessageBody =
       /** The upkeep phase resources (Dark Horse may decline them). */
       upkeep?: boolean
     }
+  | { type: 'ChooseRevealedPile'; index: number; count: number }
   | {
       type: 'DrawCards'
+      /** Draw this set-aside card instead of taking the top of the deck. */
+      fromPile?: CardCode
       drawnCount?: number
       drawnCards?: CardCode[]
       investigator: InvestigatorId
@@ -2119,6 +2137,7 @@ type MessageBody =
     }
   | { type: 'ReadyEnemy'; enemy: EnemyId }
   /** Con `enemies`, solo esos enemigos resuelven Cazador y Errante (Sr. Trombly). */
+  | { type: 'Predators'; remaining?: EnemyId[] }
   | { type: 'HuntersMove'; enemies?: EnemyId[] }
   | { type: 'MoveHuntingEnemy'; enemy: EnemyId; windowResolved?: boolean }
   | { type: 'EnemiesAttack' }
@@ -3357,6 +3376,8 @@ export interface TurnActionGrant {
 }
 
 export interface GameState {
+  /** Only while validating pre-Grimoire histories. */
+  legacyReplay?: true
   bondedEncounterPlays?: Record<CardCode, number>
   /** Actual removed bonded copies, retrievable by "find ... even if out of play". */
   removedBondedCards?: { code: CardCode; owner: InvestigatorId }[]

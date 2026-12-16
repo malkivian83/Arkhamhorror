@@ -114,13 +114,38 @@ describe("Grand-Mère's Charm", () => {
 })
 
 describe('Called to Guinée', () => {
+  it('Grimoire 1.2 p.42 restricts what Marie heals, including assets, but allows outside healing', () => {
+    let s = reveal(withMarie(ready([0], true), { damage: 3 }), CALLED_TO_GUINEE)
+    s = put(s, '01094')
+    const id = asset(s, '01094')!.id
+    s = {
+      ...s,
+      assets: { ...s.assets, [id]: { ...s.assets[id]!, damage: 2 } },
+      investigators: s.investigators.map((i) => (i.id === 'b' ? { ...i, damage: 2 } : i)),
+    }
+    s = dispatch(
+      s,
+      { type: 'Heal', investigator: 'b', effectController: MARIE, damage: 2, horror: 0 },
+      { type: 'HealAsset', asset: id, healer: MARIE, damage: 1, horror: 0 },
+    )
+    expect(s.investigators.find((i) => i.id === 'b')!.damage).toBe(2)
+    expect(s.assets[id]!.damage).toBe(2)
+    s = dispatch(
+      s,
+      { type: 'Heal', investigator: MARIE, healer: 'b', damage: 1, horror: 0 },
+      { type: 'HealAsset', asset: id, effectController: 'b', damage: 1, horror: 0 },
+      { type: 'Heal', investigator: MARIE, damage: 1, horror: 0 },
+    )
+    expect(marie(s).damage).toBe(1)
+    expect(s.assets[id]!.damage).toBe(1)
+  })
   it('in the threat area, Marie cannot heal damage (horror still heals)', () => {
     let s = reveal(withMarie(ready(), { damage: 3, horror: 2 }), CALLED_TO_GUINEE)
     expect(threat(s, CALLED_TO_GUINEE)!.placement).toEqual({
       type: 'threatArea',
       investigator: MARIE,
     })
-    s = dispatch(s, { type: 'Heal', investigator: MARIE, damage: 2, horror: 1 })
+    s = dispatch(s, { type: 'Heal', investigator: MARIE, healer: MARIE, damage: 2, horror: 1 })
     expect(marie(s)).toMatchObject({ damage: 3, horror: 1 })
   })
 

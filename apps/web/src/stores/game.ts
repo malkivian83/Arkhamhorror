@@ -217,6 +217,7 @@ export const useGameStore = defineStore('game', () => {
     boons: import('@lcg/engine').Boon[] = [],
     openingScenario?: string,
     encounterSetVariant?: EncounterSetVariant,
+    taboo12: string[] = [],
   ) {
     error.value = null
     const next = newCampaign(
@@ -228,6 +229,7 @@ export const useGameStore = defineStore('game', () => {
       useDecksStore().rewards,
       openingScenario,
       encounterSetVariant,
+      taboo12,
     )
     if (Object.values(next.log.investigators).some((i) => i.xp > 0)) {
       newAdventure()
@@ -342,11 +344,17 @@ export const useGameStore = defineStore('game', () => {
   }
 
   /** El jugador cuyo investigador dejó la campaña elige otro con un mazo de nivel 0. */
-  function replaceMember(leaving: string, member: CampaignMember) {
+  function replaceMember(leaving: string, member: CampaignMember, taboo12 = false) {
     if (!campaign.value || latest) return
     try {
       setCampaign(
-        replaceInvestigator(campaign.value, leaving, member, Math.floor(Math.random() * 2 ** 31)),
+        replaceInvestigator(
+          campaign.value,
+          leaving,
+          member,
+          Math.floor(Math.random() * 2 ** 31),
+          taboo12,
+        ),
       )
       persist()
       error.value = null

@@ -132,6 +132,7 @@ const replacements = computed(() =>
     ]
   }),
 )
+const replacementTaboo = ref<Record<string, boolean>>({})
 const replacing = ref<Record<string, string>>({})
 
 function replace(leaving: string) {
@@ -145,7 +146,7 @@ function replace(leaving: string) {
           cards: deck.cards,
           ...(deck.customizations ? { customizations: deck.customizations } : {}),
         }
-  if (member) game.replaceMember(leaving, member)
+  if (member) game.replaceMember(leaving, member, replacementTaboo.value[leaving])
 }
 
 /** Cartas cuyo portador dejó la campaña y esperan a que el grupo elija otro. */
@@ -322,6 +323,10 @@ function abandon() {
           <GameCard :code="i.id" :name="name(i.id)" :width="150" landscape />
           <div class="record">
             <h3>{{ name(i.id) }}</h3>
+            <details v-if="i.taboo">
+              <summary>{{ t('setup.taboo') }}</summary>
+              {{ t('setup.tabooRules') }}
+            </details>
             <dl>
               <dt>{{ t('campaign.xp') }}</dt>
               <dd class="xp">{{ campaign.log.investigators[i.id]?.xp ?? 0 }}</dd>
@@ -449,6 +454,8 @@ function abandon() {
         <option :value="undefined" disabled>{{ t('campaign.replace.choose') }}</option>
         <option v-for="o in replacements" :key="o.value" :value="o.value">{{ o.label }}</option>
       </select>
+      <label><input v-model="replacementTaboo[id]" type="checkbox" /> {{ t('setup.taboo') }}</label>
+      <p v-if="replacementTaboo[id]">{{ t('setup.tabooRules') }}</p>
       <button type="button" :disabled="!replacing[id] || !!game.state" @click="replace(id)">
         {{ t('campaign.replace.confirm') }}
       </button>

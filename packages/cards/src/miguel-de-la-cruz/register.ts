@@ -567,7 +567,7 @@ export function registerMiguelCard(code: string): void {
       code,
       ...attachBehavior(code),
       locationAttachmentReactions: (s, t, self) =>
-        t.type === 'roundEnds' && investigatorsAt(s, self.location).length > 0
+        s.legacyReplay && t.type === 'roundEnds' && investigatorsAt(s, self.location).length > 0
           ? [
               {
                 key: self.id + ':shelter',
@@ -580,12 +580,17 @@ export function registerMiguelCard(code: string): void {
               },
             ]
           : [],
+      // Grimoire 1.2 p.42: the offer is forced, each investigator can still decline.
       locationAttachmentForced: (s, t, self) =>
-        t.type === 'enemyEntersLocation' &&
-        t.location === self.location &&
-        s.enemies[t.enemy]?.location === self.location
-          ? [discard(self)]
-          : [],
+        !s.legacyReplay && t.type === 'roundEnds'
+          ? investigatorsAt(s, self.location).map((i) =>
+              continuation(code, self.owner, 'benefit', { investigator: i.id }),
+            )
+          : t.type === 'enemyEntersLocation' &&
+              t.location === self.location &&
+              s.enemies[t.enemy]?.location === self.location
+            ? [discard(self)]
+            : [],
       effect: (s, _by, step, data) => {
         const who = s.investigators.find((i) => i.id === data.investigator)
         if (step !== 'benefit' || !who || who.eliminated) return []
@@ -602,7 +607,15 @@ export function registerMiguelCard(code: string): void {
             ? [
                 {
                   label: 'choice.shelterDamage',
-                  then: [{ type: 'Heal' as const, investigator: who.id, damage: 1, horror: 0 }],
+                  then: [
+                    {
+                      type: 'Heal' as const,
+                      investigator: who.id,
+                      ...(s.legacyReplay ? {} : { healer: who.id }),
+                      damage: 1,
+                      horror: 0,
+                    },
+                  ],
                 },
               ]
             : []),

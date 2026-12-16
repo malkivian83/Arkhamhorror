@@ -1,4 +1,5 @@
 import {
+  printedFast,
   playerCardDef,
   playRestriction,
   type CardCode,
@@ -24,7 +25,8 @@ export function handReason(
   const pending = state.pending
   const choosingAction =
     pending?.investigator === investigator && pending.question.prompt === 'prompt.chooseAction'
-  if (def.fast) return choosingAction ? null : { key: 'unplayable.fastWindow' }
+  if (printedFast(state, investigator, code))
+    return choosingAction ? null : { key: 'unplayable.fastWindow' }
   if (!choosingAction) return { key: 'unplayable.actionTiming' }
   const self = state.investigators.find((i) => i.id === investigator)
   return self && self.actionsRemaining <= 0 ? { key: 'unplayable.noActions' } : null

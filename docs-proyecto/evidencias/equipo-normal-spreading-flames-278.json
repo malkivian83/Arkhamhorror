@@ -485,6 +485,10 @@
     },
     {
       "investigator": "12001",
+      "choice": 0
+    },
+    {
+      "investigator": "12001",
       "choice": 1
     },
     {
@@ -1066,6 +1070,10 @@
     {
       "investigator": "12001",
       "choice": 2
+    },
+    {
+      "investigator": "12001",
+      "choice": 0
     },
     {
       "investigator": "12001",
@@ -1683,6 +1691,13 @@
       "prompt": "prompt.commitCards",
       "label": "choice.revealToken",
       "params": null
+    },
+    {
+      "prompt": "prompt.elderSignDamage",
+      "label": "choice.enemy",
+      "params": {
+        "enemy": "Mutated Experiment"
+      }
     },
     {
       "prompt": "prompt.assignHorror",
@@ -2604,6 +2619,13 @@
       "prompt": "prompt.commitCards",
       "label": "choice.revealToken",
       "params": null
+    },
+    {
+      "prompt": "prompt.elderSignDamage",
+      "label": "choice.enemy",
+      "params": {
+        "enemy": "Servant of Flame"
+      }
     },
     {
       "prompt": "prompt.skillTestSucceeded",

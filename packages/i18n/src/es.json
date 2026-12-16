@@ -84,6 +84,32 @@
     "preferences": "Preferencias",
     "privacySettings": "Privacidad · Analytics",
     "changelog": {
+      "grimoire12": {
+        "taboo": "Puedes activar la lista Tabú 1.2 por investigador al preparar una campaña local.",
+        "title": "Grimorio 1.2",
+        "cards": "Daniela puede omitir el daño del signo arcano. Su reacción cubre una sola acción.",
+        "rules": "Refugio oculto ofrece la elección a cada investigador. La debilidad de Marie limita la curación que realiza, no la que recibe."
+      },
+      "oathsAttachments": {
+        "title": "Juramentos y protecciones",
+        "cards": "Llegan los tres Juramentos sagrados, Bolsillo oculto y Barricada de nivel 3.",
+        "rules": "Los juramentos comparten espacio arcano. Bolsillo oculto admite un apoyo Ilícito y Barricada desvía la aparición de enemigos que no sean Élite."
+      },
+      "astralMirror": {
+        "title": "Espejo astral",
+        "cards": "Nuevo apoyo místico de nivel 2.",
+        "rules": "Cada espacio arcano vacío aporta un espacio de mano. Dispones de una acción adicional por turno para jugar un apoyo que ocupe un espacio de mano."
+      },
+      "victoryTurn": {
+        "title": "Un último golpe",
+        "cards": "«Dios reconocerá a los suyos…» se incorpora al catálogo rebelde.",
+        "rules": "Derrota enemigos con al menos 6 de salud en total y termina tu turno para ganar 1 punto de experiencia adicional en la resolución."
+      },
+      "dreamDilemmas": {
+        "title": "Depredador o presa y Hacer caso al sueño",
+        "cards": "Dos nuevos dilemas de Superviviente.",
+        "rules": "Decide quién se mueve o elige qué montón roba el grupo."
+      },
       "ysBlood": {
         "title": "Llave de Ys y La sangre trae sangre",
         "cards": "La Llave mejora tus habilidades con cada punto de horror que acumula. La sangre trae sangre permite robar tras un ataque.",
@@ -455,6 +481,7 @@
     "agility": "Agilidad"
   },
   "prompt": {
+    "tabooMarcus": "Marcus Sengstacke",
     "optionalTestTrigger": "¿Quieres ignorar este efecto?",
     "placeInvestigatorBeneath": "Elige una carta de tu mano para colocarla bajo tu investigador.",
     "attackProtector": "Elige quién recibe el ataque",
@@ -509,6 +536,7 @@
     "chooseLead": "Elegid al investigador jefe",
     "mulligan": "Mulligan: aparta las cartas de tu mano inicial que quieras cambiar (una sola vez)",
     "chooseEngaged": "¿Con quién se enfrenta {enemy}?",
+    "predator": "Elige la presa de {enemy}",
     "chooseHunterPath": "¿Por dónde avanza {enemy}?",
     "chooseAttackOrder": "Elige qué enemigo te ataca primero",
     "whoPaysClue": "¿Quién gasta la siguiente pista? (faltan {n})",
@@ -725,6 +753,11 @@
     "playCopy": "Jugar {physical} como {card}"
   },
   "choice": {
+    "tabooExhaust": "Agotar a Marcus Sengstacke",
+    "tabooHorror": "Infligir 1 punto de horror a Marcus Sengstacke",
+    "dreamHunt": "Acercar los enemigos a los investigadores",
+    "dreamFlee": "Desenfrentarse y alejarse de los enemigos",
+    "dreamPile": "Montón {n} · {cards}",
     "takeStarAction": "Realizar una acción inmediata",
     "watchDeal": "{card} → {name}",
     "fieldEvidenceSpend": "Gastar {n} prueba para descubrir una pista",
@@ -2547,6 +2580,9 @@
     "expert": "Experto"
   },
   "setup": {
+    "taboo": "Lista Tabú 1.2",
+    "tabooBudget": "El mazo supera la experiencia inicial con Tabú.",
+    "tabooRules": "Scrape By cuesta 2 PX más. Tras fallar una prueba, puedes agotar a Marcus en vez de infligirle horror. Por la puerta pierde el comodín y Otear con prismáticos pierde Rápido.",
     "sameInvestigator": "Cada investigador del equipo debe tener un nombre distinto.",
     "inTheThickOfItTrauma": "En el meollo: elige tus dos traumas iniciales",
     "startingTraumaChoice": "{physical} trauma físico / {mental} trauma mental",
@@ -3786,6 +3822,10 @@
       "title": "Condenado",
       "body": "Cuando se derrota a un enemigo condenado (por un investigador o por un efecto), se pone 1 perdición en el plan, lo que puede hacerlo avanzar. Descartarlo no cuenta como derrotarlo."
     },
+    "predator": {
+      "title": "Depredador",
+      "body": "Después del movimiento de los cazadores, cada Depredador preparado y sin enfrentar inflige 1 daño al enemigo no Élite de su Lugar con menos salud restante entre los que tienen menor combate que él."
+    },
     "hunter": {
       "title": "Cazador",
       "body": "Al empezar la fase de enemigos, cada cazador preparado y no enfrentado avanza un Lugar por el camino más corto hacia el investigador más cercano. Si ya hay un investigador en su Lugar, no se mueve. Con empate, decide su presa o, si no, el jefe."
@@ -3993,6 +4033,9 @@
   },
   "offlineCard": {
     "subnames": {
+      "11123": "Juramento de sabiduría",
+      "11122": "Juramento de orden",
+      "11121": "Juramento de lealtad",
       "01691": "La hija olvidada",
       "01582": "La hija olvidada",
       "03315": "Que ruja la tormenta",
@@ -4220,6 +4263,15 @@
       "scenario": "Escenario"
     },
     "traits": {
+      "50004": "Inspiración. Táctica.",
+      "11123": "Pacto.",
+      "11122": "Pacto.",
+      "11121": "Pacto.",
+      "09065": "Mejora. Ilegal.",
+      "09091": "Ritual.",
+      "06160": "Táctica. Predestinado.",
+      "09115": "Presagio. Dilema.",
+      "09107": "Dilema. Táctica.",
       "01691": "Aliado.",
       "01582": "Aliado.",
       "08079": "Pacto. Maldito.",
@@ -5338,6 +5390,15 @@
       "01013": "Hechizo."
     },
     "summary": {
+      "50004": "Vincula esta carta a tu Lugar.\nLos Enemigos que no sean [[Élite]] no pueden moverse al Lugar vinculado ni aparecer en él. Cada vez que un Enemigo fuese a aparecer en el Lugar vinculado, en lugar de eso haz que aparezca en un Lugar conectado si es posible.\n<b>Obligado</b> - Cuando un investigador abandone el Lugar vinculado: Descarta la Barricada.",
+      "11123": "Sólo para un mazo [[Sectario]], [[Maldito]], [[Crepúsculo de Plata]]. Rápido. Miríada. Límite de 1 Juramento sagrado <i>(Juramento de sabiduría)</i> por mazo.\nMáximo de 3 copias de Juramento sagrado en juego. Hasta 3 cartas Juramento sagrado ocupan 1 espacio arcano.\n[reaction] Cuando robes una Traición [[Augurio]] o [[Poder]] que no sea Debilidad, descarta una copia del Juramento sagrado del juego: Cancela el efecto de revelación de esa Traición y descártala.",
+      "11122": "Sólo para un mazo [[Sectario]], [[Maldito]], [[Crepúsculo de Plata]]. Rápido. Miríada. Límite de 1 Juramento sagrado <i>(Juramento de orden)</i> por mazo.\nMáximo de 3 copias de Juramento sagrado en juego. Hasta 3 cartas Juramento sagrado ocupan 1 espacio arcano.\n[reaction] Cuando robes una Traición [[Maldición]] o [[Maleficio]] que no sea Debilidad, descarta una copia del Juramento sagrado del juego: Cancela el efecto de revelación de esa Traición y descártala.",
+      "11121": "Sólo para un mazo [[Sectario]], [[Maldito]], [[Crepúsculo de Plata]]. Rápido. Miríada. Límite de 1 Juramento sagrado <i>(Juramento de lealtad)</i> por mazo.\nMáximo de 3 copias de Juramento sagrado en juego. Hasta 3 cartas Juramento sagrado ocupan 1 espacio arcano.\n[reaction] Cuando robes una Traición [[Pacto]] o [[Terror]] que no sea Debilidad, descarta una copia del Juramento sagrado del juego: Cancela el efecto de revelación de esa Traición y descártala.",
+      "09065": "Rápido. Juega esta carta sólo durante tu turno.\nVincula esta carta a un Apoyo [[Ropa]] o [[Protección]] que controles.\nEl Apoyo vinculado obtiene: \"Tienes 1 espacio de mano o de accesorio adicional (a tu elección) que sólo puede usarse para un Apoyo [[Ilegal]].\".",
+      "09091": "Por cada uno de tus espacios arcanos que esté vacío, tienes un espacio de mano adicional.\nPuedes realizar una acción adicional durante tu turno que sólo se puede usar para jugar un Apoyo en uno de tus espacios de mano.",
+      "06160": "Juega esta carta sólo durante uno de tus turnos en el que hayas derrotado Enemigos con una cantidad total de salud de 6 o más.\nAñade \"Dios reconocerá a los suyos…\" a la zona de victoria y termina tu turno inmediatamente. Al obtener experiencia durante la resolución de este escenario, ganas 1 punto de experiencia adicional.",
+      "09115": "Máximo 2 [[Dilema]] por ronda.\n<b>Revelación</b> - Revela la primera carta del mazo de cada investigador y colócalas formando un montón. Repite esto dos veces más. Elige uno de los tres montones. Cada investigador roba cada una de sus cartas de ese montón. Añade cada Debilidad de los otros montones al mazo de su dueño y baraja éste. Retira de la partida todas las demás cartas reveladas.",
+      "09107": "Máximo 2 [[Dilema]] por ronda.\n<b>Revelación</b> - Si no hay Enemigos en juego, roba 1 carta. Si no es así, debes decidir (elige una opción):\n- Cada Enemigo no enfrentado se mueve una vez hacia el investigador más cercano.\n- Cada investigador deja de estar enfrentado a cada Enemigo enfrentado a él y se mueve una vez alejándose del Enemigo más cercano.",
       "01691": "[reaction] Cuando un Enemigo te ataque, inflígele 1 punto de horror a Aquinnah y agótala: En lugar de recibir tú el daño, inflige el daño de ese Enemigo a cualquier Enemigo que esté en tu Lugar. Sigues recibiendo el horror infligido por el ataque.",
       "01582": "[reaction] Cuando un Enemigo ataque, inflígele 1 punto de horror a Aquinnah y agótala: En lugar de recibir tú el daño, inflige el daño de ese Enemigo a otro Enemigo que esté en tu Lugar. Sigues recibiendo el horror infligido por el ataque.",
       "08079": "Rápido. Juega esta carta después de que un Enemigo te ataque. Máximo 1 por ataque.\nEl daño/horror de este ataque no se puede asignar a Apoyos [[Aliado]]. Roba 1 carta por cada punto de daño y/u horror que recibieras de este ataque.",
@@ -5883,7 +5944,7 @@
       "11117": "Sólo para un mazo [[Ayudante]], [[Reportero]], [[Erudito]]. Usos (4 secretos).\nRecibes +1 [intellect].\nLos secretos de los Apoyos que controles se pueden gastar como recursos para pagar Eventos [[Inspiración]] que juegues.",
       "11119": "Sólo para un mazo [[Cazador]], [[Veterano]], [[Protector]].Usos (1 proyectil).\n[action] Si el Mauser Tankgewehr M1918 está preparado, gasta 1 proyectil: <b>Combatir.</b> Recibes +5 [combat] para este ataque y este ataque inflige +3 de daño.\n[action] Agota el Mauser Tankgewehr M1918: Reponle 1 proyectil.",
       "11120": "Sólo para un mazo [[Detective]], [[Cazador]], [[Policía]], [[Reportero]].\nLímite de 1 por investigador. Usos (5 indicios).\n[reaction] Después de que entres en un Lugar con 1 o más Enemigos, gasta 1 indicio y agota Pisándoles los talones: Descubre 1 pista en tu Lugar o bien inflige 1 punto de daño a un Enemigo que esté en tu Lugar.",
-      "12001": "Tras un ataque en tu Lugar, combate una vez por ronda. Signo arcano: un daño a un enemigo de allí.",
+      "12001": "Tras un ataque en tu Lugar, combate una vez por ronda. Signo arcano: +1. Puedes infligir 1 punto de daño a un Enemigo que esté en tu Lugar.",
       "12004": "Investigar con éxito permite robar una carta por ronda. El signo arcano con éxito da una carta y un recurso.",
       "12007": "Una acción adicional por turno solo sirve para evitar. El signo arcano permite desenfrentarse y moverse.",
       "12010": "Después de jugar un apoyo, devuelve otro apoyo o juega otro que puedas pagar, una vez por ronda.",
@@ -6234,10 +6295,10 @@
       "60560": "[reaction] Después de que fracases en una prueba de habilidad, agota la Pata de conejo: Roba 1 carta.",
       "60561": "Usos (5 suministros). Si no hay suministros en Lo mismo de siempre, descártala.\nPuedes gastar suministros de Lo mismo de siempre como recursos para pagar Eventos jugados por cualquier investigador que esté en tu Lugar.",
       "60562": "Rápido. Vincula esta carta a tu Lugar. Límite de 1 [[Trampa]] por Lugar.\n[reaction] Después de que un Enemigo entre en el Lugar vinculado, agota la Trampa de señuelo: <b>Evitar</b> ([intellect] o [agility]). Evita a ese Enemigo. Recibes +1 a tu valor de habilidad para esta evasión. Si esta prueba tiene éxito, puedes descartar la Trampa de señuelo para moverte a este Lugar <i>(puedes activar esta capacidad desde cualquier Lugar)</i>.",
-      "60563": "Rápido. Vincula esta carta a tu Lugar. Límite de 1 [[Trampa]] por Lugar.\n[reaction] Después de que un Enemigo entre en el Lugar vinculado, agota Otear con prismáticos: <b>Investigar</b> ([intellect] o [agility]). Recibes +1 a tu valor de habilidad para esta investigación. Si tienes éxito, puedes descartar Otear con prismáticos para descubrir 1 pista adicional en este Lugar <i>(puedes activar esta capacidad desde cualquier Lugar)</i>.",
+      "60563": "Rápido. Vincula esta carta a tu Lugar. Límite de 1 [[Trampa]] por Lugar.\n[reaction] Después de que un Enemigo entre en el Lugar vinculado, agota Otear con prismáticos: <b>Investigar</b> ([intellect] o [agility]). Investiga el Lugar vinculado. Recibes +1 a tu valor de habilidad para esta investigación. Si tienes éxito, puedes descartar Otear con prismáticos para descubrir 1 pista adicional en este Lugar <i>(puedes activar esta capacidad desde cualquier Lugar)</i>.",
       "60564": "<b>Combatir</b> ([combat]) o <b>Evitar</b> ([agility]). Recibes +1 a tu valor de habilidad para esta prueba y puedes tomar como objetivo a un Enemigo que esté en un Lugar conectado como si estuvieras enfrentado a ese Enemigo.",
-      "60565": "Vincula esta carta a tu Lugar. Límite de 1 por Lugar.\n[reaction] Cuando acabe la ronda, cada investigador que esté en este Lugar puede elegir una de estas opciones: Robar 1 carta, obtener 1 recurso, curarse 1 punto de daño o curarse 1 punto de horror.\n<b>Obligado</b> - Después de que un Enemigo entre en este Lugar: Descarta el Refugio oculto.",
-      "60566": "Rápido. Vincula esta carta a tu Lugar. Límite de 1 [[Trampa]] por Lugar.\n[reaction] Después de que un Enemigo entre en este Lugar, agota Esperar al acecho: <b>Combatir</b> ([combat] o [agility]). Recibes +1 a tu valor de habilidad para este ataque. Puedes descartar Esperar al acecho para que este ataque inflija +1 de daño <i>(puedes activar esta capacidad desde cualquier Lugar)</i>.",
+      "60565": "Vincula esta carta a tu Lugar. Límite de 1 por Lugar.\n<b>Obligado</b> - Cuando acabe la ronda, cada investigador que esté en este Lugar puede elegir una de estas opciones: Robar 1 carta, obtener 1 recurso, curarse 1 punto de daño o curarse 1 punto de horror.\n<b>Obligado</b> - Después de que un Enemigo entre en este Lugar: Descarta el Refugio oculto.",
+      "60566": "Rápido. Vincula esta carta a tu Lugar. Límite de 1 [[Trampa]] por Lugar.\n[reaction] Después de que un Enemigo entre en este Lugar, agota Esperar al acecho: <b>Combatir</b> ([combat] o [agility]). Recibes +1 a tu valor de habilidad para este ataque. Si tienes éxito, puedes descartar Esperar al acecho para que este ataque inflija +1 de daño <i>(puedes activar esta capacidad desde cualquier Lugar)</i>.",
       "60567": "Busca entre las 9 primeras cartas del mazo de Encuentros un Enemigo, róbalo y baraja el mazo de Encuentros. A continuación, roba 1 carta y descubre 1 pista en tu Lugar. Si ese Enemigo no está en tu Lugar, puedes moverte una vez hacia su Lugar.",
       "60568": "Si tienes éxito, devuelve un apoyo o evento Superviviente de tu descarte a tu mano.",
       "60569": "Máximo de 1 asignada por prueba de habilidad.\nSi esta prueba fracasa, devuelve todas las demás cartas asignadas a esta prueba a la mano de su propietario.",
@@ -6245,7 +6306,7 @@
       "60571": "Rápido. Juega esta carta después de que sea derrotado un Enemigo [[Criatura]] o [[Monstruo]] que esté en tu Lugar.\nCura hasta 3 puntos de daño entre investigadores y/o Apoyos [[Aliado]] que estén en tu Lugar.",
       "60572": "Añade un comodín por cada 2 de daño que tengas, redondeando hacia arriba.",
       "60573": "Usos (3 suministros). Rápida, gasta 1 suministro y agótala: cura 2 de horror.",
-      "60574": "Límite de 1 por investigador. Usos (3 suministros).\n[reaction] Después de que te enfrentes a un Enemigo, gasta 1 suministro y agota el Instinto de cazador: Añade un Evento de nivel 0-2 de tu pila de descartes a tu mano.",
+      "60574": "Límite de 1 por investigador. Usos (3 suministros). Si no quedan suministros en el Instinto de cazador, descártalo.\n[reaction] Después de que te enfrentes a un Enemigo, gasta 1 suministro y agota el Instinto de cazador: Añade un Evento de nivel 0-2 de tu pila de descartes a tu mano.",
       "60575": "Usos (2 municiones).\n[action] Gasta 1 munición: Combatir ([combat]). Recibes +3 [combat] e infliges +1 de daño para este ataque.\n[action] Descarta el Winchester Modelo 52: Combatir ([combat]). Recibes +3 [combat] para este ataque. Si tienes éxito, evita automáticamente al Enemigo objetivo.",
       "60576": "<b>Combatir</b> ([combat]) o <b>Evitar</b> ([agility]). Recibes +2 a tu valor de habilidad para esta prueba y puedes tomar como objetivo a un Enemigo que esté en un Lugar conectado como si estuvieras enfrentado a ese Enemigo. Si tienes éxito, inflige 1 punto de daño a ese Enemigo <i>(además de su daño estándar)</i>.",
       "60577": "Juega esta carta sólo si no hay Enemigos en tu Lugar.\nElige hasta 3 cartas de Evento y/o de Habilidad de nivel 0 de tu pila de descartes, añádelas a tu mazo y baraja éste. Roba 1 carta.",
@@ -6912,6 +6973,15 @@
     },
     "victory": "Victoria {n}",
     "names": {
+      "50004": "Barricada",
+      "11123": "Juramento sagrado",
+      "11122": "Juramento sagrado",
+      "11121": "Juramento sagrado",
+      "09065": "Bolsillo oculto",
+      "09091": "Espejo astral",
+      "06160": "\"Dios reconocerá a los suyos…\"",
+      "09115": "Hacer caso al sueño",
+      "09107": "Depredador o presa",
       "01691": "Aquinnah",
       "01582": "Aquinnah",
       "08079": "La sangre trae sangre",
@@ -8719,6 +8789,7 @@
     "autoFail": "Fracasa automáticamente en esta prueba.",
     "bless": "+2. Revela otra ficha. Tras esta prueba, vuelve a la reserva de fichas en lugar de a la bolsa del caos.",
     "curse": "-2. Revela otra ficha. Tras esta prueba, vuelve a la reserva de fichas en lugar de a la bolsa del caos.",
+    "blood": "-1. Revela otra ficha. Si fracasas, sella una ficha de Sangre revelada en esta prueba sobre tu investigador (máximo 3).",
     "frost": "-1. Revela otra ficha. Si revelas una segunda ficha de Helada en esta prueba, deja de revelar fichas: fracasas automáticamente. Fuera de una prueba de habilidad no tiene efecto.",
     "elderSign": "Resuelve el efecto de signo arcano del investigador que realiza la prueba.",
     "reference": "Consulta este símbolo en la carta de referencia del escenario.",
@@ -8761,6 +8832,7 @@
     "autoFail": "la ficha de Tentáculo",
     "bless": "la ficha de Bendición",
     "curse": "la ficha de Maldición",
+    "blood": "la ficha de Sangre",
     "frost": "la ficha de Helada"
   },
   "investigator": {

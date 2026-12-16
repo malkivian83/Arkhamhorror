@@ -1,0 +1,22 @@
+[
+  {
+    "code": "09107",
+    "name": "Predator or Prey",
+    "type": "event",
+    "class": "survivor",
+    "traits": ["Dilemma", "Tactic"],
+    "xp": 0,
+    "icons": {},
+    "slots": []
+  },
+  {
+    "code": "09115",
+    "name": "Heed the Dream",
+    "type": "event",
+    "class": "survivor",
+    "traits": ["Augury", "Dilemma"],
+    "xp": 2,
+    "icons": {},
+    "slots": []
+  }
+]

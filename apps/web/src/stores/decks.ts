@@ -67,7 +67,7 @@ export const useDecksStore = defineStore('decks', () => {
   }
 
   /** Comprueba un mazo para empezar una campaña, con las recompensas ganadas. */
-  const check = (deck: DeckList) => validateDeck(deck, true, rewards.value)
+  const check = (deck: DeckList, taboo?: '1.2') => validateDeck(deck, true, rewards.value, taboo)
 
   function persist(next: DeckList[]) {
     decks.value = next

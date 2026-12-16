@@ -10,6 +10,7 @@ export {
   availableAbilities,
   availableActions,
   engageActionsAvailable,
+  printedFast,
   playableCards,
   canPlayByEffect,
   connectingPlayLocations,

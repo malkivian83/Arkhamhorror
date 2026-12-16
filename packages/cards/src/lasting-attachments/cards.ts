@@ -518,11 +518,12 @@ function registerHandcuffs(code: string, upgraded: boolean) {
 // --------------------------------------------------------------------------- Location attachments
 
 /** Barricade: non-Elite enemies cannot move in; discarded when an investigator leaves. */
-function registerBarricade(code: string) {
+export function registerBarricade(code: string, redirect = false) {
   registerPlayerCard({
     code,
     ...attachHere(code),
     locationAttachmentBarsEnemies: true,
+    locationAttachmentRedirectsSpawn: redirect,
     locationAttachmentForced: (_s, t, self) =>
       t.type === 'afterMove' && t.from === self.location ? [discardAttachment(self)] : [],
   })

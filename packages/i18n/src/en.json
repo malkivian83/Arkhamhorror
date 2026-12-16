@@ -84,6 +84,32 @@
     "preferences": "Preferences",
     "privacySettings": "Privacy · Analytics",
     "changelog": {
+      "grimoire12": {
+        "taboo": "Enable Taboo 1.2 for individual investigators when setting up a local campaign.",
+        "title": "Grimoire 1.2",
+        "cards": "Daniela may decline her elder sign damage. Her reaction grants a single action.",
+        "rules": "Hidden Shelter offers each investigator a choice. Marie’s weakness limits the healing she performs, not the healing she receives."
+      },
+      "oathsAttachments": {
+        "title": "Oaths and defenses",
+        "cards": "All three Sacred Oaths, Hidden Pocket and level 3 Barricade are now available.",
+        "rules": "Oaths share an arcane slot. Hidden Pocket holds an Illicit asset and Barricade redirects non-Elite spawns."
+      },
+      "astralMirror": {
+        "title": "Astral Mirror",
+        "cards": "A new level 2 Mystic asset.",
+        "rules": "Each empty arcane slot grants a hand slot. Take an additional action each turn to play an asset into a hand slot."
+      },
+      "victoryTurn": {
+        "title": "One last strike",
+        "cards": "“Let God sort them out...” joins the Rogue card pool.",
+        "rules": "Defeat enemies with at least 6 total health and end your turn to earn 1 additional experience at resolution."
+      },
+      "dreamDilemmas": {
+        "title": "Predator or Prey and Heed the Dream",
+        "cards": "Two new Survivor dilemmas.",
+        "rules": "Decide who moves or choose which pile the group draws."
+      },
       "ysBlood": {
         "title": "Key of Ys and Blood Will Have Blood",
         "cards": "Horror on the Key boosts your skills. Blood Will Have Blood lets you draw after an attack.",
@@ -455,6 +481,7 @@
     "agility": "Agility"
   },
   "prompt": {
+    "tabooMarcus": "Marcus Sengstacke",
     "optionalTestTrigger": "Ignore this effect?",
     "placeInvestigatorBeneath": "Choose a card from your hand to place beneath your investigator.",
     "attackProtector": "Choose who receives the attack",
@@ -509,6 +536,7 @@
     "chooseLead": "Choose the lead investigator",
     "mulligan": "Mulligan: set aside any cards from your opening hand you want to replace (once)",
     "chooseEngaged": "Who does {enemy} engage?",
+    "predator": "Choose prey for {enemy}",
     "chooseHunterPath": "Which way does {enemy} go?",
     "chooseAttackOrder": "Choose which enemy attacks you first",
     "whoPaysClue": "Who spends the next clue? ({n} left)",
@@ -725,6 +753,11 @@
     "playCopy": "Play {physical} as {card}"
   },
   "choice": {
+    "tabooExhaust": "Exhaust Marcus Sengstacke",
+    "tabooHorror": "Deal 1 horror to Marcus Sengstacke",
+    "dreamHunt": "Move enemies towards investigators",
+    "dreamFlee": "Disengage and move away from enemies",
+    "dreamPile": "Pile {n} · {cards}",
     "takeStarAction": "Take an immediate action",
     "watchDeal": "{card} → {name}",
     "fieldEvidenceSpend": "Spend {n} evidence to discover a clue",
@@ -2547,6 +2580,9 @@
     "expert": "Expert"
   },
   "setup": {
+    "taboo": "Taboo List 1.2",
+    "tabooBudget": "This deck exceeds starting XP with Taboo.",
+    "tabooRules": "Scrape By costs 2 extra XP. After failing a test, you may exhaust Marcus instead of dealing him horror. Out the Door loses its wild icon and Glassing loses Fast.",
     "sameInvestigator": "Each investigator in the team must have a different name.",
     "inTheThickOfItTrauma": "In the Thick of It: choose your two starting trauma",
     "startingTraumaChoice": "{physical} physical trauma / {mental} mental trauma",
@@ -3786,6 +3822,10 @@
       "title": "Doomed",
       "body": "When a doomed enemy is defeated (by an investigator or an effect), place 1 doom on the agenda, which can make it advance. Discarding it does not count as defeating it."
     },
+    "predator": {
+      "title": "Predator",
+      "body": "After hunters move, each ready, unengaged predator deals 1 damage to the non-Elite enemy at its location with the least remaining health among those with lower fight than the predator."
+    },
     "hunter": {
       "title": "Hunter",
       "body": "At the start of the enemy phase, each ready, unengaged hunter moves one location along the shortest path toward the nearest investigator. It does not move if an investigator is already at its location. On a tie, its prey decides, otherwise the lead."
@@ -3993,6 +4033,9 @@
   },
   "offlineCard": {
     "subnames": {
+      "11123": "Oath of Wisdom",
+      "11122": "Oath of Order",
+      "11121": "Oath of Loyalty",
       "01691": "The Forgotten Daughter",
       "01582": "The Forgotten Daughter",
       "03315": "Let the Storm Rage",
@@ -4220,6 +4263,15 @@
       "scenario": "Scenario"
     },
     "traits": {
+      "50004": "Insight. Tactic.",
+      "11123": "Pact.",
+      "11122": "Pact.",
+      "11121": "Pact.",
+      "09065": "Upgrade. Illicit.",
+      "09091": "Ritual.",
+      "06160": "Tactic. Fated.",
+      "09115": "Augury. Dilemma.",
+      "09107": "Dilemma. Tactic.",
       "01691": "Ally.",
       "01582": "Ally.",
       "08079": "Pact. Cursed.",
@@ -5338,6 +5390,15 @@
       "01013": "Spell."
     },
     "summary": {
+      "50004": "Attach to your location.\nNon-[[Elite]] enemies cannot move into or spawn at attached location. Each time a non-[[Elite]] enemy would spawn at attached location, spawn it at a connecting location instead, if able.\n<b>Forced</b> - When an investigator leaves attached location: Discard Barricade.",
+      "11123": "[[Cultist]], [[Cursed]], [[Silver Twilight]] deck only. Fast. Myriad. Limit 1 Sacred Oath <i>(Oath of Wisdom)</i> per deck.\nMax 3 copies of Sacred Oath in play. Up to 3 Sacred Oath cards take up 1 arcane slot.\n[reaction] When you draw a non-weakness [[Omen]] or [[Power]] treachery, discard a copy of Sacred Oath from play: Cancel that treachery's revelation effect and discard it.",
+      "11122": "[[Cultist]], [[Cursed]], [[Silver Twilight]] deck only. Fast. Myriad. Limit 1 Sacred Oath <i>(Oath of Order)</i> per deck.\nMax 3 copies of Sacred Oath in play. Up to 3 Sacred Oath cards take up 1 arcane slot.\n[reaction] When you draw a non-weakness [[Curse]] or [[Hex]] treachery, discard a copy of Sacred Oath from play: Cancel that treachery's revelation effect and discard it.",
+      "11121": "[[Cultist]], [[Cursed]], [[Silver Twilight]] deck only. Fast. Myriad. Limit 1 Sacred Oath <i>(Oath of Loyalty)</i> per deck.\nMax 3 copies of Sacred Oath in play. Up to 3 Sacred Oath cards take up 1 arcane slot.\n[reaction] When you draw a non-weakness [[Pact]] or [[Terror]] treachery, discard a copy of Sacred Oath from play: Cancel that treachery's revelation effect and discard it.",
+      "09065": "Fast. Play only during your turn.\nAttach to a [[Clothing]] or [[Armor]] asset you control.\nAttached asset gains: \"You have 1 additional hand or accessory slot (your choice), which can only be used to hold an [[Illicit]] asset.\"",
+      "09091": "For each of your arcane slots that are empty, you have one additional hand slot.\nYou may take an additional action during your turn, which can only be used to play an asset into one of your hand slots.",
+      "06160": "Play only during one of your turns in which you defeated enemies with a total of 6 or more health.\nAdd \"Let God sort them out...\" to the victory display and immediately end your turn. When earning experience during the resolution of this scenario, you earn 1 additional experience.",
+      "09115": "Max 2 [[Dilemma]] per round.\n<b>Revelation</b> - Reveal the top card from each investigator's deck and place them in a pile. Repeat this two more times. Choose one of the three piles. Each investigator draws each of their cards from that pile. Shuffle each weakness in each other pile into its owner's deck. Remove each other revealed card from the game.",
+      "09107": "Max 2 [[Dilemma]] per round.\n<b>Revelation</b> - If there are no enemies in play, draw 1 card. Otherwise, you must decide (choose one):\n- Each unengaged non-[[Elite]] enemy moves once toward the nearest investigator.\n- Each investigator disengages from each enemy engaged with them and moves once away from the nearest enemy.",
       "01691": "[reaction] When an enemy attacks you, exhaust Aquinnah and deal 1 horror to her: Deal that enemy's damage to any enemy at your location, instead. (You still take horror dealt by the attack.)",
       "01582": "[reaction] When an enemy attacks you, exhaust Aquinnah and deal 1 horror to her: Deal that enemy's damage to another enemy at your location, instead. (You still take horror dealt by the attack.)",
       "08079": "Fast. Play after an enemy attacks you. Max 1 per attack.\nDamage/horror from this attack cannot be assigned to [[Ally]] assets. For each point of damage and/or horror you took from this attack, draw 1 card.",
@@ -5883,7 +5944,7 @@
       "11117": "[[Assistant]], [[Reporter]], [[Scholar]] deck only. Uses (4 secrets).\nYou get +1 [intellect].\nSecrets on assets you control may be spent as resources to pay for [[Insight]] events you play.",
       "11119": "[[Hunter]], [[Veteran]], [[Warden]] deck only. Uses (1 shell).\n[action] If Mauser Tankgewehr M1918 is ready, spend 1 shell: <b>Fight.</b> You get +5 [combat] for this attack and this attack deals +3 damage.\n[action] Exhaust Mauser Tankgewehr M1918: Replenish 1 shell on it.",
       "11120": "[[Detective]], [[Hunter]], [[Police]], [[Reporter]] deck only.\nLimit 1 per investigator. Uses (5 leads).\n[reaction] After you enter a location with 1 or more enemies, spend 1 lead and exhaust On Their Heels: Either discover 1 clue at your location or deal 1 damage to an enemy at your location.",
-      "12001": "After an enemy attacks at your location, fight once per round. Elder sign: deal one damage locally.",
+      "12001": "After an enemy attacks at your location, fight once per round. Elder sign: +1. You may deal 1 damage to an enemy at your location.",
       "12004": "A successful investigation can draw one card per round. Elder sign success grants a card and a resource.",
       "12007": "One extra action each turn may only evade. Elder sign can disengage and move.",
       "12010": "After playing an asset, return another asset or play another affordable asset, once per round.",
@@ -6236,7 +6297,7 @@
       "60562": "Fast. Attach to your location. Limit 1 [[Trap]] per location.\n[reaction] After an enemy enters attached location, exhaust Decoy Trap: <b>Evade</b> ([intellect] or [agility]). Evade that enemy. You get +1 skill value for this evasion. If this test succeeds, you may discard Decoy Trap to move to this location. <i>(You may trigger this ability from any location.)</i>",
       "60563": "Fast. Attach to your location. Limit 1 [[Trap]] per location.\n[reaction] After an enemy enters attached location, exhaust Glassing: <b>Investigate</b> ([intellect] or [agility]). Investigate attached location. You get +1 skill value for this investigation. If you succeed, you may discard Glassing to discover 1 additional clue at this location. <i>(You may trigger this ability from any location.)</i>",
       "60564": "<b>Fight</b> ([combat]) or <b>Evade</b> ([agility]). You get +1 skill value for this test and you may target an enemy at a connecting location as if you were engaged with that enemy.",
-      "60565": "Attach to your location. Limit 1 per location.\n[reaction] When the round ends, each investigator at this location may choose one of the following: Draw 1 card, gain 1 resource, heal 1 damage, or heal 1 horror.\n<b>Forced</b> - After an enemy enters this location: Discard Hidden Shelter.",
+      "60565": "Attach to your location. Limit 1 per location.\n<b>Forced</b> - When the round ends, each investigator at this location may choose one of the following: Draw 1 card, gain 1 resource, heal 1 damage, or heal 1 horror.\n<b>Forced</b> - After an enemy enters this location: Discard Hidden Shelter.",
       "60566": "Fast. Attach to your location. Limit 1 [[Trap]] per location.\n[reaction] After an enemy enters this location, exhaust Lie in Wait: <b>Fight</b> ([combat] or [agility]). Fight that enemy. You get +1 skill value for this attack. If you succeed, you may discard Lie in Wait for this attack to deal +1 damage. <i>(You may trigger this ability from any location.)</i>",
       "60567": "Search the top 9 cards of the encounter deck for an enemy, draw it, and shuffle the encounter deck. Then, draw 1 card and discover 1 clue at your location. If that enemy is not at your location, you may move once toward its location.",
       "60568": "On success, return a Survivor asset or event from your discard pile to your hand.",
@@ -6912,6 +6973,15 @@
     },
     "victory": "Victory {n}",
     "names": {
+      "50004": "Barricade",
+      "11123": "Sacred Oath",
+      "11122": "Sacred Oath",
+      "11121": "Sacred Oath",
+      "09065": "Hidden Pocket",
+      "09091": "Astral Mirror",
+      "06160": "\"Let God sort them out...\"",
+      "09115": "Heed the Dream",
+      "09107": "Predator or Prey",
       "01691": "Aquinnah",
       "01582": "Aquinnah",
       "08079": "Blood Will Have Blood",
@@ -8719,6 +8789,7 @@
     "autoFail": "Automatically fail this test.",
     "bless": "+2. Reveal another token. After this test, it returns to the token pool instead of the chaos bag.",
     "curse": "-2. Reveal another token. After this test, it returns to the token pool instead of the chaos bag.",
+    "blood": "-1. Reveal another token. If you fail, seal one Blood token revealed during this test on your investigator (maximum 3).",
     "frost": "-1. Reveal another token. If you reveal a second Frost token during this test, stop revealing tokens: you automatically fail. Outside a skill test it has no effect.",
     "elderSign": "Resolve the elder sign effect of the investigator performing this test.",
     "reference": "Consult this symbol on the scenario reference card.",
@@ -8761,6 +8832,7 @@
     "autoFail": "the Tentacle token",
     "bless": "the Bless token",
     "curse": "the Curse token",
+    "blood": "the Blood token",
     "frost": "the Frost token"
   },
   "investigator": {

@@ -1393,5 +1393,10 @@
     "group": "player",
     "typeCode": "asset",
     "flavor": "\"Que no te asuste lo que ves. Asústate por lo que no puedes ver.\""
+  },
+  "09065": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "¡Gracias! ¡Tiene bolsillos!"
   }
 }

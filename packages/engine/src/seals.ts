@@ -3,6 +3,8 @@ import type { GameState, SealHolder } from './types'
 /** The card holding a sealed token is still in play (or still committed to the current test). */
 export function sealHolderPresent(state: GameState, holder: SealHolder): boolean {
   switch (holder.type) {
+    case 'investigator':
+      return state.investigators.some((i) => i.id === holder.id && !i.eliminated)
     case 'asset':
       return !!state.assets[holder.id]
     case 'enemy':

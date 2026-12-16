@@ -14,6 +14,7 @@ export function chaosHelp(
   if (
     token === 'autoFail' ||
     token === 'elderSign' ||
+    token === 'blood' ||
     token === 'frost' ||
     token === 'bless' ||
     token === 'curse'

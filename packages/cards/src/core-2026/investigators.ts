@@ -101,13 +101,16 @@ registerInvestigator({
         },
       ],
     }
-    // También con la habilidad de Luchar de un arma suya (sin gastar acción).
+    // Grimorio 1.2 p.42. La reacción solo cubre la primera acción.
     const weapons = Object.values(state.assets)
       .filter((a) => a.owner === self.id)
       .flatMap((a) =>
         (playerCardBehavior(a.code)?.abilities?.(fightView, a, self.id) ?? [])
           .filter(
             (o) =>
+              (state.legacyReplay ||
+                o.actions <= 1 ||
+                (state.activeTurn === self.id && self.actionsRemaining >= o.actions - 1)) &&
               o.then.some((m) => m.type === 'BeginSkillTest' && m.kind.type === 'fight') &&
               o.target?.type === 'enemy' &&
               o.target.id === enemy.id,
@@ -118,16 +121,23 @@ registerInvestigator({
             label: o.label,
             ...(o.params ? { params: o.params } : {}),
             limit: ROUND,
-            then: o.then,
+            then:
+              !state.legacyReplay && o.actions > 1
+                ? [{ type: 'LoseActions', investigator: self.id, amount: o.actions - 1 }, ...o.then]
+                : o.then,
           })),
       )
     return [basic, ...weapons]
   },
   elderSign: (state, self) => ({
     modifier: 1,
-    immediate: chooseEnemyHere(state, self.id, 'prompt.elderSignDamage', (e) => [
-      { type: 'DamageEnemy', enemy: e.id, amount: 1, by: self.id },
-    ]),
+    immediate: chooseEnemyHere(
+      state,
+      self.id,
+      'prompt.elderSignDamage',
+      (e) => [{ type: 'DamageEnemy', enemy: e.id, amount: 1, by: self.id }],
+      !state.legacyReplay,
+    ),
   }),
 })
 

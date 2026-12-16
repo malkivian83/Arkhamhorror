@@ -1,6 +1,40 @@
 /** Newest first. Add translated copy under app.changelog when publishing an update. */
 export const changelog = [
   {
+    id: 'grimoire-12',
+    date: '2026-12-16',
+    title: 'app.changelog.grimoire12.title',
+    items: [
+      'app.changelog.grimoire12.cards',
+      'app.changelog.grimoire12.rules',
+      'app.changelog.grimoire12.taboo',
+    ],
+  },
+  {
+    id: 'oaths-attachments',
+    date: '2026-12-16',
+    title: 'app.changelog.oathsAttachments.title',
+    items: ['app.changelog.oathsAttachments.cards', 'app.changelog.oathsAttachments.rules'],
+  },
+  {
+    id: 'astral-mirror',
+    date: '2026-12-16',
+    title: 'app.changelog.astralMirror.title',
+    items: ['app.changelog.astralMirror.cards', 'app.changelog.astralMirror.rules'],
+  },
+  {
+    id: 'victory-turn',
+    date: '2026-12-16',
+    title: 'app.changelog.victoryTurn.title',
+    items: ['app.changelog.victoryTurn.cards', 'app.changelog.victoryTurn.rules'],
+  },
+  {
+    id: 'dream-dilemmas',
+    date: '2026-12-16',
+    title: 'app.changelog.dreamDilemmas.title',
+    items: ['app.changelog.dreamDilemmas.cards', 'app.changelog.dreamDilemmas.rules'],
+  },
+  {
     id: 'ys-blood',
     date: '2026-12-13',
     title: 'app.changelog.ysBlood.title',

@@ -41,6 +41,7 @@ const router = useRouter()
 const game = useGameStore()
 const deckStore = useDecksStore()
 const deckFor = ref<Record<string, string>>({})
+const taboo12 = ref<string[]>([])
 const startingPhysicalTrauma = ref<Record<string, number>>(
   Object.fromEntries(Object.keys(STARTER_DECKS).map((key) => [key, 0])),
 )
@@ -227,7 +228,13 @@ function toggle(key: DeckKey) {
   else teamNotice.value = t('setup.teamLimit')
 }
 
+const overBudget = (key: DeckKey) => {
+  const deck = selectedDeckFor(key)
+  return !!deck && taboo12.value.includes(key) && deckStore.check(deck, '1.2').problems.length > 0
+}
+
 function start() {
+  if (chosen.value.some(overBudget)) return
   if (!chosen.value.length || !selectedFirstScenario.value?.build) return
   if (game.campaign && !window.confirm(t('campaign.confirmReplace'))) return
   const members = chosen.value.map((key): CampaignMember => {
@@ -250,6 +257,7 @@ function start() {
     activeBoons.value,
     openingScenario.value || undefined,
     encounterSetVariant.value,
+    chosen.value.filter((k) => taboo12.value.includes(k)).map((k) => starterInvestigator(k).id),
   )
   void router.push(game.state ? '/game' : '/campaign')
 }
@@ -596,6 +604,12 @@ function start() {
                     </select></label
                   >
                   <span v-else class="starter-deck">{{ t('decks.starter') }}</span>
+                  <label class="deck-choice">
+                    <input v-model="taboo12" type="checkbox" :value="key" />
+                    {{ t('setup.taboo') }}
+                  </label>
+                  <strong v-if="overBudget(key)">{{ t('setup.tabooBudget') }}</strong>
+                  <small v-if="taboo12.includes(key)">{{ t('setup.tabooRules') }}</small>
                   <label v-if="selectedDeckFor(key)?.cards.includes('08125')" class="deck-choice">
                     <span>{{ t('setup.inTheThickOfItTrauma') }}</span>
                     <select v-model.number="startingPhysicalTrauma[key]" class="ui-field">
@@ -718,7 +732,7 @@ function start() {
             type="submit"
             icon="→"
             class="dock-start"
-            :disabled="!chosen.length || !selectedFirstScenario?.build"
+            :disabled="!chosen.length || chosen.some(overBudget) || !selectedFirstScenario?.build"
           >
             {{
               t(

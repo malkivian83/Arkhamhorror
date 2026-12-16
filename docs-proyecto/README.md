@@ -4,19 +4,12 @@ Plataforma web propia para jugar a **Arkham Horror: El Juego de Cartas (LCG)**,
 tomando como referencia de estudio el proyecto `halogenandtoast/ArkhamHorror`
 (código público en GitHub pero **sin licencia**; copia local actual en `D:\referencia\ArkhamHorror-main`, fuera de este repositorio).
 
-**Estado revisado el 19/10/2026:** el producto se presenta como **Arkham Online**.
-Para conocer el trabajo actual, empezar por la [hoja de ruta](05-hoja-de-ruta.md).
-Los informes iniciales se conservan como antecedentes y no son un inventario
-vigente de pendientes.
+## Por dónde empezar
 
-- **Brethren of Ash:** cierre técnico local de los tres escenarios; queda la
-  comprobación en teléfono físico. Ver documentos 16–17.
-- **La Gala:** fases 1–3 completadas; G18 cerrado y G17 pendiente de victorias
-  completas. Siguiente bloque: partidas completas e interfaz, seguido de publicación estable.
-  Ver documento 18.
-- **Plataforma:** cuentas y biblioteca privada con MySQL implementadas;
-  despliegue completo para Plesk preparado. Ver documentos 22–23 para alcance,
-  límites y comprobaciones de producción pendientes.
+- **Plan de producto.** La [hoja de ruta de diciembre](05-hoja-de-ruta.md) ordena el trabajo de cartas, investigadores, mesa, campañas y juego online. El [plan de octubre](05-hoja-de-ruta-2026-10-20.md) conserva los hitos iniciales.
+- **Trabajo en curso.** Consultar el [último lote y sus bloqueos](continuacion-importacion.md) y el [índice de la referencia por código](15-referencia-2026-12-16.csv).
+- **Campañas.** Ver el [cierre local de Brethren of Ash](17-version-estable-brethren-of-ash.md), las [siete victorias reproducibles de La Gala](18-auditoria-cierre-la-gala.md) y la [ruta del Valle de la Cicuta](165-la-fiesta-del-valle-de-la-cicuta.md).
+- **Plataforma.** Consultar [cuentas y biblioteca](22-implementacion-cuentas-mysql.md), [campañas online](74-campanas-online-y-mejoras.md) y [despliegue en Plesk](23-despliegue-plesk.md).
 
 | # | Documento | Contenido |
 |---|---|---|
@@ -24,7 +17,7 @@ vigente de pendientes.
 | 02 | [Aspectos legales y de propiedad intelectual](02-aspectos-legales.md) | **Leer antes de nada.** Licencia, Fantasy Flight Games, imágenes |
 | 03 | [Cambios necesarios para una versión propia](03-cambios-necesarios.md) | Inventario de todo lo que hay que quitar, sustituir o regenerar |
 | 04 | [Arquitectura propuesta](04-arquitectura-propuesta.md) | Cómo construir nuestro propio programa |
-| 05 | [Hoja de ruta](05-hoja-de-ruta.md) | Fases e hitos, empezando por un "corte vertical" jugable |
+| 05 | [Hoja de ruta](05-hoja-de-ruta.md) | Prioridades de producto, nueve grupos de cartas, dependencias y criterios de cierre |
 | 06 | [Convenciones de desarrollo](06-convenciones.md) | Repositorio, ramas, estilo, tests, idiomas (solo EN/ES) |
 | 07 | [Decisiones y cuestiones abiertas](07-dudas-abiertas.md) | Registro actualizado de decisiones, estado observado y cuestiones aún abiertas |
 | 08 | [El motor de reglas](08-motor.md) | Cómo funciona, qué reglas están implementadas y qué falta |
@@ -36,6 +29,7 @@ vigente de pendientes.
 | 14 | [La gala del ecuador del invierno](14-la-gala.md) | Escenario independiente: facciones, Invitados, Joya y puntuación |
 | 14 | [Propuesta de mesa móvil](diseno-movil/README.md) | Mano visible, navegación inferior y paneles sobre el mapa |
 | 15 | [Auditoría funcional de la referencia — 17/10/2026](15-auditoria-referencia-2026-10-17.md) | Ingeniería inversa, 110 oportunidades, inventario de contenido y prioridades para juego local; [backlog CSV](15-backlog-referencia-2026-10-17.csv) |
+| 15 | [Revisión de la referencia de diciembre](15-referencia-2026-12-16.md) | [Índice de 98 códigos](15-referencia-2026-12-16.csv), pruebas, discrepancias y funciones aprovechables |
 | 16 | [Auditoría de cierre de Brethren of Ash](16-auditoria-cierre-brethren-of-ash.md) | Cierre local y aceptación ampliada: dos campañas en normal, Smoke completo, Queen R1/R2/R3, Masivo, costes y recorrido de interfaz; prueba en teléfono físico pendiente. [Matriz de cartas](16-matriz-cartas-cierre.csv). |
 | 17 | [Base estable de Brethren of Ash](17-version-estable-brethren-of-ash.md) | Evidencia conservada, etiqueta de versión y protocolo pendiente para teléfono físico. |
 | 18 | [Auditoría de cierre de La Gala](18-auditoria-cierre-la-gala.md) | Fases 1–3 completadas: 20 de 21 trabajos; contratos principales de 62 códigos, respaldo EN/ES y persistencia especial. Pendientes victorias completas, interfaz y publicación. [Matriz](18-matriz-la-gala.csv). |
@@ -186,6 +180,10 @@ Documentos posteriores, por número:
 - [185 · El libro de la guerra](185-libro-guerra.md)
 - [186 y 187 · Primera guardia y Observar las estrellas](186-187-guardia-estrellas.md)
 - [188 y 189 · Llave de Ys, La sangre trae sangre y Aquinnah](188-189-ys-sangre.md)
+- [190 y 191 · Dilemas de Superviviente](190-191-dilemas.md)
+- [192 · Victoria personal](192-victoria-personal.md)
+- [193 · Espejo astral](193-espejo-astral.md)
+- [194 · Juramentos y protecciones](194-juramentos.md)
 - [182 y 183 · Interpretar las señales e Influencia hipnótica](182-183-senales-influencia.md)
 - [179–181 · Pruebas, acciones y trauma](179-181-pruebas-acciones-trauma.md)
 - [177 y 178 · Memoria eidética y Fortuna o destino](177-178-memoria-fortuna.md)

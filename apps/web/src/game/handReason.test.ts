@@ -16,6 +16,13 @@ function table(resources: number, hand: string[]): GameState {
 }
 
 describe('motivo de una carta de la mano que no se puede jugar', () => {
+  it('Glassing only needs an action window under Taboo 1.2', () => {
+    const s = table(5, ['60563'])
+    s.pending = null
+    expect(handReason(s, 'a', '60563')?.key).toBe('unplayable.fastWindow')
+    s.investigators.find((i) => i.id === 'a')!.taboo = '1.2'
+    expect(handReason(s, 'a', '60563')?.key).toBe('unplayable.actionTiming')
+  })
   it('explica el coste, las habilidades y el momento de juego', () => {
     expect(handReason(table(0, [EVENT]), 'a', EVENT)).toEqual({
       key: 'unplayable.cost',

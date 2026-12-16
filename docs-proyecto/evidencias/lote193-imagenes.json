@@ -1,0 +1,18 @@
+[
+  {
+    "art": "09091",
+    "language": "en",
+    "path": "/local-assets/cards/en/09091.jpg",
+    "source": "local:astral-mirror/en",
+    "bytes": 125975,
+    "sha256": "c00dfd1d95171a35365b07684525742cea04b3628711028fec74e4afb9c69f5b"
+  },
+  {
+    "art": "09091",
+    "language": "es",
+    "path": "/local-assets/cards/es/09091.jpg",
+    "source": "local:astral-mirror/es",
+    "bytes": 130121,
+    "sha256": "0eca374b20131172b4ab76804c5d7d8e7b6c285be690dce7406852601353cf48"
+  }
+]

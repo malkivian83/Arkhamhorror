@@ -50,7 +50,7 @@ describe('cierre: efecto completo de los cinco signos arcanos', () => {
           difficulty: 1,
           kind: { type: 'investigate', location: 'A' },
         }),
-        ['choice.disengageAndMove', 'choice.returnToHand', 'action.move'],
+        ['choice.enemy', 'choice.disengageAndMove', 'choice.returnToHand', 'action.move'],
       )
       const after = g.investigators[0]!
       if (position === 1) expect(Object.values(g.enemies)[0]!.damageTaken).toBe(1)
@@ -102,6 +102,46 @@ describe('cierre: reacciones y límites de los investigadores', () => {
       })
       expect(g.pending?.question.prompt).toBe('prompt.chooseAction')
     })
+  it('Daniela puede renunciar al daño del signo arcano', () => {
+    const id = code(1)
+    const s = during(
+      game(id),
+      (s) => s,
+      { type: 'SpawnEnemy', card: ghoul, location: 'A', engageWith: id },
+      {
+        type: 'BeginSkillTest',
+        investigator: id,
+        skill: 'intellect',
+        difficulty: 1,
+        kind: { type: 'investigate', location: 'A' },
+      },
+    )
+    expect(Object.values(resolve(s).enemies)[0]!.damageTaken).toBe(0)
+  })
+  it.each(['outside', 'spent'])('Daniela no recibe gratis una segunda acción (%s)', (mode) => {
+    const id = code(1)
+    const s = during(
+      game(id),
+      (s) => s,
+      { type: 'SpawnEnemy', card: ghoul, location: 'A', engageWith: id },
+      { type: 'PutAssetIntoPlay', investigator: id, code: code(28) },
+    )
+    const g = during(
+      s,
+      (x) =>
+        mode === 'outside'
+          ? { ...x, activeTurn: null }
+          : { ...x, investigators: x.investigators.map((i) => ({ ...i, actionsRemaining: 0 })) },
+      {
+        type: 'EnemyAttack',
+        enemy: Object.keys(s.enemies)[0]!,
+        investigator: id,
+        exhaustAfter: false,
+      },
+    )
+    expect(labels(g)).toContain('ability.danielaFight')
+    expect(labels(g)).not.toContain('ability.heavyFightWith')
+  })
   it('Daniela puede usar el ataque pesado de Sledgehammer al reaccionar', () => {
     const id = code(1)
     let g = during(
@@ -115,7 +155,7 @@ describe('cierre: reacciones y límites de los investigadores', () => {
     expect(labels(g)).toContain('ability.heavyFightWith')
     g = choose(g, 'ability.heavyFightWith')
     g = resolve(g)
-    expect(g.investigators[0]!.actionsRemaining).toBe(3)
+    expect(g.investigators[0]!.actionsRemaining).toBe(2)
     g = during(g, (s) => s, { type: 'EnemyAttack', enemy, investigator: id, exhaustAfter: false })
     expect(g.pending?.question.prompt).toBe('prompt.chooseAction')
     expect(g.abilityUses.filter((use) => use.key === 'daniela')).toHaveLength(1)

@@ -117,16 +117,21 @@ describe('reacciones y pruebas', () => {
     expect(enemies(game)[0]?.damageTaken).toBe(1)
   })
 
-  it('Scrape By: la prueba que iba a fallar se supera por 0', () => {
-    // Intelecto 2 − 4 contra velo 2: falla; con Scrape By, éxito y 1 pista.
-    let game = during(newGame(), (s) => withBag(-4)(withHand([82], 5)(s)))
-    game = choose(game, 'action.investigate')
-    game = choose(game, 'choice.revealToken')
-    expect(labels(game)).toContain('ability.playCard')
-    game = choose(game, 'ability.playCard', { card: 'Scrape By' })
-    expect(inv(game).clues).toBe(1)
-    expect(inv(game).horror).toBe(0)
-  })
+  it.each([false, true])(
+    'Scrape By: la prueba que iba a fallar se supera por 0 (Tabú %s)',
+    (taboo) => {
+      // Intelecto 2 − 4 contra velo 2: falla; con Scrape By, éxito y 1 pista.
+      const base = newGame()
+      if (taboo) inv(base).taboo = '1.2'
+      let game = during(base, (s) => withBag(-4)(withHand([82], 5)(s)))
+      game = choose(game, 'action.investigate')
+      game = choose(game, 'choice.revealToken')
+      expect(labels(game)).toContain('ability.playCard')
+      game = choose(game, 'ability.playCard', { card: 'Scrape By' })
+      expect(inv(game).clues).toBe(1)
+      expect(inv(game).horror).toBe(0)
+    },
+  )
 
   it('Mask of Silenus: revela 2 fichas y se elige cuál resolver', () => {
     let game = during(newGame(), (s) => withBag(-8, 1)(withHand([68], 5)(s)))

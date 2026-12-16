@@ -204,7 +204,8 @@ describe('60565: Hidden Shelter', () => {
   it('lets each investigator there choose a benefit when the round ends', () => {
     let s = during(game(), (s) => attach(patch({ damage: 2 })(ready(s)), HIDDEN_SHELTER, 'A'))
     s = during(s, (x) => x, { type: 'Forced', trigger: { type: 'roundEnds' } })
-    s = choose(s, 'ability.hiddenShelter', { card: name(HIDDEN_SHELTER), location: 'Room A' })
+    expect(labels(s)).not.toContain('ability.hiddenShelter')
+    expect(labels(s)).toContain('choice.skip')
     expect(labels(s)).toEqual(
       expect.arrayContaining([
         'choice.shelterDraw',

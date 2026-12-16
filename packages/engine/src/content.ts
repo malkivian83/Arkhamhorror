@@ -49,7 +49,7 @@ export type ActionKind = Action['kind'] | 'activate'
 
 export type ScenarioSymbol = Exclude<
   ChaosSymbol,
-  'elderSign' | 'autoFail' | 'frost' | 'bless' | 'curse'
+  'elderSign' | 'autoFail' | 'frost' | 'blood' | 'bless' | 'curse'
 >
 
 /** Habilidades que `investigator` puede activar en esta carta ahora mismo. */
@@ -946,9 +946,13 @@ export interface PlayerCardBehavior {
   /** Ranuras adicionales mientras está en juego (Carl Sanford: +1 arcana). */
   extraSlots?: Partial<Record<SlotType, number>>
   /** One shared slot, assignable to any listed type (not one slot per type). */
+  attachedFlexibleSlots?: { slots: SlotType[]; count: number; traits?: string[] }[]
   flexibleSlots?: { slots: SlotType[]; count: number; traits?: string[] }[]
   /** Printed permission to use these slot types interchangeably. */
   interchangeableSlots?: SlotType[]
+  /** Unused arcane slots provide hand capacity, never the reverse. */
+  emptyArcaneHands?: boolean
+  handPlayAction?: boolean
   purchaseAtCreation?: boolean
   cannotEarnExperience?: boolean
   upkeepDraw?: { amount: number; discard: number }
@@ -990,6 +994,7 @@ export interface PlayerCardBehavior {
   locationAttachmentEnemyKeywords?: EnemyKeyword[]
   /** Event attached to a location: non-[[Elite]] enemies cannot move into it (Barricade). */
   locationAttachmentBarsEnemies?: boolean
+  locationAttachmentRedirectsSpawn?: boolean
   /** Event attached to a location: enemies moving in the enemy phase go toward it (Lure). */
   locationAttachmentLure?: boolean
   /** Event attached to a location: its forced abilities. */

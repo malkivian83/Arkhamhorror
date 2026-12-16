@@ -1,0 +1,18 @@
+[
+  {
+    "art": "06160",
+    "language": "en",
+    "path": "/local-assets/cards/en/06160.jpg",
+    "source": "local:victory-turn/en",
+    "bytes": 145812,
+    "sha256": "6beb2b79e6fb4dc890ca258014d5ae9bbc6ca44ef92398387b3b55b6902b0ef7"
+  },
+  {
+    "art": "06160",
+    "language": "es",
+    "path": "/local-assets/cards/es/06160.jpg",
+    "source": "local:victory-turn/es",
+    "bytes": 161150,
+    "sha256": "a81d575407000945efb652032b56c6af46defd4d4850d6b6eecd41adcef36948"
+  }
+]

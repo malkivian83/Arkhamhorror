@@ -39,6 +39,11 @@ describe('campaign: replacing investigators who left', () => {
     expect(canPlayNext(out)).toBe(false)
   })
 
+  it('allows the replacement to opt in independently', () => {
+    const next = replaceInvestigator(insane(start, [JOE], true), JOE, 'daniela', 1, true)
+    expect(next.investigators.find((i) => i.id === DANIELA)?.taboo).toBe('1.2')
+    expect(next.investigators.find((i) => i.id === TRISH)?.taboo).toBeUndefined()
+  })
   it('the newcomer gets a level 0 deck, no experience and the Clasp left behind', () => {
     const out = insane(start, [JOE, TRISH], true)
     const next = replaceInvestigator(out, JOE, 'daniela')

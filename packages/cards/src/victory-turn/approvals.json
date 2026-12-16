@@ -1,0 +1,17 @@
+{
+  "sourceBundle": "3c8ee4b5d8100766",
+  "rulesRevision": 1,
+  "presentation": "rendered",
+  "sources": {
+    "en": "5666495459039b8d0239b22224ddacda319ea6f194541e9ef58dee5a143be7ff",
+    "es": "d1a8b61a17a86f91b26b9f9d220dcfa3f8df74008fe568c2d51063eb38d1589b"
+  },
+  "cards": [
+    {
+      "code": "06160",
+      "status": "verified",
+      "module": "card-06160",
+      "test": "rules.test.ts"
+    }
+  ]
+}

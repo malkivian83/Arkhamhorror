@@ -1,0 +1,34 @@
+[
+  {
+    "art": "09107",
+    "language": "en",
+    "path": "/local-assets/cards/en/09107.jpg",
+    "source": "local:dream-dilemmas/en",
+    "bytes": 154772,
+    "sha256": "97eda4ef6908136d29b1d651f150c292ff30e60e97ad83f5d455108a3ada5490"
+  },
+  {
+    "art": "09107",
+    "language": "es",
+    "path": "/local-assets/cards/es/09107.jpg",
+    "source": "local:dream-dilemmas/es",
+    "bytes": 162659,
+    "sha256": "2487aedde6e4ad7914102ba011520cde37a82831f85111693909d815a4fa0944"
+  },
+  {
+    "art": "09115",
+    "language": "en",
+    "path": "/local-assets/cards/en/09115.jpg",
+    "source": "local:dream-dilemmas/en",
+    "bytes": 157196,
+    "sha256": "c8153f30b989a2bb52a737feedbb135a4ef3d7a82ff8fb76178ce0f2214d0ff5"
+  },
+  {
+    "art": "09115",
+    "language": "es",
+    "path": "/local-assets/cards/es/09115.jpg",
+    "source": "local:dream-dilemmas/es",
+    "bytes": 169767,
+    "sha256": "2bfbfe4ddc6c834ae5b9adbcc57faf9070e0e2e889f41c291c611d8b0f460753"
+  }
+]

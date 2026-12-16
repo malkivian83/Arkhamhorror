@@ -1,4 +1,8 @@
 import spiritualHealing from '../data/spiritual-healing.json'
+import oathsAttachments from '../data/oaths-attachments.json'
+import astralMirror from '../data/astral-mirror.json'
+import victoryTurn from '../data/victory-turn.json'
+import dreamDilemmas from '../data/dream-dilemmas.json'
 import ysBlood from '../data/ys-blood.json'
 import watchStars from '../data/watch-stars.json'
 import bookOfWar from '../data/book-of-war.json'
@@ -8,6 +12,10 @@ import sprintLifeline from '../data/sprint-lifeline.json'
 import memoryFortune from '../data/memory-fortune.json'
 import butterflyEffect from '../data/butterfly-effect.json'
 registerPlayerCards(spiritualHealing as PlayerCardDef[])
+registerPlayerCards(oathsAttachments as PlayerCardDef[])
+registerPlayerCards(astralMirror as PlayerCardDef[])
+registerPlayerCards(victoryTurn as PlayerCardDef[])
+registerPlayerCards(dreamDilemmas as PlayerCardDef[])
 registerPlayerCards(ysBlood as PlayerCardDef[])
 registerPlayerCards(watchStars as PlayerCardDef[])
 registerPlayerCards(bookOfWar as PlayerCardDef[])

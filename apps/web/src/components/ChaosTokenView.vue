@@ -13,6 +13,7 @@ const SYMBOLS: Record<string, string> = {
   elderThing: '✷',
   elderSign: '✪',
   autoFail: '⊗',
+  blood: '🩸',
   frost: '❄',
 }
 const label = computed(() =>

@@ -391,3 +391,7 @@
 - Lote 184, a37ab265. Navaja multiusos de bolsillo y Refinar. 114 pendientes. Cierre fc0f7368.
 - Lote 185, b30acf3a. El libro de la guerra. 113 pendientes. Cierre 50f7629b.
 - Lotes 186 y 187, 168358e0. Primera guardia, Observar las estrellas y su enlazada. 111 pendientes. Cierre 49e15725.
+- Lotes 188 y 189, 3121a494. Llave de Ys, La sangre trae sangre y reediciones de Aquinnah. 107 pendientes. Cierre fa989852.
+- Lotes 190 y 191 locales sobre fa989852. Depredador o presa y Hacer caso al sueño. 105 pendientes.
+- Lote 192 local sobre fa989852. «Dios reconocerá a los suyos…». 104 pendientes.
+- Lote 193 local sobre fa989852. Espejo astral. 103 pendientes.

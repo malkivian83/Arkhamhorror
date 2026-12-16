@@ -1263,5 +1263,10 @@
     "group": "player",
     "typeCode": "asset",
     "flavor": "\"Do not be frightened by what you see.\nBe frightened by what you cannot see.\""
+  },
+  "09065": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "\"Thanks! It has pockets!\""
   }
 }

@@ -80,6 +80,7 @@ export interface ScenarioDefinition {
 }
 
 export interface InvestigatorSetup {
+  taboo?: '1.2'
   customizations?: Investigator['customizations']
   id: string
   name: string
@@ -195,6 +196,7 @@ export function prepareGame({
     )
     return {
       id: setup.id,
+      ...(setup.taboo ? { taboo: setup.taboo } : {}),
       ...(setup.deck.some((code) => playerCardBehavior(code)?.cannotEarnExperience)
         ? { cannotEarnExperience: true }
         : {}),

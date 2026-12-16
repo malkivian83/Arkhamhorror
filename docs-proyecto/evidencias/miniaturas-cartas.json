@@ -48540,6 +48540,114 @@
       "sourceSha256": "f16a51348c93f0fc2c1bf4b0995b231ba54ab0ef925ecc4d4658a826ab84aae6",
       "path": "/local-assets/cards/es/thumbs/08079.webp",
       "sha256": "a4e4c5ea205dc94cd54f288df2ffe7cab1f0305b697dc755f642a5fe5a428e86"
+    },
+    {
+      "source": "/local-assets/cards/en/09107.jpg",
+      "sourceSha256": "97eda4ef6908136d29b1d651f150c292ff30e60e97ad83f5d455108a3ada5490",
+      "path": "/local-assets/cards/en/thumbs/09107.webp",
+      "sha256": "5e252f53524472548bd9e2c67e848402f43839487fc4354c10dfbdb0e071f81d"
+    },
+    {
+      "source": "/local-assets/cards/en/09115.jpg",
+      "sourceSha256": "c8153f30b989a2bb52a737feedbb135a4ef3d7a82ff8fb76178ce0f2214d0ff5",
+      "path": "/local-assets/cards/en/thumbs/09115.webp",
+      "sha256": "eaf8fae381955d3e863e822d554032178f2db3298677196fdcb1fbefa787f5b2"
+    },
+    {
+      "source": "/local-assets/cards/es/09107.jpg",
+      "sourceSha256": "2487aedde6e4ad7914102ba011520cde37a82831f85111693909d815a4fa0944",
+      "path": "/local-assets/cards/es/thumbs/09107.webp",
+      "sha256": "2347d1896d20540dac96f08ac7419fce4d05acee64ce94271af267149b9a2714"
+    },
+    {
+      "source": "/local-assets/cards/es/09115.jpg",
+      "sourceSha256": "2bfbfe4ddc6c834ae5b9adbcc57faf9070e0e2e889f41c291c611d8b0f460753",
+      "path": "/local-assets/cards/es/thumbs/09115.webp",
+      "sha256": "39e94a39d1e02853edfb4d35eee0d8242d5fbf36a42b25e344a978c9be9df999"
+    },
+    {
+      "source": "/local-assets/cards/en/06160.jpg",
+      "sourceSha256": "6beb2b79e6fb4dc890ca258014d5ae9bbc6ca44ef92398387b3b55b6902b0ef7",
+      "path": "/local-assets/cards/en/thumbs/06160.webp",
+      "sha256": "0bb35db23da2d1f9d990bd03177510bdf128c887f459349df5e4a72e7d28af7e"
+    },
+    {
+      "source": "/local-assets/cards/es/06160.jpg",
+      "sourceSha256": "a81d575407000945efb652032b56c6af46defd4d4850d6b6eecd41adcef36948",
+      "path": "/local-assets/cards/es/thumbs/06160.webp",
+      "sha256": "50e32804399a3366b1343e68895c885dcd6f8435cb524835e93b3d1b79932165"
+    },
+    {
+      "source": "/local-assets/cards/en/09091.jpg",
+      "sourceSha256": "c00dfd1d95171a35365b07684525742cea04b3628711028fec74e4afb9c69f5b",
+      "path": "/local-assets/cards/en/thumbs/09091.webp",
+      "sha256": "610757faa33a7a12c2cfa43fe5c321a6731267cd41f6166d2066cf1a4474e157"
+    },
+    {
+      "source": "/local-assets/cards/es/09091.jpg",
+      "sourceSha256": "0eca374b20131172b4ab76804c5d7d8e7b6c285be690dce7406852601353cf48",
+      "path": "/local-assets/cards/es/thumbs/09091.webp",
+      "sha256": "6ac567b4ad66abb19ee3ea93b1c8c60fe4bdedadbf7cffdbfa4a769526d06b04"
+    },
+    {
+      "source": "/local-assets/cards/en/11121.jpg",
+      "sourceSha256": "bf14b005b5fe08d78bb807bd23929494f11b939e11c8292142bc70f5e3f0481e",
+      "path": "/local-assets/cards/en/thumbs/11121.webp",
+      "sha256": "58d50b4cf86a9a166a03d4949e86f602d9330e4a586c84dd43826f0d5cecc363"
+    },
+    {
+      "source": "/local-assets/cards/en/11122.jpg",
+      "sourceSha256": "26bc28639eb98da93194cae0d8d03f91f85e5605d9a1c46db4b7cedb49300fa9",
+      "path": "/local-assets/cards/en/thumbs/11122.webp",
+      "sha256": "be1e0b27beccc02b5debed5a00d3819b0a9ea923be62c0860855c983ece31ba7"
+    },
+    {
+      "source": "/local-assets/cards/en/11123.jpg",
+      "sourceSha256": "6bc6dea0611091622e2e43c7645f7b5adccfd180db4f97e49ae5ea74f89da52c",
+      "path": "/local-assets/cards/en/thumbs/11123.webp",
+      "sha256": "31d5aa50785dba223a88f2302d92a7b91c10f389973501285ae00c8cd3e2c12f"
+    },
+    {
+      "source": "/local-assets/cards/en/50004.jpg",
+      "sourceSha256": "741e222471a8a5ccec5acb68a6dc16715789e51e72bf7d21ea15847296c47368",
+      "path": "/local-assets/cards/en/thumbs/50004.webp",
+      "sha256": "79c5b7199503468a6263b543e397b5363617b8679a192c53448c5df8deed356d"
+    },
+    {
+      "source": "/local-assets/cards/en/09065.jpg",
+      "sourceSha256": "2ae81b7cba79882351a9a2947ecc5a106804ded0d42f08498796ced1a958bd9a",
+      "path": "/local-assets/cards/en/thumbs/09065.webp",
+      "sha256": "d9fda65a45bdbad3aea27caba35b47793e31b71d85f53642c774c6afd5cdb495"
+    },
+    {
+      "source": "/local-assets/cards/es/11121.jpg",
+      "sourceSha256": "1c19889a8b33c677644cfcd589fa032af4aadb507603d439a477b201b5bb1334",
+      "path": "/local-assets/cards/es/thumbs/11121.webp",
+      "sha256": "04d9cc0c71c380fdb7e02477d1fea15950665b2ecfabff4d7561aac2401e7558"
+    },
+    {
+      "source": "/local-assets/cards/es/11122.jpg",
+      "sourceSha256": "2c0a92003cab4805c9dfff886f406830c6189fd55c64a43873067e8aa94bd90c",
+      "path": "/local-assets/cards/es/thumbs/11122.webp",
+      "sha256": "f6e69a8f8f42f6caf1e9a4ed9b942efc54691586bb7d5ae4568d92c80093d1a3"
+    },
+    {
+      "source": "/local-assets/cards/es/11123.jpg",
+      "sourceSha256": "540d208dc064c435545d976a6c1667f6e087dbeacaac9a83fd1bd29a8fa35f76",
+      "path": "/local-assets/cards/es/thumbs/11123.webp",
+      "sha256": "1a19478c0560147a1de32ecc8ef358e4644fb23c8b775c85bf6d2c0cebe20752"
+    },
+    {
+      "source": "/local-assets/cards/es/50004.jpg",
+      "sourceSha256": "4dab9270efb77542e37a4ffb58570b8179cf143f51f5d1f4541fba0bae589a98",
+      "path": "/local-assets/cards/es/thumbs/50004.webp",
+      "sha256": "9109dd9b3088da86507ffeedcaff98bfd1287110d72a4e775e4cbc0a3a4e8f90"
+    },
+    {
+      "source": "/local-assets/cards/es/09065.jpg",
+      "sourceSha256": "333d60cdf3b19930b93c72c0490077bc057e18291a0e089f814700cd00e14e17",
+      "path": "/local-assets/cards/es/thumbs/09065.webp",
+      "sha256": "5b6603da73cc90a050e88ef28864c7a2141d911cc60a499123f408e6b263221e"
     }
   ]
 }
