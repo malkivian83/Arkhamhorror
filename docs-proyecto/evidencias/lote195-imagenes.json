@@ -1,0 +1,82 @@
+[
+  {
+    "art": "05029",
+    "language": "en",
+    "path": "/local-assets/cards/en/05029.jpg",
+    "source": "local:money-talks/en",
+    "bytes": 140596,
+    "sha256": "fb2322f14129fdd56b40db01bb60c2cee1f08ca291bee3409d820001cef13a15"
+  },
+  {
+    "art": "05029",
+    "language": "es",
+    "path": "/local-assets/cards/es/05029.jpg",
+    "source": "local:money-talks/es",
+    "bytes": 167980,
+    "sha256": "c07e2e87d4ac64a447cb754db9e4d582cea636d5ab28e34cc9cb8489842a19bb"
+  },
+  {
+    "art": "08054",
+    "language": "en",
+    "path": "/local-assets/cards/en/08054.jpg",
+    "source": "local:money-talks/en",
+    "bytes": 155991,
+    "sha256": "d987dcccee796f3dbb1a990af8f05f984b8aa9a601e4081f1870ca8e76750453"
+  },
+  {
+    "art": "08054",
+    "language": "es",
+    "path": "/local-assets/cards/es/08054.jpg",
+    "source": "local:money-talks/es",
+    "bytes": 184081,
+    "sha256": "e57d763630ffce8b687e3842e3a876b6ed581a15d0a1e88d624708f053a8bbb1"
+  },
+  {
+    "art": "06157",
+    "language": "en",
+    "path": "/local-assets/cards/en/06157.jpg",
+    "source": "local:test-outcomes/en",
+    "bytes": 142005,
+    "sha256": "4ba7e05d6c0e37411f2626ba85c65922385c03a9932054915923ce8b4cb9e7e1"
+  },
+  {
+    "art": "06157",
+    "language": "es",
+    "path": "/local-assets/cards/es/06157.jpg",
+    "source": "local:test-outcomes/es",
+    "bytes": 157609,
+    "sha256": "67356eb8406f2739fdd2374d7c4183cb4564e25a18f5a1b387ffb75c23ae9ba5"
+  },
+  {
+    "art": "06325",
+    "language": "en",
+    "path": "/local-assets/cards/en/06325.jpg",
+    "source": "local:test-outcomes/en",
+    "bytes": 128334,
+    "sha256": "0a76e3deae1735bf861d42fb08fa916e8734201527c74c58595f64186ca7cb2a"
+  },
+  {
+    "art": "06325",
+    "language": "es",
+    "path": "/local-assets/cards/es/06325.jpg",
+    "source": "local:test-outcomes/es",
+    "bytes": 141626,
+    "sha256": "35f557d44ee335b9413f62626396b722b621f86212f1749beb6af12444db9165"
+  },
+  {
+    "art": "08034",
+    "language": "en",
+    "path": "/local-assets/cards/en/08034.jpg",
+    "source": "local:test-outcomes/en",
+    "bytes": 130057,
+    "sha256": "654b871b2a57956ec34a610332f82133eba90dd55ec667298fe525ac471b1ada"
+  },
+  {
+    "art": "08034",
+    "language": "es",
+    "path": "/local-assets/cards/es/08034.jpg",
+    "source": "local:test-outcomes/es",
+    "bytes": 140194,
+    "sha256": "31975da70947d20ffbcff11f7cf5c332cea1a3a07ac827448bcb6088e6670a00"
+  }
+]

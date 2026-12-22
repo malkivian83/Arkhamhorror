@@ -6,6 +6,7 @@ import {
   assetVitals,
   effectiveVitals,
   slotCapacity,
+  upgradeSlotAssignments,
   assetSlots,
   assetBehavior,
   treacheryBehavior,
@@ -163,8 +164,24 @@ interface SlotBox {
  * sin ranura van aparte. Si un efecto deja ocupar más ranuras de las normales,
  * se añaden huecos extra junto a los de su tipo.
  */
-const slotPermissions = computed(() =>
-  assets.value.flatMap((a) => {
+const slotPermissions = computed(() => [
+  ...upgradeSlotAssignments(props.state, i.value.id).map((g) => {
+    const params = {
+      upgrade: cardName(g.upgrade),
+      host: cardName(props.state.assets[g.host]!.code),
+    }
+    return g.used
+      ? t('table.upgradeSlotUsed', {
+          ...params,
+          slot: t(`slot.${g.used.slot}`),
+          asset: cardName(props.state.assets[g.used.asset]!.code),
+        })
+      : t('table.upgradeSlotFree', {
+          ...params,
+          slots: g.slots.map((slot) => t(`slot.${slot}`)).join(' / '),
+        })
+  }),
+  ...assets.value.flatMap((a) => {
     const b = assetBehavior(props.state, a)
     return [
       ...(b?.flexibleSlots ?? []).map((f) =>
@@ -183,7 +200,7 @@ const slotPermissions = computed(() =>
         : []),
     ]
   }),
-)
+])
 const slots = computed(() => {
   const boxes: SlotBox[] = SLOT_ORDER.flatMap((type) =>
     Array.from({ length: slotCapacity(props.state, i.value.id, type) }, () => ({
@@ -522,7 +539,9 @@ const slots = computed(() => {
             t('table.nextFightBonus', { amount: asset.nextFightBonus })
           }}</span>
         </div>
-        <p v-for="permission in slotPermissions" :key="permission" class="tag">{{ permission }}</p>
+        <p v-for="(permission, index) in slotPermissions" :key="index" class="tag">
+          {{ permission }}
+        </p>
         <div class="slots">
           <div
             v-for="(box, n) in slots.boxes"

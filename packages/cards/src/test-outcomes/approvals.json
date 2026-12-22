@@ -1,0 +1,29 @@
+{
+  "sourceBundle": "3c8ee4b5d8100766",
+  "rulesRevision": 1,
+  "presentation": "rendered",
+  "sources": {
+    "en": "1852342112f8fddbffa2aeeee69c22194139d7dd827e8c11e55412d57d385ee0",
+    "es": "e68d4392f5d4c442ea6e9239bd1a613ca1fce204612468710c1a322a4604ac7a"
+  },
+  "cards": [
+    {
+      "code": "06157",
+      "status": "verified",
+      "module": "card-06157",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "06325",
+      "status": "verified",
+      "module": "card-06325",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "08034",
+      "status": "verified",
+      "module": "card-08034",
+      "test": "rules.test.ts"
+    }
+  ]
+}

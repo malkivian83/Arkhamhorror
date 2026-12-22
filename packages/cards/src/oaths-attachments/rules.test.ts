@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest'
 import {
   dispatch,
+  upgradeSlotAssignments,
   playerCardBehavior,
   registerPlayerCards,
   type Message,
@@ -57,7 +58,9 @@ it.each([
       expect(paid.treacheries.t?.canceled).toBe(true)
       expect(options(trait).state.treacheries.t.canceled).toBeUndefined()
       const result = run(paid, { type: 'AfterRevelation', investigator: 'a', treachery: 't' })
-      expect(result.assets[code]).toBeDefined()
+      // Paying with the other copy never exhausts the source.
+      expect(result.assets[code]?.exhausted).toBe(false)
+      expect(result.assets[other]).toBeUndefined()
       expect(me(result).discard).toContain(other)
       expect(result.encounterDiscard.at(-1)?.code).toBe('test-curse')
       expect(result.treacheries.t).toBeUndefined()
@@ -101,10 +104,18 @@ it('offers one shared Illicit slot and checks it on losing the upgrade or host',
   const attached =
     s.pending?.question.prompt === 'prompt.pilotTarget' ? choose(s, 'choice.attachUpgrade') : s
   expect(attached.assets['01094']?.upgrades?.[0]?.code).toBe('09065')
+  expect(upgradeSlotAssignments(attached, 'a')).toEqual([
+    { host: '01094', upgrade: '09065', slots: ['hand', 'accessory'] },
+  ])
   const filled = withAsset(withAsset(withAsset(attached, '01087'), '01030'), '01075')
   expect(put(filled, '01087').pending?.question.prompt).toBe('prompt.freeSlot')
   expect(put(filled, 'pocket-test').pending?.question.prompt).not.toBe('prompt.freeSlot')
+  expect(upgradeSlotAssignments(put(filled, 'pocket-test'), 'a')[0]?.used?.slot).toBe('accessory')
   const extra = put(filled, '03031')
+  const usage = upgradeSlotAssignments(extra, 'a')
+  expect(usage).toHaveLength(1)
+  expect(usage[0]?.used?.slot).toBe('hand')
+  expect(extra.assets[usage[0]!.used!.asset]?.code).toBe('03031')
   expect(Object.values(extra.assets).some((a) => a.code === '03031')).toBe(true)
   expect(put(extra, 'pocket-test').pending?.question.prompt).toBe('prompt.freeSlot')
   for (const m of [
@@ -134,6 +145,24 @@ it('redirects non-Elite spawns, bars movement and expires on departure', () => {
   )
   expect(Object.values(isolated.enemies)).toHaveLength(0)
   expect(isolated.encounterDiscard.at(-1)?.code).toBe(ghoul.code)
+})
+it('discards the owner’s Barricade when another investigator leaves', () => {
+  const s = play(game(['a', 'b']), '50004')
+  const moved = run(s, { type: 'MoveTo', investigator: 'b', location: 'B' })
+  expect(me(moved).location).toBe('A')
+  expect(me(moved).discard).toContain('50004')
+  expect(Object.values(run(moved, spawnAt('A')).enemies)[0]?.location).toBe('A')
+})
+it('can pay for a Hex with a different oath and keep the reacting copy ready', () => {
+  const s = run(withAsset(withAsset({ ...game(), interactive: true }, '11122'), '11121'), {
+    type: 'ResolveEncounterCard',
+    investigator: 'a',
+    card: { kind: 'treachery', code: 'test-hex', name: 'Hex', traits: ['Hex'], keywords: [] },
+  })
+  const paid = choose(s, 'choice.discard', { card: 'Oath of Loyalty' })
+  expect(paid.assets['11122']?.exhausted).toBe(false)
+  expect(me(paid).discard).toContain('11121')
+  expect(paid.encounterDiscard.at(-1)?.code).toBe('test-hex')
 })
 it('offers the oath during an encounter draw and discards both cards', () => {
   const s = run(withAsset({ ...game(), interactive: true }, '11122'), {

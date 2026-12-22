@@ -27,11 +27,13 @@ const selected = ref(''),
 const key = (o: { code: string; replaces?: string; exchange?: boolean }) =>
   `${o.code}:${o.replaces ?? (o.exchange ? 'exchange' : '')}`
 const options = computed(() =>
-  (props.campaign.own?.options ?? []).filter(
-    (o) =>
-      name(o.code).toLocaleLowerCase().includes(search.value.toLocaleLowerCase()) ||
-      o.code.includes(search.value),
-  ),
+  (props.campaign.own?.options ?? [])
+    .filter((o) => o.code !== '09101' || props.campaign.own?.deck.includes(o.code))
+    .filter(
+      (o) =>
+        name(o.code).toLocaleLowerCase().includes(search.value.toLocaleLowerCase()) ||
+        o.code.includes(search.value),
+    ),
 )
 const heirs = ref<Record<string, string>>({})
 /** Sustitutos posibles: mazo inicial o mazo propio de un investigador aún sin usar. */
@@ -183,6 +185,7 @@ function buy() {
         :key="card.code"
         :code="card.code"
         :sheet="campaign.own.customizations?.[card.code]"
+        :base-price="campaign.own.options?.find((o) => o.code === card.code && !o.replaces)?.cost"
         :deck="campaign.own.deck"
         :planning="campaign.own.planning"
         :copies="campaign.own.deck.filter((c) => c === card.code).length"

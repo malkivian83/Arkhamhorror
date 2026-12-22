@@ -1024,6 +1024,8 @@ export interface PlayerCardBehavior {
   onlyFromDiscard?: boolean
   /** Committed: if the test fails, cancel all effects of the failed test (Neither Rain nor Snow). */
   cancelsFailedTestEffects?: boolean
+  /** Resolve failure consequences in place of the investigator testing. */
+  resolvesFailedEffects?: boolean
   /** In play: difficulty modifier of each skill test its controller initiates (Quick Learner). */
   ownerTestDifficulty?: (state: GameState, self: Asset) => number
   /** In play: its controller may choose not to gain resources during upkeep (Dark Horse). */
@@ -1130,6 +1132,7 @@ export interface PlayerCardBehavior {
   /** Events its controller plays or discards from play go to the bottom of their deck. */
   eventsToDeckBottom?: boolean
   /** Efecto al revelar una ficha en una prueba iniciada por este apoyo. */
+  inspireReveal?: (token: ChaosToken) => boolean
   onTokenRevealed?: (state: GameState, token: ChaosToken, self: Asset) => Message[]
   /** Se puede comprometer después de revelar las fichas (Timely Intervention). */
   commitAfterReveal?: boolean

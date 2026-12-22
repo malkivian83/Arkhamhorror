@@ -196,7 +196,8 @@ const fmt = (n: number) => (n > 0 ? `+${n}` : `${n}`)
         </div>
         <div class="vs">
           <span class="skill"
-            ><SkillIcon :skill="test.skill" /> {{ t(`skill.${test.skill}`) }}</span
+            ><SkillIcon v-if="test.skill !== 'resource'" :skill="test.skill" />
+            {{ t(`skill.${test.skill}`) }}</span
           >
           <span aria-hidden="true">→</span>
         </div>

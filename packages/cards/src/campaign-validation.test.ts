@@ -83,7 +83,14 @@ describe('campaign deck validation', () => {
   it('requires earned rewards and preserves them for later scenario setup', () => {
     const deck = baseDeck()
     const extra = cardPool(deck.investigator)
-      .filter((c) => !c.xp && !isPermanent(c.code) && !deck.cards.includes(c.code))
+      .filter(
+        (c) =>
+          !c.xp &&
+          !isPermanent(c.code) &&
+          // Seasoned needs a sheet with its chosen traits.
+          c.code !== '09101' &&
+          !deck.cards.includes(c.code),
+      )
       .slice(0, 5)
     deck.cards.push(COLLECTOR, ...extra.map((c) => c.code))
     expect(validateDeck(deck, true, [COLLECTOR]).problems).toEqual([])

@@ -1398,5 +1398,15 @@
     "group": "player",
     "typeCode": "event",
     "flavor": "¡Gracias! ¡Tiene bolsillos!"
+  },
+  "05029": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "No puedes comprar la felicidad, pero si que puedes comprar casi todo lo demás."
+  },
+  "06325": {
+    "group": "player",
+    "typeCode": "skill",
+    "flavor": "Siempre te está observando"
   }
 }

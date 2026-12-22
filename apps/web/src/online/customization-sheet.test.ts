@@ -84,3 +84,20 @@ it.each(['en', 'es'] as const)(
     expect(html).toContain(locale === 'es' ? '1 PX marcados · nivel 1' : '1 XP marked · level 1')
   },
 )
+
+it.each(['en', 'es'] as const)(
+  'renders recorded traits and completed Specialist in %s',
+  async (locale) => {
+    const html = await renderToString(
+      createSSRApp(CustomizationSheet, {
+        code: '09101',
+        copies: 1,
+        sheet: { 'trait:Monster': 0, 'trait:Terror': 0, 'trait:Human': 0, specialistOne: 1 },
+      }).use(createI18n({ legacy: false, locale, messages })),
+    )
+    expect(html).toContain(messages[locale].recordedTrait.Monster)
+    expect(html).toContain(messages[locale].customization.description.alwaysPrepared)
+    expect(html.match(/value="Monster"/g)).toHaveLength(3)
+    expect(html).not.toContain(messages[locale].customization.chooseTraits)
+  },
+)

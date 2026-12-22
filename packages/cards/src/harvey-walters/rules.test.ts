@@ -9,7 +9,7 @@ import {
   treacheryBehavior,
   type GameState,
   type Message,
-  type SkillTest,
+  type SkillType,
 } from '@lcg/engine'
 import { choose, ghoul, labels, spawnAt } from '@lcg/engine/testing'
 import { describe, expect, it } from 'vitest'
@@ -17,7 +17,7 @@ import { cards, finish, game, H, me, patch, played, put, run } from './testing'
 const options = (_s: GameState, code: string) => playerCardBehavior(code)!
 const forced = (s: GameState, trigger: Extract<Message, { type: 'Forced' }>['trigger']) =>
   run(s, { type: 'Forced', trigger })
-const begin = (s: GameState, skill: SkillTest['skill'] = 'intellect', difficulty = 1) =>
+const begin = (s: GameState, skill: SkillType = 'intellect', difficulty = 1) =>
   run(s, {
     type: 'BeginSkillTest',
     investigator: H,

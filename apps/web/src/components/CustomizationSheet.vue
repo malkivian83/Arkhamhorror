@@ -5,7 +5,13 @@ import {
   planningCustomizationCost,
   type CampaignInvestigator,
 } from '@lcg/cards'
-import { customizationCost, playerCardDef } from '@lcg/engine'
+import {
+  customizationCost,
+  encounterTraits,
+  recordedTraits,
+  requiredTraits,
+  playerCardDef,
+} from '@lcg/engine'
 import { useI18n } from 'vue-i18n'
 import { localName } from '../game/localized'
 import UpgradeCardInfo from './UpgradeCardInfo.vue'
@@ -18,6 +24,7 @@ const props = defineProps<{
   disabled?: boolean
   copies: number
   removable?: string[]
+  basePrice?: number | undefined
   xp?: number
   /** Mazo completo: cada copia nueva exige quitar otra carta. */
   full?: boolean
@@ -28,11 +35,20 @@ const emit = defineEmits<{
 const { t } = useI18n()
 const uid = useId()
 const selectedSheet = ref<Record<string, number>>({})
+const chosen = ref<string[]>([])
+const count = computed(() => (props.code === '09101' ? requiredTraits(selectedSheet.value) : 0))
+const savedSheet = computed(() =>
+  Object.fromEntries([
+    ...Object.entries(selectedSheet.value).filter(([, n]) => n > 0),
+    ...chosen.value.slice(0, count.value).map((x) => ['trait:' + x, 0] as const),
+  ]),
+)
 const addedCopies = ref(0)
 const removal = ref<string[]>([])
 watch(
   () => [props.code, props.sheet, props.copies],
   () => {
+    chosen.value = recordedTraits(props.sheet)
     selectedSheet.value = {
       ...Object.fromEntries(
         Object.keys(playerCardDef(props.code)?.customizable ?? {}).map((k) => [k, 0]),
@@ -49,30 +65,43 @@ const total = computed(() => customizationCost(selectedSheet.value))
 /** Casillas nuevas marcadas. */
 const boxes = computed(() => total.value - customizationCost(props.sheet))
 /** Las casillas y, a partir de la segunda copia nueva, el coste de la carta (FAQ). */
+const basePurchase = computed(
+  () => count.value > 0 && !props.draft && !props.copies && boxes.value === 0,
+)
 const cost = computed(() =>
-  (props.draft || !props.deck
-    ? (base: number) => base
-    : (base: number) =>
-        planningCustomizationCost(
-          base,
-          { deck: props.deck!, planning: props.planning },
-          props.code,
-          addedCopies.value,
-          Math.ceil(total.value / 2),
-        ))(
-    customizationPurchaseCost(
-      props.sheet ?? {},
-      selectedSheet.value,
-      props.draft ? 0 : addedCopies.value,
-    ),
-  ),
+  basePurchase.value
+    ? (props.basePrice ?? 1)
+    : (props.draft || !props.deck
+        ? (base: number) => base
+        : (base: number) =>
+            planningCustomizationCost(
+              base,
+              { deck: props.deck!, planning: props.planning },
+              props.code,
+              addedCopies.value,
+              Math.ceil(total.value / 2),
+            ))(
+        customizationPurchaseCost(
+          props.sheet ?? {},
+          savedSheet.value,
+          props.draft ? 0 : addedCopies.value,
+        ),
+      ),
 )
 const chosenRemovals = computed(() => removal.value.slice(0, addedCopies.value).filter(Boolean))
 /** Primer motivo que impide pagar, explicado junto al botón. */
 const blocker = computed(() => {
   if (total.value > 10) return t('customization.invalid')
+  if (
+    count.value &&
+    new Set(chosen.value.slice(0, count.value).filter((x) => encounterTraits.includes(x))).size !==
+      count.value
+  )
+    return t('customization.chooseTraits')
   if (props.draft) return ''
-  if (boxes.value <= 0) return t('customization.markBox')
+  if (basePurchase.value && addedCopies.value !== 1) return t('customization.markBox')
+  if (boxes.value <= 0 && !(count.value && !props.copies && addedCopies.value))
+    return t('customization.markBox')
   if (cost.value > (props.xp ?? 0)) return t('customization.experience')
   if (props.full && chosenRemovals.value.length < addedCopies.value)
     return t('customization.needRemoval')
@@ -87,6 +116,19 @@ const blocker = computed(() => {
     <p v-if="!draft" class="owned">
       {{ copies ? t('customization.owned', { n: copies }) : t('customization.notOwned') }}
     </p>
+    <label v-for="n in count" :key="n">
+      {{ t('customization.trait') }} {{ n }}
+      <select v-model="chosen[n - 1]" :disabled="!draft && n <= recordedTraits(sheet).length">
+        <option
+          v-for="trait in encounterTraits"
+          :key="trait"
+          :value="trait"
+          :disabled="chosen.slice(0, count).includes(trait) && chosen[n - 1] !== trait"
+        >
+          {{ t('recordedTrait.' + trait) }}
+        </option>
+      </select></label
+    >
     <label v-for="(max, option) in def?.customizable" :key="option">
       <span
         >{{ t(`customization.${option}`)
@@ -139,7 +181,7 @@ const blocker = computed(() => {
       :aria-describedby="blocker ? `${uid}-blocker` : undefined"
       @click="
         !blocker &&
-        emit('save', Object.fromEntries(Object.entries(selectedSheet).filter(([, n]) => n > 0)), {
+        emit('save', savedSheet, {
           copies: draft ? 0 : addedCopies,
           remove: chosenRemovals,
         })

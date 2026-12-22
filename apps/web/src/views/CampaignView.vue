@@ -381,7 +381,7 @@ function abandon() {
           <div v-if="shopping === i.id" class="shop">
             <CampaignUpgradeShop
               :key="i.id"
-              :options="options"
+              :options="options.filter((o) => o.code !== '09101' || i.deck.includes(o.code))"
               :removable="removable"
               :deck="i.deck"
               :xp="campaign.log.investigators[i.id]?.xp ?? 0"
@@ -402,6 +402,7 @@ function abandon() {
                 :key="code"
                 :code="code"
                 :sheet="i.customizations?.[code]"
+                :base-price="options.find((o) => o.code === code && !o.replaces)?.cost"
                 :deck="i.deck"
                 :planning="i.planning"
                 :copies="i.deck.filter((c) => c === code).length"

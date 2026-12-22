@@ -1,4 +1,10 @@
-import { effectiveVitals, getInvestigator, playerCardDef, registerPlayerCard } from '@lcg/engine'
+import {
+  testBaseValue,
+  effectiveVitals,
+  getInvestigator,
+  playerCardDef,
+  registerPlayerCard,
+} from '@lcg/engine'
 import approvals from './approvals.json'
 
 export function registerVariableIcons(code: string): void {
@@ -8,9 +14,7 @@ export function registerVariableIcons(code: string): void {
     code,
     ...(entry.family === 'rise'
       ? {
-          canCommit: (s, t, by) =>
-            by === t.investigator &&
-            t.difficulty > (t.baseSkill ?? getInvestigator(s, by).skills[t.skill]),
+          canCommit: (s, t, by) => by === t.investigator && t.difficulty > testBaseValue(s, t),
         }
       : {}),
     additionalIcons: (s, t, by) => {
@@ -51,7 +55,7 @@ export function registerVariableIcons(code: string): void {
           return by !== t.investigator ? { willpower: 1, wild: 1 } : {}
         case 'rise':
           return {
-            wild: Math.min(3, Math.max(0, t.difficulty - (t.baseSkill ?? i.skills[t.skill]))),
+            wild: Math.min(3, Math.max(0, t.difficulty - testBaseValue(s, t))),
           }
         case 'funded':
           return {

@@ -188,6 +188,7 @@ export function canPlayByEffect(
   additionalActionsPaid = false,
   optionalModifiers = true,
   asFast = false,
+  inspireToken?: import('./types').ChaosToken,
 ): boolean {
   if (from === 'discard' && (discardLocked(state, id) || !actualDiscard(state, id).includes(code)))
     return false
@@ -240,6 +241,8 @@ export function canPlayByEffect(
     spendableFor(state, id, code)
   )
     return false
+  if (inspireToken !== undefined && playerCardBehavior(code)?.inspireReveal?.(inspireToken))
+    return true
   return playConditionsMet(state, id, code)
 }
 

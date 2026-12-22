@@ -1268,5 +1268,15 @@
     "group": "player",
     "typeCode": "event",
     "flavor": "\"Thanks! It has pockets!\""
+  },
+  "05029": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "You can't buy happiness, but you can buy pretty much everything else."
+  },
+  "06325": {
+    "group": "player",
+    "typeCode": "skill",
+    "flavor": "It's always watching you."
   }
 }

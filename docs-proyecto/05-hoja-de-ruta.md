@@ -45,13 +45,14 @@ La protección de partidas guardadas y la corrección de fallos que impidan juga
 
 ### Primera entrega propuesta · Grupo A
 
-- [ ] **El dinero habla (0 y 2).** Con siete recursos de quien juega el evento y dos del compañero que realiza la prueba, la base del nivel 2 es tres. Roba quien juega el evento. El nivel 0 exige prueba propia. Probar también el redondeo, los comodines y los iconos que dejan de contribuir.
-- [ ] **Abnegación y El ojo de la verdad.** Distinguir al ejecutor de quien sufre el fallo. Identificar qué copia física está vinculada en victoria y qué otras copias del mismo título reciben los iconos.
-- [ ] **Avezado.** Guardar los dos rasgos elegidos y las mejoras, recargar y verificar el bono sin contar el mismo rasgo dos veces. Aprovechar esa persistencia en el grupo D.
-- [ ] **Escrito en las estrellas, Sexto sentido, Tirador de primera e Inspiración esotérica (0 y 1).** Cubrir compromisos desde otras zonas, cambios de habilidad y efectos al revelar fichas. Comprobar que la modificación termina con la prueba.
-- [ ] **Regresión del lote 194.** Comprobar Barricada cuando sale otro investigador y los Juramentos cuando se descarta una copia distinta. Contrastar el coste de agotamiento con el texto y las erratas antes de cambiarlo. Mostrar qué espacio aporta Bolsillo oculto si hay varias asignaciones legales.
+- [x] **[El dinero habla (0 y 2)](195-pruebas-habilidad.md).** Probadas la reserva dinámica de quien juega el evento, la ayuda a distancia, el robo, el redondeo, los comodines, los iconos que dejan de contribuir y la recarga.
+- [x] **Abnegación y El ojo de la verdad.** El ejecutor conserva la prueba cuando su compañero asume el fallo. Se distingue la copia vinculada en victoria de otras del mismo título.
+- [x] **[Avezado](196-avezado.md).** La hoja conserva los rasgos de ambas copias. Especialista añade una elección por mejora completada y cada rasgo coincidente cuenta una vez. Reutilizar la hoja en el grupo D.
+- [x] **Escrito en las estrellas.** Se asigna la copia descartada en cada prueba válida del turno. Si sale del descarte por otro efecto no se hereda el permiso.
+- [x] **[Sexto sentido, Tirador de primera e Inspiración esotérica (0 y 1)](197-efectos-revelacion.md).** Probados los cambios de habilidad, la doble investigación y la cancelación o repetición de efectos místicos al revelar fichas.
+- [x] **Regresión del lote 194.** Probados el descarte de Barricada al salir un compañero y el pago de un Juramento con otra copia sin agotar la primera. Bolsillo oculto muestra la asignación del motor en la mesa.
 
-Si se completan los diez códigos de A, quedarán **88** del inventario de partida. Si la elección de rasgos retrasa Avezado, avanzar con las cartas independientes de B y dejar identificada la dependencia.
+Completados los diez códigos de A, quedan **88** del inventario de partida. El siguiente es el grupo B.
 
 ### Grupos siguientes
 

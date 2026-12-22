@@ -308,7 +308,7 @@ export function registerReusedCapability(code: string): boolean {
       const test = s.skillTest,
         top = getInvestigator(s, a.owner).discard.at(-1)
       if (!test || test.investigator !== a.owner || !top) return 0
-      return playerCardDef(top)?.icons?.[test.skill] ?? 0
+      return test.skill === 'resource' ? 0 : (playerCardDef(top)?.icons?.[test.skill] ?? 0)
     }
     registerPlayerCard({
       code,

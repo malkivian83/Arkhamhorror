@@ -9,6 +9,7 @@ import { observePlayerCluePlacement } from './clue-observation'
 import { settleStoredCards } from './stored-cards'
 import { EngineError } from './errors'
 import { handle } from './handlers'
+import { settleVictorySkills, settleMarks } from './test-outcomes'
 import { prepareGame, type NewGameOptions } from './setup'
 import { releaseOrphanedSeals } from './seals'
 import { effectiveVitals, push } from './state'
@@ -94,6 +95,7 @@ function run(initial: GameState, observer?: EngineObserver): GameState {
       ),
       message,
     )
+    state = settleMarks(before, settleVictorySkills(before, state), message)
     state = settleResolvingEvents(before, settleCopies(before, state, message), message)
     const copyId = message.eventCopy
     if (copyId) {

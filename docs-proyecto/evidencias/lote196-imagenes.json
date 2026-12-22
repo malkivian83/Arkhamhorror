@@ -1,0 +1,18 @@
+[
+  {
+    "art": "09101",
+    "language": "en",
+    "path": "/local-assets/cards/en/09101.jpg",
+    "source": "local:encounter-traits/en",
+    "bytes": 133378,
+    "sha256": "0c238ad8e9ea2a784835fb2fdd1400e8fccbde4d3cd0e311152dcef2a61f4c87"
+  },
+  {
+    "art": "09101",
+    "language": "es",
+    "path": "/local-assets/cards/es/09101.jpg",
+    "source": "local:encounter-traits/es",
+    "bytes": 145249,
+    "sha256": "faf195de59a2e8bd9fc09e41aa2c16f42d9cdfc7ea5c9d168843085491278ea4"
+  }
+]

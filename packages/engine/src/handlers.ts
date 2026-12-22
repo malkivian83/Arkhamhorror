@@ -1,4 +1,12 @@
-import { refinableOptions } from './customizations'
+import { markForTests, discardOccurrence } from './test-outcomes'
+import { failureConsequences, victorySkillIcons } from './test-outcomes'
+import {
+  refinableOptions,
+  testEnemy,
+  recordedTraits,
+  requiredTraits,
+  encounterTraits,
+} from './customizations'
 import {
   actualDiscard,
   eventDiscardIndex,
@@ -2677,7 +2685,20 @@ export function handle(state: GameState, message: Message): GameState {
         : undefined
       if (!state.enemies[message.enemy]) return state
       let source: GameState
-      if (message.fromAsset) {
+      if (message.fromCommit !== undefined) {
+        const test = state.skillTest
+        const skill = test?.committed.find(
+          (c) =>
+            c.id === message.fromCommit &&
+            c.code === message.code &&
+            (c.owner ?? c.by) === owner.id,
+        )
+        if (!test?.succeeded || !skill || testEnemy(state, test)?.id !== message.enemy) return state
+        source = {
+          ...releaseCommittedBeneath(state, skill),
+          skillTest: { ...test, committed: test.committed.filter((c) => c !== skill) },
+        }
+      } else if (message.fromAsset) {
         // Handcuffs: the asset leaves its controller's play area and attaches to the enemy.
         if (!asset || asset.code !== message.code) return state
         const { [asset.id]: _attached, ...assets } = state.assets
@@ -4665,6 +4686,7 @@ export function handle(state: GameState, message: Message): GameState {
           message.additionalActionsPaid,
           !message.modifiersResolved,
           message.asFast,
+          message.inspireToken,
         )
       )
         return state
@@ -5539,6 +5561,25 @@ export function handle(state: GameState, message: Message): GameState {
       if (i.refinedCard || !sheet || !refinableOptions(i.id, code, sheet).includes(option))
         return state
       const updated = { ...sheet, [option]: (sheet[option] ?? 0) + 1 }
+      if (code === '09101' && requiredTraits(updated) > recordedTraits(sheet).length) {
+        const available = encounterTraits.filter((x) => !recordedTraits(sheet).includes(x))
+        if (!message.trait)
+          return push(state, {
+            type: 'Ask',
+            investigator,
+            question: {
+              kind: 'chooseOne',
+              prompt: 'customization.chooseTraits',
+              choices: available.map((trait) => ({
+                label: 'recordedTrait.' + trait,
+                params: { trait },
+                then: [{ ...message, trait }],
+              })),
+            },
+          })
+        if (!available.includes(message.trait)) return state
+        updated['trait:' + message.trait] = 0
+      }
       const assets = { ...state.assets }
       for (const a of Object.values(assets))
         if (a.code === code && (a.originalOwner ?? a.owner) === i.id)
@@ -5729,6 +5770,27 @@ export function handle(state: GameState, message: Message): GameState {
       if (!test) return state
       const investigator = getInvestigator(state, test.investigator)
       if (investigator.eliminated) return state
+      // ST.2: resolve one eligible mark, then recheck restrictions and costs for the next.
+      if (state.activeTurn === investigator.id && !test.commitRule) {
+        const mark = investigator.writtenInStars?.find(
+          (m) =>
+            canCommitFrom(state, investigator.id, m.code, 'discard', true) &&
+            discardOccurrence(investigator, m.code, m.occurrence) >= 0,
+        )
+        if (mark)
+          return push(
+            state,
+            {
+              type: 'CommitCard',
+              investigator: investigator.id,
+              code: mark.code,
+              from: 'discard',
+              markedOccurrence: mark.occurrence,
+              byEffect: true,
+            },
+            message,
+          )
+      }
       // William Bain (rival): los investigadores de su localización no comprometen cartas.
       const noCommit = (id: InvestigatorId) =>
         scenarioBehavior(state.scenarioId)?.cannotCommit?.(state, id) ?? false
@@ -6030,6 +6092,16 @@ export function handle(state: GameState, message: Message): GameState {
       }))
     }
 
+    case 'MarkTopForTests': {
+      const i = getInvestigator(state, message.investigator)
+      const [code, ...deck] = i.deck
+      if (!code || i.eliminated || state.activeTurn !== i.id) return state
+      // Discard and reshuffle are atomic, so a weakness never becomes a marked card.
+      if (playerCardDef(code)?.weakness)
+        return push(state, { type: 'ShuffleDeck', investigator: i.id })
+      return updateInvestigator(state, i.id, (owner) => markForTests({ ...owner, deck }, code))
+    }
+
     case 'DiscardTopAndCommit': {
       const investigator = getInvestigator(state, message.investigator)
       const [code, ...deck] = investigator.deck
@@ -6214,7 +6286,9 @@ export function handle(state: GameState, message: Message): GameState {
               ? 0
               : -1
             : zone === 'discard'
-              ? actualDiscardIndex(state, owner.id, message.code)
+              ? message.markedOccurrence !== undefined
+                ? discardOccurrence(owner, message.code, message.markedOccurrence)
+                : actualDiscardIndex(state, owner.id, message.code)
               : owner[zone].indexOf(message.code)
       if (
         !test ||
@@ -6278,6 +6352,7 @@ export function handle(state: GameState, message: Message): GameState {
                 ...(owner.id !== investigator.id ? { owner: owner.id } : {}),
                 ...(message.wildIcons ? { wildIcons: true } : {}),
                 ...(commitId !== undefined ? { id: commitId } : {}),
+                ...(message.markedOccurrence !== undefined ? { writtenInStars: true } : {}),
                 ...(message.shuffleAfter ||
                 (zone === 'discard' && playerCardBehavior(message.code)?.commitFromDiscard)
                   ? { fromDiscard: true }
@@ -7126,10 +7201,18 @@ export function handle(state: GameState, message: Message): GameState {
       }
       const investigator = getInvestigator(state, message.investigator)
       const pendingReduction = investigator.nextTestDifficulty
+      const target = testEnemy(state, message)
+      const nemesis = target
+        ? Object.values(state.treacheries).filter(
+            (t) =>
+              t.code === '09101' && t.placement.type === 'enemy' && t.placement.enemy === target.id,
+          ).length
+        : 0
       const reduction =
-        pendingReduction?.phase === state.phase && pendingReduction.round === state.round
+        nemesis +
+        (pendingReduction?.phase === state.phase && pendingReduction.round === state.round
           ? pendingReduction.amount
-          : 0
+          : 0)
       if (!message.skillSelected) {
         const replacements = (investigator.roundSkillReplacements ?? []).filter(
           (r) => r.round === state.round && r.from === message.skill,
@@ -7221,14 +7304,24 @@ export function handle(state: GameState, message: Message): GameState {
             ...(() => {
               if (message.kind.type !== 'effect') return {}
               const source = message.kind.source
-              const treachery = Object.values(state.treacheries).find(
-                (t) =>
-                  source === t.id ||
-                  source === t.code ||
-                  source === t.name ||
-                  message.effectSource === t.id ||
-                  message.effectSource === t.code,
-              )
+              const context = state.treacheries[state.revelationContexts?.at(-1) ?? '']
+              const treachery =
+                state.treacheries[source] ??
+                state.treacheries[message.effectSource ?? ''] ??
+                (context &&
+                (source === context.code ||
+                  source === context.name ||
+                  message.effectSource === context.code)
+                  ? context
+                  : undefined) ??
+                Object.values(state.treacheries).find(
+                  (t) =>
+                    source === t.id ||
+                    source === t.code ||
+                    source === t.name ||
+                    message.effectSource === t.id ||
+                    message.effectSource === t.code,
+                )
               return treachery ? { onTreachery: treachery.id } : {}
             })(),
             ...(convertFight ? { symbolsAsZero: true } : {}),
@@ -8418,6 +8511,40 @@ export function handle(state: GameState, message: Message): GameState {
       return push(next, determined, ...results)
     }
 
+    case 'AttachSkillToVictory': {
+      const t = state.treacheries[message.treachery],
+        test = state.skillTest
+      const copy = test?.committed.find((c) => c.id === message.commitId)
+      if (!t || !test?.succeeded || test.onTreachery !== t.id || !copy) return state
+      const { [t.id]: _removed, ...treacheries } = state.treacheries
+      const remaining = releaseCommittedBeneath(state, copy)
+      const moved = {
+        ...remaining,
+        treacheries,
+        skillTest: { ...test, committed: test.committed.filter((c) => c !== copy) },
+        ...(t.placement.type === 'limbo' && t.keywords.includes('surge')
+          ? { surgePending: true }
+          : {}),
+      }
+      if (copy.code === '09101')
+        return { ...moved, victoryDisplay: [...state.victoryDisplay, t.code, copy.code] }
+      return {
+        ...moved,
+        victoryDisplay: [...state.victoryDisplay, t.code],
+        victorySkills: [
+          ...(state.victorySkills ?? []),
+          {
+            treachery: t.id,
+            code: t.code,
+            name: t.name,
+            occurrence: state.victoryDisplay.filter((code) => code === t.code).length + 1,
+            skill: copy.code,
+            owner: copy.owner ?? copy.by,
+          },
+        ],
+      }
+    }
+
     case 'ApplySkillTestResults': {
       const test = state.skillTest
       if (!test || test.succeeded === null || getInvestigator(state, test.investigator).eliminated)
@@ -8449,6 +8576,11 @@ export function handle(state: GameState, message: Message): GameState {
           ) ?? [],
       }))
       const margin = testMargin(test)
+      const substitute =
+        !test.succeeded &&
+        activeCommitted(test).find((c) => playerCardBehavior(c.code)?.resolvesFailedEffects)
+      const redirect = (messages: Message[]) =>
+        substitute ? failureConsequences(messages, test.investigator, substitute.by) : messages
       const tokens = test.succeeded
         ? [
             ...(test.tokenOnSuccess ?? []),
@@ -8461,7 +8593,8 @@ export function handle(state: GameState, message: Message): GameState {
             ...test.tokenOnFail,
             ...test.tokenOnFailBy.filter((f) => failBy >= f.atLeast).flatMap((f) => f.then),
           ]
-      const sourceResults = skillTestResults(state, !!test.succeeded, failBy)
+      const tokenResults = redirect(tokens)
+      const sourceResults = redirect(skillTestResults(state, !!test.succeeded, failBy))
       const results = [...sourceResults, ...committedResults.flatMap((effect) => effect.then)]
       // RR ST.7: the investigator chooses the order of results. Cancellation only
       // prevents pending effects; Take Heart can resolve before Neither Rain nor Snow.
@@ -8486,10 +8619,17 @@ export function handle(state: GameState, message: Message): GameState {
                 ...committedResults,
               ],
             ),
-            { label: 'choice.resolveTokenConsequences', then: tokens },
+            { label: 'choice.resolveTokenConsequences', then: tokenResults },
           ].filter((effect) => effect.then.length > 0),
         })
       }
+      if (substitute)
+        return push(
+          state,
+          ...sourceResults,
+          ...tokenResults,
+          ...committedResults.flatMap((effect) => effect.then),
+        )
       return push(
         state,
         ...Array.from({ length: test.succeeded ? (test.resultRepetitions ?? 1) : 1 }).flatMap(
@@ -8554,7 +8694,21 @@ export function handle(state: GameState, message: Message): GameState {
     case 'ModifySkillTest': {
       const test = state.skillTest
       if (!test) return state
-      const { baseSkill: _oldBase, ...withoutBase } = test
+      const { baseSkill: _oldBase, resourcePoolOf: _oldPool, ...withoutBase } = test
+      const enemy =
+        message.useEvade && test.kind.type === 'fight' ? state.enemies[test.kind.enemy] : undefined
+      const delta = enemy
+        ? enemy.evade -
+          enemy.fight +
+          enemyStatBonus(
+            state,
+            { type: 'evade', enemy: enemy.id },
+            test.source,
+            test.investigator,
+          ) -
+          enemyStatBonus(state, test.kind, test.source, test.investigator)
+        : message.difficultyDelta
+
       return {
         ...state,
         skillTest: withCommittedDifficulty({
@@ -8582,6 +8736,7 @@ export function handle(state: GameState, message: Message): GameState {
           ...(message.skill
             ? {
                 skill: message.skill,
+                ...(message.resourcePoolOf ? { resourcePoolOf: message.resourcePoolOf } : {}),
                 baseModifier: message.preserveModifier
                   ? test.baseModifier
                   : test.baseModifier - (test.origin?.modifier ?? 0),
@@ -8591,12 +8746,26 @@ export function handle(state: GameState, message: Message): GameState {
           ...(message.investigateLocation && test.kind.type === 'investigate'
             ? { kind: { ...test.kind, location: message.investigateLocation } }
             : {}),
-          ...(message.difficultyDelta
+          ...(message.transferCombat ? { transferCombat: true } : {}),
+          ...(message.additionalLocation && test.kind.type === 'investigate'
             ? {
-                baseDifficulty: Math.max(
-                  0,
-                  (test.baseDifficulty ?? test.difficulty) + message.difficultyDelta,
-                ),
+                kind: {
+                  ...test.kind,
+                  additionalLocations: [
+                    ...new Set([
+                      ...(test.kind.additionalLocations ?? []),
+                      message.additionalLocation,
+                    ]),
+                  ],
+                  ...(message.selectedShroud !== undefined
+                    ? { selectedShroud: message.selectedShroud }
+                    : {}),
+                },
+              }
+            : {}),
+          ...(delta
+            ? {
+                baseDifficulty: Math.max(0, (test.baseDifficulty ?? test.difficulty) + delta),
               }
             : {}),
           ...(message.ignoredEnemyKeywords
@@ -9118,7 +9287,11 @@ export function handle(state: GameState, message: Message): GameState {
         }
         if (c.fromBeneath !== undefined) continue
         next = updateInvestigator(next, c.owner ?? c.by, (i) =>
-          i.eliminated ? i : { ...i, discard: [...i.discard, c.code] },
+          i.eliminated
+            ? i
+            : c.writtenInStars && next.activeTurn === i.id
+              ? markForTests(i, c.code)
+              : { ...i, discard: [...i.discard, c.code] },
         )
       }
       for (const investigator of test?.asIfCleanup ?? [])
@@ -15278,6 +15451,60 @@ function recordSupplemental(
       }
     : state
 }
+// The symbol and its scenario consequences are separate from the Mystic card effect.
+function inspireReveal(
+  state: GameState,
+  face: ChaosToken,
+  source: Asset,
+  effect: Message[],
+): Message[] {
+  const def = playerCardDef(source.code)
+  if (!effect.length || !(def?.class === 'mystic' || def?.classes?.includes('mystic')))
+    return effect
+  const investigator = source.owner
+  const choices: Choice[] = []
+  for (const code of new Set(getInvestigator(state, investigator).hand)) {
+    if (
+      !playerCardBehavior(code)?.inspireReveal?.(face) ||
+      !canPlayByEffect(state, investigator, code, 'hand', false, 0, false, true, true, face)
+    )
+      continue
+    for (const repeat of [false, true])
+      choices.push({
+        label: repeat ? 'choice.inspireRepeat' : 'choice.inspireCancel',
+        params: {
+          card: playerCardDef(code)!.name,
+          level: playerCardDef(code)?.xp ?? 0,
+          source: def.name,
+        },
+        then: [
+          {
+            type: 'PlayCard',
+            investigator,
+            code,
+            byEffect: true,
+            asFast: true,
+            noOpportunity: true,
+            inspireToken: face,
+            effect: repeat ? [...effect, ...effect] : [],
+          },
+        ],
+      })
+  }
+  return choices.length
+    ? [
+        {
+          type: 'Ask',
+          investigator,
+          question: {
+            kind: 'chooseOne',
+            prompt: 'prompt.inspire',
+            choices: [...choices, { label: 'choice.skip', then: effect }],
+          },
+        },
+      ]
+    : effect
+}
 function supplementalMessages(
   state: GameState,
   then: Extract<Message, { type: 'ScenarioSpecific' | 'PlayerCardEffect' }>,
@@ -15293,7 +15520,12 @@ function supplementalMessages(
   }
   return [
     ...(source
-      ? (playerCardBehavior(source.code)?.onTokenRevealed?.(prior, face, source) ?? [])
+      ? inspireReveal(
+          state,
+          face,
+          source,
+          playerCardBehavior(source.code)?.onTokenRevealed?.(prior, face, source) ?? [],
+        )
       : []),
     ...(test.tokenConditions ?? []).filter((c) => c.token === face).flatMap((c) => c.then),
     { type: 'Forced', trigger: { type: 'afterRevealChaosToken', investigator, token: face } },
@@ -15328,7 +15560,22 @@ function reactionOptions(state: GameState, trigger: Trigger): ReactionOption[] {
     assets.push(trigger.asset)
   const fromAssets = assets
     .filter((a) => !assetsBlocked(state, a.owner) && cardAllowed(state, a.owner, a.code))
-    .flatMap((a) => assetBehavior(state, a)?.reactions?.(state, trigger, a) ?? [])
+    .flatMap((a) => {
+      const options = assetBehavior(state, a)?.reactions?.(state, trigger, a) ?? []
+      if (trigger.type !== 'afterRevealChaosToken' && trigger.type !== 'whenRevealChaosToken')
+        return options
+      return options.map((o) => {
+        let paid = 0
+        while (o.then[paid]?.type === 'ExhaustAsset' || o.then[paid]?.type === 'SpendUses') paid++
+        return {
+          ...o,
+          then: [
+            ...o.then.slice(0, paid),
+            ...inspireReveal(state, trigger.token, a, o.then.slice(paid)),
+          ],
+        }
+      })
+    })
   const fromHands = active.flatMap((i) =>
     [...new Set(playableHand(state, i.id))].flatMap((code) => {
       if (trigger.type === 'gameBegins')
@@ -15701,7 +15948,12 @@ function resolveRevealedToken(
     : originalEffect
   const source = test.source ? state.assets[test.source] : undefined
   const onReveal = source
-    ? (playerCardBehavior(source.code)?.onTokenRevealed?.(state, face, source) ?? [])
+    ? inspireReveal(
+        state,
+        face,
+        source,
+        playerCardBehavior(source.code)?.onTokenRevealed?.(state, face, source) ?? [],
+      )
     : []
   const next: GameState = {
     ...state,
@@ -16151,7 +16403,14 @@ function forcedAbilities(state: GameState, trigger: Trigger): Message[] {
     assets.push(trigger.asset)
   const fromAssets = assets.flatMap((a) =>
     sourced(
-      assetBehavior(state, a)?.forced?.(state, trigger, a),
+      trigger.type === 'afterRevealChaosToken' || trigger.type === 'whenRevealChaosToken'
+        ? inspireReveal(
+            state,
+            trigger.token,
+            a,
+            assetBehavior(state, a)?.forced?.(state, trigger, a) ?? [],
+          )
+        : assetBehavior(state, a)?.forced?.(state, trigger, a),
       playerCardDef(a.code)?.name ?? a.code,
     ),
   )
@@ -16391,25 +16650,27 @@ function skillTestResults(state: GameState, succeeded: boolean, failBy: number):
             ...(kind.replaceClue
               ? []
               : [
-                  {
-                    type: 'DiscoverClues',
-                    investigating: true,
-                    investigator,
-                    amount:
-                      (kind.baseClues ?? 1) +
-                      (kind.extraClues ?? 0) +
-                      activeCommitted(test).reduce(
-                        (sum, c) =>
-                          sum +
-                          (playerCardBehavior(c.code)?.committedInvestigationClues?.(
-                            state,
-                            test,
-                            c.by,
-                          ) ?? 0),
-                        0,
-                      ),
-                    location: kind.location,
-                  } as Message,
+                  ...[kind.location, ...(kind.additionalLocations ?? [])].map(
+                    (location): Message => ({
+                      type: 'DiscoverClues',
+                      investigating: true,
+                      investigator,
+                      amount:
+                        (kind.baseClues ?? 1) +
+                        (kind.extraClues ?? 0) +
+                        activeCommitted(test).reduce(
+                          (sum, c) =>
+                            sum +
+                            (playerCardBehavior(c.code)?.committedInvestigationClues?.(
+                              state,
+                              test,
+                              c.by,
+                            ) ?? 0),
+                          0,
+                        ),
+                      location,
+                    }),
+                  ),
                 ]),
             ...(kind.onSuccess ?? []),
             ...(kind.onSuccessBy && margin(state) >= kind.onSuccessBy.atLeast
@@ -16909,6 +17170,28 @@ const attachedSlots = (a: Asset) =>
 const slotFree = (state: GameState, investigator: InvestigatorId, code: CardCode) =>
   !!playerCardBehavior(code)?.slotFree?.(state, investigator)
 
+interface UpgradeSlot {
+  host: Asset['id']
+  upgrade: CardCode
+  slots: SlotType[]
+  used?: { slot: SlotType; asset: Asset['id'] }
+}
+
+/** Same matching as the legality check, including trait restrictions and multi-slot assets. */
+export function upgradeSlotAssignments(
+  state: GameState,
+  investigator: InvestigatorId,
+): UpgradeSlot[] {
+  const grants: UpgradeSlot[] = []
+  const slots = new Set(
+    Object.values(state.assets)
+      .filter((a) => a.owner === investigator)
+      .flatMap((a) => attachedSlots(a).map((f) => f.slots[0]!)),
+  )
+  for (const slot of slots) slotsFit(state, investigator, slot, undefined, grants)
+  return grants
+}
+
 /**
  * RR "Equipment Slots": every slot unit of the investigator's assets (plus the
  * card about to enter play) fits a generic slot or a restricted one whose trait
@@ -16919,6 +17202,7 @@ function slotsFit(
   investigator: InvestigatorId,
   slot: SlotType,
   adding?: CardCode,
+  grants?: UpgradeSlot[],
 ): boolean {
   const owned = Object.values(state.assets).filter((a) => a.owner === investigator)
   if (adding && !slotFree(state, investigator, adding))
@@ -16935,7 +17219,7 @@ function slotsFit(
   const exchange = owned.flatMap((a) => assetBehavior(state, a)?.interchangeableSlots ?? [])
   const cards = owned
     .filter((a) => !a.noSlot && !slotFree(state, investigator, a.code))
-    .map((a) => ({ code: a.code, slots: assetSlots(a, state), traits: assetTraits(a) }))
+    .map((a) => ({ id: a.id, code: a.code, slots: assetSlots(a, state), traits: assetTraits(a) }))
 
   const component = new Set<SlotType>([slot])
   const links = [
@@ -16966,10 +17250,15 @@ function slotsFit(
           groups.set(key, n + 1)
           if (n % group.size !== 0) return []
         }
-        return [{ slot, traits: c.traits, unique: !!playerCardDef(c.code)?.unique }]
+        return [{ asset: c.id, slot, traits: c.traits, unique: !!playerCardDef(c.code)?.unique }]
       }),
   )
-  const tokens: { slots: SlotType[]; traits?: string[]; nonUnique?: boolean }[] = []
+  const tokens: {
+    grant?: UpgradeSlot
+    slots: SlotType[]
+    traits?: string[]
+    nonUnique?: boolean
+  }[] = []
   for (const slot of Object.keys(SLOT_CAPACITY) as SlotType[]) {
     for (let n = 0; n < baseSlotCapacity(state, investigator, slot); n++)
       tokens.push({ slots: [slot] })
@@ -16986,7 +17275,14 @@ function slotsFit(
       for (let n = 0; n < f.count; n++)
         tokens.push({ ...f, slots: !adding && a.flexibleSlot ? [a.flexibleSlot] : f.slots })
   for (const a of owned)
-    for (const f of attachedSlots(a)) for (let n = 0; n < f.count; n++) tokens.push(f)
+    for (const upgrade of a.upgrades ?? [])
+      for (const f of playerCardBehavior(upgrade.code)?.attachedFlexibleSlots ?? [])
+        for (let n = 0; n < f.count; n++)
+          tokens.push(
+            grants && f.slots[0] === slot
+              ? { ...f, grant: { host: a.id, upgrade: upgrade.code, slots: f.slots } }
+              : f,
+          )
   // Bipartite matching allocates each shared/restricted slot exactly once.
   const occupied = new Map<number, number>()
   const place = (n: number, seen: Set<number>): boolean => {
@@ -17014,7 +17310,15 @@ function slotsFit(
     }
     return false
   }
-  return units.every((_, n) => place(n, new Set()))
+  if (!units.every((_, n) => place(n, new Set()))) return false
+  if (grants)
+    for (const [k, { grant }] of tokens.entries()) {
+      if (!grant) continue
+      const n = occupied.get(k)
+      if (n !== undefined) grant.used = { asset: units[n]!.asset, slot: units[n]!.slot }
+      grants.push(grant)
+    }
+  return true
 }
 
 /**
@@ -17275,6 +17579,15 @@ export function skillValueFor(
   }).total
 }
 
+/** Printed base for commit restrictions, before bonuses. Money Talks follows the payer's pool. */
+export function testBaseValue(state: GameState, test: SkillTest): number {
+  if (test.skill === 'resource')
+    return Math.floor(
+      getInvestigator(state, test.resourcePoolOf ?? test.investigator).resources / 2,
+    )
+  return test.baseSkill ?? getInvestigator(state, test.investigator).skills[test.skill]
+}
+
 export function skillTestValue(state: GameState): {
   base: number
   modifier: number
@@ -17294,34 +17607,47 @@ export function skillTestValue(state: GameState): {
         (playerCardBehavior(c.code)?.subtractsIcons ? -1 : 1) *
           (c.iconMultiplier ?? 1) *
           commitIcons(state, test, c.code, c.by, 'committed', c.iconBonus, c.wildIcons),
-      0,
+      victorySkillIcons(state, test),
     ) * (doubling.icons ? 2 : 1)
-  const investigatorBonus =
-    investigatorBehavior(investigator.id)?.skillModifier?.(state, investigator, test) ?? 0
+  // Transfer combat-specific modifiers, without adding generic attack bonuses twice.
+  const transfer = test.transferCombat && test.skill === 'agility'
+  const bonus = (value: (t: SkillTest) => number | undefined) => {
+    const actual = value(test) ?? 0
+    if (!transfer) return actual
+    const combat = value({ ...test, skill: 'combat' }) ?? 0
+    return actual + (combat === (value({ ...test, skill: 'resource' }) ?? 0) ? 0 : combat)
+  }
+  const investigatorBonus = bonus((t) =>
+    investigatorBehavior(investigator.id)?.skillModifier?.(state, investigator, t),
+  )
   const handSources = investigator.hand.map((code) => ({
     name: playerCardDef(code)?.name ?? code,
-    amount: playerCardBehavior(code)?.handSkillModifier?.(state, investigator.id, test) ?? 0,
+    amount: bonus((t) => playerCardBehavior(code)?.handSkillModifier?.(state, investigator.id, t)),
   }))
   const passive =
     investigatorBonus +
     handSources.reduce((n, s) => n + s.amount, 0) +
     Object.values(state.assets)
       .filter((a) => a.owner === investigator.id)
-      .reduce((sum, a) => sum + (assetBehavior(state, a)?.skillModifier?.(state, a, test) ?? 0), 0)
+      .reduce(
+        (sum, a) => sum + bonus((t) => assetBehavior(state, a)?.skillModifier?.(state, a, t)),
+        0,
+      )
   const assetAuras =
     Object.values(state.assets).reduce(
-      (sum, a) => sum + (assetBehavior(state, a)?.skillAura?.(state, a, test) ?? 0),
+      (sum, a) => sum + bonus((t) => assetBehavior(state, a)?.skillAura?.(state, a, t)),
       0,
     ) +
     Object.values(state.agendaEvents ?? {}).reduce(
-      (sum, e) => sum + (e.skill === test.skill ? e.bonus : 0),
+      (sum, e) =>
+        sum + (e.skill === test.skill || (transfer && e.skill === 'combat') ? e.bonus : 0),
       0,
     )
   const auras =
     investigator.location === null
       ? 0
       : enemiesAt(state, investigator.location).reduce(
-          (sum, e) => sum + (enemyBehavior(e.code)?.skillModifier?.(state, e, test) ?? 0),
+          (sum, e) => sum + bonus((t) => enemyBehavior(e.code)?.skillModifier?.(state, e, t)),
           0,
         )
   const lasting = currentTurnSkillEffect(state, investigator.id)
@@ -17332,17 +17658,20 @@ export function skillTestValue(state: GameState): {
       .map((a) => assetBehavior(state, a)?.minimumSkillBase?.(state, a, test) ?? 0),
   )
   const base =
-    (scenarioBehavior(state.scenarioId)?.skillBase?.(state, test) ??
-      (test.baseFromShroud && investigator.location
-        ? shroudOf(state, investigator.location)
-        : undefined) ??
-      test.baseSkill ??
-      Math.max(minimumBase, lasting?.bases?.[test.skill] ?? investigator.skills[test.skill])) *
+    (test.skill === 'resource'
+      ? testBaseValue(state, test)
+      : (scenarioBehavior(state.scenarioId)?.skillBase?.(state, test) ??
+        (test.baseFromShroud && investigator.location
+          ? shroudOf(state, investigator.location)
+          : undefined) ??
+        test.baseSkill ??
+        Math.max(minimumBase, lasting?.bases?.[test.skill] ?? investigator.skills[test.skill]))) *
     (doubling.base ? 2 : 1)
   const scenario =
-    (scenarioBehavior(state.scenarioId)?.skillModifier?.(state, test) ?? 0) +
+    bonus((t) => scenarioBehavior(state.scenarioId)?.skillModifier?.(state, t)) +
     Object.values(state.treacheries).reduce(
-      (sum, t) => sum + (activeTreacheryBehavior(state, t)?.skillModifier?.(state, t, test) ?? 0),
+      (sum, t) =>
+        sum + bonus((trial) => activeTreacheryBehavior(state, t)?.skillModifier?.(state, t, trial)),
       0,
     )
   // "Tu habilidad no puede modificarse": solo cuenta su valor (sin iconos ni modificadores).
@@ -17350,14 +17679,19 @@ export function skillTestValue(state: GameState): {
   const resolving =
     resolvingSkillBonus(state, investigator.id) + attachedAttackSkillBonus(state, test)
   const phaseSources = (investigator.phaseSkillBonuses ?? [])
-    .filter((b) => b.phase === state.phase && b.round === state.round && b.skill === test.skill)
+    .filter(
+      (b) =>
+        b.phase === state.phase &&
+        b.round === state.round &&
+        (b.skill === test.skill || (transfer && b.skill === 'combat')),
+    )
     .map((b) => ({ name: playerCardDef(b.code)?.name ?? b.code, amount: b.amount }))
   const phases = ['setup', 'mythos', 'investigation', 'enemy', 'upkeep']
   phaseSources.push(
     ...(investigator.untilPhaseSkills ?? [])
       .filter(
         (b) =>
-          b.skill === test.skill &&
+          (b.skill === test.skill || (transfer && b.skill === 'combat')) &&
           (state.round < b.round ||
             (state.round === b.round && phases.indexOf(state.phase) <= phases.indexOf(b.phase))),
       )
@@ -17383,7 +17717,9 @@ export function skillTestValue(state: GameState): {
   )
   const phaseBonus = phaseSources.reduce((sum, b) => sum + b.amount, 0)
   const addition = (investigator.roundSkillAdditions ?? [])
-    .filter((b) => b.round === state.round && b.skills.includes(test.skill))
+    .filter(
+      (b) => b.round === state.round && test.skill !== 'resource' && b.skills.includes(test.skill),
+    )
     .reduce((sum, b) => {
       const unchained = updateInvestigator(state, investigator.id, (i) => ({
         ...i,

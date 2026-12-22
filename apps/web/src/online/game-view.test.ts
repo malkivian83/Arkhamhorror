@@ -149,6 +149,33 @@ it('shows a stored-card count but disables inspection in another player’s area
   expect(html).toContain('stored-cards')
   expect(html).toMatch(/<button[^>]*disabled[^>]*>[^<]*Cartas guardadas/)
 })
+it('shows which slot the attached pocket actually provides', async () => {
+  const state = fixture(),
+    owner = state.investigators[0]!.id
+  const asset = (code: string) => ({
+    id: code,
+    code,
+    owner,
+    damage: 0,
+    horror: 0,
+    uses: 0,
+    exhausted: false,
+  })
+  state.assets = {
+    '01094': { ...asset('01094'), upgrades: [{ code: '09065', owner }] },
+    '01087': asset('01087'),
+    '01030': asset('01030'),
+    '03031': asset('03031'),
+  }
+  const app = createSSRApp(PlayerArea, {
+    state,
+    investigator: state.investigators[0],
+    deciding: false,
+  })
+    .provide(tableControllerKey, onlineTable(gameClient('room')))
+    .use(createI18n({ legacy: false, locale: 'es', messages }))
+  expect(await renderToString(app)).toContain('aporta un espacio de Mano para')
+})
 it('shows shared intermission instead of local campaign navigation and removes it for the next scenario', async () => {
   const table = fixture()
   table.pending = null

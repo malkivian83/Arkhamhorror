@@ -1,6 +1,30 @@
 /** Newest first. Add translated copy under app.changelog when publishing an update. */
 export const changelog = [
   {
+    id: 'reveal-effects',
+    date: '2026-12-19',
+    title: 'app.changelog.revealEffects.title',
+    items: ['app.changelog.revealEffects.rules'],
+  },
+  {
+    id: 'encounter-traits',
+    date: '2026-12-19',
+    title: 'app.changelog.encounterTraits.title',
+    items: ['app.changelog.encounterTraits.rules'],
+  },
+  {
+    id: 'test-outcomes',
+    date: '2026-12-17',
+    title: 'app.changelog.testOutcomes.title',
+    items: ['app.changelog.testOutcomes.cards', 'app.changelog.testOutcomes.rules'],
+  },
+  {
+    id: 'money-talks',
+    date: '2026-12-17',
+    title: 'app.changelog.moneyTalks.title',
+    items: ['app.changelog.moneyTalks.cards', 'app.changelog.moneyTalks.rules'],
+  },
+  {
     id: 'grimoire-12',
     date: '2026-12-16',
     title: 'app.changelog.grimoire12.title',

@@ -1,0 +1,34 @@
+[
+  {
+    "code": "06157",
+    "name": "Self-Sacrifice",
+    "type": "skill",
+    "class": "guardian",
+    "traits": ["Spirit"],
+    "xp": 0,
+    "icons": {},
+    "slots": []
+  },
+  {
+    "code": "06325",
+    "name": "The Eye of Truth",
+    "type": "skill",
+    "class": "seeker",
+    "traits": ["Spell", "Practiced"],
+    "xp": 5,
+    "icons": { "wild": 4 },
+    "slots": []
+  },
+  {
+    "code": "08034",
+    "name": "Written in the Stars",
+    "type": "event",
+    "class": "seeker",
+    "traits": ["Insight"],
+    "cost": 1,
+    "xp": 0,
+    "icons": { "wild": 1 },
+    "slots": [],
+    "fast": true
+  }
+]
