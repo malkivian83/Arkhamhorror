@@ -64,7 +64,9 @@ describe('recuperación de recompensas junto con la campaña', () => {
     decks.addRewards(['12181'])
     const deck = starterDeckList('daniela', 'collector', 'Collector')
     const extra = cardPool(deck.investigator)
-      .filter((c) => !c.xp && !isPermanent(c.code) && !deck.cards.includes(c.code))
+      .filter(
+        (c) => c.code !== '09101' && !c.xp && !isPermanent(c.code) && !deck.cards.includes(c.code),
+      )
       .slice(0, 5)
     deck.cards.push('12181', ...extra.map((c) => c.code))
     expect(decks.check(deck).problems).toEqual([])

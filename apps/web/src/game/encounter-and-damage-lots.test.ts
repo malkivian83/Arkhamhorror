@@ -58,6 +58,7 @@ it.each([
       ...cardPool(buyer.code)
         .filter(
           (c) =>
+            c.code !== '09101' &&
             c.xp === 0 &&
             !playerCardBehavior(c.code)?.permanent &&
             ((c.classes ?? [c.class]).includes(buyer.class) || c.class === 'neutral'),
@@ -139,6 +140,7 @@ it('the three Empower Self subtitles share Myriad experience without sharing the
     ...cardPool(buyer.code)
       .filter(
         (c) =>
+          c.code !== '09101' &&
           c.xp === 0 &&
           !playerCardBehavior(c.code)?.permanent &&
           ((c.classes ?? [c.class]).includes(buyer.class) || c.class === 'neutral'),

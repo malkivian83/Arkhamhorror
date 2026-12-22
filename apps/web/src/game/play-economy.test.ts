@@ -31,7 +31,11 @@ it.each(data)(
       ...(buyer.signatures ?? []),
       ...cardPool(buyer.code)
         .filter(
-          (c) => c.xp === 0 && !c.slots?.includes('ally') && !playerCardBehavior(c.code)?.permanent,
+          (c) =>
+            c.code !== '09101' &&
+            c.xp === 0 &&
+            !c.slots?.includes('ally') &&
+            !playerCardBehavior(c.code)?.permanent,
         )
         .slice(0, buyer.deckSize ?? 30)
         .map((c) => c.code),
