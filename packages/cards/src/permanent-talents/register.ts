@@ -20,7 +20,7 @@ export function registerPermanentTalent(code: string): void {
     code,
     permanent: {},
     testOptions: (s, t, a) => {
-      if (!skills.includes(t.skill) || t.investigator !== a.owner) return []
+      if (!skills.some((skill) => skill === t.skill) || t.investigator !== a.owner) return []
       const key = a.id + ':' + t.skill
       const i = getInvestigator(s, a.owner)
       if (code === '02187' && i.hand.length < 5) return []

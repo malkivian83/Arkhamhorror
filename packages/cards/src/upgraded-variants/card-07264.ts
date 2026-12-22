@@ -12,7 +12,7 @@ export function registerReplenishTalent(code: string, skills: readonly SkillType
         ? [{ type: 'AddUses', asset: a.id, amount: 2 - a.uses }]
         : [],
     testOptions: (s, t, a) =>
-      t.investigator === a.owner && skills.includes(t.skill)
+      t.investigator === a.owner && skills.some((skill) => skill === t.skill)
         ? [
             ...(getInvestigator(s, a.owner).resources > 0
               ? [{ type: 'SpendResources' as const, investigator: a.owner, amount: 1 }]

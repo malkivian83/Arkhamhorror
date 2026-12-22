@@ -1302,12 +1302,36 @@ export function customize(
   if (!record || record.killed || record.insane || !isImplemented(code))
     throw new Error('customization.unavailable')
   const previous = self.customizations?.[code] ?? {}
-  if (Object.entries(previous).some(([key, n]) => (sheet[key] ?? 0) < n))
+  if (
+    Object.entries(previous).some(
+      ([key, n]) =>
+        (sheet[key] ?? 0) < n || (key.startsWith('trait:') && !Object.hasOwn(sheet, key)),
+    )
+  )
     throw new Error('customization.permanent')
   const copies = options.copies ?? (self.deck.includes(code) ? 0 : 1)
   if (!Number.isInteger(copies) || copies < 0 || copies > 2)
     throw new Error('customization.invalid')
   const wasOwned = self.deck.includes(code)
+  // A bare sheet records traits, but the first copy still uses the normal purchase price and free-fill rules.
+  if (code === '09101' && !wasOwned && customizationCost(sheet) === 0) {
+    if (
+      copies !== 1 ||
+      (options.remove?.length ?? 0) > 1 ||
+      !validCustomizations([code], { [code]: sheet })
+    )
+      throw new Error('customization.invalid')
+    const prepared = {
+      ...campaign,
+      investigators: campaign.investigators.map((i) =>
+        i.id === investigator
+          ? { ...i, customizations: { ...i.customizations, [code]: { ...sheet } } }
+          : i,
+      ),
+    }
+    const remove = options.remove?.[0]
+    return purchase(prepared, investigator, code, remove ? { remove } : {})
+  }
   const cost = planningCustomizationCost(
     customizationPurchaseCost(previous, sheet, copies),
     self,

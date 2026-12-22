@@ -32,7 +32,7 @@ export function registerClassicCard(
       code,
       testOptions: (state, test, self) =>
         test.investigator === self.owner &&
-        skills.includes(test.skill) &&
+        skills.some((skill) => skill === test.skill) &&
         getInvestigator(state, self.owner).resources >= 1
           ? [
               {

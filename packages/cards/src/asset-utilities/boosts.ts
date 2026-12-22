@@ -1,10 +1,4 @@
-import {
-  getInvestigator,
-  playerCardDef,
-  registerPlayerCard,
-  type Message,
-  type SkillType,
-} from '@lcg/engine'
+import { getInvestigator, playerCardDef, registerPlayerCard, type Message } from '@lcg/engine'
 import { boost, cardName, resources } from './register'
 
 const spend = (investigator: string, amount: number): Message => ({
@@ -22,7 +16,7 @@ for (const [code, skills, cost, amount] of [
   registerPlayerCard({
     code,
     testOptions: (state, test, self) =>
-      (skills as readonly SkillType[]).includes(test.skill) &&
+      skills.some((skill) => skill === test.skill) &&
       test.investigator === self.owner &&
       resources(state, self.owner) >= cost
         ? [
@@ -139,7 +133,8 @@ registerPlayerCard({
       .filter((a) => a.owner === self.owner)
       .flatMap((a) => {
         const icons = playerCardDef(a.code)?.icons ?? {}
-        const amount = (icons[test.skill] ?? 0) + (icons.wild ?? 0)
+        const amount =
+          (test.skill === 'resource' ? 0 : (icons[test.skill] ?? 0)) + (icons.wild ?? 0)
         return amount > 0
           ? [
               boost(

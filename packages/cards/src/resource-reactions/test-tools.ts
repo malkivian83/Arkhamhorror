@@ -34,7 +34,7 @@ export function registerTestTools(code: string): boolean {
       },
       testOptions: (_s, t, a) =>
         t.investigator === a.owner &&
-        skills.includes(t.skill) &&
+        skills.some((skill) => skill === t.skill) &&
         a.uses > 0 &&
         !t.abilityCounts?.[a.id + ':mask']
           ? [

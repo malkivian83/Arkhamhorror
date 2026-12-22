@@ -7,6 +7,7 @@ import {
   type Campaign,
 } from '@lcg/cards'
 import {
+  validCustomizations,
   applyInput,
   ENGINE_VERSION,
   playerCardDef,
@@ -56,6 +57,20 @@ export class SessionError extends Error {
   }
 }
 
+function checkRecordedTraits(i: Record<string, unknown>) {
+  if (
+    (Array.isArray(i.deck) && i.deck.includes('09101')) ||
+    (object(i.customizations) && Object.hasOwn(i.customizations, '09101'))
+  ) {
+    if (
+      !object(i.customizations) ||
+      !validCustomizations(['09101'], {
+        '09101': i.customizations['09101'] as Record<string, number>,
+      })
+    )
+      fail()
+  }
+}
 function fail(reason: SessionIssue = 'invalid'): never {
   throw new SessionError(reason)
 }
@@ -113,6 +128,7 @@ function game(value: unknown): asserts value is GameState {
     if (!object(i) || typeof i.id !== 'string' || ids.has(i.id) || typeof i.name !== 'string')
       fail()
     if (i.taboo !== undefined && i.taboo !== '1.2') fail()
+    checkRecordedTraits(i)
     ids.add(i.id)
     const skills = i.skills
     if (
@@ -121,6 +137,21 @@ function game(value: unknown): asserts value is GameState {
     )
       fail()
     if (!['deck', 'hand', 'discard'].every((k) => strings(i[k]))) fail()
+    if (i.writtenInStars !== undefined) {
+      const discard = i.discard as string[]
+      if (
+        !Array.isArray(i.writtenInStars) ||
+        i.writtenInStars.some(
+          (m) =>
+            !object(m) ||
+            typeof m.code !== 'string' ||
+            !integer(m.occurrence) ||
+            m.occurrence < 1 ||
+            m.occurrence > discard.filter((c) => c === m.code).length,
+        )
+      )
+        fail()
+    }
     if (
       !['damage', 'horror', 'health', 'sanity', 'resources', 'clues', 'actionsRemaining'].every(
         (k) => integer(i[k]),
@@ -326,12 +357,36 @@ function game(value: unknown): asserts value is GameState {
       value.outcome.resolution > (value.scenarioId === 'the-midwinter-gala' ? 6 : 3))
   )
     fail()
+  if (value.victorySkills !== undefined) {
+    const display = value.victoryDisplay
+    if (!Array.isArray(value.victorySkills) || !strings(display)) fail()
+    const attached = new Set<string>()
+    for (const a of value.victorySkills) {
+      if (
+        !object(a) ||
+        typeof a.treachery !== 'string' ||
+        attached.has(a.treachery) ||
+        typeof a.name !== 'string' ||
+        typeof a.code !== 'string' ||
+        a.skill !== '06325' ||
+        typeof a.owner !== 'string' ||
+        !ids.has(a.owner) ||
+        !integer(a.occurrence) ||
+        a.occurrence < 1 ||
+        a.occurrence > display.filter((code) => code === a.code).length
+      )
+        fail()
+      attached.add(a.treachery)
+    }
+  }
   if (value.skillTest !== null) {
     const test = value.skillTest
     if (
       !object(test) ||
       !ids.has(String(test.investigator)) ||
-      !['willpower', 'intellect', 'combat', 'agility'].includes(String(test.skill)) ||
+      !['willpower', 'intellect', 'combat', 'agility', 'resource'].includes(String(test.skill)) ||
+      (test.skill === 'resource' &&
+        (typeof test.resourcePoolOf !== 'string' || !ids.has(test.resourcePoolOf))) ||
       !integer(test.difficulty) ||
       !Array.isArray(test.committed) ||
       !Array.isArray(test.tokens) ||
@@ -393,6 +448,7 @@ function campaign(value: unknown): asserts value is Campaign {
   for (const i of value.investigators) {
     if (!object(i) || typeof i.id !== 'string' || ids.has(i.id) || !strings(i.deck)) fail()
     if (i.taboo !== undefined && i.taboo !== '1.2') fail()
+    checkRecordedTraits(i)
     ids.add(i.id)
     if (i.planning !== undefined) {
       const p = i.planning

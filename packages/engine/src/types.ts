@@ -148,6 +148,7 @@ export interface Investigator {
   deck: CardCode[]
   hand: CardCode[]
   discard: CardCode[]
+  writtenInStars?: { code: CardCode; occurrence: number }[]
   /** Perdición sobre la carta de investigador (cuenta para el plan). */
   doom?: number
   /** Le queda la acción adicional que solo sirve para evitar (Trish Scarborough). */
@@ -738,6 +739,8 @@ export interface Asset {
 export type SkillTestKind =
   | {
       type: 'investigate'
+      additionalLocations?: LocationId[]
+      selectedShroud?: number
       location: LocationId
       extraClues?: number
       /** Replace only the basic clue, retaining additional clues from committed cards. */
@@ -898,6 +901,7 @@ export interface SkillTest {
   /** True only for the standard fight, evade or investigate action. */
   basicAction?: boolean
   /** Preserve the unmodified difficulty so factors precede committed additive modifiers. */
+  transferCombat?: boolean
   baseDifficulty?: number
   difficultyFactor?: number
   ignoredEnemyKeywords?: EnemyKeyword[]
@@ -905,7 +909,8 @@ export interface SkillTest {
   resultRepetitions?: number
   abilityCounts?: Record<string, number>
   investigator: InvestigatorId
-  skill: SkillType
+  skill: SkillType | 'resource'
+  resourcePoolOf?: InvestigatorId
   difficulty: number
   kind: SkillTestKind
   difficultyReduction?: number
@@ -918,6 +923,7 @@ export interface SkillTest {
     iconBonus?: Partial<Record<SkillIcon, number>>
     code: CardCode
     by: InvestigatorId
+    writtenInStars?: boolean
     fromDiscard?: boolean
     /** Tras la prueba va al fondo del mazo de su dueño (Habitación 245). */
     toDeckBottom?: boolean
@@ -1211,6 +1217,7 @@ type MessageBody =
       data?: Record<string, string | number | boolean>
     }
   | { type: 'ApplySkillTestResults'; prepared?: boolean }
+  | { type: 'AttachSkillToVictory'; treachery: TreacheryId; commitId: number }
   | {
       type: 'ResolveCancelableTestResults'
       /** Order successful effects without offering cancellation. */
@@ -1230,7 +1237,8 @@ type MessageBody =
       virtualToken?: ChaosToken
       earlyReveal?: boolean
       tokenRetries?: number
-      skill?: SkillType
+      skill?: SkillTest['skill']
+      resourcePoolOf?: InvestigatorId
       ignoredEnemyKeywords?: EnemyKeyword[]
       addedEnemyKeywords?: EnemyKeyword[]
       difficultyFactor?: number
@@ -1247,6 +1255,10 @@ type MessageBody =
       replaceClue?: boolean
       /** Investigate this location instead (Sixth Sense). */
       investigateLocation?: LocationId
+      additionalLocation?: LocationId
+      selectedShroud?: number
+      transferCombat?: boolean
+      useEvade?: boolean
       /** Change the test's base difficulty by this much (Sixth Sense, Wither). */
       difficultyDelta?: number
     }
@@ -1464,6 +1476,7 @@ type MessageBody =
   | { type: 'MarkTestAbility'; key: string }
   | {
       type: 'CommitCard'
+      markedOccurrence?: number
       /** Internal atomic group size; CommitCardGroup validates the complete selection. */
       groupSize?: number
       /** Isabelle: shuffle the committed card into its owner's deck after the test. */
@@ -1486,6 +1499,7 @@ type MessageBody =
       allowConnecting?: boolean
     }
   | { type: 'DiscardTopAndCommit'; investigator: InvestigatorId }
+  | { type: 'MarkTopForTests'; investigator: InvestigatorId }
   | {
       type: 'RevealUntilCommittableSkill'
       investigator: InvestigatorId
@@ -1505,6 +1519,7 @@ type MessageBody =
    */
   | {
       type: 'PlayCard'
+      inspireToken?: ChaosToken
       copyAs?: CardCode
       copyId?: string
       fastWindow?: boolean
@@ -1588,6 +1603,7 @@ type MessageBody =
    */
   | {
       type: 'AttachPlayerCardToEnemy'
+      fromCommit?: number
       investigator: InvestigatorId
       code: CardCode
       enemy: EnemyId
@@ -1672,7 +1688,13 @@ type MessageBody =
   | { type: 'SpendUses'; asset: AssetId; amount: number; own?: boolean; forAsset?: AssetId }
   | { type: 'BoostTestFromAsset'; asset: AssetId; amount: number }
   | { type: 'RemoveUses'; asset: AssetId; amount: number }
-  | { type: 'RefineCard'; investigator: InvestigatorId; code: CardCode; option: string }
+  | {
+      type: 'RefineCard'
+      trait?: string
+      investigator: InvestigatorId
+      code: CardCode
+      option: string
+    }
   | { type: 'SetAssetForm'; asset: AssetId; form: string }
   | { type: 'ReplaceSkillTestResults'; then: Message[] }
   | { type: 'NextAssetFast'; investigator: InvestigatorId }
@@ -3468,6 +3490,15 @@ export interface GameState {
   /** La carta de encuentros que se está resolviendo ganó oleada. */
   surgePending: boolean
   victoryDisplay: CardCode[]
+  /** Occurrence among identical codes, independent of unrelated removals. */
+  victorySkills?: {
+    treachery: TreacheryId
+    code: CardCode
+    name: string
+    occurrence: number
+    skill: CardCode
+    owner: InvestigatorId
+  }[]
   /** Cartas de enemigo puestas debajo del acto (sospechosos interrogados). */
   underAct?: CardCode[]
   /** Suma de los valores de victoria de las cartas de la zona de victoria. */

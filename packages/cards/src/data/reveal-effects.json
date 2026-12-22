@@ -1,0 +1,48 @@
+[
+  {
+    "code": "05033",
+    "name": "Eldritch Inspiration",
+    "type": "event",
+    "class": "mystic",
+    "traits": ["Spell", "Spirit"],
+    "cost": 0,
+    "xp": 0,
+    "icons": { "willpower": 1, "intellect": 1 },
+    "slots": [],
+    "fast": true
+  },
+  {
+    "code": "05322",
+    "name": "Sixth Sense",
+    "type": "asset",
+    "class": "mystic",
+    "traits": ["Spell"],
+    "cost": 3,
+    "xp": 4,
+    "icons": { "intellect": 2 },
+    "slots": ["arcane"]
+  },
+  {
+    "code": "60327",
+    "name": "Sharpshooter",
+    "type": "asset",
+    "class": "rogue",
+    "traits": ["Talent"],
+    "cost": 2,
+    "xp": 3,
+    "icons": { "combat": 1, "agility": 1 },
+    "slots": []
+  },
+  {
+    "code": "60420",
+    "name": "Eldritch Inspiration",
+    "type": "event",
+    "class": "mystic",
+    "traits": ["Spell", "Spirit"],
+    "cost": 0,
+    "xp": 1,
+    "icons": { "willpower": 1, "intellect": 2 },
+    "slots": [],
+    "fast": true
+  }
+]

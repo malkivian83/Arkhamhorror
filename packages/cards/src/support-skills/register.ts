@@ -100,11 +100,11 @@ export function registerSupport(code: string): void {
         ),
       beforeOwnerAssignment: up ? ['damage', 'horror'] : ['horror'],
       skillModifier: (s, _a, t) =>
-        up && (skills.length ? skills.includes(t.skill) : spell(s, t)) ? 1 : 0,
+        up && (skills.length ? skills.some((skill) => skill === t.skill) : spell(s, t)) ? 1 : 0,
       testOptions: (s, t, a) =>
         t.investigator === a.owner &&
         getInvestigator(s, a.owner).resources > 0 &&
-        (skills.length ? skills.includes(t.skill) : spell(s, t))
+        (skills.length ? skills.some((skill) => skill === t.skill) : spell(s, t))
           ? [
               boost(
                 a,

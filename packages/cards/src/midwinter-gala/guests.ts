@@ -35,7 +35,7 @@ type Data = Record<string, string | number | boolean>
 const exhaust = (a: Asset): Message => ({ type: 'ExhaustAsset', asset: a.id })
 const plus =
   (skill: SkillType, n = 1) =>
-  (_s: GameState, _a: Asset, test: { skill: SkillType }) =>
+  (_s: GameState, _a: Asset, test: { skill: SkillType | 'resource' }) =>
     test.skill === skill ? n : 0
 
 const ask = (investigator: InvestigatorId, prompt: string, choices: Choice[]): Message => ({

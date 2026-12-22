@@ -106,7 +106,8 @@ registerPlayerCard({
   // -1 de cordura; +1 [willpower], [combat] y [agility] con 3 o menos de cordura restante.
   ownerVitals: { sanity: -1 },
   skillModifier: (state, self, test) => {
-    if (!CLOAK_SKILLS.includes(test.skill) || test.investigator !== self.owner) return 0
+    if (!CLOAK_SKILLS.some((skill) => skill === test.skill) || test.investigator !== self.owner)
+      return 0
     const me = getInvestigator(state, self.owner)
     return effectiveVitals(state, me).sanity - me.horror <= 3 ? 1 : 0
   },

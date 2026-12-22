@@ -1,4 +1,4 @@
-import { effectiveVitals, getInvestigator, registerPlayerCard } from '@lcg/engine'
+import { testBaseValue, effectiveVitals, getInvestigator, registerPlayerCard } from '@lcg/engine'
 import approvals from './approvals.json'
 
 export function registerConditionalCommit(code: string): void {
@@ -14,10 +14,7 @@ export function registerConditionalCommit(code: string): void {
         return (
           investigator.location !== null && (s.locations[investigator.location]?.clues ?? 0) > 0
         )
-      return (
-        by === test.investigator &&
-        test.difficulty >= (test.baseSkill ?? investigator.skills[test.skill]) + 2
-      )
+      return by === test.investigator && test.difficulty >= testBaseValue(s, test) + 2
     },
   })
 }

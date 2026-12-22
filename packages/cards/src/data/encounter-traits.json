@@ -1,0 +1,19 @@
+[
+  {
+    "code": "09101",
+    "name": "Grizzled",
+    "type": "skill",
+    "class": "survivor",
+    "traits": ["Innate", "Developed"],
+    "customizable": {
+      "specialistOne": 1,
+      "specialistTwo": 2,
+      "nemesis": 3,
+      "mythosHardened": 4,
+      "alwaysPrepared": 5
+    },
+    "xp": 0,
+    "icons": { "wild": 1 },
+    "slots": []
+  }
+]

@@ -1,4 +1,8 @@
 import spiritualHealing from '../data/spiritual-healing.json'
+import revealEffects from '../data/reveal-effects.json'
+import encounterTraits from '../data/encounter-traits.json'
+import testOutcomes from '../data/test-outcomes.json'
+import moneyTalks from '../data/money-talks.json'
 import oathsAttachments from '../data/oaths-attachments.json'
 import astralMirror from '../data/astral-mirror.json'
 import victoryTurn from '../data/victory-turn.json'
@@ -12,6 +16,10 @@ import sprintLifeline from '../data/sprint-lifeline.json'
 import memoryFortune from '../data/memory-fortune.json'
 import butterflyEffect from '../data/butterfly-effect.json'
 registerPlayerCards(spiritualHealing as PlayerCardDef[])
+registerPlayerCards(revealEffects as PlayerCardDef[])
+registerPlayerCards(encounterTraits as PlayerCardDef[])
+registerPlayerCards(testOutcomes as PlayerCardDef[])
+registerPlayerCards(moneyTalks as PlayerCardDef[])
 registerPlayerCards(oathsAttachments as PlayerCardDef[])
 registerPlayerCards(astralMirror as PlayerCardDef[])
 registerPlayerCards(victoryTurn as PlayerCardDef[])

@@ -102,6 +102,10 @@ export {
 export { attackDamage } from './combat'
 export { releaseOrphanedSeals } from './seals'
 export {
+  testEnemy,
+  encounterTraits,
+  recordedTraits,
+  requiredTraits,
   customizationCost,
   refinableOptions,
   customizedCard,
@@ -147,7 +151,9 @@ export {
   SLOT_CAPACITY,
   slotCapacity,
   restrictedSlotCapacity,
+  upgradeSlotAssignments,
   victoryTotal,
+  testBaseValue,
   skillTestValue,
   skillValueFor,
   canCommitFrom,

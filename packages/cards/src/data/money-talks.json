@@ -1,0 +1,26 @@
+[
+  {
+    "code": "05029",
+    "name": "Money Talks",
+    "type": "event",
+    "class": "rogue",
+    "traits": ["Favor", "Gambit"],
+    "cost": 0,
+    "xp": 0,
+    "icons": {},
+    "slots": [],
+    "fast": true
+  },
+  {
+    "code": "08054",
+    "name": "Money Talks",
+    "type": "event",
+    "class": "rogue",
+    "traits": ["Favor", "Gambit"],
+    "cost": 0,
+    "xp": 2,
+    "icons": { "wild": 1 },
+    "slots": [],
+    "fast": true
+  }
+]

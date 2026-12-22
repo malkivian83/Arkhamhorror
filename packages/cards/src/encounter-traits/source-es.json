@@ -1,0 +1,61 @@
+[
+  {
+    "pack_code": "tskp",
+    "pack_name": "Las llaves escarlata Expansión de investigadores",
+    "type_code": "skill",
+    "type_name": "Habilidad",
+    "faction_code": "survivor",
+    "faction_name": "Superviviente",
+    "position": 101,
+    "exceptional": false,
+    "myriad": false,
+    "code": "09101",
+    "name": "Avezado",
+    "real_name": "Grizzled",
+    "text": "Personalizable. Cuando adquieras Avezado, elige y anota dos [[Rasgos]] en su lista de mejoras.\nSi se trata de una prueba de habilidad de una carta de Encuentro o contra ella <i>(incluyendo combatir, evitar o negociar)</i>, Avezado obtiene [wild][wild] por cada uno de los rasgos elegidos que posea la carta de Encuentro.",
+    "customization_text": "[[Rasgos]] elegidos: _____\n□ <b>Especialista.</b> Elige otro [[Rasgo]]: _____\n□□ <b>Especialista.</b> Elige otro [[Rasgo]]: _____\n□□□ <b>Némesis.</b> Si se trata de una prueba de habilidad de o contra un Enemigo con un rasgo elegido y la prueba tiene éxito, puedes vincular Avezado a ese Enemigo. Reduce en 1 la dificultad de las pruebas de o contra el Enemigo vinculado.\n□□□□ <b>Curtido en los Mitos.</b> Si esta prueba de habilidad está en una Traición con un rasgo elegido y la prueba tiene éxito, puedes añadir tanto Avezado como esa Traición a la zona de victoria.\n□□□□□ <b>Siempre preparado.</b> Después de que robes una carta de Encuentro con un rasgo elegido, devuelve una copia de Avezado de tu pila de descartes a tu mano. Máximo de una vez por ronda.",
+    "customization_change": "Personalizable. Rasgos elegidos: _____\nRasgo adicional: _____\nRasgo adicional: _____\nSi se trata de una prueba de habilidad de o contra un Enemigo con un rasgo elegido y la prueba tiene éxito, puedes vincular Avezado a ese Enemigo. Reduce en 1 la dificultad de las pruebas de o contra el Enemigo vinculado.\nSi esta prueba de habilidad está en una Traición con un rasgo elegido y la prueba tiene éxito, puedes añadir tanto Avezado como esa Traición a la zona de victoria.\nDespués de que robes una carta de Encuentro con un rasgo elegido, devuelve una copia de Avezado de tu pila de descartes a tu mano. Máximo de una vez por ronda.",
+    "real_text": "Customizable. When you purchase Grizzled, choose and record two [[Traits]] on its upgrade sheet.\nIf this is a skill test on or against an encounter card <i>(including fighting, evading, or parleying)</i>, Grizzled gains [wild][wild] for each of the chosen traits that encounter card possesses.",
+    "quantity": 2,
+    "skill_wild": 1,
+    "xp": 0,
+    "health_per_investigator": false,
+    "deck_limit": 2,
+    "traits": "Innato. Desarrollado.",
+    "real_traits": "Innate. Developed.",
+    "tags": "pa.",
+    "customization_options": [
+      {
+        "xp": 0,
+        "text_change": "replace",
+        "position": 0,
+        "choice": "choose_trait",
+        "quantity": 2
+      },
+      {
+        "xp": 1,
+        "text_change": "insert",
+        "position": 0,
+        "choice": "choose_trait",
+        "quantity": 1
+      },
+      {
+        "xp": 2,
+        "text_change": "insert",
+        "position": 0,
+        "choice": "choose_trait",
+        "quantity": 1
+      },
+      { "xp": 3, "text_change": "append" },
+      { "xp": 4, "text_change": "append" },
+      { "xp": 5, "text_change": "append" }
+    ],
+    "illustrator": "David Hovey",
+    "is_unique": false,
+    "permanent": false,
+    "double_sided": false,
+    "octgn_id": "49b19980-ac74-4cf2-831a-ad7b893a5788",
+    "url": "https://es.arkhamdb.com/card/09101",
+    "imagesrc": "/bundles/cards/09101.png"
+  }
+]
