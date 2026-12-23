@@ -1,4 +1,6 @@
 import { SPIRITUAL_HEALING_RENDERED_CODES } from './spiritual-healing'
+import { CAMPAIGN_IDENTITY_RENDERED_CODES } from './campaign-identity'
+import { PHASE_CONTROL_RENDERED_CODES } from './phase-control'
 import { ATTACK_SUPPORT_RENDERED_CODES } from './attack-support'
 import { BORROWED_PLAYS_RENDERED_CODES } from './borrowed-plays'
 import { ENEMY_CONTROL_RENDERED_CODES } from './enemy-control'
@@ -222,6 +224,8 @@ export {
   canPlayNext,
   chooseTransferHeir,
   currentScenario,
+  brandedSpell,
+  currentInvestigator,
   customizationPurchaseCost,
   DECK_SIZE,
   deckIssues,
@@ -430,6 +434,8 @@ export const RENDERED_PLAYER_CARD_CODES = [
   ...RITA_RENDERED_CODES,
   ...FINN_CALVIN_RENDERED_CODES,
   ...SPIRITUAL_HEALING_RENDERED_CODES,
+  ...CAMPAIGN_IDENTITY_RENDERED_CODES,
+  ...PHASE_CONTROL_RENDERED_CODES,
   ...ATTACK_SUPPORT_RENDERED_CODES,
   ...BORROWED_PLAYS_RENDERED_CODES,
   ...ENEMY_CONTROL_RENDERED_CODES,

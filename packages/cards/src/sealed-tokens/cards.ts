@@ -46,7 +46,7 @@ const seal = (a: Asset, code: string, token: ChaosToken, n = 1): Message[] =>
     token,
     holder: holderOf(a),
   }))
-const release = (a: Asset, n = 1): Message => ({
+export const release = (a: Asset, n = 1): Message => ({
   type: 'ReleaseSealedTokens',
   holder: holderOf(a),
   count: n,
@@ -114,7 +114,7 @@ export function sealBehavior(code: string, spec: SealSpec) {
   }
 }
 
-const emptyEffect =
+export const emptyEffect =
   (code: string) =>
   (
     s: GameState,

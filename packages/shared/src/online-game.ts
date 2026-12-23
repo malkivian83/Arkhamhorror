@@ -77,6 +77,10 @@ export type OnlineProgressAction =
   | {
       action: 'purchase'
       healTrauma?: 'physical' | 'mental'
+      /** Shrewd Analysis: also upgrade a second copy, both at random. */
+      analysis?: boolean
+      /** Spell asset branded when buying Eldritch Brand. */
+      brand?: string
       card: string
       upgrade: boolean
       replaces?: string
@@ -149,6 +153,8 @@ export interface OnlineCampaignView {
       replaces?: string
       exchange?: boolean
       chooseTrauma?: boolean
+      analysis?: boolean
+      brands?: string[]
       needsRemoval: boolean
     }[]
   } | null

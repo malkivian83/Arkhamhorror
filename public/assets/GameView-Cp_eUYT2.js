@@ -1,0 +1,1 @@
+export{t as default}from"./GameView-CvnJQw9V.js";

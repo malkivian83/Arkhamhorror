@@ -15,6 +15,7 @@ import {
   campaignCanContinue,
   canPlayNext,
   chooseTransferHeir,
+  currentInvestigator,
   replaceInvestigator,
   sameInvestigatorTitle,
   type Campaign,
@@ -271,6 +272,8 @@ export class LobbyService {
               command.replaces ?? null,
               command.remove ?? null,
               ...(command.healTrauma ? [command.healTrauma] : []),
+              ...(command.analysis ? ['analysis'] : []),
+              ...(command.brand ? ['brand', command.brand] : []),
             ]
           : command.action === 'customize'
             ? [command.card, command.sheet, command.copies ?? null, command.removals ?? null]
@@ -305,7 +308,18 @@ export class LobbyService {
       if (command.action === 'finish') {
         requireValue(lobby.owner === user, 'not_owner', 403)
         requireValue(!lobby.intermission, 'already_finished', 409)
-        lobby.campaign = finishScenario(lobby.campaign, lobby.game)
+        const campaign = finishScenario(lobby.campaign, lobby.game)
+        lobby.campaign = campaign
+        // The Great Work: the player goes on with the investigator that usurped theirs.
+        for (const [member, deck] of Object.entries(lobby.decks ?? {})) {
+          const id = currentInvestigator(campaign, deck.investigator)
+          if (id !== deck.investigator)
+            lobby.decks![member] = {
+              ...deck,
+              investigator: id,
+              cards: [...campaign.investigators.find((i) => i.id === id)!.deck],
+            }
+        }
         lobby.intermission = true
         lobby.campaignReady = []
       } else if (command.action === 'disappearance') {
@@ -415,6 +429,10 @@ export class LobbyService {
                       ...(command.replaces ? { replaces: command.replaces } : {}),
                       ...(command.remove ? { remove: command.remove } : {}),
                       ...(command.healTrauma ? { healTrauma: command.healTrauma } : {}),
+                      ...(command.analysis
+                        ? { analysis: true, seed: randomInt(1, 0x7fffffff) }
+                        : {}),
+                      ...(command.brand ? { brand: command.brand } : {}),
                     })
             } catch {
               requireValue(false, 'invalid_purchase')
@@ -713,6 +731,8 @@ export function onlineLobbies(
             card: { type: 'string', minLength: 1, maxLength: 30 },
             upgrade: { type: 'boolean' },
             healTrauma: { type: 'string', enum: ['physical', 'mental'] },
+            analysis: { type: 'boolean' },
+            brand: { type: 'string', minLength: 1, maxLength: 30 },
             replaces: { type: 'string', minLength: 1, maxLength: 30 },
             sheet: {
               type: 'object',

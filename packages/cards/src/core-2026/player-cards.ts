@@ -1,4 +1,6 @@
 import spiritualHealing from '../data/spiritual-healing.json'
+import campaignIdentity from '../data/campaign-identity.json'
+import phaseControl from '../data/phase-control.json'
 import attackSupport from '../data/attack-support.json'
 import borrowedPlays from '../data/borrowed-plays.json'
 import enemyControl from '../data/enemy-control.json'
@@ -22,6 +24,8 @@ import sprintLifeline from '../data/sprint-lifeline.json'
 import memoryFortune from '../data/memory-fortune.json'
 import butterflyEffect from '../data/butterfly-effect.json'
 registerPlayerCards(spiritualHealing as PlayerCardDef[])
+registerPlayerCards(campaignIdentity as PlayerCardDef[])
+registerPlayerCards(phaseControl as PlayerCardDef[])
 registerPlayerCards(attackSupport as PlayerCardDef[])
 registerPlayerCards(borrowedPlays as PlayerCardDef[])
 registerPlayerCards(enemyControl as PlayerCardDef[])
