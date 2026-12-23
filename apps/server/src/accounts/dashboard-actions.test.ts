@@ -136,3 +136,18 @@ it('does not send verification to an already active account', async () => {
   expect((await post('resend-verification')).statusCode).toBe(409)
   expect(sendMail).not.toHaveBeenCalled()
 })
+
+it('activates without a password when several registrations chose one', async () => {
+  const { db, post } = await fixture()
+  const rows = db.rows.getMockImplementation()!
+  db.rows.mockImplementation(async (sql, ...args) =>
+    sql.startsWith('SELECT password_hash FROM account_tokens')
+      ? ['first', 'second'].map((password_hash) => ({ ...target, password_hash }))
+      : rows(sql, ...args),
+  )
+  expect((await post('activate')).statusCode).toBe(200)
+  expect(db.exec).toHaveBeenCalledWith(
+    'UPDATE users SET verified = TRUE, password_hash = NULL WHERE id = ?',
+    [id],
+  )
+})

@@ -1,5 +1,13 @@
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto'
 import { argon2id, hash, verify } from 'argon2'
+import type { FastifyRequest } from 'fastify'
+
+/**
+ * The router decodes the path before matching it, so the raw URL alone cannot tell whether
+ * a request reaches the API: the matched route decides. Unknown API paths have no route.
+ */
+export const isApiRequest = (req: FastifyRequest) =>
+  !!req.routeOptions.url?.startsWith('/api/') || req.url.startsWith('/api/')
 
 export const token = () => randomBytes(32).toString('base64url')
 export const digest = (value: string) => createHash('sha256').update(value).digest('hex')

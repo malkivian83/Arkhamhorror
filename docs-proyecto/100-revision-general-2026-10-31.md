@@ -612,7 +612,7 @@ Siguen abiertos F8 y N4.
     verificación, que se aplica al pulsarlo.
   - Con varios registros pendientes no se conserva ninguna contraseña: su dueño la fija
     con «olvidé mi contraseña».
-  - La activación manual desde el panel sigue usando la contraseña del primer registro.
+  - El reenvío y la activación manual siguen la misma regla desde el 23/12/2026.
   - La prueba requiere MySQL; la ejecuta la CI.
 
 ### Carga de la web (01/11/2026)
