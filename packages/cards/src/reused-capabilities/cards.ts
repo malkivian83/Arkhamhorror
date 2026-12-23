@@ -1,6 +1,7 @@
 // RR: Chaos Bag (Bless/Curse tokens), Healing, Resources, Uses (charges), Fast, Triggered
 // Abilities, Exceptional, Skill Tests, Fight, Enemy Movement, Limits.
 import {
+  healableBy,
   distancesFrom,
   getInvestigator,
   playerCardDef,
@@ -51,7 +52,10 @@ function healUpToTwo(s: GameState, by: InvestigatorId): Choice[] {
       .filter(([d, h], i, all) => d + h > 0 && all.findIndex(([x, y]) => x === d && y === h) === i)
   return [
     ...people.flatMap((i) =>
-      splits(i.damage, i.horror).map(([damage, horror]): Choice => ({
+      splits(
+        healableBy(s, by, { damage: 0, horror: 0 }, 'damage') ? 2 : i.damage,
+        healableBy(s, by, { damage: 0, horror: 0 }, 'horror') ? 2 : i.horror,
+      ).map(([damage, horror]): Choice => ({
         label: 'choice.protectionHeal',
         params: { damage, horror, card: i.name },
         target: { type: 'investigator', id: i.id },
@@ -78,7 +82,7 @@ function healHorrorStep(code: string, s: GameState, by: InvestigatorId, left: nu
     by,
     [
       ...people
-        .filter((i) => i.horror > 0)
+        .filter((i) => healableBy(s, by, i, 'horror'))
         .map((i): Choice => ({
           label: 'choice.healHorrorOf',
           params: { name: i.name },
@@ -149,7 +153,7 @@ export function registerReusedCapability(code: string): boolean {
       poolTokensAvailable(s, 'bless') > 0 ? poolTokensAvailable(s, 'curse') : 0
     const removes = (s: GameState, by: InvestigatorId) => {
       const { people, assets } = woundedHere(s, by, false)
-      return [...people, ...assets].some((card) => card.horror > 0)
+      return people.some((i) => healableBy(s, by, i, 'horror')) || assets.some((a) => a.horror > 0)
         ? Math.min(inBag(s, 'curse'), inBag(s, 'bless'))
         : 0
     }

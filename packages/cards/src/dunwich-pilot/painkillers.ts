@@ -1,4 +1,5 @@
 import {
+  healableBy,
   getInvestigator,
   registerPlayerCard,
   type Asset,
@@ -8,7 +9,9 @@ import {
 
 // RR: Costs; Damage/Horror; Healing. Horror is paid before the healing effect.
 const available = (state: GameState, self: Asset) =>
-  !self.exhausted && self.uses > 0 && getInvestigator(state, self.owner).damage > 0
+  !self.exhausted &&
+  self.uses > 0 &&
+  healableBy(state, self.owner, getInvestigator(state, self.owner), 'damage')
 const cost = (self: Asset): Message[] => [
   { type: 'SpendUses', asset: self.id, amount: 1 },
   { type: 'ExhaustAsset', asset: self.id },

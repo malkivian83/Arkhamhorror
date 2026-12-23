@@ -1,4 +1,4 @@
-import { movableDiscard } from '@lcg/engine'
+import { healableBy, movableDiscard } from '@lcg/engine'
 // RR: Activate, Evade, Fight, Skill Tests ST.1–ST.8, Uses, Move, Lasting Effects.
 import {
   engagedEnemies,
@@ -122,7 +122,7 @@ function healHorror(s: GameState, by: string, code: string, left: number): Messa
   const here = getInvestigator(s, by).location
   const next = continuation(code, by, 'heal', { left: left - 1 })
   const choices: Choice[] = s.investigators
-    .filter((i) => !i.eliminated && i.location === here && i.horror > 0)
+    .filter((i) => !i.eliminated && i.location === here && healableBy(s, by, i, 'horror'))
     .map((i) => ({
       label: 'choice.actionSupportHeal',
       params: { card: i.name },

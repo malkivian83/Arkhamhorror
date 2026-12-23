@@ -129,6 +129,33 @@ export function handleStored(s: GameState, m: Message): GameState | undefined {
       const [storedCards, rng] = shuffle(a.storedCards ?? [], s.rng)
       return { ...s, rng, assets: { ...s.assets, [a.id]: { ...a, storedCards } } }
     }
+    case 'StoreTreachery': {
+      const a = s.assets[m.asset],
+        t = s.treacheries[m.treachery]
+      if (!a || !t?.owner) return s
+      const { [t.id]: _attached, ...treacheries } = s.treacheries
+      return {
+        ...s,
+        treacheries,
+        assets: {
+          ...s.assets,
+          [a.id]: {
+            ...a,
+            storedCards: [...(a.storedCards ?? []), { code: t.code, owner: t.owner }],
+          },
+        },
+      }
+    }
+    case 'ShuffleStoredIntoDeck': {
+      const a = s.assets[m.asset],
+        c = a?.storedCards?.[m.index]
+      if (!a || !c) return s
+      return push(remove(s, a, m.index), {
+        type: 'ShuffleCardsIntoDeck',
+        investigator: c.owner,
+        cards: [c.code],
+      })
+    }
     case 'MoveStoredToBottom': {
       const a = s.assets[m.asset],
         c = a?.storedCards?.[m.index]
@@ -294,6 +321,11 @@ export function settleStoredCards(
           to: 'hand',
           drawFound: true,
         })
+      else if (playerCardBehavior(a.code)?.setsAsideStoredOnLeave)
+        next = updateInvestigator(next, c.owner, (i) => ({
+          ...i,
+          outOfPlay: [...(i.outOfPlay ?? []), c.code],
+        }))
       else
         next = updateInvestigator(next, c.owner, (i) => ({ ...i, discard: [...i.discard, c.code] }))
     }

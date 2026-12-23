@@ -1,5 +1,6 @@
 // RR: Triggered Abilities, Healing, Uses, Weaknesses, Researched, Encounter Deck, Limits.
 import {
+  healableBy,
   getInvestigator,
   getLocation,
   playerCardDef,
@@ -35,7 +36,7 @@ function healChoices(s: GameState, by: string, allies: boolean): Choice[] {
   const people = here(s, by)
   return [
     ...people
-      .filter((i) => i.horror > 0)
+      .filter((i) => healableBy(s, by, i, 'horror'))
       .map((i): Choice => ({
         label: 'choice.healHorrorOf',
         params: { name: i.name },

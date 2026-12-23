@@ -1,5 +1,6 @@
 // RR: Additional Actions, Skill Values, Direct Damage/Horror, Search, Draw, Ready, Movement.
 import {
+  healableBy,
   actualDiscard,
   discardLocked,
   enemyHasKeyword,
@@ -183,12 +184,12 @@ export function registerFinnCalvinCard(code: string): void {
       code,
       skillModifier: (_s, i, test) =>
         ['willpower', 'intellect'].includes(test.skill) ? i.horror : i.damage,
-      elderSign: (_s, i) => ({
+      elderSign: (s, i) => ({
         modifier: 0,
         immediate: ask(
           i.id,
           [
-            ...(i.damage
+            ...(healableBy(s, i.id, i, 'damage')
               ? [
                   {
                     label: 'choice.calvinHealDamage',
@@ -196,7 +197,7 @@ export function registerFinnCalvinCard(code: string): void {
                   },
                 ]
               : []),
-            ...(i.horror
+            ...(healableBy(s, i.id, i, 'horror')
               ? [
                   {
                     label: 'choice.calvinHealHorror',

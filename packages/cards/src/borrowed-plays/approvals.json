@@ -1,0 +1,24 @@
+{
+  "sourceBundle": "3c8ee4b5d8100766",
+  "rulesRevision": 1,
+  "presentation": "rendered",
+  "sources": {
+    "en": "7e7d8287ffb3f75908edeac85217a89c1951cc8d7f84f7e73c00e26b6dacbd38",
+    "es": "3117d97573ce195dc7159b55009011de69fd4ed12d06b00e2ba56fe587dfab01"
+  },
+  "cards": [
+    { "code": "02115", "status": "verified", "module": "others", "test": "rules.test.ts" },
+    { "code": "03149", "status": "verified", "module": "others", "test": "rules.test.ts" },
+    { "code": "05319", "status": "verified", "module": "others", "test": "rules.test.ts" },
+    { "code": "08051", "status": "verified", "module": "others", "test": "rules.test.ts" },
+    { "code": "08055", "status": "verified", "module": "others", "test": "rules.test.ts" },
+    { "code": "10026", "status": "verified", "module": "attacks", "test": "rules.test.ts" },
+    { "code": "10049", "status": "verified", "module": "attacks", "test": "rules.test.ts" },
+    { "code": "10070", "status": "verified", "module": "attacks", "test": "rules.test.ts" },
+    { "code": "05231", "status": "verified", "module": "abilities", "test": "rules.test.ts" },
+    { "code": "10080", "status": "verified", "module": "abilities", "test": "rules.test.ts" },
+    { "code": "10113", "status": "verified", "module": "abilities", "test": "rules.test.ts" },
+    { "code": "11116", "status": "verified", "module": "abilities", "test": "rules.test.ts" },
+    { "code": "11125", "status": "verified", "module": "abilities", "test": "rules.test.ts" }
+  ]
+}

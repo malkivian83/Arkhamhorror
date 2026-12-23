@@ -256,6 +256,10 @@ export type Prey =
   | { type: 'onlyInvestigators'; investigators: InvestigatorId[] }
   | { type: 'mostTreacheries'; trait: string }
   | { type: 'mostAssets'; code: CardCode }
+  /** "Investigator with a … only": nobody else is a legal prey. */
+  | { type: 'onlyWithAsset'; code: CardCode }
+  /** Bearer of a weakness, resolved to its owner when it spawns. */
+  | { type: 'bearer'; only?: boolean }
   | { type: 'fewestCards' }
   | { type: 'lowestSkill'; skill: SkillType }
   | { type: 'highestSkill'; skill: SkillType }
@@ -325,6 +329,20 @@ export interface Enemy extends EnemyCard {
   exhausted: boolean
   /** Debilidad de un jugador: al salir del juego va a su pila de descartes. */
   owner?: InvestigatorId
+  /** Printed text removed until the phase ends, kept here to give it back (Mind Wipe). */
+  /** Only in previews of abilities that ignore this keyword. */
+  ignoresAloof?: boolean
+  blankedText?: {
+    keywords: EnemyKeyword[]
+    prey?: Prey
+    victory?: number
+    cannotBeEvaded?: boolean
+    noOpportunityAttacks?: boolean
+    damage: number
+    horror: number
+  }
+  /** It does not ready with the effect being resolved (Bind Monster). */
+  staysBound?: boolean
   /** No se prepara en la próxima fase de mantenimiento. */
   stayExhausted?: boolean
   /** Ronda en la que se movió por Cazador o Errante (Glotón del manicomio, El organista). */
@@ -665,6 +683,9 @@ export interface PlacedAsset {
   uses?: number
   /** Pistas sobre el apoyo (Transeúntes de El Último Rey). */
   clues?: number
+  /** Card of an investigator's deck: it returns to its owner when it leaves play. */
+  originalOwner?: InvestigatorId
+  upgrades?: NonNullable<Asset['upgrades']>
 }
 
 /** Player event attached to a location (Traps); its owner keeps control (RR Attach To). */
@@ -696,6 +717,18 @@ export interface Asset {
   flexibleSlot?: SlotType
   /** Physical face-down cards, out of play; their owners survive host/control changes. */
   storedCards?: { code: CardCode; owner: InvestigatorId }[]
+  /** Treachery attached to this card ("Fool me once..."); it leaves play with it. */
+  attachedTreachery?: Treachery
+  /** Its departure is being resolved: the reaction to it does not open again. */
+  leaving?: boolean
+  /** Not in play: it only lends its ability while that ability resolves. */
+  virtual?: boolean
+  /** Location this asset is attached to, still under its controller's control (Skeleton Key). */
+  atLocation?: LocationId
+  /** Enemies facedown beneath this asset, out of play (Binder's Jar). */
+  enemiesBeneath?: (EnemyCard & { owner?: InvestigatorId })[]
+  /** Card protected by this one, without any other relation between them (Spectral Shield). */
+  shieldOf?: { type: 'investigator' | 'asset'; id: string }
   /** Face-up attachment: this asset remains in play and under its controller's control. */
   attachedTo?: AssetId
   /** Serializable choices that belong to this physical player card instance. */
@@ -771,6 +804,8 @@ export type SkillTestKind =
       /** Al fallar contra un enemigo enfrentado con otro: 1 daño por punto fallado, hasta este máximo. */
       failDamagePerPoint?: number
       damageIfNoResources?: number
+      /** Extra damage against an enemy not engaged with the attacker (Marksmanship). */
+      damageUnlessEngaged?: number
       damageFromClues?: number
       /** Extra damage only when the successful attack reaches this margin. */
       damageIfSuccessBy?: { atLeast: number; amount: number }
@@ -782,6 +817,8 @@ export type SkillTestKind =
   | {
       type: 'evade'
       enemy: EnemyId
+      /** Part of the evasion itself, before the reactions to it (Transmogrify). */
+      onEvaded?: Message[]
       onSuccess?: Message[]
       onFail?: Message[]
       doNotExhaust?: boolean
@@ -1029,6 +1066,13 @@ export interface SkillTest {
 // ---------------------------------------------------------------------------
 
 /** Restrictions on an action explicitly granted by a card, not on ordinary turn actions. */
+export interface AttackSupport {
+  investigator: InvestigatorId
+  asset: AssetId
+  ignoreRetaliate?: boolean
+  /** Extra damage if the attacked enemy is not engaged with the attacker. */
+  damageUnlessEngaged?: number
+}
 export interface ImmediateActionRule {
   types?: string[]
   basic?: boolean
@@ -1036,6 +1080,13 @@ export interface ImmediateActionRule {
   traits?: string[]
   skillBonus?: number
   willpower?: boolean
+  /** The action must be performed against this enemy. */
+  enemy?: EnemyId
+  ignoreAloof?: boolean
+  /** Its test uses this skill instead of the one indicated (False Surrender). */
+  skill?: SkillType
+  /** If its attack succeeds, this is resolved instead of dealing damage (Hold Up). */
+  insteadOfDamage?: Message[]
 }
 
 export type Action =
@@ -1082,6 +1133,10 @@ export type Message = MessageBody & {
   effectSource?: string
   effectController?: InvestigatorId
   effectAsset?: AssetId
+  /** Its replacement window (losses, healing, draws, treachery discards) was already offered. */
+  interrupted?: boolean
+  /** Paid as a cost: not something an effect causes. */
+  asPayment?: boolean
   /** Internal continuation collecting a held reveal replaced by several tokens. */
   outsideBatch?: {
     outside: Extract<Message, { type: 'RevealTokenOutsideTest' }>
@@ -1350,6 +1405,7 @@ type MessageBody =
       shuffleWeaknesses?: boolean
       discardTekelili?: boolean
       drawnWeaknesses?: CardCode[]
+      named?: string[]
     }
   | { type: 'ShuffleDrawnWeaknesses'; investigator: InvestigatorId; codes: CardCode[] }
   | { type: 'ResolveDrawnRevelations'; investigator: InvestigatorId; cards: CardCode[] }
@@ -1523,6 +1579,14 @@ type MessageBody =
    */
   | {
       type: 'PlayCard'
+      /** Card in another zone, played as if it were in hand and still its owner's. */
+      borrowed?: {
+        owner: InvestigatorId
+        zone: 'hand' | 'market' | 'deck' | 'collection'
+        /** Resolved after the play, only if the card was played. */
+        then?: Message[]
+      }
+      borrowId?: string
       inspireToken?: ChaosToken
       copyAs?: CardCode
       copyId?: string
@@ -1598,7 +1662,9 @@ type MessageBody =
       /** Take this exact code from the named investigator's discard after validating entry. */
       fromDiscard?: InvestigatorId
       /** Fichas con las que entra (al tomar el control de un apoyo colocado). */
-      tokens?: Partial<Pick<Asset, 'damage' | 'horror' | 'doom' | 'uses' | 'exhausted'>>
+      tokens?: Partial<
+        Pick<Asset, 'damage' | 'horror' | 'doom' | 'uses' | 'exhausted' | 'upgrades'>
+      >
       expeditionPartner?: ExpeditionPartner
       /** Continue with the exact instance id under data.asset, even after entry reactions. */
       onEntered?: Extract<Message, { type: 'PlayerCardEffect' }>
@@ -1655,7 +1721,14 @@ type MessageBody =
       noSlot?: boolean
     }
   /** Un apoyo controlado deja de tener dueño y queda colocado (boca abajo si `faceDown`). */
-  | { type: 'ReleaseAsset'; asset: AssetId; placement: AssetPlacement; faceDown?: boolean }
+  | {
+      type: 'ReleaseAsset'
+      asset: AssetId
+      placement: AssetPlacement
+      faceDown?: boolean
+      /** A player card: its owner and attachments are remembered (Pitchfork). */
+      owned?: boolean
+    }
   | { type: 'FlipPlacedAsset'; placed: PlacedAssetId }
   | { type: 'RemovePlacedAsset'; placed: PlacedAssetId }
   | {
@@ -1712,6 +1785,7 @@ type MessageBody =
   | { type: 'MoveAssetCluesToEnemy'; asset: AssetId; enemy: EnemyId; amount: number }
   | {
       type: 'AssignDamage'
+      shieldsDone?: AssetId[]
       deferInvestigator?: boolean
       /** Only assets explicitly accepting direct damage/horror may receive it. */
       direct?: boolean
@@ -1746,7 +1820,32 @@ type MessageBody =
       horror: number
     }
   | { type: 'CancelAssignedAssetDamage'; asset: AssetId }
-  | { type: 'DamageAsset'; asset: AssetId; damage: number; horror: number; deferDefeat?: boolean }
+  | {
+      type: 'DamageAsset'
+      asset: AssetId
+      damage: number
+      horror: number
+      deferDefeat?: boolean
+      shieldsDone?: AssetId[]
+    }
+  /** The played event enters play as a card under `controller`'s control. */
+  | {
+      type: 'PutEventIntoPlay'
+      investigator: InvestigatorId
+      code: CardCode
+      controller?: InvestigatorId
+      treachery?: TreacheryId
+      shieldOf?: NonNullable<Asset['shieldOf']>
+    }
+  | { type: 'PayShield'; asset: AssetId }
+  /** Ignore the pending loss of cards, resources or actions of this investigator. */
+  | { type: 'CancelPendingLoss'; investigator: InvestigatorId }
+  | { type: 'AdjustPendingHeal'; damage: number }
+  | { type: 'StudyCard'; target: HealTarget; heal: number; damage: number }
+  /** Name the card this investigator is about to draw (Foresight). */
+  | { type: 'NameCard'; investigator: InvestigatorId; deck: 'player' | 'encounter'; name: string }
+  | { type: 'DiscardNamedEncounter'; card: EncounterCard }
+  | { type: 'ForeseenCard'; investigator: InvestigatorId; code: CardCode }
   | {
       type: 'AssignHorrorEvenly'
       investigator: InvestigatorId
@@ -2071,6 +2170,30 @@ type MessageBody =
   | { type: 'ChooseEnemyToDamage'; investigator: InvestigatorId; amount: number }
   /** Cancela el ataque de este enemigo que se está resolviendo (Counterattack). */
   | { type: 'CancelEnemyAttack'; enemy: EnemyId }
+  | { type: 'SettleBorrowedPlay'; id: string }
+  /** The next attack of that ability is changed by another card (Marksmanship). */
+  | ({ type: 'SupportAttack' } & AttackSupport)
+  /** The departure of an asset is over: another one opens its reaction again. */
+  | { type: 'EndDeparture'; asset: AssetId }
+  /** A player's card without controller goes to the discard pile of its owner. */
+  | { type: 'DiscardPlacedAsset'; placed: PlacedAssetId }
+  | { type: 'RevealToMarket'; investigator: InvestigatorId }
+  | {
+      type: 'DiscountNextAsset'
+      investigator: InvestigatorId
+      trait: string
+      amount: number
+    }
+  /** An asset outside of play whose ability is resolved (Pushed to the Limit). */
+  | { type: 'BeginVirtualAsset'; asset: Asset }
+  | { type: 'EndVirtualAsset'; asset: AssetId }
+  | { type: 'BlankEnemyText'; enemy: EnemyId; reduction?: number; effectSource?: CardCode }
+  | { type: 'KeepEnemyBound'; enemy: EnemyId }
+  | { type: 'SetAsideEnemies'; location: LocationId }
+  | { type: 'ReturnSetAsideEnemies' }
+  | { type: 'AttachAssetToLocation'; asset: AssetId; location: LocationId | null }
+  | { type: 'PlaceEnemyBeneath'; asset: AssetId; enemy: Enemy }
+  | { type: 'DiscardEnemyBeneath'; asset: AssetId; index: number }
   | { type: 'InterceptAttacksThisPhase'; investigator: InvestigatorId; code: CardCode }
   | { type: 'ClearAttackHistory'; investigator: InvestigatorId }
   | {
@@ -2161,21 +2284,23 @@ type MessageBody =
       type: 'EvadeEnemy'
       replacementResolved?: boolean
       damageInstead?: { amount: number; code: CardCode }
+      onEvaded?: Message[]
       enemy: EnemyId
       by?: InvestigatorId
       doNotExhaust?: boolean
       doNotDisengage?: boolean
     }
-  | { type: 'ReadyEnemy'; enemy: EnemyId }
+  | { type: 'ReadyEnemy'; enemy: EnemyId; boundResolved?: boolean }
   /** Con `enemies`, solo esos enemigos resuelven Cazador y Errante (Sr. Trombly). */
   | { type: 'Predators'; remaining?: EnemyId[] }
   | { type: 'HuntersMove'; enemies?: EnemyId[] }
   | { type: 'MoveHuntingEnemy'; enemy: EnemyId; windowResolved?: boolean }
   | { type: 'EnemiesAttack' }
-  | { type: 'ReadyAll' }
+  | { type: 'ReadyAll'; boundResolved?: boolean }
   /** `direct`: solo puede asignarse a la carta de investigador. */
   | {
       type: 'TakeDamage'
+      shieldsDone?: AssetId[]
       ownerHorrorMoved?: boolean
       deferInvestigator?: boolean
       assignmentWindowResolved?: boolean
@@ -2233,6 +2358,7 @@ type MessageBody =
       investigator: InvestigatorId
       ifEnemy?: Message[]
       windowResolved?: boolean
+      named?: string[]
     }
   | {
       type: 'ResolveEncounterCard'
@@ -2243,6 +2369,8 @@ type MessageBody =
       fromEncounterDeck?: boolean
       /** Set when only the encounter resolution rules apply, without a draw. */
       withoutDraw?: boolean
+      /** It was named before being drawn (Foresight). */
+      foreseen?: boolean
       draw?: { id: string; stage: 'after' | 'resolve'; skillBonus?: number }
     }
   | {
@@ -2280,7 +2408,13 @@ type MessageBody =
       investigator: InvestigatorId
       skillBonus?: number
     }
-  | { type: 'AfterRevelation'; treachery: TreacheryId; investigator: InvestigatorId }
+  /** `surge`: name of a surging card that already left the revelation. */
+  | {
+      type: 'AfterRevelation'
+      treachery: TreacheryId
+      investigator: InvestigatorId
+      surge?: string
+    }
   | { type: 'GainSurge' }
   | {
       type: 'PlaceTreachery'
@@ -2305,6 +2439,8 @@ type MessageBody =
   | { type: 'Forced'; trigger: Trigger }
   | {
       type: 'UseAbility'
+      /** Performed by an effect instead of activated: it opens no activation reactions. */
+      performed?: boolean
       baseSkill?: number
       baseFromShroud?: boolean
       /** Original action symbols when a card resolves the ability without taking an action. */
@@ -2563,6 +2699,7 @@ type MessageBody =
       resources?: number
     }
   | { type: 'ExhaustLocationAttachment'; attachment: string }
+  | { type: 'SpendLocationAttachment'; attachment: string; amount: number }
   /** The attached event goes to its owner's discard pile. */
   | { type: 'DiscardLocationAttachment'; attachment: string }
   | { type: 'ReturnLocationAttachment'; attachment: string }
@@ -2581,9 +2718,25 @@ type MessageBody =
       investigator: InvestigatorId
       code: CardCode
       count: number
-      to: 'hand' | 'deck' | 'play'
+      to: 'hand' | 'deck' | 'play' | 'asset'
       bonded?: boolean
+      /** `asset`: attach the copies to this asset. */
+      asset?: AssetId
+      /** `play`: uses it enters play with. */
+      uses?: number
     }
+  /** Attach a treachery being resolved to an asset, as a stored card. */
+  | { type: 'StoreTreachery'; treachery: TreacheryId; asset: AssetId }
+  /** Shuffle a card attached to an asset into its owner's deck. */
+  | { type: 'ShuffleStoredIntoDeck'; asset: AssetId; index: number }
+  /** A drawn or in-play weakness of `investigator` is set aside, out of play. */
+  | { type: 'SetAsideWeakness'; investigator: InvestigatorId; code: CardCode; enemy?: EnemyId }
+  /** Spawn a set-aside bonded enemy at its owner's location or engaged with an investigator. */
+  | { type: 'SpawnBondedEnemy'; investigator: InvestigatorId; code: CardCode; location: LocationId }
+  /** Resolve the elder sign effect of the investigator performing the test, revealing nothing. */
+  | { type: 'ResolveElderSignEffect' }
+  /** "Remember …": a value kept until the end of the game. */
+  | { type: 'Remember'; key: string; value: number }
   /** Set aside, out of play, every copy of `codes` in hand, deck and discard, plus `assets`. */
   | {
       type: 'SetAsidePlayerCards'
@@ -2624,6 +2777,10 @@ type MessageBody =
       top?: number
       traits: string[]
       to: 'hand' | 'play' | 'put' | 'tekelili'
+      /** Who searches that deck and controls the asset it puts into play (Flare). */
+      controller?: InvestigatorId
+      /** Resolved only if a card is taken. */
+      onFound?: Message[]
       discount?: number
       /** Cualquier carta, no solo apoyos con esos rasgos (Mysterious Grimoire). */
       anyCard?: boolean
@@ -2647,6 +2804,7 @@ type MessageBody =
       investigator: InvestigatorId
       code: CardCode
       to: 'hand' | 'play' | 'put'
+      controller?: InvestigatorId
       drawFound?: boolean
       discount?: number
     }
@@ -2830,7 +2988,13 @@ type MessageBody =
   /** Colocación inicial: el jefe en `lead` y los demás en `others`. */
   | { type: 'PlaceAtStart'; lead: LocationId; others: LocationId }
   /** El enemigo abandona el juego y va a la zona de victoria (sin ser derrotado). */
-  | { type: 'EnemyToVictory'; enemy: EnemyId; defeated?: Enemy }
+  | {
+      type: 'EnemyToVictory'
+      enemy: EnemyId
+      defeated?: Enemy
+      /** By the enemy's own ability, exempt from its "leaves play" replacement. */
+      byOwnAbility?: boolean
+    }
   /** El enemigo se retira de la partida (no va a ninguna pila). */
   /** Shuffles the encounter discard pile back into an empty encounter deck. */
   | { type: 'RefillEncounterDeck' }
@@ -2846,6 +3010,10 @@ export type DamageHolder =
   | { type: 'enemy'; id: EnemyId }
 
 /** Daño u horror asignado a un apoyo durante una misma asignación. */
+export interface HealTarget {
+  type: 'investigator' | 'asset' | 'enemy'
+  id: string
+}
 export interface DamageDealt {
   investigator?: InvestigatorId
   asset?: AssetId
@@ -2899,7 +3067,18 @@ export type Trigger =
       damage: number
       horror: number
       enemy?: EnemyId
+      /** Caused by an encounter card or an enemy attack. */
+      encounter?: boolean
     }
+  | {
+      type: 'whenWouldLose'
+      investigator: InvestigatorId
+      aspect: 'cards' | 'resources' | 'actions'
+      amount: number
+    }
+  | { type: 'whenHealsDamage'; healer: InvestigatorId; investigator: InvestigatorId }
+  | { type: 'whenTreacheryDiscarded'; investigator: InvestigatorId; treachery: TreacheryId }
+  | { type: 'wouldDrawPlayerCard'; investigator: InvestigatorId }
   | { type: 'afterCardsDrawn'; investigator: InvestigatorId; amount: number }
   | { type: 'whenCardsDrawn'; investigator: InvestigatorId; amount: number }
   | {
@@ -3061,6 +3240,8 @@ export type Trigger =
       kinds: string[]
       previous: string[]
     }
+  /** An attack or effect that spent the last use of the asset has ended. */
+  | { type: 'assetEmptied'; asset: AssetId; investigator: InvestigatorId }
   | { type: 'afterAssetEntersPlay'; investigator: InvestigatorId; asset: AssetId }
   | {
       type: 'afterAssetDiscarded'
@@ -3073,6 +3254,16 @@ export type Trigger =
   /** The last card left the investigator's deck, before any later reshuffle. */
   | { type: 'deckEmptied'; investigator: InvestigatorId }
   | { type: 'enemyEntersLocation'; enemy: EnemyId; location: LocationId }
+  | { type: 'enemyLeavesLocation'; enemy: EnemyId; name: string; location: LocationId }
+  | { type: 'upkeepPhaseBegins' }
+  | {
+      type: 'afterAssetAbility'
+      investigator: InvestigatorId
+      asset: AssetId
+      code: CardCode
+      key: string
+      actions: number
+    }
   | { type: 'whenEncounterDrawn' | 'afterEncounterDrawn'; draw: string }
   | {
       type: 'whenTreacheryDrawn'
@@ -3423,7 +3614,33 @@ export interface GameState {
   /** Only while validating pre-Grimoire histories. */
   legacyReplay?: true
   bondedEncounterPlays?: Record<CardCode, number>
+  /** Values the players must remember until the end of the game. */
+  remembered?: Record<string, number>
   /** Actual removed bonded copies, retrievable by "find ... even if out of play". */
+  /** Gray's Anatomy: bonus for the next healing of, or damage to, a card this round. */
+  attackSupport?: AttackSupport
+  /** Cards played from another investigator's zone, until they return to their owner. */
+  borrowedCards?: {
+    id: string
+    code: CardCode
+    owner: InvestigatorId
+    holder: InvestigatorId
+    zone: 'hand' | 'market' | 'deck' | 'collection'
+    played: boolean
+    then?: Message[]
+  }[]
+  /** Cards set aside that any investigator may play as if in hand (Black Market). */
+  market?: { code: CardCode; owner: InvestigatorId }[]
+  /** The next asset with the trait played where that investigator is costs less (Charles Ross). */
+  nextAssetDiscounts?: { investigator: InvestigatorId; trait: string; amount: number }[]
+  /** Enemies out of play until the round ends, with everything attached to them. */
+  setAsideEnemies?: {
+    location: LocationId
+    enemies: Enemy[]
+    treacheries: Treachery[]
+    placed: PlacedAsset[]
+  }[]
+  studiedCards?: { target: HealTarget; round: number; heal: number; damage: number }[]
   removedBondedCards?: { code: CardCode; owner: InvestigatorId }[]
   /** Tokens held out of the bag by an unfinished non-test reveal (still in play). */
   heldChaosTokens?: Record<string, ChaosToken[]>

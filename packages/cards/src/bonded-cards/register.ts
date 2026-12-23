@@ -1,5 +1,6 @@
 // RR: Bonded, Set Aside, Triggered Abilities, Heal, Uses, Skill Tests ST.3–ST.8.
 import {
+  healableBy,
   engagedEnemies,
   getInvestigator,
   playerCardDef,
@@ -117,7 +118,7 @@ function melodyHeal(s: GameState, by: InvestigatorId, left: number, shuffle: boo
   const choices: Choice[] = []
   for (const i of s.investigators.filter((x) => !x.eliminated && x.location === here))
     for (const kind of ['damage', 'horror'] as const)
-      if (i[kind] > 0)
+      if (healableBy(s, by, i, kind))
         choices.push({
           label: kind === 'damage' ? 'choice.bonded.healDamage' : 'choice.bonded.healHorror',
           params: { card: i.name },

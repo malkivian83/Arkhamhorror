@@ -1,0 +1,23 @@
+{
+  "sourceBundle": "3c8ee4b5d8100766",
+  "rulesRevision": 1,
+  "presentation": "rendered",
+  "sources": {
+    "en": "8c40d5db6c63e278476aaedf7a00f482f19f45d876d388a6a4acf436110f8114",
+    "es": "6769ecb796313ffd8f8f56e609b9cd3b729a545f2f1b64acf7c6dd7f6cdee76f"
+  },
+  "cards": [
+    { "code": "04104", "status": "verified", "module": "support", "test": "rules.test.ts" },
+    { "code": "05230", "status": "verified", "module": "support", "test": "rules.test.ts" },
+    { "code": "09029", "status": "verified", "module": "support", "test": "rules.test.ts" },
+    { "code": "11023", "status": "verified", "module": "support", "test": "rules.test.ts" },
+    { "code": "10110", "status": "verified", "module": "weapons", "test": "rules.test.ts" },
+    { "code": "10117", "status": "verified", "module": "weapons", "test": "rules.test.ts" },
+    { "code": "11022", "status": "verified", "module": "weapons", "test": "rules.test.ts" },
+    { "code": "11032", "status": "verified", "module": "weapons", "test": "rules.test.ts" },
+    { "code": "11064", "status": "verified", "module": "weapons", "test": "rules.test.ts" },
+    { "code": "11051", "status": "verified", "module": "fighters", "test": "rules.test.ts" },
+    { "code": "11062", "status": "verified", "module": "fighters", "test": "rules.test.ts" },
+    { "code": "11114", "status": "verified", "module": "fighters", "test": "rules.test.ts" }
+  ]
+}

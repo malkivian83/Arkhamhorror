@@ -22,6 +22,7 @@ export function assetTraits(asset: Asset): string[] {
 // RR: Attach To, Modifiers. A dash cannot gain a health/sanity value.
 export function assetVitals(asset: Asset, state?: GameState): { health?: number; sanity?: number } {
   const def = playerCardDef(asset.code)
+  if (playerCardBehavior(asset.code)?.unlimitedVitals) return { health: Infinity, sanity: Infinity }
   const bonus = (stat: 'health' | 'sanity') =>
     (state
       ? Object.values(state.assets)

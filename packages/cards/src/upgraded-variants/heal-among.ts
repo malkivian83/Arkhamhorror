@@ -1,4 +1,10 @@
-import { getInvestigator, playerCardDef, registerPlayerCard, type Message } from '@lcg/engine'
+import {
+  healableBy,
+  getInvestigator,
+  playerCardDef,
+  registerPlayerCard,
+  type Message,
+} from '@lcg/engine'
 import { ask, continuation } from '../dunwich-pilot/effects'
 import { atLocation } from '../dunwich-pilot/helpers'
 
@@ -6,7 +12,7 @@ import { atLocation } from '../dunwich-pilot/helpers'
 // the charge and action are costs; each point is assigned in turn, possibly to one investigator.
 export function registerHealAmong(code: string, kind: 'damage' | 'horror'): void {
   const injured = (state: Parameters<typeof atLocation>[0], by: string) =>
-    atLocation(state, by).filter((other) => other[kind] > 0)
+    atLocation(state, by).filter((other) => healableBy(state, by, other, kind))
   registerPlayerCard({
     code,
     abilities: (state, self, investigator) =>

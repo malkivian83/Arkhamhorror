@@ -1,4 +1,5 @@
 import {
+  healableBy,
   effectiveVitals,
   getInvestigator,
   getLocation,
@@ -180,7 +181,7 @@ export function registerClassicCard(
         const i = getInvestigator(state, investigator)
         if (i.eliminated) return []
         if (step === 'cleaver-heal')
-          return i.horror > 0
+          return healableBy(state, investigator, i, 'horror')
             ? [
                 mayChoose(investigator, 'choice.classicCleaverHeal', {}, [
                   { type: 'Heal', investigator, damage: 0, horror: 1 },

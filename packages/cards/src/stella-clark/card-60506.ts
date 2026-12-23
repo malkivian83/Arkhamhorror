@@ -1,4 +1,4 @@
-import { getInvestigator, registerPlayerCard } from '@lcg/engine'
+import { healableBy, getInvestigator, registerPlayerCard } from '@lcg/engine'
 import { GRIMMS_FAIRY_TALES } from './codes'
 
 // RR: Uses (secrets), Triggered Abilities, Healing. Grimm's Fairy Tales: [reaction] after an
@@ -11,7 +11,12 @@ registerPlayerCard({
     if (self.exhausted || self.uses < 1) return []
     const tester = getInvestigator(state, trigger.investigator)
     const here = getInvestigator(state, self.owner).location
-    if (here === null || tester.location !== here || tester.horror < 1) return []
+    if (
+      here === null ||
+      tester.location !== here ||
+      !healableBy(state, self.owner, tester, 'horror')
+    )
+      return []
     return [
       {
         key: self.id + ':heal',

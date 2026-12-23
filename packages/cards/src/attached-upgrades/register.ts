@@ -2,6 +2,7 @@ import {
   playerCardDef,
   assetTraits,
   registerPlayerCard,
+  type Asset,
   type GameState,
   type Message,
   type PlayerCardBehavior,
@@ -25,6 +26,8 @@ interface UpgradeOptions {
     | 'attachedTraits'
     | 'attachedTestOptions'
     | 'attachedReactions'
+    | 'attachedOnlyDistant'
+    | 'supportsAttacks'
   >
   /** Host controlled by any investigator at your location instead of by you. */
   atLocation?: boolean
@@ -32,6 +35,8 @@ interface UpgradeOptions {
   /** Ammo placed on the host after attaching. */
   ammo?: number
   anyTiming?: boolean
+  /** Further restriction on the host (Telescopic Sight: two hand slots). */
+  hosts?: (asset: Asset) => boolean
 }
 
 export function registerUpgrade(
@@ -53,7 +58,8 @@ export function registerUpgrade(
           ? !controller.eliminated && here !== null && controller.location === here
           : a.owner === by) &&
         !(limitPerAsset && a.upgrades?.some((u) => u.code === code)) &&
-        hostTrait(a) !== undefined
+        hostTrait(a) !== undefined &&
+        (options.hosts?.(a) ?? true)
       )
     })
   }

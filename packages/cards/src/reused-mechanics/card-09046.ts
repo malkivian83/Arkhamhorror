@@ -1,4 +1,5 @@
 import {
+  healableBy,
   getInvestigator,
   playerCardDef,
   registerPlayerCard,
@@ -12,7 +13,7 @@ import { assetsHere, atLocation } from '../dunwich-pilot/helpers'
 const code = '09046'
 const targets = (state: Parameters<typeof atLocation>[0], investigator: string): Choice[] => [
   ...atLocation(state, investigator)
-    .filter((other) => other.damage > 0)
+    .filter((other) => healableBy(state, investigator, other, 'damage'))
     .map((other): Choice => ({
       label: 'choice.pilotHealDamage',
       params: { n: 3, name: other.name },

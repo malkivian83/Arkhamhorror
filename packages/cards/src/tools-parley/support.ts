@@ -1,4 +1,5 @@
 import {
+  healableBy,
   getInvestigator,
   playerCardDef,
   playerCardBehavior,
@@ -108,7 +109,7 @@ export function registerSupport(code: string): boolean {
           ? []
           : atLocation(s, by).flatMap((i) =>
               (['damage', 'horror'] as const)
-                .filter((k) => i[k] > 0)
+                .filter((k) => healableBy(s, by, i, k))
                 .map((k) => ({
                   key: a.id + ':' + i.id + ':' + k,
                   label: k === 'damage' ? 'choice.healDamageOf' : 'choice.healHorrorOf',

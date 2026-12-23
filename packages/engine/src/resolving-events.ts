@@ -64,6 +64,7 @@ export function settleResolvingEvents(
       'AttachPlayerCardToEnemy',
       'AttachEventToLocation',
       'AttachEventToAsset',
+      'PutEventIntoPlay',
       'SealToken',
       'DiscardToHand',
     ].includes(message.type)

@@ -1,4 +1,4 @@
-import { movableDiscard } from '@lcg/engine'
+import { healableBy, movableDiscard } from '@lcg/engine'
 // RR: Reveal, Draw, Revelation, Heal, Ownership and Control, Discard Pile.
 import {
   registerPlayerCard,
@@ -61,7 +61,8 @@ export function registerTherapy(code: string): void {
   const group = code === '60278'
   registerPlayerCard({
     code,
-    canPlay: (s, by) => local(s, by).some((i) => i.horror > 0 || i.deck.length > 0),
+    canPlay: (s, by) =>
+      local(s, by).some((i) => healableBy(s, by, i, 'horror') || i.deck.length > 0),
     play: (s, by) => [
       continuation(code, by, 'target', {
         remaining: JSON.stringify(local(s, by).map((i) => i.id)),
@@ -86,7 +87,7 @@ export function registerTherapy(code: string): void {
       if (step === 'target') {
         const eligible = remaining.filter((id) => {
           const i = getInvestigator(s, id)
-          return !i.eliminated && (group || i.horror > 0 || i.deck.length > 0)
+          return !i.eliminated && (group || healableBy(s, by, i, 'horror') || i.deck.length > 0)
         })
         if (!eligible.length) return []
         return ask(
@@ -124,7 +125,7 @@ export function registerTherapy(code: string): void {
             ...(cards.length && canDraw(s, who)
               ? [{ label: 'choice.therapyDraw', then: [next('draw')] }]
               : []),
-            ...(cards.length > 0 || getInvestigator(s, who).horror > 0
+            ...(cards.length > 0 || healableBy(s, by, getInvestigator(s, who), 'horror')
               ? [{ label: 'choice.therapyHeal', then: [heal(who), next('order', { top: '[]' })] }]
               : []),
           ],

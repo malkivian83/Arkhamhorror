@@ -1,4 +1,5 @@
 import {
+  healableBy,
   agendaBehavior,
   canEnter,
   enemiesAt,
@@ -84,7 +85,7 @@ function targets(s: GameState, by: string, cls: string): Choice[] {
   })
   return [
     ...s.investigators
-      .filter((x) => !x.eliminated && (horror ? x.horror : x.damage) > 0)
+      .filter((x) => !x.eliminated && healableBy(s, by, x, horror ? 'horror' : 'damage'))
       .map((x) => heal(x.id, x.name, false)),
     ...Object.values(s.assets)
       .filter((a) => !getInvestigator(s, a.owner).eliminated && (horror ? a.horror : a.damage) > 0)

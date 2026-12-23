@@ -1,4 +1,4 @@
-import { playerCardDef, registerPlayerCard, type AbilityOption } from '@lcg/engine'
+import { healableBy, playerCardDef, registerPlayerCard, type AbilityOption } from '@lcg/engine'
 import { assetsHere, atLocation } from '../dunwich-pilot/helpers'
 // First Aid (3): spend 1 supply: heal 1 damage and 1 horror from an investigator or Ally
 // asset at your location; discarded when it has no supplies.
@@ -17,7 +17,9 @@ export function registerFirstAid(code: string): void {
       }
       return [
         ...atLocation(s, self.owner)
-          .filter((i) => i.damage + i.horror > 0)
+          .filter(
+            (i) => healableBy(s, self.owner, i, 'damage') || healableBy(s, self.owner, i, 'horror'),
+          )
           .map((i): AbilityOption => ({
             ...base,
             key: `${self.id}:heal:${i.id}`,

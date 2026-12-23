@@ -1,4 +1,5 @@
 import {
+  healableBy,
   enemiesAt,
   engagedEnemies,
   getInvestigator,
@@ -150,7 +151,7 @@ export function registerEquipment(code: string): void {
         family === 'healing' && a.uses < 1
           ? []
           : atLocation(s, i)
-              .filter((o) => family === 'medical' || o.damage > 0)
+              .filter((o) => family === 'medical' || healableBy(s, i, o, 'damage'))
               .map((o) => ({
                 key: a.id + ':heal:' + o.id,
                 label: family === 'medical' ? 'ability.equipmentMedical' : 'ability.equipmentHeal',

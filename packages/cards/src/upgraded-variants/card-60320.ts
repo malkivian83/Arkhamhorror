@@ -1,4 +1,4 @@
-import { registerPlayerCard } from '@lcg/engine'
+import { healableBy, registerPlayerCard } from '@lcg/engine'
 import { atLocation } from '../dunwich-pilot/helpers'
 import { cardName } from '../dunwich-pilot/effects'
 // RR: Activate Action; Uses; Healing; Skill Tests. The chosen investigator performs the test;
@@ -9,7 +9,7 @@ registerPlayerCard({
     self.uses < 1
       ? []
       : atLocation(state, investigator)
-          .filter((i) => i.horror > 0)
+          .filter((i) => healableBy(state, investigator, i, 'horror'))
           .map((i) => ({
             key: `${self.id}:heal:${i.id}`,
             label: 'ability.pilotCourage',

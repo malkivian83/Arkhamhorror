@@ -1,5 +1,6 @@
 import {
   fightEnemies,
+  isMassive,
   getInvestigator,
   registerPlayerCard,
   type Choice,
@@ -68,9 +69,7 @@ for (const [code, comeBack] of [
                     },
                   ]
                 : []),
-              ...(!enemy.global &&
-              enemy.engagedWith !== investigator &&
-              !enemy.keywords.includes('massive')
+              ...(!enemy.global && enemy.engagedWith !== investigator && !isMassive(state, enemy)
                 ? [
                     {
                       label: 'choice.engageThenAttack',

@@ -5,6 +5,7 @@ import {
   canEnter,
   enemiesAt,
   fightEnemies,
+  isMassive,
   enemyBarredFrom,
   enemyHasKeyword,
   getLocation,
@@ -44,9 +45,7 @@ const selectableEnemies = (s: GameState, by: string, code: string) =>
     ? fightEnemies(s, by).filter(
         (e) =>
           !attackBlocked(s, by, e, code) &&
-          (e.engagedWith !== null ||
-            e.keywords.includes('massive') ||
-            !enemyHasKeyword(s, e, 'aloof')),
+          (e.engagedWith !== null || isMassive(s, e) || !enemyHasKeyword(s, e, 'aloof')),
       )
     : []
 

@@ -1,4 +1,5 @@
 import {
+  healableBy,
   getInvestigator,
   registerPlayerCard,
   treacheryBehavior,
@@ -50,7 +51,7 @@ export function registerLogicalReasoning(code: string, upgraded: boolean): void 
     code,
     canPlay: (s, by) =>
       getInvestigator(s, by).clues > 0 &&
-      (here(s, by).some((i) => i.horror > 0) ||
+      (here(s, by).some((i) => healableBy(s, by, i, 'horror')) ||
         (upgraded
           ? terrorsHere(s, by).length > 0
           : terrors(s).some((t) => here(s, by).some((i) => inThreatArea(t, i.id))))),
@@ -64,7 +65,10 @@ export function registerLogicalReasoning(code: string, upgraded: boolean): void 
         : ask(
             by,
             here(s, by)
-              .filter((i) => i.horror > 0 || terrors(s).some((t) => inThreatArea(t, i.id)))
+              .filter(
+                (i) =>
+                  healableBy(s, by, i, 'horror') || terrors(s).some((t) => inThreatArea(t, i.id)),
+              )
               .map((i) => ({
                 label: 'choice.investigator',
                 params: { name: i.name },
@@ -77,7 +81,7 @@ export function registerLogicalReasoning(code: string, upgraded: boolean): void 
         const i = here(s, by).find((i) => i.id === String(data.target))
         return i
           ? ask(i.id, [
-              ...(i.horror > 0 ? [heal(i.id, i.name)] : []),
+              ...(healableBy(s, by, i, 'horror') ? [heal(i.id, i.name)] : []),
               ...terrors(s)
                 .filter((t) => inThreatArea(t, i.id))
                 .map(discard),
@@ -89,7 +93,7 @@ export function registerLogicalReasoning(code: string, upgraded: boolean): void 
       const next = continuation(code, by, 'repeat', { remaining: remaining - 1 })
       const choices = [
         ...here(s, by)
-          .filter((i) => i.horror > 0)
+          .filter((i) => healableBy(s, by, i, 'horror'))
           .map((i) => heal(i.id, i.name)),
         ...terrorsHere(s, by).map(discard),
       ]

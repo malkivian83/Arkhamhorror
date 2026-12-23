@@ -72,6 +72,7 @@ export {
 } from './content'
 export { applyInput, createGame, dispatch, type EngineObserver } from './engine'
 export { bondedCardsFor, setAsideCards } from './bonded'
+export { healableBy } from './interrupts'
 export {
   expeditionChoiceCard,
   expeditionPartners,
@@ -150,6 +151,9 @@ export {
   MAX_HAND_SIZE,
   previewToken,
   SLOT_CAPACITY,
+  emptyArcaneSlots,
+  emptySlots,
+  enemyFight,
   slotCapacity,
   restrictedSlotCapacity,
   upgradeSlotAssignments,
@@ -193,6 +197,7 @@ export {
   enemyHasKeyword,
   enemyMaxHealth,
   engagedEnemies,
+  isMassive,
   getInvestigator,
   findEnemy,
   getLocation,

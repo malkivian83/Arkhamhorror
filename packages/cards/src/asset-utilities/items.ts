@@ -1,4 +1,5 @@
 import {
+  healableBy,
   engagedEnemies,
   getInvestigator,
   getLocation,
@@ -39,7 +40,9 @@ registerPlayerCard({
 registerPlayerCard({
   code: '60573',
   abilities: (state, self, investigator) =>
-    self.exhausted || self.uses < 1 || getInvestigator(state, investigator).horror < 1
+    self.exhausted ||
+    self.uses < 1 ||
+    !healableBy(state, investigator, getInvestigator(state, investigator), 'horror')
       ? []
       : [
           fast(

@@ -1,5 +1,5 @@
 import {
-  enemyBehavior,
+  activeEnemyBehavior,
   investigatorBehavior,
   assetBehavior,
   assetOwnerVitals,
@@ -14,6 +14,7 @@ import type {
   Agenda,
   CardCode,
   Enemy,
+  EnemyCard,
   EnemyId,
   EnemyKeyword,
   EnemyModifier,
@@ -141,7 +142,13 @@ export function effectiveVitals(
 
 /** Velo actual de una localización, con los modificadores de la ronda (nunca menos de 0). */
 export function shroudOf(state: GameState, id: LocationId): number {
-  const location = getLocation(state, id)
+  const printed = getLocation(state, id)
+  // A set value replaces the printed one; other modifiers still apply (The Skeleton Key).
+  const set = Object.values(state.assets).find((a) => a.atLocation === id)
+  const location = {
+    ...printed,
+    shroud: (set && playerCardBehavior(set.code)?.setsShroud) ?? printed.shroud,
+  }
   const attached = Object.values(state.treacheries)
     // Unidas a este Lugar, o junto al plan con efecto en cada Lugar (Cieno e impurezas).
     .filter(
@@ -348,7 +355,10 @@ export function enemyHasKeyword(state: GameState, enemy: Enemy, keyword: EnemyKe
     test.kind.enemy === enemy.id
   const added = target && test.addedEnemyKeywords?.includes(keyword)
   const changed = scenarioBehavior(state.scenarioId)?.enemyKeyword?.(state, enemy, keyword)
-  if (changed === false) return false
+  if (changed === false || (keyword === 'aloof' && enemy.ignoresAloof)) return false
+  // "Ignore the aloof keyword for this attack" (Dirty Fighting).
+  const immediate = state.immediateActions?.at(-1)?.rule
+  if (keyword === 'aloof' && immediate?.ignoreAloof && immediate.enemy === enemy.id) return false
   if (changed === true) return true
   // Keywords gained until the end of the round (Pay Your Dues: aloof).
   const gained = (enemy.roundKeywords ?? []).some(
@@ -394,7 +404,7 @@ function enemyStatDelta(
 export function enemyMaxHealth(state: GameState, enemy: Enemy): number {
   const base =
     enemy.maxHealth +
-    (enemyBehavior(enemy.code)?.healthModifier?.(state, enemy) ?? 0) +
+    (activeEnemyBehavior(enemy)?.healthModifier?.(state, enemy) ?? 0) +
     (scenarioBehavior(state.scenarioId)?.enemyHealthModifier?.(state, enemy) ?? 0)
   return base + enemyStatDelta(base, attachedModifiers(state, enemy.id), 'health')
 }
@@ -440,6 +450,40 @@ export function updateEnemy(
   update: (enemy: Enemy) => Enemy,
 ): GameState {
   return { ...state, enemies: { ...state.enemies, [id]: update(getEnemy(state, id)) } }
+}
+
+const PHASE_STARTS = ['InvestigationPhase', 'EnemyPhase', 'UpkeepPhase', 'EndOfRound']
+
+/** The printed text of an enemy again on the card, with whatever it gained meanwhile. */
+export function withPrintedText<E extends Enemy>(enemy: E): E {
+  if (!enemy.blankedText) return enemy
+  const { blankedText, ...rest } = enemy
+  const { damage, horror, keywords, ...printed } = blankedText
+  return {
+    ...rest,
+    ...printed,
+    keywords: [...new Set([...keywords, ...enemy.keywords])],
+    damage: enemy.damage + damage,
+    horror: enemy.horror + horror,
+  } as unknown as E
+}
+
+/** RR Blank: Mind Wipe lasts until the end of the phase. */
+export function restoreEnemyTexts(state: GameState, message: Message['type']): GameState {
+  if (!PHASE_STARTS.includes(message) || !Object.values(state.enemies).some((e) => e.blankedText))
+    return state
+  return {
+    ...state,
+    enemies: Object.fromEntries(
+      Object.entries(state.enemies).map(([id, e]) => {
+        const next = withPrintedText(e)
+        return [
+          id,
+          e.blankedText?.keywords.includes('massive') ? { ...next, engagedWith: null } : next,
+        ]
+      }),
+    ),
+  }
 }
 
 export function removeEnemy(state: GameState, id: EnemyId): GameState {
@@ -492,7 +536,7 @@ export function actualDiscardIndex(state: GameState, id: InvestigatorId, code: C
 
 /** RR Cannot: checked against current engagement, without persistent investigator flags. */
 export function discardLocked(state: GameState, id: InvestigatorId): boolean {
-  return engagedEnemies(state, id).some((enemy) => enemyBehavior(enemy.code)?.locksEngagedDiscard)
+  return engagedEnemies(state, id).some((enemy) => activeEnemyBehavior(enemy)?.locksEngagedDiscard)
 }
 
 /** Controlled assets that let their controller play this event from the discard pile. */
@@ -542,6 +586,7 @@ export function playableHand(state: GameState, id: InvestigatorId): CardCode[] {
   )
   return [
     ...investigator.hand,
+    ...(state.market ?? []).map((c) => c.code),
     ...stored,
     ...(fromDiscard ? [top] : []),
     ...discarded,
@@ -554,8 +599,16 @@ export function usesAsResources(
   state: GameState,
   payer: InvestigatorId,
   code: CardCode,
-): { asset: string; uses: number }[] {
-  return Object.values(state.assets)
+): { asset: string; uses: number; by?: InvestigatorId }[] {
+  const helpers = Object.values(state.assets).flatMap((a) => {
+    const resources = state.investigators.find((i) => i.id === a.owner)?.resources ?? 0
+    return a.owner !== payer &&
+      resources > 0 &&
+      assetBehavior(state, a)?.paysForOthers?.(state, a, payer, code)
+      ? [{ asset: a.id, uses: resources, by: a.owner }]
+      : []
+  })
+  const own = Object.values(state.assets)
     .filter(
       (a) =>
         a.uses > 0 &&
@@ -565,6 +618,7 @@ export function usesAsResources(
           )),
     )
     .map((a) => ({ asset: a.id, uses: a.uses }))
+  return [...own, ...helpers]
 }
 
 /** Wendy's Amulet: its controller's events go to the bottom of their deck, not the discard. */
@@ -610,7 +664,21 @@ export function fightEnemies(state: GameState, investigator: InvestigatorId): En
   return [
     ...Object.values(state.enemies),
     ...(scenarioBehavior(state.scenarioId)?.attackableLocations?.(state) ?? []),
-  ].filter((e) => (!e.global && e.location === here) || enemyBehavior(e.code)?.fightFromAnywhere)
+  ].filter((e) => (!e.global && e.location === here) || activeEnemyBehavior(e)?.fightFromAnywhere)
+}
+
+/** RR Massive, printed or gained (Transmogrify). */
+export function isMassive(state: GameState, enemy: Enemy | EnemyCard): boolean {
+  return (
+    enemy.keywords.includes('massive') ||
+    ('id' in enemy &&
+      Object.values(state.treacheries).some(
+        (t) =>
+          t.placement.type === 'enemy' &&
+          t.placement.enemy === enemy.id &&
+          activeTreacheryBehavior(state, t)?.attachedEnemy?.gains?.includes('massive'),
+      ))
+  )
 }
 
 export function engagedEnemies(state: GameState, investigator: InvestigatorId): Enemy[] {
@@ -619,7 +687,7 @@ export function engagedEnemies(state: GameState, investigator: InvestigatorId): 
   // RR Massive: a ready enemy is engaged with every investigator at its location;
   // it stays at that location instead of entering any investigator's threat area.
   return Object.values(state.enemies).filter((e) =>
-    e.keywords.includes('massive')
+    isMassive(state, e)
       ? !e.exhausted &&
         e.location === owner.location &&
         !owner.engagementSuppression &&
@@ -728,6 +796,11 @@ export function bestByPrey(
   if (prey.type === 'onlyInvestigators')
     return candidates.filter((i) => prey.investigators.includes(i.id))
   if (prey.type === 'only') return candidates.filter((i) => i.id === prey.investigator)
+  if (prey.type === 'onlyWithAsset')
+    return candidates.filter((i) =>
+      Object.values(state?.assets ?? {}).some((a) => a.owner === i.id && a.code === prey.code),
+    )
+  if (prey.type === 'bearer') return candidates
   if (prey.type === 'investigator') {
     const preferred = candidates.filter((i) => i.id === prey.investigator)
     return preferred.length ? preferred : candidates
@@ -785,9 +858,15 @@ export function huntingSteps(state: GameState, enemy: Enemy): LocationId[] {
       ? active.filter((i) => i.id === prey.investigator)
       : prey?.type === 'onlyInvestigators'
         ? active.filter((i) => prey.investigators.includes(i.id))
-        : []
+        : prey?.type === 'onlyWithAsset'
+          ? bestByPrey(active, prey, state)
+          : []
   const reachable = (
-    prey?.type === 'onlyInvestigators' ? only : only.length ? only : active
+    prey?.type === 'onlyInvestigators' || prey?.type === 'onlyWithAsset'
+      ? only
+      : only.length
+        ? only
+        : active
   ).filter((i) => i.location !== null && distances.has(i.location))
   if (reachable.length === 0) return []
   const distance = (i: Investigator) => distances.get(i.location as LocationId) ?? 0

@@ -1,4 +1,4 @@
-import { movableDiscard } from '@lcg/engine'
+import { healableBy, movableDiscard } from '@lcg/engine'
 /**
  * Resto de cartas de jugador de los mazos iniciales de la caja de 2026:
  * aliados, talentos, objetos, eventos y habilidades con efectos de reacción,
@@ -582,7 +582,7 @@ registerPlayerCard({
   play: (state, investigator) => {
     const me = getInvestigator(state, investigator)
     const heals = [
-      ...(me.damage > 0
+      ...(healableBy(state, investigator, me, 'damage')
         ? [
             {
               label: 'choice.healDamage',
@@ -590,7 +590,7 @@ registerPlayerCard({
             },
           ]
         : []),
-      ...(me.horror > 0
+      ...(healableBy(state, investigator, me, 'horror')
         ? [
             {
               label: 'choice.healHorror',

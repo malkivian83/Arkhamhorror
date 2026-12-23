@@ -1,4 +1,4 @@
-import { movableDiscard } from '@lcg/engine'
+import { healableBy, movableDiscard } from '@lcg/engine'
 // RR: Chaos Bag (Bless/Curse tokens, token pool limit 10), Costs, Fast, Triggered Abilities,
 // Skill Tests ST.2-ST.8, Cancel, Enemy Attacks, Uses, Healing.
 import {
@@ -269,7 +269,7 @@ function registerAsset(code: string): boolean {
             ],
       effect: (s, by, step) => {
         if (step !== 'heal') return []
-        const hurt = atLocation(s, by).filter((i) => i.horror > 0)
+        const hurt = atLocation(s, by).filter((i) => healableBy(s, by, i, 'horror'))
         const bless = add('bless', 2)
         if (!hurt.length) return bless
         return ask(

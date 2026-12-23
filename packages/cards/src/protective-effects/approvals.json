@@ -1,0 +1,22 @@
+{
+  "sourceBundle": "3c8ee4b5d8100766",
+  "rulesRevision": 1,
+  "presentation": "rendered",
+  "sources": {
+    "en": "fbc68a0906c16fcf119c8f7a92d19f2f3b48cc0f7f3e0cbafb974e335a9f360f",
+    "es": "d5b833b85f53738e48c56d24795a5b7d4757240a69cf542e766e4f3b4d828503"
+  },
+  "cards": [
+    { "code": "05021", "status": "verified", "module": "damage", "test": "rules.test.ts" },
+    { "code": "05032", "status": "verified", "module": "damage", "test": "rules.test.ts" },
+    { "code": "05280", "status": "verified", "module": "damage", "test": "rules.test.ts" },
+    { "code": "07189", "status": "verified", "module": "damage", "test": "rules.test.ts" },
+    { "code": "11071", "status": "verified", "module": "damage", "test": "rules.test.ts" },
+    { "code": "09056", "status": "verified", "module": "healing", "test": "rules.test.ts" },
+    { "code": "09058", "status": "verified", "module": "healing", "test": "rules.test.ts" },
+    { "code": "09123", "status": "verified", "module": "healing", "test": "rules.test.ts" },
+    { "code": "03310", "status": "verified", "module": "foresight", "test": "rules.test.ts" },
+    { "code": "06156", "status": "verified", "module": "foresight", "test": "rules.test.ts" },
+    { "code": "08064", "status": "verified", "module": "foresight", "test": "rules.test.ts" }
+  ]
+}

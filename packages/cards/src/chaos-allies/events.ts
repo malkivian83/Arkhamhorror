@@ -1,6 +1,7 @@
 import { resolvedFaces, resolvedPhysical } from './common'
 // RR: Chaos Bag (outside skill tests), Cancel, Revelation, Seal, Bonded, Fight.
 import {
+  healableBy,
   attackBlocked,
   enemiesAt,
   fightEnemies,
@@ -162,7 +163,9 @@ export function registerChaosEvents(code: string): boolean {
               true,
             )
           const choices: Choice[] = s.investigators
-            .filter((i) => !i.eliminated && i.location === here(s, by) && i.damage > 0)
+            .filter(
+              (i) => !i.eliminated && i.location === here(s, by) && healableBy(s, by, i, 'damage'),
+            )
             .map((i) => ({
               label: 'choice.bonded.healDamage',
               params: { card: i.name },
