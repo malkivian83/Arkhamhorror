@@ -132,7 +132,7 @@ export function registerTommyOriginalCard(code: string): void {
             by,
             beckys.flatMap((b) =>
               Array.from({ length: amount + 1 }, (_, ammo) => ({
-                label: 'choice.tommyAmmo',
+                label: 'choice.tommyBeckyAmmo',
                 params: { n: ammo, resources: amount - ammo },
                 then: [
                   ...(ammo ? [{ type: 'AddUses' as const, asset: b.id, amount: ammo }] : []),
