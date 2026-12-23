@@ -1435,5 +1435,16 @@
     "group": "player",
     "typeCode": "investigator",
     "flavor": "Siempre quisiste ser humano."
+  },
+  "09021": {
+    "group": "player",
+    "typeCode": "asset",
+    "flavor": "Improvisaste este atuendo con los restos de una armadura antigua, mezclados con un blindaje \"a prueba de balas\" más moderno que se usó en la Gran Guerra. Todavía no es gran cosa, pero podría ser suficiente tras hacerle algunas mejoras."
+  },
+  "09023": { "group": "player", "typeCode": "event", "flavor": "Es como empuñar una vieja amiga." },
+  "09060": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "\"Un placer hacer negocios con usted, Srta. O'Bannion.\""
   }
 }

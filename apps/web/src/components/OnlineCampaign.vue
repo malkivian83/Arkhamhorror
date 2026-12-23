@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { allPlayerCardDefs, playerCardDef } from '@lcg/engine'
+import { allPlayerCardDefs, playerCardDef, sheetChoices } from '@lcg/engine'
 import CustomizationSheet from './CustomizationSheet.vue'
 import { useI18n } from 'vue-i18n'
 import { STARTER_DECKS, starterDeck, starterInvestigator, type DeckKey } from '@lcg/cards'
@@ -30,7 +30,7 @@ const key = (o: { code: string; replaces?: string; exchange?: boolean }) =>
   `${o.code}:${o.replaces ?? (o.exchange ? 'exchange' : '')}`
 const options = computed(() =>
   (props.campaign.own?.options ?? [])
-    .filter((o) => o.code !== '09101' || props.campaign.own?.deck.includes(o.code))
+    .filter((o) => !sheetChoices(o.code)?.base || props.campaign.own?.deck.includes(o.code))
     .filter(
       (o) =>
         name(o.code).toLocaleLowerCase().includes(search.value.toLocaleLowerCase()) ||

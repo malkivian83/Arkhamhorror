@@ -76,7 +76,7 @@ it.each(CARDS.filter((c) => !c.code.startsWith('11068')))(
         .filter(
           (c) =>
             c.code !== card.code &&
-            c.code !== '09101' &&
+            !/^(09042|09060|09079|09101)$/.test(c.code) &&
             (card.code !== '11080' || c.traits.includes('Spell') || c.type !== 'asset') &&
             c.xp === 0 &&
             !playerCardBehavior(c.code)?.permanent &&

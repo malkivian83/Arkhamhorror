@@ -144,7 +144,9 @@ export function effectiveVitals(
 export function shroudOf(state: GameState, id: LocationId): number {
   const printed = getLocation(state, id)
   // A set value replaces the printed one; other modifiers still apply (The Skeleton Key).
-  const set = Object.values(state.assets).find((a) => a.atLocation === id)
+  const set = Object.values(state.assets).find(
+    (a) => a.atLocation === id && playerCardBehavior(a.code)?.setsShroud !== undefined,
+  )
   const location = {
     ...printed,
     shroud: (set && playerCardBehavior(set.code)?.setsShroud) ?? printed.shroud,
@@ -334,6 +336,11 @@ function attachedModifiers(state: GameState, enemy: EnemyId) {
         const modifiers = behavior?.attachedEnemy
         return modifiers && !(elite && behavior?.attachedNonEliteOnly) ? [modifiers] : []
       }),
+    ...(elite || !state.enemies[enemy]?.location
+      ? []
+      : attachmentsAt(state, state.enemies[enemy]!.location).flatMap(
+          (a) => playerCardBehavior(a.code)?.locationAttachmentEnemyStats ?? [],
+        )),
     ...activeEnemyModifiers(state, enemy),
   ]
 }
@@ -735,6 +742,13 @@ export function nextStepToward(
   }
   return null
 }
+
+/** Net: a non-[[Elite]] enemy there cannot move or make attacks of opportunity. */
+export const enemyHeld = (state: GameState, enemy: Enemy): boolean =>
+  !(enemy.traits ?? []).includes('Elite') &&
+  attachmentsAt(state, enemy.location).some((a) =>
+    playerCardBehavior(a.code)?.locationAttachmentHoldsEnemies?.(state, a),
+  )
 
 /** Distancia (en conexiones) desde `from` a cada localización a la que se puede llegar. */
 /** Conexiones por las que puede moverse un enemigo (las de todos y las propias del escenario). */

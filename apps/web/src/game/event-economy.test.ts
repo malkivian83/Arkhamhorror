@@ -29,7 +29,12 @@ it.each(data)(
     const cards = [
       ...(buyer.signatures ?? []),
       ...cardPool(buyer.code)
-        .filter((c) => c.code !== '09101' && c.xp === 0 && !playerCardBehavior(c.code)?.permanent)
+        .filter(
+          (c) =>
+            !/^(09042|09060|09079|09101)$/.test(c.code) &&
+            c.xp === 0 &&
+            !playerCardBehavior(c.code)?.permanent,
+        )
         .slice(0, buyer.deckSize ?? 30)
         .map((c) => c.code),
     ]

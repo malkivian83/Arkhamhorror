@@ -30,7 +30,7 @@ import {
   type PurchaseOption,
 } from '@lcg/cards'
 import { computed, ref } from 'vue'
-import { allPlayerCardDefs, tekeliliCopies } from '@lcg/engine'
+import { allPlayerCardDefs, sheetChoices, tekeliliCopies } from '@lcg/engine'
 import CustomizationSheet from '../components/CustomizationSheet.vue'
 import CampaignUpgradeShop from '../components/CampaignUpgradeShop.vue'
 import { useI18n } from 'vue-i18n'
@@ -392,7 +392,9 @@ function abandon() {
           <div v-if="shopping === i.id" class="shop">
             <CampaignUpgradeShop
               :key="i.id"
-              :options="options.filter((o) => o.code !== '09101' || i.deck.includes(o.code))"
+              :options="
+                options.filter((o) => !sheetChoices(o.code)?.base || i.deck.includes(o.code))
+              "
               :removable="removable"
               :deck="i.deck"
               :xp="campaign.log.investigators[i.id]?.xp ?? 0"

@@ -88,7 +88,7 @@ describe('campaign deck validation', () => {
           !c.xp &&
           !isPermanent(c.code) &&
           // Seasoned needs a sheet with its chosen traits.
-          c.code !== '09101' &&
+          !/^(09042|09060|09079|09101)$/.test(c.code) &&
           !deck.cards.includes(c.code),
       )
       .slice(0, 5)

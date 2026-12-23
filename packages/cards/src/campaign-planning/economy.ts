@@ -7,6 +7,8 @@ export interface PlanningPeriod {
   upgrades: number
   arcaneUsed?: boolean
   customized?: string[]
+  /** Assets whose next upgrade costs 1 less, once per entry (The Raven Quill). */
+  quill?: string[]
   swaps?: number
   pelt?: number
   peltUsed?: boolean
@@ -20,7 +22,8 @@ export const upgradeDiscount = (
   if (!p || (customizable && p.customized?.includes(replaces))) return 0
   return (
     (!p.arcaneUsed && playerCardDef(replaces)?.traits.includes('Spell') ? p.arcane : 0) +
-    (p.rabbit && p.upgrades < 2 ? 1 : 0)
+    (p.rabbit && p.upgrades < 2 ? 1 : 0) +
+    (p.quill ?? []).filter((c) => c === replaces).length
   )
 }
 export const afterUpgrade = (
@@ -33,6 +36,7 @@ export const afterUpgrade = (
   return {
     ...p,
     upgrades: p.upgrades + 1,
+    ...(p.quill ? { quill: p.quill.filter((c) => c !== replaces) } : {}),
     ...(playerCardDef(replaces)?.traits.includes('Spell') ? { arcaneUsed: true } : {}),
     ...(customizable ? { customized: [...(p.customized ?? []), replaces] } : {}),
   }

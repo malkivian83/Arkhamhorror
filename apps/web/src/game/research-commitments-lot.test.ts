@@ -27,6 +27,7 @@ const campaignFor = (code: string) => {
     ...cardPool(buyer.code)
       .filter(
         (c) =>
+          !/^(09042|09060|09079|09101)$/.test(c.code) &&
           c.xp === 0 &&
           c.name !== bonded.find((c) => c.code === code)?.name &&
           !c.bonded &&

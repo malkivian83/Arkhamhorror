@@ -69,6 +69,8 @@ describe('Pete integration', () => {
         playerCardDef(o.code)?.class === 'mystic' &&
         !playerCardDef(o.code)?.classes?.includes('survivor') &&
         o.level === 0 &&
+        // Bought from its upgrade sheet, with the skill it records.
+        o.code !== '09079' &&
         !o.replaces &&
         !isPermanent(o.code),
     )!

@@ -7,10 +7,11 @@ import {
 } from '@lcg/cards'
 import {
   customizationCost,
-  encounterTraits,
-  recordedTraits,
-  requiredTraits,
+  completedOption,
   playerCardDef,
+  recordedChoices,
+  requiredChoices,
+  sheetChoices,
 } from '@lcg/engine'
 import { useI18n } from 'vue-i18n'
 import { localName } from '../game/localized'
@@ -33,14 +34,33 @@ const emit = defineEmits<{
   save: [sheet: Record<string, number>, options: { copies: number; remove: string[] }]
 }>()
 const { t } = useI18n()
+const def = computed(() => playerCardDef(props.code))
 const uid = useId()
 const selectedSheet = ref<Record<string, number>>({})
 const chosen = ref<string[]>([])
-const count = computed(() => (props.code === '09101' ? requiredTraits(selectedSheet.value) : 0))
+const rule = computed(() => sheetChoices(props.code))
+const count = computed(() => requiredChoices(props.code, selectedSheet.value))
+const valueLabel = (value: string) =>
+  rule.value?.kind === 'asset'
+    ? localName(value)
+    : t((rule.value?.kind === 'trait' ? 'recordedTrait.' : `${rule.value?.kind}.`) + value)
+const values = computed(() =>
+  [...(rule.value?.values() ?? [])]
+    .map((value) => ({ value, label: valueLabel(value) }))
+    .sort((a, b) => (rule.value?.kind === 'skill' ? 0 : a.label.localeCompare(b.label))),
+)
+/** Copies allowed by the card, once its completed options are applied. */
+const copyLimit = computed(() => {
+  const effects = def.value?.customizationEffects ?? {}
+  const raised = Object.entries(effects).find(
+    ([option, e]) => e.deckLimit && completedOption(props.code, selectedSheet.value, option),
+  )
+  return raised?.[1].deckLimit ?? def.value?.deckLimit ?? 2
+})
 const savedSheet = computed(() =>
   Object.fromEntries([
-    ...Object.entries(selectedSheet.value).filter(([, n]) => n > 0),
-    ...chosen.value.slice(0, count.value).map((x) => ['trait:' + x, 0] as const),
+    ...Object.entries(selectedSheet.value).filter(([key, n]) => n > 0 && !key.includes(':')),
+    ...chosen.value.slice(0, count.value).map((x) => [rule.value!.prefix + x, 0] as const),
   ]),
 )
 const addedCopies = ref(0)
@@ -48,7 +68,7 @@ const removal = ref<string[]>([])
 watch(
   () => [props.code, props.sheet, props.copies],
   () => {
-    chosen.value = recordedTraits(props.sheet)
+    chosen.value = recordedChoices(props.code, props.sheet)
     selectedSheet.value = {
       ...Object.fromEntries(
         Object.keys(playerCardDef(props.code)?.customizable ?? {}).map((k) => [k, 0]),
@@ -60,13 +80,12 @@ watch(
   },
   { immediate: true },
 )
-const def = computed(() => playerCardDef(props.code))
 const total = computed(() => customizationCost(selectedSheet.value))
 /** Casillas nuevas marcadas. */
 const boxes = computed(() => total.value - customizationCost(props.sheet))
 /** Las casillas y, a partir de la segunda copia nueva, el coste de la carta (FAQ). */
 const basePurchase = computed(
-  () => count.value > 0 && !props.draft && !props.copies && boxes.value === 0,
+  () => !!rule.value?.base && !props.draft && !props.copies && boxes.value === 0,
 )
 const cost = computed(() =>
   basePurchase.value
@@ -94,14 +113,15 @@ const blocker = computed(() => {
   if (total.value > 10) return t('customization.invalid')
   if (
     count.value &&
-    new Set(chosen.value.slice(0, count.value).filter((x) => encounterTraits.includes(x))).size !==
-      count.value
+    new Set(chosen.value.slice(0, count.value).filter((x) => rule.value?.values().includes(x)))
+      .size !== count.value
   )
-    return t('customization.chooseTraits')
+    return t(`customization.choose.${rule.value?.kind}`)
   if (props.draft) return ''
   if (basePurchase.value && addedCopies.value !== 1) return t('customization.markBox')
-  if (boxes.value <= 0 && !(count.value && !props.copies && addedCopies.value))
+  if (boxes.value <= 0 && !(rule.value?.base && !props.copies && addedCopies.value))
     return t('customization.markBox')
+  if (props.copies + addedCopies.value > copyLimit.value) return t('customization.invalid')
   if (cost.value > (props.xp ?? 0)) return t('customization.experience')
   if (props.full && chosenRemovals.value.length < addedCopies.value)
     return t('customization.needRemoval')
@@ -117,15 +137,18 @@ const blocker = computed(() => {
       {{ copies ? t('customization.owned', { n: copies }) : t('customization.notOwned') }}
     </p>
     <label v-for="n in count" :key="n">
-      {{ t('customization.trait') }} {{ n }}
-      <select v-model="chosen[n - 1]" :disabled="!draft && n <= recordedTraits(sheet).length">
+      {{ t(`customization.recorded.${rule?.kind}`) }} {{ n }}
+      <select
+        v-model="chosen[n - 1]"
+        :disabled="!draft && n <= recordedChoices(code, sheet).length"
+      >
         <option
-          v-for="trait in encounterTraits"
-          :key="trait"
-          :value="trait"
-          :disabled="chosen.slice(0, count).includes(trait) && chosen[n - 1] !== trait"
+          v-for="{ value, label } in values"
+          :key="value"
+          :value="value"
+          :disabled="chosen.slice(0, count).includes(value) && chosen[n - 1] !== value"
         >
-          {{ t('recordedTrait.' + trait) }}
+          {{ label }}
         </option>
       </select></label
     >
@@ -145,12 +168,12 @@ const blocker = computed(() => {
         </option>
       </select>
     </label>
-    <template v-if="!draft && props.copies < 2">
+    <template v-if="!draft && props.copies < copyLimit">
       <label
         >{{ t('customization.addCopies') }}
         <select v-model.number="addedCopies">
           <option
-            v-for="n in 3 - props.copies"
+            v-for="n in copyLimit + 1 - props.copies"
             :key="n"
             :value="n - 1"
             :disabled="props.copies === 0 && n === 1"

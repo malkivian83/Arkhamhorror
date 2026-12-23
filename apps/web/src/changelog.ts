@@ -1,6 +1,12 @@
 /** Newest first. Add translated copy under app.changelog when publishing an update. */
 export const changelog = [
   {
+    id: 'custom-sheets',
+    date: '2026-12-23',
+    title: 'app.changelog.customSheets.title',
+    items: ['app.changelog.customSheets.cards', 'app.changelog.customSheets.rules'],
+  },
+  {
     id: 'campaign-identity',
     date: '2026-12-23',
     title: 'app.changelog.campaignIdentity.title',

@@ -7,6 +7,7 @@ import {
   type Campaign,
 } from '@lcg/cards'
 import {
+  sheetChoices,
   validCustomizations,
   applyInput,
   ENGINE_VERSION,
@@ -58,17 +59,15 @@ export class SessionError extends Error {
 }
 
 function checkRecordedTraits(i: Record<string, unknown>) {
-  if (
-    (Array.isArray(i.deck) && i.deck.includes('09101')) ||
-    (object(i.customizations) && Object.hasOwn(i.customizations, '09101'))
-  ) {
-    if (
-      !object(i.customizations) ||
-      !validCustomizations(['09101'], {
-        '09101': i.customizations['09101'] as Record<string, number>,
-      })
-    )
-      fail()
+  const sheets = object(i.customizations) ? i.customizations : {}
+  const codes = new Set([
+    ...(Array.isArray(i.deck) ? (i.deck as unknown[]).map(String) : []),
+    ...Object.keys(sheets),
+  ])
+  for (const code of codes) {
+    const rule = sheetChoices(code)
+    if (!rule || (!rule.base && !Object.hasOwn(sheets, code))) continue
+    if (!validCustomizations([code], { [code]: sheets[code] as Record<string, number> })) fail()
   }
 }
 function fail(reason: SessionIssue = 'invalid'): never {

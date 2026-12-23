@@ -1,0 +1,210 @@
+[
+  {
+    "art": "09021",
+    "language": "en",
+    "path": "/local-assets/cards/en/09021.jpg",
+    "source": "local:custom-sheets/en",
+    "bytes": 89164,
+    "sha256": "f8f5b61284d3cf3be6def0e2da25b11cc24e13b9b72ba473f7778282157e981d"
+  },
+  {
+    "art": "09021",
+    "language": "es",
+    "path": "/local-assets/cards/es/09021.jpg",
+    "source": "local:custom-sheets/es",
+    "bytes": 93099,
+    "sha256": "9102a049c232984970c0b39cb333e350c77e11455b9d2d5653edc6b693ffdaaf"
+  },
+  {
+    "art": "09022",
+    "language": "en",
+    "path": "/local-assets/cards/en/09022.jpg",
+    "source": "local:custom-sheets/en",
+    "bytes": 165860,
+    "sha256": "58aaa51815e5bf48b1a31cc9e02e399b16f1aa7fadf2aefdf63eadae5a02774b"
+  },
+  {
+    "art": "09022",
+    "language": "es",
+    "path": "/local-assets/cards/es/09022.jpg",
+    "source": "local:custom-sheets/es",
+    "bytes": 174847,
+    "sha256": "a26c5b7972441935a16c38ed2da080bee471e27957b942e8c1c7a7cc20941b9e"
+  },
+  {
+    "art": "09023",
+    "language": "en",
+    "path": "/local-assets/cards/en/09023.jpg",
+    "source": "local:custom-sheets/en",
+    "bytes": 149359,
+    "sha256": "f93315221252a7c601490267450ae64c8c260c34ac417bcd83ca55a3f986d73d"
+  },
+  {
+    "art": "09023",
+    "language": "es",
+    "path": "/local-assets/cards/es/09023.jpg",
+    "source": "local:custom-sheets/es",
+    "bytes": 160388,
+    "sha256": "ff37801a62819bdfbf25cbc7a7b4ddead505b76b93324b530259ced92b6e8b05"
+  },
+  {
+    "art": "09040",
+    "language": "en",
+    "path": "/local-assets/cards/en/09040.jpg",
+    "source": "local:custom-sheets/en",
+    "bytes": 123223,
+    "sha256": "e948a43b776aa3edffecb62ee398643291e26d1ce14405a944f3eb9cc6042e37"
+  },
+  {
+    "art": "09040",
+    "language": "es",
+    "path": "/local-assets/cards/es/09040.jpg",
+    "source": "local:custom-sheets/es",
+    "bytes": 134839,
+    "sha256": "300d14487959c8b7d04052aa82aeda446614b9094831872ab33fd39cf1d6e28b"
+  },
+  {
+    "art": "09041",
+    "language": "en",
+    "path": "/local-assets/cards/en/09041.jpg",
+    "source": "local:custom-sheets/en",
+    "bytes": 149436,
+    "sha256": "38517506b38e01d3592412ad20d47358487aec473e3084219dd6e07ecfe25504"
+  },
+  {
+    "art": "09041",
+    "language": "es",
+    "path": "/local-assets/cards/es/09041.jpg",
+    "source": "local:custom-sheets/es",
+    "bytes": 154705,
+    "sha256": "d8fb4f0f11d445bd0ab5cc929e85f06f55cf2a2b91d75c78972c0334ea18759f"
+  },
+  {
+    "art": "09042",
+    "language": "en",
+    "path": "/local-assets/cards/en/09042.jpg",
+    "source": "local:custom-sheets/en",
+    "bytes": 157832,
+    "sha256": "b84fbbdf1294d9b8aa22050f4748790935109541c61b5d19baa186434d11e16c"
+  },
+  {
+    "art": "09042",
+    "language": "es",
+    "path": "/local-assets/cards/es/09042.jpg",
+    "source": "local:custom-sheets/es",
+    "bytes": 167730,
+    "sha256": "8fe59305cc02f5519335d92df54a38dc10469be4dad99170b16c72341ba940fd"
+  },
+  {
+    "art": "09059",
+    "language": "en",
+    "path": "/local-assets/cards/en/09059.jpg",
+    "source": "local:custom-sheets/en",
+    "bytes": 138739,
+    "sha256": "b3c43a83bbccf0e57d52e0f5b30d0078ed3f0af0b40dd793b75c1bf93ce71623"
+  },
+  {
+    "art": "09059",
+    "language": "es",
+    "path": "/local-assets/cards/es/09059.jpg",
+    "source": "local:custom-sheets/es",
+    "bytes": 142385,
+    "sha256": "a88572343de71d3f2e7aedf1b3450dff749698298ba5f28687f65f13284b052d"
+  },
+  {
+    "art": "09060",
+    "language": "en",
+    "path": "/local-assets/cards/en/09060.jpg",
+    "source": "local:custom-sheets/en",
+    "bytes": 152129,
+    "sha256": "8253a4c214af010dadaebbb60ba3d302223bbe8afa4297c62b3a7d5e7254090b"
+  },
+  {
+    "art": "09060",
+    "language": "es",
+    "path": "/local-assets/cards/es/09060.jpg",
+    "source": "local:custom-sheets/es",
+    "bytes": 158137,
+    "sha256": "a96f5ff719118c40b7e498d79c80f653510e5894fb16e724c0ce95d2226c0edb"
+  },
+  {
+    "art": "09061",
+    "language": "en",
+    "path": "/local-assets/cards/en/09061.jpg",
+    "source": "local:custom-sheets/en",
+    "bytes": 130097,
+    "sha256": "fddefb51803c9bb4a60014e668753ba9bd018fbc00dc38b42dbb91d8a34f16b8"
+  },
+  {
+    "art": "09061",
+    "language": "es",
+    "path": "/local-assets/cards/es/09061.jpg",
+    "source": "local:custom-sheets/es",
+    "bytes": 150276,
+    "sha256": "dba7dd8b107c8f992902ec23e0cd51f71bcf8c3e471e4963f4f6690eaf7b1331"
+  },
+  {
+    "art": "09079",
+    "language": "en",
+    "path": "/local-assets/cards/en/09079.jpg",
+    "source": "local:custom-sheets/en",
+    "bytes": 134083,
+    "sha256": "99e9821f8c2bebc30b9b6233cc295a1a08474c9faddc866bc2c69e1de09c43bb"
+  },
+  {
+    "art": "09079",
+    "language": "es",
+    "path": "/local-assets/cards/es/09079.jpg",
+    "source": "local:custom-sheets/es",
+    "bytes": 151961,
+    "sha256": "a15b36d481eb04d1ad9afcdc27fb54153d5d1e35a23ef1c5418374cb55a7dfc0"
+  },
+  {
+    "art": "09080",
+    "language": "en",
+    "path": "/local-assets/cards/en/09080.jpg",
+    "source": "local:custom-sheets/en",
+    "bytes": 159296,
+    "sha256": "99ee5a91c1dca3b87855a3e8be508db681d3d5e80102053bbd6b74c4c6faa77c"
+  },
+  {
+    "art": "09080",
+    "language": "es",
+    "path": "/local-assets/cards/es/09080.jpg",
+    "source": "local:custom-sheets/es",
+    "bytes": 164125,
+    "sha256": "519c23069c9f900084203216e8520af1e7d5e971a1bbf1662ef66ed8019bfb54"
+  },
+  {
+    "art": "09081",
+    "language": "en",
+    "path": "/local-assets/cards/en/09081.jpg",
+    "source": "local:custom-sheets/en",
+    "bytes": 145385,
+    "sha256": "30c54143ae7754bdc3f98f01c85329b04595dab976ba759c2cbac45c9a86faba"
+  },
+  {
+    "art": "09081",
+    "language": "es",
+    "path": "/local-assets/cards/es/09081.jpg",
+    "source": "local:custom-sheets/es",
+    "bytes": 163904,
+    "sha256": "be3ed84ca31fbcb60ac6aacbaa1611385f313959fd5fa8781c608bb56fe1968e"
+  },
+  {
+    "art": "09100",
+    "language": "en",
+    "path": "/local-assets/cards/en/09100.jpg",
+    "source": "local:custom-sheets/en",
+    "bytes": 132728,
+    "sha256": "f0d8498f1381d643c28d742dc1b1e0d4fe775b2b2f963f0b156d6cb9222b2bf3"
+  },
+  {
+    "art": "09100",
+    "language": "es",
+    "path": "/local-assets/cards/es/09100.jpg",
+    "source": "local:custom-sheets/es",
+    "bytes": 152533,
+    "sha256": "3eefab3541ee804b6e60d6a1a164870eb629958b55a450c138fa6c81407a8181"
+  }
+]

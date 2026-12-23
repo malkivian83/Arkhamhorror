@@ -45,7 +45,7 @@ it.each(data.filter((c) => !c.bondedCard))(
         .filter(
           (c) =>
             c.code !== card.code &&
-            c.code !== '09101' &&
+            !/^(09042|09060|09079|09101)$/.test(c.code) &&
             c.code !== replaces &&
             c.xp === 0 &&
             !playerCardBehavior(c.code)?.permanent &&

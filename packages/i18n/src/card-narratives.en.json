@@ -1297,5 +1297,20 @@
     "group": "player",
     "typeCode": "investigator",
     "flavor": "You always wanted to be human."
+  },
+  "09021": {
+    "group": "player",
+    "typeCode": "asset",
+    "flavor": "You cobbled this suit together yourself from the remnants of ancient armor, mixed with more modern \"bulletproof\" plating used in the Great War. It's not much, yet. But with some improvements, maybe it'll be enough."
+  },
+  "09023": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "It's like an old friend in your grip."
+  },
+  "09060": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "\"Pleasure doing business with you, Ms. O'Bannion.\""
   }
 }

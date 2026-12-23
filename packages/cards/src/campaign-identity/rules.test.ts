@@ -67,7 +67,7 @@ const deckOf = (investigator: string, extra: string[], without: string[] = []) =
         isStandard(c.code) &&
         !without.includes(c.code) &&
         !extra.some((e) => playerCardDef(e)?.name === c.name) &&
-        !/^(04106|06279|03264|09077|10079|08125|08046|08059|08031|11095|02110|03308|04109|11068a|07303|09101)$/.test(
+        !/^(04106|06279|03264|09077|10079|08125|08046|08059|08031|11095|02110|03308|04109|11068a|07303|09042|09060|09079|09101)$/.test(
           c.code,
         ) &&
         !c.customizable &&
