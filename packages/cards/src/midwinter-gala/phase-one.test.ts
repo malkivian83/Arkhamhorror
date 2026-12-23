@@ -200,7 +200,8 @@ describe('G06: Oleada y caras de El Exangüe', () => {
       CODES.rookieCop,
       harmless.code,
     ])
-    expect(s.encounterDeck).toHaveLength(0)
+    // Era la última carta del mazo: el descarte vuelve a él.
+    expect(s.encounterDeck).toEqual([harmless])
     s = during(table(), (g) => ({ ...g, encounterDeck: [harmless] }), spawn(rookieCop))
     expect(s.encounterDeck).toHaveLength(1)
   })

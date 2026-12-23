@@ -996,13 +996,25 @@ export function handle(state: GameState, message: Message): GameState {
       const next = { ...state, encounterDeck: rest, encounterDiscard: discard, rng }
       if (!card) return next
       // Unaware: what happens if the card actually drawn is an enemy, before resolving it.
-      return push(next, ...(card.kind === 'enemy' ? (message.ifEnemy ?? []) : []), {
-        type: 'ResolveEncounterCard',
-        investigator: investigator.id,
-        card,
-        fromEncounterDeck: true,
-        ...(message.chooseWith ? { chooseWith: message.chooseWith } : {}),
-      })
+      return push(
+        next,
+        ...(card.kind === 'enemy' ? (message.ifEnemy ?? []) : []),
+        {
+          type: 'ResolveEncounterCard',
+          investigator: investigator.id,
+          card,
+          fromEncounterDeck: true,
+          ...(message.chooseWith ? { chooseWith: message.chooseWith } : {}),
+        },
+        // RR Encounter Deck: when it runs out, it is refilled once the effect is resolved.
+        ...(rest.length === 0 ? [{ type: 'RefillEncounterDeck' } as const] : []),
+      )
+    }
+
+    case 'RefillEncounterDeck': {
+      if (state.encounterDeck.length || !state.encounterDiscard.length) return state
+      const [encounterDeck, rng] = shuffle(state.encounterDiscard, state.rng)
+      return { ...state, rng, encounterDeck, encounterDiscard: [] }
     }
 
     case 'DrawFromEncounterDiscard': {
@@ -1201,14 +1213,13 @@ export function handle(state: GameState, message: Message): GameState {
         const [first] = places
         if (!first)
           return push({ ...next, encounterDiscard: [...next.encounterDiscard, card] }, ...after)
-        const lead = leadInvestigator(state)
-        if (places.length === 1 || !state.interactive || !lead)
-          return push(next, spawn(first), ...tail)
+        // RR Spawn: the investigator spawning the enemy decides among the valid locations.
+        if (places.length === 1 || !state.interactive) return push(next, spawn(first), ...tail)
         return push(
           next,
           {
             type: 'Ask',
-            investigator: lead.id,
+            investigator: investigator.id,
             question: {
               kind: 'chooseOne',
               prompt: 'prompt.chooseSpawnLocation',
@@ -2517,6 +2528,18 @@ export function handle(state: GameState, message: Message): GameState {
           damage: 0,
           horror: 1,
         }
+        // RR Draw: with no cards in the deck or the discard pile, the investigator is defeated.
+        // Weaknesses this same draw will shuffle back are still theirs.
+        if (
+          deck.length === 0 &&
+          !discardLocked(state, investigator.id) &&
+          !message.drawnWeaknesses?.length
+        )
+          return push(
+            state,
+            { type: 'SufferTrauma', investigator: investigator.id, mental: 1 },
+            { type: 'DefeatInvestigator', investigator: investigator.id },
+          )
         return deck.length === 0
           ? push(reshuffled, horror, ...finish(message.revelations ?? []))
           : push(reshuffled, horror, message)
@@ -3447,9 +3470,11 @@ export function handle(state: GameState, message: Message): GameState {
     case 'CheckHandSize': {
       const investigator = getInvestigator(state, message.investigator)
       // Las cartas Ocultas cuentan para el tamaño de mano, pero no se pueden descartar así.
+      // RR Weakness: tampoco se puede elegir una debilidad.
+      const discardable = investigator.hand.filter((card) => !playerCardDef(card)?.weakness)
       if (
         investigator.eliminated ||
-        investigator.hand.length === 0 ||
+        discardable.length === 0 ||
         cardsInHand(state, investigator.id) <= handSize(state, investigator.id)
       ) {
         return afterHandDiscard(state, investigator.id, message.discarded ?? [])
@@ -3460,7 +3485,7 @@ export function handle(state: GameState, message: Message): GameState {
         question: {
           kind: 'chooseOne',
           prompt: 'prompt.discardDownToHandSize',
-          choices: [...new Set(investigator.hand)].map((card): Choice => ({
+          choices: [...new Set(discardable)].map((card): Choice => ({
             label: 'choice.discard',
             params: { card },
             then: [
@@ -7215,6 +7240,10 @@ export function handle(state: GameState, message: Message): GameState {
             ? [{ type: 'SetLead', investigator: remaining[0]!.id, replacement: true }]
             : [{ type: 'ChooseLead', replacement: true }]
           : []
+      // RR Elimination: the weaknesses they own that are in play leave the game.
+      const weaknesses = Object.values(next.enemies)
+        .filter((e) => e.owner === investigator.id)
+        .map((e): Message => ({ type: 'RemoveEnemyFromGame', enemy: e.id }))
       const defeated: Message[] = investigator.resigned
         ? []
         : [
@@ -7230,6 +7259,7 @@ export function handle(state: GameState, message: Message): GameState {
       return push(
         next,
         ...chooseNewLead,
+        ...weaknesses,
         ...(here === null ? [] : [{ type: 'CheckEngagement', location: here } as const]),
         ...defeated,
         { type: 'CheckActObjective' },
@@ -8682,6 +8712,8 @@ export function handle(state: GameState, message: Message): GameState {
           ]
       const tokenResults = redirect(tokens)
       const sourceResults = redirect(skillTestResults(state, !!test.succeeded, failBy))
+      // RR Alert, Retaliate: after applying all the other results of the test.
+      const attacks = redirect(failedTestAttacks(state))
       const results = [...sourceResults, ...committedResults.flatMap((effect) => effect.then)]
       // RR ST.7: the investigator chooses the order of results. Cancellation only
       // prevents pending effects; Take Heart can resolve before Neither Rain nor Snow.
@@ -8701,7 +8733,7 @@ export function handle(state: GameState, message: Message): GameState {
               () => [
                 {
                   label: 'choice.resolveTestConsequences',
-                  then: sourceResults,
+                  then: [...sourceResults, ...attacks],
                 },
                 ...committedResults,
               ],
@@ -8716,6 +8748,7 @@ export function handle(state: GameState, message: Message): GameState {
           ...sourceResults,
           ...tokenResults,
           ...committedResults.flatMap((effect) => effect.then),
+          ...attacks,
         )
       return push(
         state,
@@ -8723,6 +8756,7 @@ export function handle(state: GameState, message: Message): GameState {
           () => results,
         ),
         ...tokens,
+        ...attacks,
       )
     }
 
@@ -9635,10 +9669,6 @@ export function handle(state: GameState, message: Message): GameState {
           },
         ],
       }
-      const next = message.exhaustAfter
-        ? updateEnemy(attacked, enemy.id, (e) => ({ ...e, exhausted: true }))
-        : attacked
-      // Solo los ataques de la fase de enemigos agotan al atacante.
       const baseModifier = enemyBehavior(enemy.code)?.attackModifier?.(
         state,
         enemy,
@@ -9648,10 +9678,10 @@ export function handle(state: GameState, message: Message): GameState {
         ? { damage: baseModifier?.damage ?? 0, horror: (baseModifier?.horror ?? 0) - 1 }
         : baseModifier
       return push(
-        next,
+        attacked,
         // Ventana para cancelar el ataque antes de resolverlo (Counterattack).
         // Daga de la fortuna: comprueba iconos al atacar.
-        ...(enemyBehavior(enemy.code)?.onAttack?.(next, enemy, investigator.id) ?? []),
+        ...(enemyBehavior(enemy.code)?.onAttack?.(attacked, enemy, investigator.id) ?? []),
         ...((investigator.attackProtection?.untilRoundEnd ||
           investigator.attackProtection?.phase === state.phase) &&
         investigator.attackProtection.round === state.round &&
@@ -9678,6 +9708,9 @@ export function handle(state: GameState, message: Message): GameState {
           investigator: investigator.id,
           exhaustAfter: message.exhaustAfter,
         },
+        // RR 3.3: only enemy phase attacks exhaust the attacker, once the attack and all the
+        // abilities it triggered are complete.
+        ...(message.exhaustAfter ? [{ type: 'ExhaustEnemy', enemy: enemy.id } as const] : []),
       )
     }
 
@@ -11141,7 +11174,10 @@ export function handle(state: GameState, message: Message): GameState {
       if (state.canceledAttack === message.enemy)
         return push(
           { ...state, canceledAttack: null },
-          ...(investigatorBehavior(message.investigator)?.observesCanceledAttacks
+          ...(investigatorBehavior(message.investigator)?.observesCanceledAttacks ||
+          getInvestigator(state, message.investigator).hand.some(
+            (c) => playerCardBehavior(c)?.observesCanceledAttacks,
+          )
             ? [
                 {
                   type: 'Forced',
@@ -11807,7 +11843,12 @@ export function handle(state: GameState, message: Message): GameState {
           enemies: engagedEnemies(state, i.id).map((e) => e.id),
         })),
         ...Object.values(state.enemies)
-          .filter((e) => e.keywords.includes('massive') && !e.exhausted)
+          .filter(
+            (e) =>
+              e.keywords.includes('massive') &&
+              !e.exhausted &&
+              activeInvestigators(state).some((i) => i.location === e.location),
+          )
           .map((e): Message => ({ type: 'ExhaustEnemy', enemy: e.id })),
       )
 
@@ -11878,20 +11919,21 @@ export function handle(state: GameState, message: Message): GameState {
                     : []),
                 ]
               })()),
-          {
-            type: 'GainResources',
-            investigator: i.id,
-            amount:
-              1 +
-              (investigatorBehavior(i.id)?.upkeepResources ?? 0) +
-              // Marcus Sengstacke: assets that give additional upkeep resources.
-              Object.values(state.assets)
-                .filter((a) => a.owner === i.id)
-                .reduce((n, a) => n + (assetBehavior(state, a)?.upkeepResources ?? 0), 0),
-            basic: true,
-            upkeep: true,
-          },
         ]),
+        // RR 4.4: once every investigator has drawn, each gains 1 resource.
+        ...activeInvestigators(state).map((i): Message => ({
+          type: 'GainResources',
+          investigator: i.id,
+          amount:
+            1 +
+            (investigatorBehavior(i.id)?.upkeepResources ?? 0) +
+            // Marcus Sengstacke: assets that give additional upkeep resources.
+            Object.values(state.assets)
+              .filter((a) => a.owner === i.id)
+              .reduce((n, a) => n + (assetBehavior(state, a)?.upkeepResources ?? 0), 0),
+          basic: true,
+          upkeep: true,
+        })),
         { type: 'Step', step: 'checkHandSize' },
         ...activeInvestigators(state).map((i): Message => ({
           type: 'CheckHandSize',
@@ -16785,6 +16827,35 @@ function resolveBaseToken(state: GameState, token: ChaosToken, investigator: str
   }
 }
 
+/** Retaliate, Alert and Elusive after failing to fight or evade a ready enemy. */
+function failedTestAttacks(state: GameState): Message[] {
+  const test = state.skillTest
+  if (!test || test.succeeded || test.replacementResults) return []
+  const { kind, investigator } = test
+  if (kind.type !== 'fight' && kind.type !== 'evade') return []
+  const enemy = findEnemy(state, kind.enemy)
+  if (!enemy || enemy.exhausted) return []
+  const keyword = kind.type === 'fight' ? 'retaliate' : 'alert'
+  return [
+    ...(testEnemyHasKeyword(state, test, enemy, keyword)
+      ? optionalTestTrigger(
+          state,
+          enemy.name,
+          [{ type: 'EnemyAttack', enemy: enemy.id, investigator, exhaustAfter: false }],
+          keyword,
+        )
+      : []),
+    ...(kind.type === 'fight' && testEnemyHasKeyword(state, test, enemy, 'elusive')
+      ? optionalTestTrigger(
+          state,
+          enemy.name,
+          [{ type: 'ElusiveRetreat', enemy: enemy.id }],
+          'elusive',
+        )
+      : []),
+  ]
+}
+
 /** RR paso 7 de la prueba de habilidad: aplicar los resultados. */
 function skillTestResults(state: GameState, succeeded: boolean, failBy: number): Message[] {
   const test = state.skillTest
@@ -16876,26 +16947,6 @@ function skillTestResults(state: GameState, succeeded: boolean, failBy: number):
         results.push({ type: 'TakeDamage', investigator: enemy.engagedWith, damage, horror: 0 })
       }
       results.push(...(kind.onFail ?? []))
-      if (!enemy.exhausted && testEnemyHasKeyword(state, test, enemy, 'retaliate')) {
-        results.push(
-          ...optionalTestTrigger(
-            state,
-            enemy.name,
-            [{ type: 'EnemyAttack', enemy: enemy.id, investigator, exhaustAfter: false }],
-            'retaliate',
-          ),
-        )
-      }
-      if (testEnemyHasKeyword(state, test, enemy, 'elusive') && !enemy.exhausted) {
-        results.push(
-          ...optionalTestTrigger(
-            state,
-            enemy.name,
-            [{ type: 'ElusiveRetreat', enemy: enemy.id }],
-            'elusive',
-          ),
-        )
-      }
       return results
     }
     case 'evade': {
@@ -16913,17 +16964,7 @@ function skillTestResults(state: GameState, succeeded: boolean, failBy: number):
           ...(kind.onSuccess ?? []),
         ]
       }
-      return [
-        ...(testEnemyHasKeyword(state, test, enemy, 'alert') && !enemy.exhausted
-          ? optionalTestTrigger(
-              state,
-              enemy.name,
-              [{ type: 'EnemyAttack', enemy: enemy.id, investigator, exhaustAfter: false }],
-              'alert',
-            )
-          : []),
-        ...(kind.onFail ?? []),
-      ]
+      return kind.onFail ?? []
     }
   }
 }

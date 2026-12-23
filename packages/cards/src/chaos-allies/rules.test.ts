@@ -406,7 +406,7 @@ it.each([true, false])(
     s = choose(s, 'ability.playCard', { card: cardName('07031') })
     expect(getInvestigator(s, 'b').damage).toBe(success ? 0 : 1)
     expect(s.chaosBag).toHaveLength(5)
-    expect(s.encounterDiscard.some((c) => c.code === 'chaos-ward-test')).toBe(true)
+    expect(s.encounterDeck.some((c) => c.code === 'chaos-ward-test')).toBe(true)
   },
 )
 

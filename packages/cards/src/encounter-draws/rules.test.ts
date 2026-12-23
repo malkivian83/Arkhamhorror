@@ -120,7 +120,7 @@ it('You handle this one makes another investigator draw the enemy and grants a r
 it('the two transfer events do not interfere with Peril', () => {
   const s = draw(game(['04028'], [peril], ['03022']))
   expect(s.pending).toBeNull()
-  expect(s.encounterDiscard).toEqual([peril])
+  expect(s.encounterDeck).toEqual([peril])
   expect(getInvestigator(s, 'a').hand).toEqual(['04028'])
   expect(getInvestigator(s, 'b').hand).toEqual(['03022'])
 })

@@ -197,7 +197,7 @@ registerInvestigator({
       .filter(
         (a) =>
           a.owner === self.id &&
-          a.code !== trigger.code &&
+          (trigger.asset ? a.id !== trigger.asset : a.code !== trigger.code) &&
           !isStory(a.code) &&
           !isPermanent(a.code),
       )

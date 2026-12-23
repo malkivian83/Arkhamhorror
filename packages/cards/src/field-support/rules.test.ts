@@ -224,7 +224,9 @@ it.each([false, true])(
     expect(s.locations.A!.clues).toBeGreaterThan(0)
     expect(s.investigators[1]!.resources).toBe(second ? 2 : 3)
     expect(Object.values(s.enemies)).toHaveLength(second ? 1 : 0)
-    expect(s.encounterDiscard.filter((c) => c.kind === 'treachery')).toHaveLength(2)
+    expect(
+      [...s.encounterDiscard, ...s.encounterDeck].filter((c) => c.kind === 'treachery'),
+    ).toHaveLength(2)
   },
 )
 it.each([false, true])(

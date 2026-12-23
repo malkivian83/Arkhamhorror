@@ -140,7 +140,7 @@ describe('Traiciones (31–37)', () => {
     let s = during(game(), (state) => ({ ...state, encounterDeck: [appendage] }))
     s = reveal(s, C.mesmerize)
     expect(Object.values(s.enemies).map((e) => e.code)).toEqual([C.appendage])
-    expect(s.encounterDeck).toHaveLength(0)
+    expect(s.encounterDeck.map((c) => c.code)).toEqual([C.mesmerize])
   })
   it('Secuestro permite perder todos los recursos al fallar voluntad 3', () => {
     let s = during(game(), weak)

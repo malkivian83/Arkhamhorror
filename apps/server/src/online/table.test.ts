@@ -332,6 +332,20 @@ it('keeps hidden treacheries secret from other players, including the encounter 
   const other = tableView(g, b!.id)
   expect(other.treacheries.whispers).toMatchObject({ code: '', name: '', hidden: true })
   expect(JSON.stringify(other)).not.toContain('Dread')
+  const lobby = {
+    id: 'room',
+    owner: 'host',
+    members: ['host', 'friend'],
+    revision: 1,
+    game: g,
+    decks: {
+      host: { investigator: a!.id, cards: [] },
+      friend: { investigator: b!.id, cards: [] },
+    },
+  }
+  const listed = (user: string) => gameView(lobby, user).cards.map((card) => card.id)
+  expect(listed('host')).toContain('whispers')
+  expect(listed('friend')).not.toContain('whispers')
   expect(other.locations[location.id]).toMatchObject({
     name: 'Lobby Doorway',
     horror: 1,

@@ -960,6 +960,10 @@
       "choice": 0
     },
     {
+      "investigator": "12004",
+      "choice": 1
+    },
+    {
       "investigator": "12001",
       "choice": 0
     },
@@ -2443,6 +2447,11 @@
     {
       "prompt": "prompt.skillTestFailed",
       "label": "choice.applyResults",
+      "params": null
+    },
+    {
+      "prompt": "prompt.chooseTrauma",
+      "label": "choice.mentalTrauma",
       "params": null
     },
     {

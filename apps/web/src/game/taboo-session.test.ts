@@ -10,7 +10,7 @@ it('restores a pre-1.2 automatic elder sign only after an exact replay', () => {
   const inputs = team.inputs.filter(
     (_, i) => team.transcript[i]?.prompt !== 'prompt.elderSignDamage',
   ) as PlayerInput[]
-  expect(inputs).toHaveLength(245)
+  expect(inputs).toHaveLength(246)
   const state = inputs.reduce<GameState>((s, i) => applyInput(s, i), {
     ...base,
     legacyReplay: true,

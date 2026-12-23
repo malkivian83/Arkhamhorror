@@ -526,7 +526,8 @@ it('Purifying Corruption cancels a real revelation and retains its paid corrupti
   expect(me(s).resources).toBe(10)
   expect(me(s)).toMatchObject({ damage: 1, horror: 1 })
   expect(s.assets['07273']!.uses).toBe(1)
-  expect(s.encounterDiscard.some((c) => c.code === code)).toBe(true)
+  // The deck had only this card, so the discard pile is shuffled back into it.
+  expect(s.encounterDeck.some((c) => c.code === code)).toBe(true)
 })
 
 it('Purifying Corruption chooses its effect after resolving the encounter drawn as its cost', () => {

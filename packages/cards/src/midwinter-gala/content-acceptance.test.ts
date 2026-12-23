@@ -620,7 +620,7 @@ describe('Caras y ramas adicionales de cierre', () => {
         card: viciousAmbush,
       }),
     )
-    expect(s.encounterDiscard.map((c) => c.code)).toContain('71050')
+    expect(s.encounterDeck.map((c) => c.code)).toContain('71050')
     expect(Object.values(s.enemies).map((e) => e.code)).toContain('71053')
   })
   it('71055 Atrapado hechiza al Invitado al fallar con El Exangüe aquí', () => {

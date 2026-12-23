@@ -266,6 +266,6 @@ describe('Chapter Two — remaining legacy campaigns (Grimoire p. 46)', () => {
     for (let n = 0; n < 10 && s.pending && s.pending.question.prompt !== 'prompt.chooseAction'; n++)
       s = applyInput(s, { investigator: s.pending.investigator, choice: 0 })
     expect(Object.values(s.treacheries).some((t) => t.code === S.unspeakableTruths)).toBe(true)
-    expect(s.encounterDeck).toHaveLength(0)
+    expect(s.encounterDeck.map((c) => c.code)).not.toContain(S.unspeakableTruths)
   })
 })

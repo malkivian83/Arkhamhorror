@@ -143,7 +143,9 @@ describe('traiciones (RR "Treachery")', () => {
       reveal(treachery('t-none', ['surge'])),
     )
     expect(Object.values(game.enemies)).toHaveLength(1)
-    expect(game.encounterDeck).toHaveLength(0)
+    // Era la última carta del mazo: el descarte vuelve a él.
+    expect(game.encounterDeck.map((c) => c.code)).toEqual(['t-none'])
+    expect(game.encounterDiscard).toEqual([])
   })
 
   it('oleada ganada por el efecto', () => {
