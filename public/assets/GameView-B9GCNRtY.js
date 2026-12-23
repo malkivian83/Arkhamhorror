@@ -1,0 +1,1 @@
+export{t as default}from"./GameView-PjO37XEf.js";
