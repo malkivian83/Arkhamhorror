@@ -15,7 +15,11 @@ describe('Harvey starter deck and upgrades', () => {
     expect(new Set(source.map((c) => c.code)).size).toBe(33)
     for (const c of source) expect(isImplemented(c.code), c.name).toBe(true)
     expect(new Set(allPlayerCardDefs().map((c) => c.code)).size).toBe(allPlayerCardDefs().length)
-    for (const c of definitions) expect(playerCardDef(c.code)).toEqual(c)
+    // The type of uses is registered in singular.
+    for (const { uses, ...c } of definitions) {
+      expect(playerCardDef(c.code)).toMatchObject(c)
+      expect(playerCardDef(c.code)!.uses?.count).toBe(uses?.count)
+    }
   })
   it('starts a campaign with the official deck, without replacing its selected basic weakness', () => {
     const c = newCampaign('night-of-the-zealot', ['harvey'], 'standard', 4)

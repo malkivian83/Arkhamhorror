@@ -5959,7 +5959,7 @@ export function handle(state: GameState, message: Message): GameState {
           (o) =>
             o.id !== investigator.id &&
             // RR "Peril": nadie más puede comprometer cartas a esta prueba.
-            !(test.tags ?? []).includes('peril') &&
+            !barredByPeril(state, o.id, test) &&
             !noCommit(o.id) &&
             !test.committed.some((c) => c.by === o.id),
         )
@@ -15280,7 +15280,7 @@ export function canCommitFrom(
   if (commitBlocked(state, id, playerCardDef(code)?.type ?? '')) return false
   return (
     id === test.investigator ||
-    (!(test.tags ?? []).includes('peril') &&
+    (!barredByPeril(state, id, test) &&
       investigator.location !== null &&
       (investigator.location === getInvestigator(state, test.investigator).location ||
         (!!permission.allowConnecting &&
@@ -15366,6 +15366,32 @@ export function testMargin(test: SkillTest): number {
     : margin
 }
 
+/**
+ * RR "Peril": while the drawing of the card resolves, investigators other than the one who drew
+ * it cannot play cards, trigger abilities or commit cards to that investigator's skill tests.
+ * The queued AfterRevelation marks each drawing still being resolved and who drew the card.
+ */
+export function barredByPeril(
+  state: GameState,
+  id: InvestigatorId,
+  test: SkillTest | null = state.skillTest,
+): boolean {
+  const drawers = state.queue.flatMap((m) =>
+    m.type === 'AfterRevelation' && state.treacheries[m.treachery]?.keywords.includes('peril')
+      ? [m.investigator]
+      : [],
+  )
+  if (drawers.length) return drawers.some((drawer) => drawer !== id)
+  return (
+    !!test &&
+    test.investigator !== id &&
+    (!!test.tags?.includes('peril') ||
+      (state.revelationContexts ?? []).some((t) =>
+        state.treacheries[t]?.keywords.includes('peril'),
+      ))
+  )
+}
+
 /** Abilities and permitted fast events in supported player windows; skip duplicate own-hand plays. */
 function fastInvestigatorOptions(state: GameState, skipHandOf?: InvestigatorId): ReactionOption[] {
   const { nextTokenReplacement: _plan, ...preview } = state
@@ -15382,8 +15408,7 @@ function fastInvestigatorOptions(state: GameState, skipHandOf?: InvestigatorId):
   const active = activeInvestigators(state)
   return [
     ...active.flatMap((i) =>
-      !i.location ||
-      (state.skillTest?.tags?.includes('peril') && state.skillTest.investigator !== i.id)
+      !i.location
         ? []
         : attachmentsAt(state, i.location).flatMap((a) =>
             (playerCardBehavior(a.code)?.locationAttachmentAbilities?.(state, a, i.id) ?? [])
@@ -15392,11 +15417,7 @@ function fastInvestigatorOptions(state: GameState, skipHandOf?: InvestigatorId):
           ),
     ),
     ...active
-      .filter(
-        (i) =>
-          i.id !== skipHandOf &&
-          (!state.skillTest?.tags?.includes('peril') || i.id === state.skillTest.investigator),
-      )
+      .filter((i) => i.id !== skipHandOf)
       .flatMap((i) =>
         cards(i.id)
           .filter(
@@ -15458,7 +15479,10 @@ function fastInvestigatorOptions(state: GameState, skipHandOf?: InvestigatorId):
         .filter((a) => !a.faceDown)
         .flatMap((a) => playerCardBehavior(a.code)?.placedFastOptions?.(state, a) ?? []),
     ].filter((o) => !fastAbilitiesBlocked(state, o.investigator)),
-  ].filter((o) => withinLimit(state, o.key, o.investigator, o.limit))
+  ].filter(
+    (o) =>
+      !barredByPeril(state, o.investigator) && withinLimit(state, o.key, o.investigator, o.limit),
+  )
 }
 
 function testOptions(state: GameState, test: SkillTest): ReactionOption[] {
@@ -15496,7 +15520,11 @@ function testOptions(state: GameState, test: SkillTest): ReactionOption[] {
     ...wouldRevealAssetOptions(state, test.investigator),
     ...treacheries,
     ...fastInvestigatorOptions(state),
-  ].filter((o) => withinLimit(state, o.key, o.investigator, o.limit))
+  ].filter(
+    (o) =>
+      !barredByPeril(state, o.investigator, test) &&
+      withinLimit(state, o.key, o.investigator, o.limit),
+  )
 }
 
 /**
@@ -15818,7 +15846,10 @@ function reactionOptions(state: GameState, trigger: Trigger): ReactionOption[] {
     ...fromAttachments,
     ...fromScenario,
     ...fromTreacheries,
-  ].filter((o) => !getInvestigator(state, o.investigator).eliminated)
+  ].filter(
+    (o) =>
+      !getInvestigator(state, o.investigator).eliminated && !barredByPeril(state, o.investigator),
+  )
 }
 
 /**

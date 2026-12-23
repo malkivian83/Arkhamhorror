@@ -27,6 +27,8 @@ export function resignAbilityInPlay(state: GameState, investigator: string): boo
 }
 registerPlayerCard({
   code: '02151',
+  // RR Attacks of Opportunity: resigning never provokes them.
+  noAttacksOfOpportunity: true,
   canPlay: resignAbilityInPlay,
   play: (_state, investigator) => [{ type: 'Resign', investigator }],
 })

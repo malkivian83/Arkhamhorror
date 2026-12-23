@@ -28,6 +28,7 @@ const portable = new Set([
   'onTokenRevealed',
   'permanent',
   'noAttacksOfOpportunity',
+  'investigateAction',
   'discardWhenEmpty',
 ])
 export function registerReviewedReprint(code: string, behaviorSource: string): void {

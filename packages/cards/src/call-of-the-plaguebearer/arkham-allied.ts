@@ -351,7 +351,7 @@ registerPlayerCard({
     if (t.type !== 'afterUsesSpent' || a.exhausted || a.horror === 0) return []
     const spent = t.asset
     const kind = spent && playerCardDef(spent.code)?.uses?.type
-    return spent?.owner === a.owner && (kind === 'charges' || kind === 'secrets')
+    return spent?.owner === a.owner && (kind === 'charge' || kind === 'secret')
       ? [
           {
             key: `${a.id}:instead`,

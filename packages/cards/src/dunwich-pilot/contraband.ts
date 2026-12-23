@@ -5,7 +5,7 @@ import { assetName, assetsHere, chooseTarget } from './helpers'
 const targets = (state: GameState, investigator: string) =>
   assetsHere(state, investigator).filter(
     (asset) =>
-      asset.uses > 0 && ['ammo', 'supplies'].includes(playerCardDef(asset.code)?.uses?.type ?? ''),
+      asset.uses > 0 && ['ammo', 'supply'].includes(playerCardDef(asset.code)?.uses?.type ?? ''),
   )
 registerPlayerCard({
   code: '02109',

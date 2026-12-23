@@ -6,6 +6,7 @@ import { ask, continuation, destinations, moveChoices } from '../dunwich-pilot/e
 export function registerPhysicalFitness(code: string, heal: number): void {
   registerPlayerCard({
     code,
+    moveAction: true,
     canPlay: (state, investigator) => destinations(state, investigator).length > 0,
     play: (state, investigator) => {
       const from = getInvestigator(state, investigator).location ?? ''

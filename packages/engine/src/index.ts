@@ -6,6 +6,7 @@ export { filterImmediateActions, filterImmediateAbilities } from './immediate-op
 export {
   attackBlocked,
   actionKinds,
+  provokesAttacksOfOpportunity,
   abilityActionKinds,
   availableAbilities,
   availableActions,
@@ -156,6 +157,7 @@ export {
   testBaseValue,
   skillTestValue,
   skillValueFor,
+  barredByPeril,
   canCommitFrom,
   successChance,
   totalDoom,

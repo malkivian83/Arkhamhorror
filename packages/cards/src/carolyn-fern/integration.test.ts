@@ -31,7 +31,11 @@ describe('Carolyn Fern: starter deck and campaign', () => {
         card.code,
       ).toHaveLength(1)
     }
-    for (const c of definitions) expect(playerCardDef(c.code)).toEqual(c)
+    // The type of uses is registered in singular.
+    for (const { uses, ...c } of definitions) {
+      expect(playerCardDef(c.code)).toMatchObject(c)
+      expect(playerCardDef(c.code)!.uses?.count).toBe(uses?.count)
+    }
   })
 
   it('imports the official list from ArkhamDB and starts a scenario with a real basic weakness', () => {

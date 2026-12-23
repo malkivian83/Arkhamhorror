@@ -4,6 +4,7 @@ import { ask, attackable } from '../dunwich-pilot/effects'
 // RR: Fight, Attacks of Opportunity. Resources precede the test, regardless of its result.
 registerPlayerCard({
   code: '60111',
+  fightAction: true,
   noAttacksOfOpportunity: true,
   canPlay: (s, by) => attackable(s, by).length > 0,
   play: (s, by) => [

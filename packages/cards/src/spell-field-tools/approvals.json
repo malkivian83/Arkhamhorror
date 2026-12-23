@@ -73,7 +73,7 @@
       "status": "verified",
       "module": "card-60561",
       "test": "rules.test.ts",
-      "uses": { "count": 5, "type": "supplie" }
+      "uses": { "count": 5, "type": "supply" }
     },
     {
       "code": "60461",

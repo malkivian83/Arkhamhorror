@@ -113,6 +113,7 @@ export function registerEvents(code: string): boolean {
     }
     registerPlayerCard({
       code,
+      moveAction: true,
       canPlay: (s, by) => destinations(s, by).length > 0,
       play: (s, by) =>
         ask(
@@ -122,7 +123,7 @@ export function registerEvents(code: string): boolean {
             params: { name: getInvestigator(s, by).name, location: l.name },
             target: { type: 'location', id: l.id },
             then: [
-              { type: 'MoveTo', investigator: by, location: l.id },
+              { type: 'MoveTo', investigator: by, location: l.id, moveAction: true },
               {
                 type: 'RevealTokenOutsideTest',
                 investigator: by,

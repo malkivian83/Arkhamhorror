@@ -1019,7 +1019,12 @@ export function provokesAttacksOfOpportunity(action: Action): boolean {
   if (action.kind === 'play') {
     const behavior = playerCardBehavior(action.card)
     // Fight, evade and parley actions do not provoke attacks of opportunity.
-    return !behavior?.evadeAction && !behavior?.noAttacksOfOpportunity && !behavior?.parley
+    return (
+      !behavior?.fightAction &&
+      !behavior?.evadeAction &&
+      !behavior?.noAttacksOfOpportunity &&
+      !behavior?.parley
+    )
   }
   return action.kind !== 'fight' && action.kind !== 'evade'
 }
