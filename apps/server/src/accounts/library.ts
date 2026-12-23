@@ -124,7 +124,8 @@ export function library(
         input = req.body,
         id = req.params.id
       requireValue(input.name.trim())
-      validatePayload(input.kind, input.payload)
+      // A deletion stores no payload: saves this version cannot read must still be removable.
+      if (!input.deleted) validatePayload(input.kind, input.payload)
       const serialized = JSON.stringify(input.deleted ? {} : input.payload)
       requireValue(Buffer.byteLength(serialized) <= 19_000_000, 'too_large', 413)
       const requestHash = digest(JSON.stringify(input))

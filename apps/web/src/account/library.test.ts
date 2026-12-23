@@ -20,6 +20,7 @@ let library: typeof import('./library'),
   apiModule: typeof import('./api'),
   scoped: typeof import('./storage')
 let remote: Map<string, CloudDocument>, operations: Map<string, number>, writes: DocumentWrite[]
+let rejects: (body: DocumentWrite) => boolean = () => false
 let disconnect = false,
   loseResponse = false
 const game = () => session(null, null, newCampaign('brethren-of-ash', ['joe'], 'standard'))
@@ -56,6 +57,7 @@ beforeEach(async () => {
   operations = new Map()
   writes = []
   disconnect = false
+  rejects = () => false
   loseResponse = false
   vi.stubGlobal('localStorage', storage)
   vi.stubGlobal('sessionStorage', tabStorage)
@@ -75,6 +77,7 @@ beforeEach(async () => {
       if (options.method === 'PUT') {
         const body = JSON.parse(String(options.body)) as DocumentWrite
         writes.push(body)
+        if (rejects(body)) return reply({ code: 'invalid_save' }, 400)
         const operation = operations.get(body.operationId)
         if (operation) return reply({ revision: operation })
         if ((remote.get(documentId)?.revision ?? 0) !== body.revision)
@@ -251,6 +254,27 @@ describe('guardado online de la biblioteca', () => {
     expect(writes.at(-1)!.operationId).toBe(original.operationId)
     expect(remote.get(documentId!)?.revision).toBe(1)
     expect(library.documents.value[0]!.operation).toBeNull()
+  })
+  it('un documento rechazado no bloquea a los demás y se reintenta con sus datos nuevos', async () => {
+    rejects = (body) => body.name === 'Broken'
+    const broken = await library.saveDocument('campaign', 'Broken', game())
+    const other = await library.saveDocument('campaign', 'Other', game())
+    await library.flush()
+    expect(remote.has(broken!)).toBe(false)
+    expect(remote.get(other!)?.name).toBe('Other')
+    expect(library.syncStatus.value).toBe('error')
+    expect(library.syncError.value).toBe('invalid_save')
+    // It is not resent in a loop...
+    await vi.advanceTimersByTimeAsync(5000)
+    const attempts = writes.filter((w) => w.name === 'Broken').length
+    await vi.advanceTimersByTimeAsync(5000)
+    expect(writes.filter((w) => w.name === 'Broken')).toHaveLength(attempts)
+    // ...and the next change replaces the rejected write.
+    await library.saveDocument('campaign', 'Fixed', game(), broken)
+    await library.flush()
+    expect(remote.get(broken!)?.name).toBe('Fixed')
+    expect(library.syncStatus.value).toBe('saved')
+    expect(library.syncError.value).toBe('')
   })
   it('mantiene cambios hechos durante una escritura para la siguiente revisión', async () => {
     const originalFetch = fetch

@@ -41,9 +41,13 @@ export function flush(): Promise<void> {
     flushing = undefined
   }))
 }
+/** The server refused this document itself: retrying it unchanged cannot succeed. */
+const isRejection = (error: unknown): error is ApiError =>
+  error instanceof ApiError && [400, 413, 422].includes(error.status)
 async function runFlush() {
   if (running || stopped || !account.value.user || !pending()) return
   running = true
+  let rejected = ''
   try {
     await recoverAccountSession()
     for (const record of records.values()) {
@@ -73,16 +77,27 @@ async function runFlush() {
           record.conflict = true
           continue
         }
+        if (isRejection(error)) {
+          // Nothing was stored. Rebuild the write from the latest local copy next time, and
+          // let the other documents through meanwhile.
+          record.operation = null
+          record.dirty = true
+          rejected ||= error.code
+          continue
+        }
         throw error
       }
     }
     syncStatus.value = [...records.values()].some((d) => d.conflict)
       ? 'conflict'
-      : pending()
-        ? 'pending'
-        : 'saved'
-    syncError.value = ''
-    if (pending() && syncStatus.value !== 'conflict') schedule()
+      : rejected
+        ? 'error'
+        : pending()
+          ? 'pending'
+          : 'saved'
+    syncError.value = rejected
+    // A rejected document waits for the next change instead of being resent in a loop.
+    if (syncStatus.value === 'pending') schedule()
   } catch (error) {
     syncError.value = error instanceof ApiError ? error.code : 'internal'
     syncStatus.value = syncError.value === 'network' ? 'offline' : 'error'
