@@ -712,6 +712,14 @@ export interface PlayerCardBehavior {
   ) => Message[]
   playsStoredCards?: boolean
   exhaustToPlayStored?: boolean
+  /** Uses spent as an additional cost to play a stored card. */
+  storedUseCost?: number
+  /** The stored card stays attached after it is played. */
+  keepsPlayedStored?: boolean
+  /** Events playable from the discard pile by spending 1 use, then removed from the game. */
+  playsDiscardEvents?: (code: CardCode) => boolean
+  /** It can play an event again after it resolves. */
+  replaysEvents?: boolean
   hiddenStoredCards?: boolean
   storedLimit?: number
   discardWhenStoredEmpty?: boolean

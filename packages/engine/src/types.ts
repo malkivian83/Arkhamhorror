@@ -342,6 +342,8 @@ export interface Enemy extends EnemyCard {
  * investigator's turn, or the next attack performed against the enemy this phase.
  */
 export interface EnemyModifier {
+  /** Skill value of anyone fighting, evading or parleying with it (Eyes of Valusia). */
+  skillBonus?: number
   cannotTakeDamage?: boolean
   cannotDamageBy?: InvestigatorId
   cannotEngage?: InvestigatorId
@@ -1146,6 +1148,8 @@ type MessageBody =
   | { type: 'MoveResourcesToUses'; investigator: InvestigatorId; asset: AssetId; amount: number }
   | { type: 'PrimeFightTokenConversion'; investigator: InvestigatorId; code: CardCode }
   | { type: 'EndEventResolution'; code: CardCode }
+  /** Play an event that just resolved again, as if it were in hand (Double, Double). */
+  | { type: 'ReplayEvent'; investigator: InvestigatorId; code: CardCode; from: 'discard' | 'deck' }
   | {
       type: 'BeginEventCopy'
       discardOwner?: InvestigatorId
@@ -1525,6 +1529,11 @@ type MessageBody =
       fastWindow?: boolean
       anyFastWindow?: boolean
       storedPlaySource?: AssetId
+      /** Asset whose permission and extra cost allow this play from the discard pile. */
+      viaAsset?: AssetId
+      /** The player declined that permission and plays another copy. */
+      withoutPermission?: boolean
+      afterPlay?: AfterPlay
       fromStored?: { asset: AssetId; index: number }
       modifiersResolved?: boolean
       consideredModifiers?: AssetId[]
@@ -2785,6 +2794,8 @@ type MessageBody =
       to: DamageHolder
       kind: 'damage' | 'horror'
       by?: InvestigatorId
+      /** Part of a larger simultaneous move: the last message checks defeat. */
+      deferDefeat?: boolean
     }
   /** A simultaneous allocation; check defeat only after all tokens have moved. */
   | {
@@ -2824,6 +2835,9 @@ type MessageBody =
   | { type: 'RemoveEnemyFromGame'; enemy: EnemyId; leavingResolved?: boolean }
 
 /** Una carta que puede tener daño u horror. */
+/** What happens to a played event, instead of its usual destination, once it resolves. */
+export type AfterPlay = { type: 'remove' } | { type: 'store'; asset: AssetId }
+
 export type DamageHolder =
   | { type: 'investigator'; id: InvestigatorId }
   | { type: 'asset'; id: AssetId }
@@ -3025,7 +3039,13 @@ export type Trigger =
   | { type: 'afterPlayAsset'; investigator: InvestigatorId; code: CardCode; asset?: AssetId }
   /** Se ha jugado una carta (pagado su coste), de cualquier tipo (Acordes tortuosos). */
   | { type: 'afterPlayCard'; investigator: InvestigatorId; code: CardCode }
-  | { type: 'afterEventPlayed'; investigator: InvestigatorId; code: CardCode }
+  | {
+      type: 'afterEventPlayed'
+      investigator: InvestigatorId
+      code: CardCode
+      /** Zone holding the resolved physical card, only while a replaying asset observes it. */
+      resting?: 'discard' | 'deck'
+    }
   | {
       type: 'afterActionAbility'
       investigator: InvestigatorId
@@ -3414,6 +3434,9 @@ export interface GameState {
     investigator: InvestigatorId
     code: CardCode
     provisional: boolean
+    afterPlay?: AfterPlay
+    /** Where the event attached itself while resolving. */
+    attached?: { zone: 'treachery' | 'location' | 'asset' | 'upgrade'; id: string }
   }[]
   hasEventCopies?: boolean
   scenarioDoomCancellations?: CardCode[]

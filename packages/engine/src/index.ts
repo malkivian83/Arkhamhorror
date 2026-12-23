@@ -1,5 +1,5 @@
 export { movableDiscard } from './state'
-export { actualDiscard } from './resolving-events'
+export { actualDiscard, canReplayEvent } from './resolving-events'
 export { adjacentPositions, discardLocked, emptyAdjacentPositions, gridNeighbors } from './state'
 export { cluesBlocked, commitIcons } from './handlers'
 export { filterImmediateActions, filterImmediateAbilities } from './immediate-options'
@@ -200,6 +200,7 @@ export {
   nextStepToward,
   placedLocation,
   playableHand,
+  discardPlaySources,
   push,
   shroudOf,
   updateInvestigator,
