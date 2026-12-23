@@ -136,6 +136,7 @@
   {
     "code": "11035",
     "name": "Dial of Ancients",
+    "deckLimit": 1,
     "type": "asset",
     "class": "seeker",
     "traits": ["Item", "Relic", "Cursed"],

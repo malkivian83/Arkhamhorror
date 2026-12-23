@@ -410,9 +410,13 @@ export function registerNathanielCard(code: string): void {
       code,
       fightAction: true,
       noAttacksOfOpportunity: true,
+      ...(code === '60112' ? { observesCanceledAttacks: true } : {}),
       handReactions: (s, t, by) => {
         if (
-          t.type !== (code === '60112' ? 'afterEnemyAttack' : 'whenEnemyAttacks') ||
+          (t.type !== 'afterEnemyAttack' &&
+            t.type !== 'afterCanceledEnemyAttack' &&
+            t.type !== 'whenEnemyAttacks') ||
+          (code === '60112') === (t.type === 'whenEnemyAttacks') ||
           t.investigator !== by
         )
           return []

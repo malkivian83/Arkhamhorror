@@ -90,8 +90,12 @@ export function gameView(lobby: Lobby, user: string): OnlineGame {
         exhausted: a.exhausted ? 1 : 0,
       },
     })
-  for (const t of Object.values(g.treacheries))
+  for (const t of Object.values(g.treacheries)) {
+    // Only the investigator holding a hidden card knows which one it is.
+    if (t.hidden && !(t.placement.type === 'threatArea' && t.placement.investigator === mine))
+      continue
     cards.push({ id: t.id, code: t.code, name: t.name, detail: 'online.play.card', params: {} })
+  }
   for (const a of Object.values(g.placedAssets ?? {}))
     if (!a.faceDown)
       cards.push({ id: a.id, code: a.code, name: a.name, detail: 'online.play.card', params: {} })

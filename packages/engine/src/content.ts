@@ -800,6 +800,8 @@ export interface PlayerCardBehavior {
   recordsEntryTurn?: boolean
   observesCommitCopies?: boolean
   fightAction?: boolean
+  /** In hand: it may be played after an attack that was canceled (Counterpunch). */
+  observesCanceledAttacks?: boolean
   additionalPlayDiscard?: { max: number }
   selfCostModifier?: (
     state: GameState,

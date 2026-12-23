@@ -2832,6 +2832,8 @@ type MessageBody =
   /** El enemigo abandona el juego y va a la zona de victoria (sin ser derrotado). */
   | { type: 'EnemyToVictory'; enemy: EnemyId; defeated?: Enemy }
   /** El enemigo se retira de la partida (no va a ninguna pila). */
+  /** Shuffles the encounter discard pile back into an empty encounter deck. */
+  | { type: 'RefillEncounterDeck' }
   | { type: 'RemoveEnemyFromGame'; enemy: EnemyId; leavingResolved?: boolean }
 
 /** Una carta que puede tener daño u horror. */
