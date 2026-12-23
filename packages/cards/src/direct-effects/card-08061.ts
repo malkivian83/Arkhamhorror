@@ -1,4 +1,10 @@
-import { assetSlots, getInvestigator, registerPlayerCard, type GameState } from '@lcg/engine'
+import {
+  healableBy,
+  assetSlots,
+  getInvestigator,
+  registerPlayerCard,
+  type GameState,
+} from '@lcg/engine'
 import { ask, continuation } from '../dunwich-pilot/effects'
 // Meditative Trance: for each of your filled arcane slots, heal 1 damage or 1 horror.
 const filled = (s: GameState, by: string) =>
@@ -10,7 +16,7 @@ registerPlayerCard({
   code: '08061',
   canPlay: (s, by) => {
     const me = getInvestigator(s, by)
-    return filled(s, by) > 0 && me.damage + me.horror > 0
+    return filled(s, by) > 0 && (healableBy(s, by, me, 'damage') || healableBy(s, by, me, 'horror'))
   },
   play: (s, by) => [continuation('08061', by, 'heal', { remaining: filled(s, by) })],
   effect: (s, by, _step, data) => {
@@ -19,7 +25,7 @@ registerPlayerCard({
     if (remaining <= 0) return []
     const next = continuation('08061', by, 'heal', { remaining: remaining - 1 })
     return ask(by, [
-      ...(me.damage > 0
+      ...(healableBy(s, by, me, 'damage')
         ? [
             {
               label: 'choice.healDamage',
@@ -27,7 +33,7 @@ registerPlayerCard({
             },
           ]
         : []),
-      ...(me.horror > 0
+      ...(healableBy(s, by, me, 'horror')
         ? [
             {
               label: 'choice.healHorror',

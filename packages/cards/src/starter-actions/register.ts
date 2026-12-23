@@ -1,4 +1,5 @@
 import {
+  healableBy,
   getInvestigator,
   playerCardDef,
   registerPlayerCard,
@@ -43,7 +44,7 @@ export function healStep(
   const amounts = { damage: kind === 'damage' ? 1 : 0, horror: kind === 'horror' ? 1 : 0 }
   return ask(by, [
     ...investigators
-      .filter((i) => i[kind] > 0)
+      .filter((i) => healableBy(state, by, i, kind))
       .map((i): Choice => ({
         label,
         params: { name: i.name },

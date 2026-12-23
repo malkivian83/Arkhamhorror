@@ -395,3 +395,6 @@
 - Lotes 190 y 191 locales sobre fa989852. Depredador o presa y Hacer caso al sueño. 105 pendientes.
 - Lote 192 local sobre fa989852. «Dios reconocerá a los suyos…». 104 pendientes.
 - Lote 193 local sobre fa989852. Espejo astral. 103 pendientes.
+
+- 2026-12: [198 · Eventos que se juegan de nuevo](198-eventos-repetidos.md) en main. Seis códigos estándar nuevos y la enlazada 10036, sin reediciones. Quedan 82 estándar y 25 perfiles. Inventario en tmp/lot198/pending-final.json.
+- Lote 198 verificado con todas las pruebas de motor y cartas (8.740), toda la suite web (1.806), inventario, tipos, lint y formato. Repetir si cambia el alcance afectado. 8140 miniaturas.

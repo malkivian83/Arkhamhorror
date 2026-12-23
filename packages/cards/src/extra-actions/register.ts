@@ -34,6 +34,7 @@ const immediate = (by: string, rule: ImmediateActionRule = {}): Message => ({
   investigator: by,
   rule,
 })
+const considering = new Set<string>()
 export const canGrant = (s: GameState, by: string, rule: ImmediateActionRule) => {
   const i = getInvestigator(s, by),
     own = turnActionTiming(s, by) !== null
@@ -54,14 +55,20 @@ export const canGrant = (s: GameState, by: string, rule: ImmediateActionRule) =>
       },
     ],
   }
-  return (
-    mayParticipate(s, by) &&
-    !i.eliminated &&
-    !!(
-      filterImmediateActions(preview, by, rule).length +
-      filterImmediateAbilities(preview, by, rule).length
+  if (!mayParticipate(s, by) || i.eliminated) return false
+  // A card that grants an action asks this while its own play is being considered: it cannot be
+  // the action that makes itself playable.
+  const question = by + JSON.stringify(rule?.types ?? null)
+  if (considering.has(question)) return false
+  considering.add(question)
+  try {
+    return (
+      filterImmediateActions(preview, by, rule).length > 0 ||
+      filterImmediateAbilities(preview, by, rule).length > 0
     )
-  )
+  } finally {
+    considering.delete(question)
+  }
 }
 const fast = (a: Asset, then: Message[]) => ({ ...option(a, then), actions: 0, provokes: false })
 const actionsFast = (code: string, s: GameState, a: Asset) => {
@@ -121,8 +128,10 @@ export const freeAbilities = (
           .map((o) => ({ ...o, actions: 0, provokes: false }))
       : []),
   ]
+  // The same ability has one option for each enemy it can target.
+  const id = (o: AbilityOption) => o.key + JSON.stringify([o.label, o.target, o.params])
   return options
-    .filter((o, n, all) => all.findIndex((x) => x.key === o.key) === n)
+    .filter((o, n, all) => all.findIndex((x) => id(x) === id(o)) === n)
     .flatMap((o) => {
       const a = owned(s, by).find((a) => o.key.startsWith(a.id + ':'))
       const extra = Math.max(0, o.actions - 1)
@@ -160,6 +169,80 @@ export const freeAbilities = (
         },
       ]
     })
+}
+const PAID = [
+  'ExhaustAsset',
+  'SpendUses',
+  'PlaceDoomOnAsset',
+  'DiscardAsset',
+  'RemoveAssetFromGame',
+  'DamageAsset',
+]
+/** The effects of an ability without the costs that some cards resolve as its first effects. */
+const withoutCosts = (o: AbilityOption, a: Asset): Message[] => {
+  let at = 0
+  for (const m of o.then)
+    if (
+      (PAID.includes(m.type) && 'asset' in m && m.asset === a.id) ||
+      (m.type === 'SpendResources' && m.investigator === a.owner)
+    )
+      at++
+    else break
+  return o.then.slice(at)
+}
+/** "Ignoring all costs": actions, uses, exhaustion, resources and any other cost are waived. */
+export const costlessAbilities = (
+  s: GameState,
+  by: string,
+  asset: Asset,
+  allowFast = true,
+): Choice[] => {
+  if (!mayParticipate(s, by)) return []
+  const lent: Asset = {
+    ...asset,
+    exhausted: false,
+    uses: Math.max(asset.uses, playerCardDef(asset.code)?.uses?.count ?? 0, 1),
+  }
+  const preview: GameState = {
+    ...s,
+    assets: { ...s.assets, [asset.id]: lent },
+    investigators: s.investigators.map((i) =>
+      i.id === by ? { ...i, actionsRemaining: 100, resources: Math.max(100, i.resources) } : i,
+    ),
+  }
+  const options: AbilityOption[] = [
+    ...availableAbilities(preview, by).filter((o) => o.key.startsWith(asset.id + ':')),
+    ...(allowFast
+      ? (playerCardBehavior(asset.code)?.fastOptions?.(preview, lent) ?? []).map((o) => ({
+          ...o,
+          actions: 0,
+          provokes: false,
+        }))
+      : []),
+  ]
+  const id = (o: AbilityOption) => o.key + JSON.stringify([o.label, o.target, o.params])
+  return options
+    .filter((o, n, all) => all.findIndex((x) => id(x) === id(o)) === n)
+    .filter((o) => o.actions > 0 || (allowFast && o.actions === 0))
+    .map((o) => ({
+      label: o.label,
+      ...(o.params ? { params: o.params } : {}),
+      ...(o.target ? { target: o.target } : {}),
+      then: [
+        {
+          type: 'UseAbility',
+          investigator: by,
+          key: o.key,
+          actions: 0,
+          printedActions: o.actions,
+          provokes: false,
+          ...(o.actionKind ? { actionKind: o.actionKind } : {}),
+          ...(o.parley ? { parley: true } : {}),
+          ...(o.limit ? { limit: o.limit } : {}),
+          then: withoutCosts(o, asset),
+        },
+      ],
+    }))
 }
 const spells = (a: Asset) =>
   playerCardDef(a.code)?.traits.some((t) => ['Spell', 'Ritual'].includes(t)) ?? false

@@ -1,4 +1,5 @@
 import {
+  healableBy,
   enemyBehavior,
   findEnemy,
   getInvestigator,
@@ -171,7 +172,9 @@ export function registerMoreWindows(code: string): boolean {
         if (t.type !== 'afterAssetEntersPlay' || t.asset !== a.id) return []
         const choices = [
           ...near(s, a.owner)
-            .filter((i) => i.damage > 0 || i.horror > 0)
+            .filter(
+              (i) => healableBy(s, a.owner, i, 'damage') || healableBy(s, a.owner, i, 'horror'),
+            )
             .map((i) => ({
               label: 'choice.windowHeal',
               params: { name: i.name },
@@ -244,7 +247,7 @@ export function registerMoreWindows(code: string): boolean {
       abilities: (s, a, by) => {
         if (a.exhausted || a.uses < 1) return []
         const targets = [
-          ...(getInvestigator(s, by).damage > 0
+          ...(healableBy(s, by, getInvestigator(s, by), 'damage')
             ? [{ id: by, asset: false, name: getInvestigator(s, by).name }]
             : []),
           ...Object.values(s.assets)

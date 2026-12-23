@@ -1,5 +1,6 @@
 // RR: Reactions, Complete Resolution, Myriad, Healing, Constant Abilities, Skill Tests.
 import {
+  healableBy,
   registerPlayerCard,
   playerCardDef,
   getInvestigator,
@@ -18,7 +19,7 @@ const healChoices = (s: GameState, by: string): Choice[] => {
   return [
     ...nearby.flatMap((i) =>
       (['damage', 'horror'] as const)
-        .filter((kind) => i[kind] > 0)
+        .filter((kind) => healableBy(s, by, i, kind))
         .map((kind) => ({
           label:
             kind === 'damage' ? 'choice.conditionalHealDamage' : 'choice.conditionalHealHorror',

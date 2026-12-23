@@ -2,7 +2,7 @@ import { copyPreview, copyTargets } from './event-copy-source'
 import {
   actBehavior,
   agendaBehavior,
-  enemyBehavior,
+  activeEnemyBehavior,
   investigatorBehavior,
   locationBehavior,
   assetBehavior,
@@ -31,6 +31,7 @@ import {
   findEnemy,
   enemyHasKeyword,
   engagedEnemies,
+  isMassive,
   getInvestigator,
   getLocation,
   perInvestigator,
@@ -271,6 +272,7 @@ function minimumPlayCost(
   const zones: ('hand' | 'discard')[] = from
     ? [from]
     : (i.hand.includes(code) ||
+          state.market?.some((c) => c.code === code) ||
           Object.values(state.assets).some(
             (a) =>
               a.owner === id &&
@@ -438,7 +440,7 @@ export function availableActions(state: GameState, id: InvestigatorId): Action[]
       .filter((e) => !e.cannotBeEvaded)
       .map((e): Action => ({ kind: 'evade', enemy: e.id })),
     ...enemiesHere
-      .filter((e) => e.engagedWith !== id && !e.keywords.includes('massive'))
+      .filter((e) => e.engagedWith !== id && !isMassive(state, e))
       .filter(
         (e) =>
           investigator.etherealRound !== state.round &&
@@ -569,7 +571,7 @@ export function traitActionCard(state: GameState, id: InvestigatorId, code: Card
 
 /** RR Immune: the enemy is immune to player card effects (Feline Hybrid). */
 export function immuneToPlayerCards(enemy: Enemy): boolean {
-  return !!enemyBehavior(enemy.code)?.immuneToPlayerCards
+  return !!activeEnemyBehavior(enemy)?.immuneToPlayerCards
 }
 
 /** The [action] ability is printed on a controlled asset with the trait (key sset:…). */
@@ -680,7 +682,7 @@ function moveCost(state: GameState, location: string): number {
     ) +
     // Enemies that make entering or leaving their location cost more (Giant Albino Penguin).
     Object.values(state.enemies).reduce(
-      (sum, e) => (e.location === location ? sum + (enemyBehavior(e.code)?.moveCost ?? 0) : sum),
+      (sum, e) => (e.location === location ? sum + (activeEnemyBehavior(e)?.moveCost ?? 0) : sum),
       0,
     )
   )
@@ -810,7 +812,88 @@ export function withinLimit(
  * localización y de sus apoyos (RR "Activate"). Se filtran por límites y
  * acciones restantes.
  */
+/** The enemy attacked by a fight ability, chosen before activating it. */
+function attackedEnemy(o: AbilityOption): string | undefined {
+  const test = o.then.find((m) => m.type === 'BeginSkillTest')
+  if (test?.type === 'BeginSkillTest' && test.kind.type === 'fight') return test.kind.enemy
+  return (o.actionKind === 'fight' || fightAbility(o.then)) && o.target?.type === 'enemy'
+    ? o.target.id
+    : undefined
+}
+
 export function availableAbilities(state: GameState, id: InvestigatorId): AbilityOption[] {
+  const engaged = new Set(engagedEnemies(state, id).map((e) => e.id))
+  const mine = Object.values(state.assets).filter((a) => a.owner === id)
+  const distant = mine.filter((a) =>
+    a.upgrades?.some((u) => playerCardBehavior(u.code)?.attachedOnlyDistant),
+  )
+  const allowed = (all: AbilityOption[]) =>
+    distant.length
+      ? all.filter(
+          (o) =>
+            !distant.some((a) => o.key.startsWith(a.id + ':')) ||
+            !engaged.has(attackedEnemy(o) ?? ''),
+        )
+      : all
+  return [...allowed(printedAbilities(state, id)), ...supportedAttacks(state, id, mine)]
+}
+
+/** Fight abilities whose targets are extended by an event in hand or attached to the asset. */
+function supportedAttacks(
+  state: GameState,
+  id: InvestigatorId,
+  mine: import('./types').Asset[],
+): AbilityOption[] {
+  const { hand, location, eliminated } = getInvestigator(state, id)
+  if (eliminated || location === null || assetsBlocked(state, id)) return []
+  const events = [...new Set(hand)].filter(
+    (code) =>
+      playerCardBehavior(code)?.supportsAttacks &&
+      cardAllowed(state, id, code) &&
+      !playBlocked(state, id, 'event') &&
+      !scenarioBehavior(state.scenarioId)?.cannotPlay?.(state, id, code) &&
+      cardCost(state, id, code) <= spendableFor(state, id, code),
+  )
+  return mine.flatMap((asset) => {
+    const sources = [
+      ...events.map((code) => ({ code, index: undefined as number | undefined })),
+      ...(asset.upgrades ?? []).map((u, index) => ({ code: u.code, index })),
+    ]
+    return sources.flatMap(({ code, index }) => {
+      const support = playerCardBehavior(code)?.supportsAttacks?.(state, id, asset, index)
+      if (!support?.enemies.length) return []
+      const cost = index === undefined ? cardCost(state, id, code) : 0
+      const targets = new Set(support.enemies)
+      // The abilities are those it would have if each target were here and could be attacked.
+      const preview: GameState = {
+        ...state,
+        investigators: state.investigators.map((i) =>
+          i.id === id ? { ...i, resources: Math.max(0, i.resources - cost) } : i,
+        ),
+        enemies: Object.fromEntries(
+          Object.entries(state.enemies)
+            .filter(([key]) => targets.has(key))
+            .map(([key, e]) => [key, { ...e, location, ignoresAloof: true }]),
+        ),
+      }
+      return printedAbilities(preview, id)
+        .filter((o) => o.key.startsWith(asset.id + ':') && targets.has(attackedEnemy(o) ?? ''))
+        .map((o) => ({
+          ...o,
+          key: `${o.key}:with:${code}`,
+          label: 'ability.supportedAttack',
+          params: {
+            card: playerCardDef(code)?.name ?? code,
+            asset: playerCardDef(asset.code)?.name ?? asset.code,
+            enemy: state.enemies[attackedEnemy(o)!]?.name ?? '',
+          },
+          then: [...support.before, ...o.then],
+        }))
+    })
+  })
+}
+
+function printedAbilities(state: GameState, id: InvestigatorId): AbilityOption[] {
   const investigator = getInvestigator(state, id)
   if (investigator.eliminated || investigator.location === null) return []
   const here = investigator.location
@@ -872,7 +955,7 @@ export function availableAbilities(state: GameState, id: InvestigatorId): Abilit
       }),
     ),
     ...enemiesAt(state, here).flatMap((e) =>
-      withTarget(enemyBehavior(e.code)?.abilities?.(state, e, id) ?? [], {
+      withTarget(activeEnemyBehavior(e)?.abilities?.(state, e, id) ?? [], {
         type: 'enemy',
         id: e.id,
       }),
@@ -1084,7 +1167,7 @@ export function attackBlocked(
   return (
     getInvestigator(state, id).etherealRound === state.round ||
     !!enemy.hasNoStats ||
-    enemyBehavior(enemy.code)?.canBeAttacked?.(state, enemy, id, source) === false ||
+    activeEnemyBehavior(enemy)?.canBeAttacked?.(state, enemy, id, source) === false ||
     (source !== undefined && !!playerCardDef(source) && immuneToPlayerCards(enemy)) ||
     restricted(state, id, (r) => !!r.attackTrait && (enemy.traits ?? []).includes(r.attackTrait))
   )
@@ -1127,6 +1210,20 @@ export function moveBlocked(state: GameState, id: InvestigatorId, scenarioEffect
 }
 
 /** Coste en recursos de una carta de su mano, con los cambios del escenario (Cabina de luces). */
+/** Discounts for the next asset played at an investigator's location (Charles Ross). */
+export function nextAssetDiscounts(state: GameState, id: InvestigatorId, code: CardCode) {
+  const def = playerCardDef(code)
+  const here = state.investigators.find((i) => i.id === id)?.location
+  return def?.type !== 'asset'
+    ? []
+    : (state.nextAssetDiscounts ?? []).filter(
+        (d) =>
+          def.traits.includes(d.trait) &&
+          here !== null &&
+          state.investigators.some((i) => i.id === d.investigator && i.location === here),
+      )
+}
+
 export function cardCost(
   state: GameState,
   id: InvestigatorId,
@@ -1161,6 +1258,7 @@ export function cardCost(
     cardOfRole(code, investigator.role)
       ? role.amount
       : 0
+  const announced = nextAssetDiscounts(state, id, code).reduce((n, d) => n + d.amount, 0)
   const controlled = Object.values(state.assets).filter((a) => a.owner === id)
   const passive = controlled.reduce(
     (n, a) => n + (assetBehavior(state, a)?.playedCardCostModifier?.(state, a, code) ?? 0),
@@ -1177,7 +1275,7 @@ export function cardCost(
       )
     : 0
   const adjusted =
-    printed + change + passive + fromHand + increase - discount - improvised - optional
+    printed + change + passive + fromHand + increase - discount - improvised - announced - optional
   return unclamped ? adjusted : Math.max(0, adjusted)
 }
 

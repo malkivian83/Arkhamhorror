@@ -1,4 +1,5 @@
 import {
+  healableBy,
   engagedEnemies,
   getInvestigator,
   investigatorsAt,
@@ -59,7 +60,7 @@ function options(s: GameState, a: Asset, by: InvestigatorId, variant: Variant): 
       then: [test(a, by, 'agility', e.evade, { type: 'evade', enemy: e.id })],
     }))
   return investigatorsAt(s, here)
-    .filter((i) => variant === 'supply' || i.damage > 0)
+    .filter((i) => variant === 'supply' || healableBy(s, by, i, 'damage'))
     .map((i) => ({
       key: a.id + ':' + variant + ':' + i.id,
       label: variant === 'heal' ? 'ability.upgradedHealDamage' : 'ability.upgradedSolutionSupply',

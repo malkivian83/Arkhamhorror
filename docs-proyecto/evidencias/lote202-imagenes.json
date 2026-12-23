@@ -1,0 +1,210 @@
+[
+  {
+    "art": "02115",
+    "language": "en",
+    "path": "/local-assets/cards/en/02115.jpg",
+    "source": "local:borrowed-plays/en",
+    "bytes": 128068,
+    "sha256": "9888de072451de61bab9aa4bf084ead003a61de14ffa297df457d77eecf8dbad"
+  },
+  {
+    "art": "02115",
+    "language": "es",
+    "path": "/local-assets/cards/es/02115.jpg",
+    "source": "local:borrowed-plays/es",
+    "bytes": 147347,
+    "sha256": "da7b8dad097a75c1a623e2ceaede68eaf663385ded9d77e010ae13c96cc365fe"
+  },
+  {
+    "art": "03149",
+    "language": "en",
+    "path": "/local-assets/cards/en/03149.jpg",
+    "source": "local:borrowed-plays/en",
+    "bytes": 130485,
+    "sha256": "6d38028b1916d4ff0bba937dc9f48a950d35fdd2b647ffc9d0bed76240f00f27"
+  },
+  {
+    "art": "03149",
+    "language": "es",
+    "path": "/local-assets/cards/es/03149.jpg",
+    "source": "local:borrowed-plays/es",
+    "bytes": 141938,
+    "sha256": "bfb59257d237e92b26dfa9898d44f29c91339c00420be745000858c20eec8228"
+  },
+  {
+    "art": "05319",
+    "language": "en",
+    "path": "/local-assets/cards/en/05319.jpg",
+    "source": "local:borrowed-plays/en",
+    "bytes": 123466,
+    "sha256": "84f33451bd2187ef0fb1cdd87569dcf17beeb2b6410dffe9229567ba21e8cf70"
+  },
+  {
+    "art": "05319",
+    "language": "es",
+    "path": "/local-assets/cards/es/05319.jpg",
+    "source": "local:borrowed-plays/es",
+    "bytes": 130096,
+    "sha256": "a5933bd73e453f35962138116257e90c0d35fc615c1c348688a0b1811128f186"
+  },
+  {
+    "art": "08051",
+    "language": "en",
+    "path": "/local-assets/cards/en/08051.jpg",
+    "source": "local:borrowed-plays/en",
+    "bytes": 126442,
+    "sha256": "20319664857893c4af1fa9f6e6f60778810951d5c4d43e1f49ddf4efe4401708"
+  },
+  {
+    "art": "08051",
+    "language": "es",
+    "path": "/local-assets/cards/es/08051.jpg",
+    "source": "local:borrowed-plays/es",
+    "bytes": 136163,
+    "sha256": "57f05a3112bf2df54dd0c7e4ef345823ae7fb48d44a213b65f3292d12c09286d"
+  },
+  {
+    "art": "08055",
+    "language": "en",
+    "path": "/local-assets/cards/en/08055.jpg",
+    "source": "local:borrowed-plays/en",
+    "bytes": 170266,
+    "sha256": "944e7fcab52fd1ebba6fdb12c9c515ec75a707dc3b4fb9d937f4f56c968352ea"
+  },
+  {
+    "art": "08055",
+    "language": "es",
+    "path": "/local-assets/cards/es/08055.jpg",
+    "source": "local:borrowed-plays/es",
+    "bytes": 197939,
+    "sha256": "7a7ee2ea59411286f886e24fbe08ccf571867c747471a259aca8e7ff23829a82"
+  },
+  {
+    "art": "10026",
+    "language": "en",
+    "path": "/local-assets/cards/en/10026.jpg",
+    "source": "local:borrowed-plays/en",
+    "bytes": 134804,
+    "sha256": "c6173085bccb90dfb2bdfe2e1c31bf92c268a5f70bd4b1ab8f2118711d391093"
+  },
+  {
+    "art": "10026",
+    "language": "es",
+    "path": "/local-assets/cards/es/10026.jpg",
+    "source": "local:borrowed-plays/es",
+    "bytes": 155662,
+    "sha256": "256753069d2c4b4b848d65498406a9fbd8d74878f61594dd763c4ea618c11fee"
+  },
+  {
+    "art": "10049",
+    "language": "en",
+    "path": "/local-assets/cards/en/10049.jpg",
+    "source": "local:borrowed-plays/en",
+    "bytes": 142955,
+    "sha256": "0a52be4b0de41d18e1aab62c7df93155a2e50df7ddb99100175da2f64c8ea510"
+  },
+  {
+    "art": "10049",
+    "language": "es",
+    "path": "/local-assets/cards/es/10049.jpg",
+    "source": "local:borrowed-plays/es",
+    "bytes": 157748,
+    "sha256": "9cbfa7a31efffe41c0c483e12c3a8e20eb803e30686f1033d6047c55a12e7ecf"
+  },
+  {
+    "art": "10070",
+    "language": "en",
+    "path": "/local-assets/cards/en/10070.jpg",
+    "source": "local:borrowed-plays/en",
+    "bytes": 134843,
+    "sha256": "b5ef6117d84b7b97f4ccf950052f600a0ef022a25d7eeef92c05d39f0f21d2b3"
+  },
+  {
+    "art": "10070",
+    "language": "es",
+    "path": "/local-assets/cards/es/10070.jpg",
+    "source": "local:borrowed-plays/es",
+    "bytes": 143120,
+    "sha256": "2fbe36511e9c599615df5bcb5137120da38f50358a2ab3c74f2bbf67ed7336ce"
+  },
+  {
+    "art": "05231",
+    "language": "en",
+    "path": "/local-assets/cards/en/05231.jpg",
+    "source": "local:borrowed-plays/en",
+    "bytes": 141884,
+    "sha256": "fc10771ce53798b2d49731b209eb3fe4affb85972d53b1100902f55feac49257"
+  },
+  {
+    "art": "05231",
+    "language": "es",
+    "path": "/local-assets/cards/es/05231.jpg",
+    "source": "local:borrowed-plays/es",
+    "bytes": 157142,
+    "sha256": "7f8fea2ba05dfd5674584cbbe3364c62f7727a9bb7d96a96306b591ef0a17ced"
+  },
+  {
+    "art": "10080",
+    "language": "en",
+    "path": "/local-assets/cards/en/10080.jpg",
+    "source": "local:borrowed-plays/en",
+    "bytes": 151439,
+    "sha256": "f57bb9271025a4f94d68d301cd98a5d69b37ebaeca91f24176c62431254ad7b8"
+  },
+  {
+    "art": "10080",
+    "language": "es",
+    "path": "/local-assets/cards/es/10080.jpg",
+    "source": "local:borrowed-plays/es",
+    "bytes": 162152,
+    "sha256": "83570734aeac414665937558d3aa52ad4f7a910c259fef8f68035c9426381fc9"
+  },
+  {
+    "art": "10113",
+    "language": "en",
+    "path": "/local-assets/cards/en/10113.jpg",
+    "source": "local:borrowed-plays/en",
+    "bytes": 143173,
+    "sha256": "4b4f6e18cf9ed1ec04c9fc0287363c86213f4f91a892b61916337c7194d458a2"
+  },
+  {
+    "art": "10113",
+    "language": "es",
+    "path": "/local-assets/cards/es/10113.jpg",
+    "source": "local:borrowed-plays/es",
+    "bytes": 155061,
+    "sha256": "1583582c9ab914c6707da413cdd743a3320e46af5206dc903fca9f35ca81ea94"
+  },
+  {
+    "art": "11116",
+    "language": "en",
+    "path": "/local-assets/cards/en/11116.jpg",
+    "source": "local:borrowed-plays/en",
+    "bytes": 138794,
+    "sha256": "ff2c6a5389fa0c1539411f3693c29ad5d3715bf63f355b46d7648798a8a46013"
+  },
+  {
+    "art": "11116",
+    "language": "es",
+    "path": "/local-assets/cards/es/11116.jpg",
+    "source": "local:borrowed-plays/es",
+    "bytes": 153123,
+    "sha256": "30af7a1a3ecb5c209989bcd9dbe3db46a8fd71fec9c3f38a1282626045c0e859"
+  },
+  {
+    "art": "11125",
+    "language": "en",
+    "path": "/local-assets/cards/en/11125.jpg",
+    "source": "local:borrowed-plays/en",
+    "bytes": 155661,
+    "sha256": "b0b68e965b2440f153f06c07ef44ce576a57f35e888cf8de3c0269d451882d56"
+  },
+  {
+    "art": "11125",
+    "language": "es",
+    "path": "/local-assets/cards/es/11125.jpg",
+    "source": "local:borrowed-plays/es",
+    "bytes": 166603,
+    "sha256": "bc6e2232bbf39121481864b8db110cb4d5f95debbbae55ac7679abb5f0c91129"
+  }
+]

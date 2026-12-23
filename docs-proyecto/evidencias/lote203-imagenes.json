@@ -1,0 +1,194 @@
+[
+  {
+    "art": "04104",
+    "language": "en",
+    "path": "/local-assets/cards/en/04104.jpg",
+    "source": "local:attack-support/en",
+    "bytes": 149416,
+    "sha256": "226c7bbf6f34ee0019ef481ab27a252b9179e9364b1c5a1fc9adc34bb1b61e8e"
+  },
+  {
+    "art": "04104",
+    "language": "es",
+    "path": "/local-assets/cards/es/04104.jpg",
+    "source": "local:attack-support/es",
+    "bytes": 167431,
+    "sha256": "cdfefe0150c3a9a394993955e26e5ca184815630bdeafb0d54564330a741d94e"
+  },
+  {
+    "art": "05230",
+    "language": "en",
+    "path": "/local-assets/cards/en/05230.jpg",
+    "source": "local:attack-support/en",
+    "bytes": 179660,
+    "sha256": "915e51305a89c8ded3f9f54c081e87e205b118f201fe32ac0b6f9ed2e17dcab3"
+  },
+  {
+    "art": "05230",
+    "language": "es",
+    "path": "/local-assets/cards/es/05230.jpg",
+    "source": "local:attack-support/es",
+    "bytes": 196251,
+    "sha256": "4ac98e01251753f16d0d031940c1b102c4ea4f68d92048185669aa20144a145d"
+  },
+  {
+    "art": "09029",
+    "language": "en",
+    "path": "/local-assets/cards/en/09029.jpg",
+    "source": "local:attack-support/en",
+    "bytes": 131865,
+    "sha256": "b3c15524e477c31e5b65849b3ea429cc386dacda3c79bfe2d0a5f41d82f76d63"
+  },
+  {
+    "art": "09029",
+    "language": "es",
+    "path": "/local-assets/cards/es/09029.jpg",
+    "source": "local:attack-support/es",
+    "bytes": 144618,
+    "sha256": "5dc1012f929830aecd5de7c1a43d81be03f860379b18a0ae889dd238ad6be728"
+  },
+  {
+    "art": "11023",
+    "language": "en",
+    "path": "/local-assets/cards/en/11023.jpg",
+    "source": "local:attack-support/en",
+    "bytes": 125400,
+    "sha256": "6f78c23a7a73cb32608470408812e5b0921440ee6c4b042044497313d0d826f7"
+  },
+  {
+    "art": "11023",
+    "language": "es",
+    "path": "/local-assets/cards/es/11023.jpg",
+    "source": "local:attack-support/es",
+    "bytes": 134497,
+    "sha256": "fb9a93cce5d345faf1a03180329980ce369d2f5d4236cd581b7373788276b3fa"
+  },
+  {
+    "art": "10110",
+    "language": "en",
+    "path": "/local-assets/cards/en/10110.jpg",
+    "source": "local:attack-support/en",
+    "bytes": 143385,
+    "sha256": "384f6dc622c98e9bdb63947a63c2f39456cc85849a9b2155c1db6af8358ec74c"
+  },
+  {
+    "art": "10110",
+    "language": "es",
+    "path": "/local-assets/cards/es/10110.jpg",
+    "source": "local:attack-support/es",
+    "bytes": 155199,
+    "sha256": "bb49aa35e9a9959d15cfa82a92fe020fb040391730fb3eb54fbed0776e5ad75d"
+  },
+  {
+    "art": "10117",
+    "language": "en",
+    "path": "/local-assets/cards/en/10117.jpg",
+    "source": "local:attack-support/en",
+    "bytes": 166102,
+    "sha256": "670e9c7cc06f9fc9de437b07a07f765d94d333bba8a7826edaac717889508ca4"
+  },
+  {
+    "art": "10117",
+    "language": "es",
+    "path": "/local-assets/cards/es/10117.jpg",
+    "source": "local:attack-support/es",
+    "bytes": 183216,
+    "sha256": "3f3f00247e65fa3c5644cc1521002b316a77bff60e3a900185e3614ebfce9854"
+  },
+  {
+    "art": "11022",
+    "language": "en",
+    "path": "/local-assets/cards/en/11022.jpg",
+    "source": "local:attack-support/en",
+    "bytes": 147157,
+    "sha256": "f8d39fd3fdbe10e4ae3be071ca02df533b4c2e47626720bd6a9b418a2e156fe9"
+  },
+  {
+    "art": "11022",
+    "language": "es",
+    "path": "/local-assets/cards/es/11022.jpg",
+    "source": "local:attack-support/es",
+    "bytes": 165577,
+    "sha256": "83bf28240c995139f3ea7a3681829e5ef59a464d1609c367f1c62ae44e4b859b"
+  },
+  {
+    "art": "11032",
+    "language": "en",
+    "path": "/local-assets/cards/en/11032.jpg",
+    "source": "local:attack-support/en",
+    "bytes": 150894,
+    "sha256": "f2ab6743cc04b73f05477b4910aa0d201cdf983638026a9e47dca6179cf20094"
+  },
+  {
+    "art": "11032",
+    "language": "es",
+    "path": "/local-assets/cards/es/11032.jpg",
+    "source": "local:attack-support/es",
+    "bytes": 168989,
+    "sha256": "d74b3db73c1dd12af429f8c88a64702c4d7cd0435562835a5760c8dbbcaa05c6"
+  },
+  {
+    "art": "11064",
+    "language": "en",
+    "path": "/local-assets/cards/en/11064.jpg",
+    "source": "local:attack-support/en",
+    "bytes": 171706,
+    "sha256": "3742d719f03873a6f8f873abe0d759b35f48e75f9f8dde4acf3e71d0eca8eeb8"
+  },
+  {
+    "art": "11064",
+    "language": "es",
+    "path": "/local-assets/cards/es/11064.jpg",
+    "source": "local:attack-support/es",
+    "bytes": 198859,
+    "sha256": "aa2e9901410dd4cd0010b8ac009e1e2ce68f4946be1ce519b20ba9e2435d88ca"
+  },
+  {
+    "art": "11051",
+    "language": "en",
+    "path": "/local-assets/cards/en/11051.jpg",
+    "source": "local:attack-support/en",
+    "bytes": 146520,
+    "sha256": "73694ec337ed65aafad1990dcde3f51d42e46a545cf7c4b8e18c0d8eb3c792ce"
+  },
+  {
+    "art": "11051",
+    "language": "es",
+    "path": "/local-assets/cards/es/11051.jpg",
+    "source": "local:attack-support/es",
+    "bytes": 155233,
+    "sha256": "b004c6650591680b36c56ef7534a3bc430cf917d9c61881448cffd063d7eed44"
+  },
+  {
+    "art": "11062",
+    "language": "en",
+    "path": "/local-assets/cards/en/11062.jpg",
+    "source": "local:attack-support/en",
+    "bytes": 160986,
+    "sha256": "d4a5233efd96926dbba515f4033276c781499c1c176fe083c04f74c1601fab30"
+  },
+  {
+    "art": "11062",
+    "language": "es",
+    "path": "/local-assets/cards/es/11062.jpg",
+    "source": "local:attack-support/es",
+    "bytes": 180288,
+    "sha256": "f5ae8db888f18b120aedd5742f0289a456909fedc336bd1e121ead255a861ea5"
+  },
+  {
+    "art": "11114",
+    "language": "en",
+    "path": "/local-assets/cards/en/11114.jpg",
+    "source": "local:attack-support/en",
+    "bytes": 152370,
+    "sha256": "165ba3e7853d5834531fb57094f69025939ad01f3cd797f43b72fe3fedf08acb"
+  },
+  {
+    "art": "11114",
+    "language": "es",
+    "path": "/local-assets/cards/es/11114.jpg",
+    "source": "local:attack-support/es",
+    "bytes": 167637,
+    "sha256": "16c2723e297e4e04febf292e43f51fc3930ce82323fb976108f72ab47a38f424"
+  }
+]

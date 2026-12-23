@@ -1,6 +1,7 @@
 // RR: Attach To, Limits, Triggered Abilities, "As if...", Immune, Fight, Evade, Investigate,
 // Additional Actions, Elusive, Hunter, Prey, Retaliate, Weakness.
 import {
+  healableBy,
   attackBlocked,
   eventLegalAt,
   distancesFrom,
@@ -603,7 +604,7 @@ export function registerMiguelCard(code: string): void {
             label: 'choice.shelterResource',
             then: [{ type: 'GainResources', investigator: who.id, amount: 1 }],
           },
-          ...(who.damage > 0
+          ...(healableBy(s, who.id, who, 'damage')
             ? [
                 {
                   label: 'choice.shelterDamage',
@@ -619,7 +620,7 @@ export function registerMiguelCard(code: string): void {
                 },
               ]
             : []),
-          ...(who.horror > 0
+          ...(healableBy(s, who.id, who, 'horror')
             ? [
                 {
                   label: 'choice.shelterHorror',

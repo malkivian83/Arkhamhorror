@@ -363,6 +363,8 @@ export interface TreacheryBehavior {
     loses?: EnemyKeyword[]
     gains?: EnemyKeyword[]
   }
+  /** Attached to an enemy: tests or choices resolved when that enemy would ready (Bind Monster). */
+  attachedWouldReady?: (state: GameState, self: Treachery) => Message[]
   /** Attached to an enemy: that enemy cannot attack (Abyssal Rot). */
   attachedEnemyCannotAttack?: boolean
   /** Attached to an enemy: that enemy cannot move (Virescent Rot). */
@@ -405,6 +407,10 @@ export interface EnemyBehavior {
   ) => boolean
   tokenModifier?: (state: GameState, self: Enemy, test: SkillTest, modifier: number) => number
   entersExhausted?: boolean
+  /** This weakness is set aside, out of play, while no copy of this asset is in play. */
+  setAsideWithoutAsset?: CardCode
+  /** This weakness is shuffled into its owner's deck whenever it leaves play. */
+  shufflesWhenLeaving?: boolean
   insteadOfRemove?: (state: GameState, self: Enemy) => Message[] | null
   healthModifier?: (state: GameState, self: Enemy) => number
   attackModifier?: (
@@ -645,6 +651,13 @@ export function enemyBehavior(code: CardCode): EnemyBehavior | undefined {
   return enemies.get(code)
 }
 
+/** RR Blank: the abilities of an enemy in play, unless its printed text box is blank. */
+export function activeEnemyBehavior(
+  enemy: { code: CardCode; blankedText?: unknown } | undefined,
+): EnemyBehavior | undefined {
+  return !enemy || enemy.blankedText ? undefined : enemies.get(enemy.code)
+}
+
 /**
  * Código impreso de una localización: las copias de una misma carta en juego llevan un
  * sufijo `~n` en su id (Arcadas de piedra en La máscara pálida).
@@ -686,6 +699,43 @@ export interface PlayerCardBehavior {
   observesDoomPlacement?: boolean
   /** A replacement reaction before drawing the top encounter card. */
   observesEncounterDraw?: boolean
+  observesPlayerDraw?: boolean
+  /**
+   * Event in hand, or attached to the asset (`index`), that lets attacks of its fight abilities
+   * target other enemies: the enemies allowed and what is resolved before the ability.
+   */
+  supportsAttacks?: (
+    state: GameState,
+    investigator: InvestigatorId,
+    asset: Asset,
+    index?: number,
+  ) => { enemies: Enemy['id'][]; before: Message[] } | null
+  /** Attached: its host cannot attack enemies engaged with its controller (Telescopic Sight). */
+  attachedOnlyDistant?: boolean
+  /** Reaction to its own departure, resolved while it is still in play (Remington). */
+  whenLeavesPlay?: (state: GameState, self: Asset) => Message[]
+  /** In hand: may react when an asset runs out of uses (One in the Chamber). */
+  observesEmptied?: boolean
+  /** Its controller may pay for this card, played by another investigator (Charles Ross). */
+  paysForOthers?: (state: GameState, self: Asset, player: InvestigatorId, code: CardCode) => boolean
+  /** In hand: may be played as the upkeep phase begins (Mind Wipe). */
+  observesUpkeepBegins?: boolean
+  /** Location attachment that reacts to its owner's activated asset abilities (Spiritual Echo). */
+  observesActivations?: boolean
+  /** Location attachment that reacts to enemies leaving its location (Doppelgänger). */
+  observesDepartures?: boolean
+  /** Shroud value of the location this asset is attached to (The Skeleton Key). */
+  setsShroud?: number
+  /** Slots granted at the moment, depending on the state of the asset (Binder's Jar). */
+  currentExtraSlots?: (state: GameState, self: Asset) => Partial<Record<SlotType, number>>
+  /** Subscribe to losses of cards, resources or actions caused by encounter cards. */
+  observesLosses?: boolean
+  observesTreacheryDiscard?: boolean
+  observesHealing?: boolean
+  /** Healing beyond an investigator's damage or horror still counts and is kept on this asset. */
+  storesExcessHealing?: boolean
+  /** Printed ★ health and sanity: it has no maximum. */
+  unlimitedVitals?: boolean
   moveAction?: boolean
   engageAction?: boolean
   /** Choose an event target before resource payment and attacks of opportunity. */
@@ -704,6 +754,12 @@ export interface PlayerCardBehavior {
   /** Printed activated abilities usable while this card is in hand. */
   handAbilities?: (state: GameState, investigator: InvestigatorId) => AbilityOption[]
   drawStoredOnLeave?: boolean
+  /** Its attached cards are set aside, instead of discarded, when it leaves play. */
+  setsAsideStoredOnLeave?: boolean
+  /** Its attached cards may be committed as if they were in its controller's hand. */
+  commitsStoredCards?: boolean
+  /** It is set aside, out of play, once it has no uses. */
+  setAsideWhenEmpty?: boolean
   storesForeignDraws?: boolean
   whenGameEndsInPlay?: (
     state: GameState,
@@ -718,7 +774,7 @@ export interface PlayerCardBehavior {
   keepsPlayedStored?: boolean
   /** Events playable from the discard pile by spending 1 use, then removed from the game. */
   playsDiscardEvents?: (code: CardCode) => boolean
-  /** It can play an event again after it resolves. */
+  /** It can play an event again, or keep it attached, after it resolves. */
   replaysEvents?: boolean
   hiddenStoredCards?: boolean
   storedLimit?: number
@@ -940,7 +996,8 @@ export interface PlayerCardBehavior {
   playVariants?: (
     state: GameState,
     investigator: InvestigatorId,
-  ) => { id: number; cost: number; label: string }[]
+    /** `quiet`: an option with a Fight designator does not provoke attacks of opportunity. */
+  ) => { id: number; cost: number; label: string; quiet?: boolean }[]
   /** Pure, serializable continuations for delayed decisions and effects. */
   effect?: (
     state: GameState,
@@ -1394,7 +1451,17 @@ export function assetBehavior(state: GameState, asset: Asset): PlayerCardBehavio
   )
   const parent = asset.attachedTo ? state.assets[asset.attachedTo] : undefined
   const parentBlank = parent && assetBehavior(state, parent)?.blanksAttachedAsset
-  const behavior = blank || parentBlank ? undefined : playerCardBehavior(asset.code)
+  const printed = playerCardBehavior(asset.code)
+  // Out of play it has no constant abilities, reactions or test options.
+  if (asset.virtual && state.skillTest?.source !== asset.id)
+    return (
+      printed && {
+        code: printed.code,
+        ...(printed.abilities ? { abilities: printed.abilities } : {}),
+        ...(printed.fastOptions ? { fastOptions: printed.fastOptions } : {}),
+      }
+    )
+  const behavior = blank || parentBlank ? undefined : printed
   if (!behavior || !playerCardDef(asset.code)?.uses) return behavior
   const lent = usesLenders(state, asset).reduce((n, l) => n + l.uses, 0)
   if (!lent) return behavior

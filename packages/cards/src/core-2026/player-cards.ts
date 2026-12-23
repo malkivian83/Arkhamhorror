@@ -1,4 +1,9 @@
 import spiritualHealing from '../data/spiritual-healing.json'
+import attackSupport from '../data/attack-support.json'
+import borrowedPlays from '../data/borrowed-plays.json'
+import enemyControl from '../data/enemy-control.json'
+import protectiveEffects from '../data/protective-effects.json'
+import bondedWeaknesses from '../data/bonded-weaknesses.json'
 import eventReplays from '../data/event-replays.json'
 import revealEffects from '../data/reveal-effects.json'
 import encounterTraits from '../data/encounter-traits.json'
@@ -17,6 +22,11 @@ import sprintLifeline from '../data/sprint-lifeline.json'
 import memoryFortune from '../data/memory-fortune.json'
 import butterflyEffect from '../data/butterfly-effect.json'
 registerPlayerCards(spiritualHealing as PlayerCardDef[])
+registerPlayerCards(attackSupport as PlayerCardDef[])
+registerPlayerCards(borrowedPlays as PlayerCardDef[])
+registerPlayerCards(enemyControl as PlayerCardDef[])
+registerPlayerCards(protectiveEffects as PlayerCardDef[])
+registerPlayerCards(bondedWeaknesses as PlayerCardDef[])
 registerPlayerCards(eventReplays as PlayerCardDef[])
 registerPlayerCards(revealEffects as PlayerCardDef[])
 registerPlayerCards(encounterTraits as PlayerCardDef[])

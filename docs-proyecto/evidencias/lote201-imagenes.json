@@ -1,0 +1,210 @@
+[
+  {
+    "art": "01068",
+    "language": "en",
+    "path": "/local-assets/cards/en/01068.jpg",
+    "source": "local:enemy-control/en",
+    "bytes": 118507,
+    "sha256": "b499babc9220d49437b1e360a4d8af07555000e67942403ddf43845c83640fc6"
+  },
+  {
+    "art": "01068",
+    "language": "es",
+    "path": "/local-assets/cards/es/01068.jpg",
+    "source": "local:enemy-control/es",
+    "bytes": 139588,
+    "sha256": "0d6639d8f8e27d1b9b075cf16e9cc1f27fad6e28365ca7e051a048f670658154"
+  },
+  {
+    "art": "01568",
+    "language": "en",
+    "path": "/local-assets/cards/en/01568.jpg",
+    "source": "local:enemy-control/en",
+    "bytes": 118525,
+    "sha256": "0a3d6203c09bbaf6cbce4dee7196add23755338352df3ed08eca656a4a03a1cf"
+  },
+  {
+    "art": "01568",
+    "language": "es",
+    "path": "/local-assets/cards/es/01568.jpg",
+    "source": "local:enemy-control/es",
+    "bytes": 139495,
+    "sha256": "cac8ef639910fdc1d977360ae70d2b8ba4809aae80382d721d174b2f948fdad7"
+  },
+  {
+    "art": "50008",
+    "language": "en",
+    "path": "/local-assets/cards/en/50008.jpg",
+    "source": "local:enemy-control/en",
+    "bytes": 129400,
+    "sha256": "dca1e2492fe328b62b42b3c6c091a206478ca3df3875540dc3ba474e811af413"
+  },
+  {
+    "art": "50008",
+    "language": "es",
+    "path": "/local-assets/cards/es/50008.jpg",
+    "source": "local:enemy-control/es",
+    "bytes": 152007,
+    "sha256": "8801940419837f654188a2fab3b4b99dc82fee837efcf9c57f88789277659fb6"
+  },
+  {
+    "art": "02031",
+    "language": "en",
+    "path": "/local-assets/cards/en/02031.jpg",
+    "source": "local:enemy-control/en",
+    "bytes": 147580,
+    "sha256": "64bb3a86a4216650cc0e22e26d58490cfa8f8fc0b04653921ec65071b7832cc6"
+  },
+  {
+    "art": "02031",
+    "language": "es",
+    "path": "/local-assets/cards/es/02031.jpg",
+    "source": "local:enemy-control/es",
+    "bytes": 158111,
+    "sha256": "c9046b4892ad48d73038d504d7f2c7a519c328be8e962a7d0f2aa280d75bf529"
+  },
+  {
+    "art": "10050",
+    "language": "en",
+    "path": "/local-assets/cards/en/10050.jpg",
+    "source": "local:enemy-control/en",
+    "bytes": 138789,
+    "sha256": "aca98556eeb16467ec7cd461fed2b77146e541057f91456b9181a3a68fac0704"
+  },
+  {
+    "art": "10050",
+    "language": "es",
+    "path": "/local-assets/cards/es/10050.jpg",
+    "source": "local:enemy-control/es",
+    "bytes": 150638,
+    "sha256": "be457c83b0cc78935892f95d49bfe0ad59f4940d5af9897f7cb72c3527eb06da"
+  },
+  {
+    "art": "09073",
+    "language": "en",
+    "path": "/local-assets/cards/en/09073.jpg",
+    "source": "local:enemy-control/en",
+    "bytes": 142822,
+    "sha256": "239fae741ea8250af70fce4bfb8255bba22e9b35f47dc4a25ca1fa9bb24867b1"
+  },
+  {
+    "art": "09073",
+    "language": "es",
+    "path": "/local-assets/cards/es/09073.jpg",
+    "source": "local:enemy-control/es",
+    "bytes": 155004,
+    "sha256": "313534090bab32096d1b7a52220204849113e34b617b7cbf9b1a940b5d6ad253"
+  },
+  {
+    "art": "04270",
+    "language": "en",
+    "path": "/local-assets/cards/en/04270.jpg",
+    "source": "local:enemy-control/en",
+    "bytes": 135153,
+    "sha256": "1f6b41cfdf7c1b1f69094c9c72a8cde3e02aa546fb1d1794f9b524b61c106d23"
+  },
+  {
+    "art": "04270",
+    "language": "es",
+    "path": "/local-assets/cards/es/04270.jpg",
+    "source": "local:enemy-control/es",
+    "bytes": 131446,
+    "sha256": "a7b7e3b71b9d9fe5009b61dc17dc64e68cdf66c0d0492244e8b7c796f8f8e47f"
+  },
+  {
+    "art": "09089",
+    "language": "en",
+    "path": "/local-assets/cards/en/09089.jpg",
+    "source": "local:enemy-control/en",
+    "bytes": 165755,
+    "sha256": "a8c3dde597345749b7aa13fcf8cf51dfa27bd2e3f875fa6435765acb11508e91"
+  },
+  {
+    "art": "09089",
+    "language": "es",
+    "path": "/local-assets/cards/es/09089.jpg",
+    "source": "local:enemy-control/es",
+    "bytes": 186913,
+    "sha256": "3cf4384c8603405071350aa6f05612ca5804452c8f091a68355cee6189c1dfb2"
+  },
+  {
+    "art": "11124",
+    "language": "en",
+    "path": "/local-assets/cards/en/11124.jpg",
+    "source": "local:enemy-control/en",
+    "bytes": 172903,
+    "sha256": "e5a7ead6b5ad0a3dc19d1c25aac640048b5afcf9fdf001c14de9071406eed52e"
+  },
+  {
+    "art": "11124",
+    "language": "es",
+    "path": "/local-assets/cards/es/11124.jpg",
+    "source": "local:enemy-control/es",
+    "bytes": 196878,
+    "sha256": "78441cfc1667077d19e945e3cf697fab88780f213eb4eb1b6f06e92cc05453c0"
+  },
+  {
+    "art": "07310",
+    "language": "en",
+    "path": "/local-assets/cards/en/07310.jpg",
+    "source": "local:enemy-control/en",
+    "bytes": 173014,
+    "sha256": "50b0bb20bdd5e56c6f508ded9924703338e1235dda920bd296e8fd11c8741431"
+  },
+  {
+    "art": "07310",
+    "language": "es",
+    "path": "/local-assets/cards/es/07310.jpg",
+    "source": "local:enemy-control/es",
+    "bytes": 168260,
+    "sha256": "b2ac314abfb4afec9bb7661a807ccb4089dddadaf0e7ecd811839262a163ef22"
+  },
+  {
+    "art": "11075",
+    "language": "en",
+    "path": "/local-assets/cards/en/11075.jpg",
+    "source": "local:enemy-control/en",
+    "bytes": 153466,
+    "sha256": "ea19d7a300b139ad7e75f1068763022d098c6fd815aae5fa8d0ca2bde5e3799f"
+  },
+  {
+    "art": "11075",
+    "language": "es",
+    "path": "/local-assets/cards/es/11075.jpg",
+    "source": "local:enemy-control/es",
+    "bytes": 166974,
+    "sha256": "1917450f80a2a01f46b532a4144539832fddd170337d99dfe1f2e7eb77e0faa3"
+  },
+  {
+    "art": "09087",
+    "language": "en",
+    "path": "/local-assets/cards/en/09087.jpg",
+    "source": "local:enemy-control/en",
+    "bytes": 141528,
+    "sha256": "87d60c46a39415c567f495a3017a2809717d560097f135685fac9ae44e6cc7ce"
+  },
+  {
+    "art": "09087",
+    "language": "es",
+    "path": "/local-assets/cards/es/09087.jpg",
+    "source": "local:enemy-control/es",
+    "bytes": 159082,
+    "sha256": "23b5fbb956ee918e3d6fc3efe42a52220881d4c8bde24a12e834efe574bcaf4d"
+  },
+  {
+    "art": "11058",
+    "language": "en",
+    "path": "/local-assets/cards/en/11058.jpg",
+    "source": "local:enemy-control/en",
+    "bytes": 159368,
+    "sha256": "b4b989bd4532afdf29442651185fa12b0b56786ac995fd74299288fdbbf4fa24"
+  },
+  {
+    "art": "11058",
+    "language": "es",
+    "path": "/local-assets/cards/es/11058.jpg",
+    "source": "local:enemy-control/es",
+    "bytes": 172152,
+    "sha256": "e354a3ac4b868303b1af85478c4d16339d99bdf2a743849ce53ae70135bc7ea1"
+  }
+]

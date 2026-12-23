@@ -26,6 +26,7 @@ const campaignFor = (code: string) => {
         (c) =>
           c.xp === 0 &&
           c.name !== bonded.find((c) => c.code === code)?.name &&
+          !c.bonded &&
           !playerCardBehavior(c.code)?.permanent &&
           ((c.classes ?? [c.class]).includes(buyer.class) || c.class === 'neutral'),
       )

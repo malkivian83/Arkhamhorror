@@ -1,4 +1,24 @@
 {
+  "10026": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "\"¡L-las manos donde pueda verlas!\""
+  },
+  "10049": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "\"Chica... Te has tomado eso de forma más literal de lo que esperaba que hicieras.\""
+  },
+  "10050": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "\"¡Tengo la impresión de que no has entendido lo que quería que hicieras!\""
+  },
+  "10070": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "\"Habrías sido un buen vaquero.\""
+  },
   "10096": {
     "group": "player",
     "typeCode": "skill",
@@ -9,6 +29,7 @@
     "typeCode": "asset",
     "flavor": "\"Quien desea combatir primero debe valorar el coste.\""
   },
+  "11116": { "group": "player", "typeCode": "event", "flavor": "\"Pues sí, se lo han tragado.\"" },
   "12106": {
     "group": "ceniza",
     "typeCode": "agenda",
@@ -103,11 +124,7 @@
     "flavor": "\"Puedo mejorar eso.\"",
     "backFlavor": "Winifred —Weethao para sus padres, Wini para sus amigos— se contaba entre los alumnos más listos del colegio de su reserva. Sin embargo, su actitud imprudente y su falta de respeto por la autoridad solían meterla en problemas. El rumbo de su vida cambió para siempre cuando encontró un viejo biplano en el garaje de un granjero y decidió «llevárselo para dar una vuelta». El dueño, que había sido piloto en la Gran Guerra, quedó impresionado por su talento natural y se ofreció a enseñarle lo que sabía. Ahora, Wini es conocida como «la mujer sin miedo» y demuestra sus habilidades en espectáculos de acrobacias por todo el país. Pusieron a prueba ese apodo cuando, durante una de las actuaciones, vio a una criatura que apenas pudo describir: una cosa con alas coriáceas y un único ojo mutado y lleno de pus."
   },
-  "60302": {
-    "group": "investigators",
-    "typeCode": "skill",
-    "flavor": "Te lo dije."
-  },
+  "60302": { "group": "investigators", "typeCode": "skill", "flavor": "Te lo dije." },
   "71002": {
     "group": "gala",
     "typeCode": "agenda",
@@ -693,11 +710,7 @@
     "flavor": "Tienes que salir de este lugar lo antes posible, con Daniel o sin él.",
     "backFlavor": "El grito de un auxiliar resuena en el pasillo. En pocos instantes, una alarma comienza a sonar ruidosamente por toda la institución. Las enfermeras y los guardias empiezan a correr por todo el manicomio intentando controlar la situación. Te notas aturdido, y tu visión es borrosa, como si te hubieran golpeado con algo pesado. Las paredes son un borrón que se funde y retuerce. Comienzan a surgir criaturas de grietas y rincones que no existían hace unos instantes."
   },
-  "03167": {
-    "group": "carcosa",
-    "typeCode": "act",
-    "flavor": "Se ha armado un buen cristo."
-  },
+  "03167": { "group": "carcosa", "typeCode": "act", "flavor": "Se ha armado un buen cristo." },
   "03201": {
     "group": "carcosa",
     "typeCode": "agenda",
@@ -1379,11 +1392,7 @@
     "typeCode": "event",
     "flavor": "Ante ti se presenta un espeluznante futuro. ¿Te das media vuelta? ¿O lo aceptas?"
   },
-  "09099": {
-    "group": "player",
-    "typeCode": "asset",
-    "flavor": "Espera, ¡que hay más!"
-  },
+  "09099": { "group": "player", "typeCode": "asset", "flavor": "Espera, ¡que hay más!" },
   "01582": {
     "group": "player",
     "typeCode": "asset",
@@ -1394,21 +1403,13 @@
     "typeCode": "asset",
     "flavor": "\"Que no te asuste lo que ves. Asústate por lo que no puedes ver.\""
   },
-  "09065": {
-    "group": "player",
-    "typeCode": "event",
-    "flavor": "¡Gracias! ¡Tiene bolsillos!"
-  },
+  "09065": { "group": "player", "typeCode": "event", "flavor": "¡Gracias! ¡Tiene bolsillos!" },
   "05029": {
     "group": "player",
     "typeCode": "event",
     "flavor": "No puedes comprar la felicidad, pero si que puedes comprar casi todo lo demás."
   },
-  "06325": {
-    "group": "player",
-    "typeCode": "skill",
-    "flavor": "Siempre te está observando"
-  },
+  "06325": { "group": "player", "typeCode": "skill", "flavor": "Siempre te está observando" },
   "05235": {
     "group": "player",
     "typeCode": "asset",
@@ -1418,5 +1419,16 @@
     "group": "player",
     "typeCode": "asset",
     "flavor": "La arpía ha dado la señal de comenzar el encanto.\n- William Shakespeare, Macbeth"
-  }
+  },
+  "05319": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "\"Sí, claro, vale. Es lo que dijiste las últimas 3 veces.\""
+  },
+  "08051": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "¿En serio? ¿Te vas a poner a regatear ahora?"
+  },
+  "05231": { "group": "player", "typeCode": "event", "flavor": "…y el poder corrompe." }
 }

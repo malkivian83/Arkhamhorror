@@ -1,5 +1,6 @@
 // RR: Forced Abilities, Reaction Opportunities, Costs, Uses, Defeat, Movement.
 import {
+  healableBy,
   distancesFrom,
   enemiesAt,
   getInvestigator,
@@ -167,7 +168,7 @@ export function registerFieldSupport(code: string): boolean {
         s.activeTurn !== a.owner || a.exhausted || a.uses < 1
           ? []
           : local(s, a.owner)
-              .filter((i) => i.horror > 0)
+              .filter((i) => healableBy(s, a.owner, i, 'horror'))
               .map((i) => ({
                 ...react(a, [
                   exhaust(a),

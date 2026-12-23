@@ -1,6 +1,36 @@
 /** Newest first. Add translated copy under app.changelog when publishing an update. */
 export const changelog = [
   {
+    id: 'attack-support',
+    date: '2026-12-23',
+    title: 'app.changelog.attackSupport.title',
+    items: ['app.changelog.attackSupport.cards', 'app.changelog.attackSupport.rules'],
+  },
+  {
+    id: 'borrowed-plays',
+    date: '2026-12-23',
+    title: 'app.changelog.borrowedPlays.title',
+    items: ['app.changelog.borrowedPlays.cards', 'app.changelog.borrowedPlays.rules'],
+  },
+  {
+    id: 'enemy-control',
+    date: '2026-12-23',
+    title: 'app.changelog.enemyControl.title',
+    items: ['app.changelog.enemyControl.cards', 'app.changelog.enemyControl.rules'],
+  },
+  {
+    id: 'protective-effects',
+    date: '2026-12-23',
+    title: 'app.changelog.protectiveEffects.title',
+    items: ['app.changelog.protectiveEffects.cards', 'app.changelog.protectiveEffects.rules'],
+  },
+  {
+    id: 'bonded-weaknesses',
+    date: '2026-12-23',
+    title: 'app.changelog.bondedWeaknesses.title',
+    items: ['app.changelog.bondedWeaknesses.cards', 'app.changelog.bondedWeaknesses.rules'],
+  },
+  {
     id: 'event-replays',
     date: '2026-12-22',
     title: 'app.changelog.eventReplays.title',

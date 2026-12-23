@@ -16,6 +16,7 @@ export function filterImmediateActions(
       ...actionKinds(a),
       ...(a.kind === 'play' && playerCardBehavior(a.card)?.parley ? ['parley'] : []),
     ]
+    if (rule?.enemy && !('enemy' in a && a.enemy === rule.enemy)) return false
     return matches(kinds, rule) && (!rule?.basic || kinds.length === 1)
   })
 }
@@ -28,6 +29,8 @@ export function filterImmediateAbilities(
     if (a.actions <= 0) return false
     const kinds = abilityActionKinds(a)
     const asset = Object.values(state.assets).find((x) => a.key.startsWith(x.id + ':'))
+    // "Take a fight action against that enemy": every ability names its target up front.
+    if (rule?.enemy && !JSON.stringify([a.target, a.then]).includes(`"${rule.enemy}"`)) return false
     return (
       matches(kinds, rule) &&
       (!rule?.basic || kinds.length === 1) &&

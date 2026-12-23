@@ -1,4 +1,20 @@
 {
+  "10026": { "group": "player", "typeCode": "event", "flavor": "\"H-hands where I can see 'em!\"" },
+  "10049": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "\"Kid, you... you took that a lot more literally than I expected you to.\""
+  },
+  "10050": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "\"I said 'blow it up,' not '<u>blow</u> it up!\""
+  },
+  "10070": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "\"You'd have made a pretty good cowboy.\""
+  },
   "10096": {
     "group": "player",
     "typeCode": "skill",
@@ -8,6 +24,11 @@
     "group": "player",
     "typeCode": "asset",
     "flavor": "\"Who wishes to fight must first count the cost.\""
+  },
+  "11116": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "\"Yeah, they definitely bought it.\""
   },
   "12106": {
     "group": "ceniza",
@@ -103,11 +124,7 @@
     "flavor": "\"I can top that.\"",
     "backFlavor": "Winifred - Weethao as her parents know her, Wini to her friends - was one of the smartest kids in her reservation school. However, her reckless attitude and lack of respect for authority meant she often got herself into trouble. The course of her life changed forever when she found an old biplane in a farmer's garage and decided to \"take it out for a spin.\" The owner, a former pilot in the Great War, was awestruck by her natural talent and offered to teach her what he knew. Now Wini is known as the \"woman without fear,\" showing off her skills in barnstormers all across the country. That nickname would be tested when, during one of her shows, she spotted a creature she could scarcely describe: a thing with leathery wings and a single, mutated, pus-filled eye."
   },
-  "60302": {
-    "group": "investigators",
-    "typeCode": "skill",
-    "flavor": "\"Told you.\""
-  },
+  "60302": { "group": "investigators", "typeCode": "skill", "flavor": "\"Told you.\"" },
   "71002": {
     "group": "gala",
     "typeCode": "agenda",
@@ -396,11 +413,7 @@
     "typeCode": "skill",
     "flavor": "The real war has only just begun."
   },
-  "03008": {
-    "group": "investigators",
-    "typeCode": "treachery",
-    "flavor": "War never changes."
-  },
+  "03008": { "group": "investigators", "typeCode": "treachery", "flavor": "War never changes." },
   "01105": {
     "group": "zealot",
     "typeCode": "agenda",
@@ -574,11 +587,7 @@
     "flavor": "With or without Daniel, you have to get out of this place as soon as you can.",
     "backFlavor": "An orderly's scream echoes across the hall. Within moments, an alarm rings loudly throughout the institution. Nurses and guards rush through the asylum in a desperate attempt to control the situation. You feel dazed, and your vision is spotty, as though you've been struck by something heavy. The walls blur together and twist. Creatures begin to emerge out of the crevices and corners that did not exist moments before."
   },
-  "03167": {
-    "group": "carcosa",
-    "typeCode": "act",
-    "flavor": "All hell has broken loose."
-  },
+  "03167": { "group": "carcosa", "typeCode": "act", "flavor": "All hell has broken loose." },
   "03201": {
     "group": "carcosa",
     "typeCode": "agenda",
@@ -1208,11 +1217,7 @@
     "flavor": "\"Relax, tough guy. I'll handle this. You stand over there and look pretty.\"",
     "backFlavor": "Daniela always figured she had a good life. She had a loving, boisterous family. She had a steady job that used her brains and her hands. She had enough money to spend on fast cars, pretty girls, and her motorcycle, Gabriel. Then her brother, Ramon, got caught up in some trouble. Her mother warned her to be careful, that darkness lay ahead. Daniela set a glass of water behind the door for her mother's sake, to catch evil spirits - just as she'd been taught as a child. When Daniela awoke to find it shattered, she was determined to figure out what happened and fix it. Just like she always did."
   },
-  "08003": {
-    "group": "investigators",
-    "typeCode": "enemy",
-    "flavor": "Debt is a family affair."
-  },
+  "08003": { "group": "investigators", "typeCode": "enemy", "flavor": "Debt is a family affair." },
   "08007": {
     "group": "investigators",
     "typeCode": "investigator",
@@ -1249,11 +1254,7 @@
     "typeCode": "event",
     "flavor": "A grisly future is laid before you.\nDo you turn away? Or do you embrace it?"
   },
-  "09099": {
-    "group": "player",
-    "typeCode": "asset",
-    "flavor": "But wait - there's more!"
-  },
+  "09099": { "group": "player", "typeCode": "asset", "flavor": "But wait - there's more!" },
   "01582": {
     "group": "player",
     "typeCode": "asset",
@@ -1264,21 +1265,13 @@
     "typeCode": "asset",
     "flavor": "\"Do not be frightened by what you see.\nBe frightened by what you cannot see.\""
   },
-  "09065": {
-    "group": "player",
-    "typeCode": "event",
-    "flavor": "\"Thanks! It has pockets!\""
-  },
+  "09065": { "group": "player", "typeCode": "event", "flavor": "\"Thanks! It has pockets!\"" },
   "05029": {
     "group": "player",
     "typeCode": "event",
     "flavor": "You can't buy happiness, but you can buy pretty much everything else."
   },
-  "06325": {
-    "group": "player",
-    "typeCode": "skill",
-    "flavor": "It's always watching you."
-  },
+  "06325": { "group": "player", "typeCode": "skill", "flavor": "It's always watching you." },
   "05235": {
     "group": "player",
     "typeCode": "asset",
@@ -1288,5 +1281,16 @@
     "group": "player",
     "typeCode": "asset",
     "flavor": "Harpier cries, \"'Tis time, 'tis time.\"\n- William Shakespeare, Macbeth"
-  }
+  },
+  "05319": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "\"Yeah, yeah, sure. That's what you said the last 3 times.\""
+  },
+  "08051": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "\"Really? You're going to haggle with me now?\""
+  },
+  "05231": { "group": "player", "typeCode": "event", "flavor": "... and power corrupts." }
 }

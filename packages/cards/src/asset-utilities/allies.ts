@@ -1,4 +1,10 @@
-import { getInvestigator, playerCardDef, registerPlayerCard, type Message } from '@lcg/engine'
+import {
+  healableBy,
+  getInvestigator,
+  playerCardDef,
+  registerPlayerCard,
+  type Message,
+} from '@lcg/engine'
 import { reaction } from '../core-2026/cards'
 import { cardName, elite, enemiesHere, fast, resources, skillBonus } from './register'
 
@@ -167,7 +173,7 @@ registerPlayerCard({
     if (trigger.type !== 'afterPlayAsset' || trigger.asset !== self.id) return []
     const here = getInvestigator(state, self.owner).location
     const people = state.investigators.filter(
-      (i) => !i.eliminated && i.location === here && i.horror > 0,
+      (i) => !i.eliminated && i.location === here && healableBy(state, self.owner, i, 'horror'),
     )
     const allies = Object.values(state.assets).filter(
       (a) =>

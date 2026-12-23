@@ -33,6 +33,7 @@ const campaignFor = (code: string) => {
       .filter(
         (c) =>
           c.xp === 0 &&
+          !c.bonded &&
           !playerCardBehavior(c.code)?.permanent &&
           ((c.classes ?? [c.class]).includes(buyer.class) || c.class === 'neutral'),
       )

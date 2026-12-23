@@ -1,4 +1,5 @@
 import {
+  healableBy,
   getInvestigator,
   registerPlayerCard,
   type Asset,
@@ -10,7 +11,7 @@ import {
 const available = (state: GameState, self: Asset) =>
   !self.exhausted &&
   self.uses > 0 &&
-  getInvestigator(state, self.owner).horror > 0 &&
+  healableBy(state, self.owner, getInvestigator(state, self.owner), 'horror') &&
   !getInvestigator(state, self.owner).osirisProtected
 const cost = (self: Asset): Message[] => [
   { type: 'SpendUses', asset: self.id, amount: 1 },

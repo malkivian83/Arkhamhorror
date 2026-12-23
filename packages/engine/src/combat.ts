@@ -1,10 +1,10 @@
 import { attachedAttackDamageBonus } from './asset-upgrades'
-import { getInvestigator } from './state'
-import { enemyBehavior, playerCardBehavior } from './content'
+import { engagedEnemies, getInvestigator } from './state'
+import { activeEnemyBehavior, playerCardBehavior } from './content'
 import type { GameState, SkillTest } from './types'
 
 const immuneToPlayerCards = (enemy: { code: string }) =>
-  !!enemyBehavior(enemy.code)?.immuneToPlayerCards
+  !!activeEnemyBehavior(enemy)?.immuneToPlayerCards
 
 /** RR: Fight. Conditional damage is evaluated at resolution. */
 export function attackDamage(state: GameState, test: SkillTest): number {
@@ -40,6 +40,11 @@ export function attackDamage(state: GameState, test: SkillTest): number {
       : 0) +
     Math.min(kind.bonusPerSuccess ?? 0, margin) +
     (investigator.resources === 0 ? (kind.damageIfNoResources ?? 0) : 0) +
+    (test.succeeded &&
+    target &&
+    !engagedEnemies(state, investigator.id).some((e) => e.id === target.id)
+      ? (kind.damageUnlessEngaged ?? 0)
+      : 0) +
     Math.min(investigator.clues, kind.damageFromClues ?? 0) +
     (immune ? 0 : attachedAttackDamageBonus(state, test))
   )

@@ -1,6 +1,6 @@
 import { discardLocked } from './state'
 // RR "Bonded" and "Set Aside": player cards kept out of play for each investigator.
-import { playerCardBehavior, playerCardDef } from './content'
+import { activeEnemyBehavior, playerCardBehavior, playerCardDef } from './content'
 import { shuffle } from './rng'
 import { getInvestigator, push, updateInvestigator } from './state'
 import type { CardCode, GameState, Investigator, InvestigatorId, Message } from './types'
@@ -75,12 +75,30 @@ export function handleSetAside(state: GameState, message: SetAsideMessage): Game
         const [deck, rng] = shuffle([...getInvestigator(taken, owner.id).deck, ...found], taken.rng)
         return updateInvestigator({ ...taken, rng }, owner.id, (i) => ({ ...i, deck }))
       }
+      if (message.to === 'asset') {
+        const host = message.asset ? taken.assets[message.asset] : undefined
+        if (!host) return state
+        return {
+          ...taken,
+          assets: {
+            ...taken.assets,
+            [host.id]: {
+              ...host,
+              storedCards: [
+                ...(host.storedCards ?? []),
+                ...found.map((code) => ({ code, owner: owner.id })),
+              ],
+            },
+          },
+        }
+      }
       return push(
         taken,
         ...found.map((code): Message => ({
           type: 'PutAssetIntoPlay',
           investigator: owner.id,
           code,
+          ...(message.uses !== undefined ? { tokens: { uses: message.uses } } : {}),
         })),
       )
     }
@@ -169,8 +187,52 @@ export function handleSetAside(state: GameState, message: SetAsideMessage): Game
  * entering a discard pile or deck (Essence of the Dream) and bonded cards of an asset that left
  * play (Hallowed Mirror, Occult Lexicon).
  */
-export function settleSetAside(before: GameState, after: GameState): GameState {
+export function settleSetAside(before: GameState, after: GameState, message?: Message): GameState {
   let state = after
+  // Weaknesses that never rest in a discard pile (Bianca "Die Katz").
+  if (before.enemies !== after.enemies)
+    for (const enemy of Object.values(before.enemies)) {
+      if (
+        after.enemies[enemy.id] ||
+        !enemy.owner ||
+        !activeEnemyBehavior(enemy)?.shufflesWhenLeaving
+      )
+        continue
+      if (message?.type === 'EnemyToVictory' && message.byOwnAbility) continue
+      const owner = getInvestigator(state, enemy.owner)
+      if (owner.eliminated) continue
+      const last = (cards: CardCode[], old: CardCode[]) =>
+        cards.filter((c) => c === enemy.code).length > old.filter((c) => c === enemy.code).length
+          ? cards.filter((_, n) => n !== cards.lastIndexOf(enemy.code))
+          : cards
+      const old = getInvestigator(before, owner.id)
+      const [deck, rng] = shuffle([...owner.deck, enemy.code], state.rng)
+      state = updateInvestigator(
+        { ...state, rng, victoryDisplay: last(state.victoryDisplay, before.victoryDisplay) },
+        owner.id,
+        (i) => ({ ...i, deck, discard: last(i.discard, old.discard) }),
+      )
+    }
+  if (before.enemies !== after.enemies || before.assets !== after.assets)
+    for (const enemy of Object.values(state.enemies)) {
+      const code = activeEnemyBehavior(enemy)?.setAsideWithoutAsset
+      if (enemy.owner && code && !Object.values(state.assets).some((a) => a.code === code))
+        state = push(state, {
+          type: 'SetAsideWeakness',
+          investigator: enemy.owner,
+          code: enemy.code,
+          enemy: enemy.id,
+        })
+    }
+  if (before.assets !== after.assets)
+    for (const a of Object.values(state.assets))
+      if (a.uses <= 0 && playerCardBehavior(a.code)?.setAsideWhenEmpty)
+        state = push(state, {
+          type: 'SetAsidePlayerCards',
+          investigator: a.originalOwner ?? a.owner,
+          codes: [],
+          assets: [a.id],
+        })
   if (before.investigators !== after.investigators)
     for (const i of state.investigators) {
       const aside = [...(discardLocked(state, i.id) ? [] : i.discard), ...i.deck].filter(

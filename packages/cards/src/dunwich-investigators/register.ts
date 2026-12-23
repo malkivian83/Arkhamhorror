@@ -1,5 +1,6 @@
 // RR: Engagement, Chaos Tokens, Reveal, Seal/physical tokens, Healing, Weaknesses and Spawn.
 import {
+  healableBy,
   getInvestigator,
   getLocation,
   leadInvestigator,
@@ -33,7 +34,11 @@ const heals = (s: GameState, by: string): Choice[] => {
   const locations = [at, ...getLocation(s, at).connections]
   return s.investigators
     .filter(
-      (i) => !i.eliminated && i.location !== null && locations.includes(i.location) && i.horror > 0,
+      (i) =>
+        !i.eliminated &&
+        i.location !== null &&
+        locations.includes(i.location) &&
+        healableBy(s, by, i, 'horror'),
     )
     .map((i) => ({
       label: 'choice.healHorrorOf',

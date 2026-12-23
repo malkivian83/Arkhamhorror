@@ -54,21 +54,22 @@ La protección de partidas guardadas y la corrección de fallos que impidan juga
 
 Completados los diez códigos de A, quedan **88** del inventario de partida. El siguiente es el grupo B.
 
-### Grupo B, en curso
+### Grupos B, C, E, F y G
 
 - [x] **[Eventos que se juegan de nuevo](198-eventos-repetidos.md).** Resueltos 05235, 05279, 05320, 10035, 10061 y 10128. El destino de cada evento queda ligado a su jugada.
-- [ ] **Cartas con debilidades enlazadas.** Faltan 06018, 06024, 06282, 06330, 10038 y 10062 con sus vinculadas 06019, 06025, 06283, 06331, 10039 y 10063.
+- [x] **[Cartas con debilidades enlazadas](199-debilidades-enlazadas.md).** Seis cartas y sus seis vinculadas.
+- [x] **[Grupo C](200-proteccion-curacion.md).** Once cartas de protección, curación y cancelación.
+- [x] **[Grupo E](201-control-enemigos.md).** Trece códigos de enemigos, lugares y efectos temporales.
+- [x] **[Grupo F](202-jugadas-prestadas.md).** Trece cartas que se juegan o usan desde otras zonas.
+- [x] **[Grupo G](203-apoyo-ataque.md).** Doce cartas de ataque y apoyos que cambian de zona.
+
+Quedan **27** códigos estándar de los grupos D, H e I.
 
 ### Grupos siguientes
 
 | Grupo | Mecánica compartida | Caso que debe quedar cubierto |
 | --- | --- | --- |
-| B | Cartas enlazadas, descarte y repetición de eventos | Repetir un evento y vincular solo la copia correcta. Respetar las tres copias físicas de 06019 y 06331. Reutilizar 10045, ya registrada. |
-| C | Prevención, curación y cancelaciones | Resolver daño y horror simultáneos sin duplicar efectos. Para 05021 comparar saldos de uno, dos y tres recursos. |
 | D | Trece personalizables restantes tras Avezado | Guardar selecciones, experiencia invertida y combinaciones de mejoras. Recargar una partida anterior y volver a abrir la hoja de mejora. |
-| E | Enemigos, lugares, espacios y efectos temporales | Restaurar el texto al final de fase. Ignorar Distante solo durante el ataque concedido. Preservar fichas y vínculos al apartar un enemigo. |
-| F | Búsqueda, préstamos y juego desde otras zonas | Separar propietario, controlador y pagador. Al cancelar, devolver cada carta a su zona sin exponer manos ajenas. |
-| G | Ataques, costes y apoyos que cambian de zona | Comprobar el último uso, los efectos tras derrotar al enemigo y el destino del apoyo en éxito y fallo. |
 | H | Fases, acciones adicionales, pagos alternativos y fichas | Al omitir o repetir un paso, conservar los límites por turno y ronda. Reanudar una elección pendiente sin repetir el coste. |
 | I | Preparación, identidad y experiencia de campaña | Conservar las elecciones de compra y los límites por campaña. Restaurar el perfil original al terminar un efecto temporal. |
 

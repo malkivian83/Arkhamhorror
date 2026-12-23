@@ -81,6 +81,21 @@ function showStored(asset: Asset) {
     cards: (asset.storedCards ?? []).map((c) => ({ code: c.code, name: cardName(c.code) })),
   })
 }
+/** Cards set aside that any investigator may play (Black Market). */
+const market = computed(() => (props.state.market ?? []).filter((c) => c.owner === i.value.id))
+function showMarket() {
+  showPile({
+    title: 'table.market',
+    cards: market.value.map((c) => ({ code: c.code, name: cardName(c.code) })),
+  })
+}
+function showEnemiesBeneath(asset: Asset) {
+  showPile({
+    title: 'table.assetEnemies',
+    params: { card: cardName(asset.code) },
+    cards: (asset.enemiesBeneath ?? []).map((c) => ({ code: c.code, name: c.name })),
+  })
+}
 function showAttached(asset: Asset) {
   showPile({
     title: 'table.assetAttachments',
@@ -477,6 +492,11 @@ const slots = computed(() => {
           {{ t('table.investigatorBeneath', { card: cardName(i.id) }) }} ({{ i.beneath.length }})
         </button>
       </div>
+      <div v-if="market.length" class="asset-upgrades stored-cards">
+        <button type="button" @click="showMarket()">
+          {{ t('table.market') }} ({{ market.length }})
+        </button>
+      </div>
       <div class="zone play mat-slot">
         <h4 class="mat-label">{{ t('table.inPlay') }}</h4>
         <div
@@ -491,6 +511,17 @@ const slots = computed(() => {
           >
             {{ t('table.assetStored', { card: cardName(asset.code) }) }} ({{
               asset.storedCards!.length
+            }})
+          </button>
+        </div>
+        <div
+          v-for="asset in assets.filter((a) => a.enemiesBeneath?.length)"
+          :key="'enemies:' + asset.id"
+          class="asset-upgrades stored-cards"
+        >
+          <button type="button" @click="showEnemiesBeneath(asset)">
+            {{ t('table.assetEnemies', { card: cardName(asset.code) }) }} ({{
+              asset.enemiesBeneath!.length
             }})
           </button>
         </div>

@@ -8,7 +8,9 @@ import { observeDoom } from './doom-observation'
 import { observePlayerCluePlacement } from './clue-observation'
 import { settleStoredCards } from './stored-cards'
 import { EngineError } from './errors'
-import { handle } from './handlers'
+import { settleBorrowedCards } from './borrowed-cards'
+import { handle, settleAttachedTreacheries, settleDepartures } from './handlers'
+import { settleShields } from './interrupts'
 import { settleVictorySkills, settleMarks } from './test-outcomes'
 import { prepareGame, type NewGameOptions } from './setup'
 import { releaseOrphanedSeals } from './seals'
@@ -92,9 +94,13 @@ function run(initial: GameState, observer?: EngineObserver): GameState {
             settleStoredCards(before, handle({ ...state, queue: rest }, message), message),
           ),
         ),
+        message,
       ),
       message,
     )
+    state = settleShields(settleAttachedTreacheries(before, state))
+    state = settleDepartures(before, state, message)
+    state = settleBorrowedCards(before, state, message)
     state = settleMarks(before, settleVictorySkills(before, state), message)
     state = settleResolvingEvents(before, settleCopies(before, state, message), message)
     const copyId = message.eventCopy

@@ -1,4 +1,4 @@
-import { enemiesAt, getInvestigator, registerPlayerCard } from '@lcg/engine'
+import { enemiesAt, getInvestigator, isMassive, registerPlayerCard } from '@lcg/engine'
 import { ask, continuation } from './effects'
 const code = '02017'
 registerPlayerCard({
@@ -7,7 +7,7 @@ registerPlayerCard({
     state.activeTurn === investigator &&
     getInvestigator(state, investigator).location !== null &&
     enemiesAt(state, getInvestigator(state, investigator).location!).some(
-      (e) => e.engagedWith !== investigator && !e.keywords.includes('massive'),
+      (e) => e.engagedWith !== investigator && !isMassive(state, e),
     ),
   play: (_state, investigator) => [continuation(code, investigator, 'choose')],
   effect: (state, investigator) => {
@@ -19,7 +19,7 @@ registerPlayerCard({
           [
             { label: 'choice.pilotDone', then: [] },
             ...enemiesAt(state, here)
-              .filter((e) => e.engagedWith !== investigator && !e.keywords.includes('massive'))
+              .filter((e) => e.engagedWith !== investigator && !isMassive(state, e))
               .map((enemy) => ({
                 label: 'action.engage',
                 params: { enemy: enemy.name },

@@ -1,4 +1,4 @@
-import { registerPlayerCard } from '@lcg/engine'
+import { healableBy, registerPlayerCard } from '@lcg/engine'
 import { assetName, atLocation } from './helpers'
 
 // RR: Activate Action; Uses; Healing. The charge and action are costs, before opportunity attacks.
@@ -8,7 +8,7 @@ registerPlayerCard({
     self.uses <= 0
       ? []
       : atLocation(state, self.owner)
-          .filter((other) => other.horror > 0)
+          .filter((other) => healableBy(state, self.owner, other, 'horror'))
           .map((other) => ({
             key: `${self.id}:heal:${other.id}`,
             label: 'ability.pilotHealHorror',

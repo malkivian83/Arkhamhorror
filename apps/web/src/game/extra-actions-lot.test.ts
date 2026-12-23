@@ -26,6 +26,7 @@ const campaignFor = (code: string) => {
         (c) =>
           c.xp === 0 &&
           c.name !== 'Rod of Carnamagos' &&
+          !c.bonded &&
           !playerCardBehavior(c.code)?.permanent &&
           ((c.classes ?? [c.class]).includes(buyer.class) || c.class === 'neutral'),
       )

@@ -1,0 +1,150 @@
+[
+  {
+    "code": "02115",
+    "name": "Flare",
+    "type": "event",
+    "class": "survivor",
+    "traits": ["Tactic"],
+    "cost": 2,
+    "xp": 1,
+    "icons": { "wild": 1 },
+    "slots": []
+  },
+  {
+    "code": "03149",
+    "name": "Charles Ross, Esq.",
+    "type": "asset",
+    "class": "seeker",
+    "traits": ["Ally", "Patron"],
+    "cost": 2,
+    "unique": true,
+    "subname": "Acquisitions and Solicitation",
+    "xp": 0,
+    "icons": { "intellect": 1 },
+    "slots": ["ally"],
+    "health": 1,
+    "sanity": 2
+  },
+  {
+    "code": "05319",
+    "name": "\"You owe me one!\"",
+    "type": "event",
+    "class": "rogue",
+    "traits": ["Favor", "Gambit"],
+    "cost": 0,
+    "xp": 0,
+    "icons": { "intellect": 1, "combat": 1, "agility": 1 },
+    "slots": []
+  },
+  {
+    "code": "08051",
+    "name": "Untimely Transaction",
+    "type": "event",
+    "class": "rogue",
+    "traits": ["Favor"],
+    "cost": 0,
+    "xp": 1,
+    "icons": { "wild": 1 },
+    "slots": []
+  },
+  {
+    "code": "08055",
+    "name": "Black Market",
+    "type": "event",
+    "class": "rogue",
+    "traits": ["Favor"],
+    "cost": 1,
+    "xp": 2,
+    "icons": {},
+    "slots": [],
+    "fast": true
+  },
+  {
+    "code": "10026",
+    "name": "Hold Up",
+    "type": "event",
+    "class": "guardian",
+    "traits": ["Tactic", "Trick"],
+    "cost": 1,
+    "xp": 0,
+    "icons": { "combat": 1, "agility": 1 },
+    "slots": []
+  },
+  {
+    "code": "10049",
+    "name": "\"Throw the Book at Them!\"",
+    "type": "event",
+    "class": "seeker",
+    "traits": ["Gambit", "Improvised"],
+    "cost": 1,
+    "xp": 0,
+    "icons": { "intellect": 1, "combat": 1 },
+    "slots": []
+  },
+  {
+    "code": "10070",
+    "name": "False Surrender",
+    "type": "event",
+    "class": "rogue",
+    "traits": ["Tactic", "Trick"],
+    "cost": 1,
+    "xp": 0,
+    "icons": { "willpower": 1, "intellect": 1 },
+    "slots": []
+  },
+  {
+    "code": "05231",
+    "name": "Knowledge is Power",
+    "type": "event",
+    "class": "seeker",
+    "traits": ["Insight"],
+    "cost": 0,
+    "xp": 0,
+    "icons": { "willpower": 1, "intellect": 1 },
+    "slots": [],
+    "fast": true
+  },
+  {
+    "code": "10080",
+    "name": "Dirty Deeds",
+    "type": "event",
+    "class": "rogue",
+    "traits": ["Favor", "Double", "Illicit"],
+    "cost": 1,
+    "xp": 3,
+    "icons": { "combat": 1, "agility": 1, "wild": 1 },
+    "slots": []
+  },
+  {
+    "code": "10113",
+    "name": "Pushed to the Limit",
+    "type": "event",
+    "class": "survivor",
+    "traits": ["Tactic", "Improvised"],
+    "cost": 2,
+    "xp": 0,
+    "icons": { "willpower": 1, "combat": 1 },
+    "slots": []
+  },
+  {
+    "code": "11116",
+    "name": "Motivational Speech",
+    "type": "event",
+    "class": "neutral",
+    "traits": ["Spirit"],
+    "cost": 0,
+    "xp": 4,
+    "icons": { "willpower": 1, "intellect": 1, "wild": 1 },
+    "slots": []
+  },
+  {
+    "code": "11125",
+    "name": "Memories of Another Life",
+    "type": "skill",
+    "class": "neutral",
+    "traits": ["Innate"],
+    "xp": 5,
+    "icons": { "wild": 2 },
+    "slots": []
+  }
+]

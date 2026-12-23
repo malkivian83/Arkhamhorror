@@ -1,10 +1,10 @@
-import { playerCardDef, registerPlayerCard, type Choice } from '@lcg/engine'
+import { healableBy, playerCardDef, registerPlayerCard, type Choice } from '@lcg/engine'
 import { assetName, assetsHere, atLocation, chooseTarget } from './helpers'
 
 // RR: Healing; Target. Ally traits, rather than occupied slots, determine eligible assets.
 const targets = (state: Parameters<typeof atLocation>[0], investigator: string): Choice[] => [
   ...atLocation(state, investigator)
-    .filter((other) => other.damage > 0)
+    .filter((other) => healableBy(state, investigator, other, 'damage'))
     .map((other): Choice => ({
       label: 'choice.pilotHealDamage',
       params: { name: other.name, n: 2 },

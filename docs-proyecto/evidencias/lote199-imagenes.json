@@ -1,0 +1,194 @@
+[
+  {
+    "art": "06018",
+    "language": "en",
+    "path": "/local-assets/cards/en/06018.jpg",
+    "source": "local:bonded-weaknesses/en",
+    "bytes": 188630,
+    "sha256": "e0e158c9cf06b092fe827e6891d276aba778070e3a42270b1d473bcf793cb546"
+  },
+  {
+    "art": "06018",
+    "language": "es",
+    "path": "/local-assets/cards/es/06018.jpg",
+    "source": "local:bonded-weaknesses/es",
+    "bytes": 197377,
+    "sha256": "b988c1375de6cf79c4291b76166538c40a868d1ff2e3dd4013f2875c658b7e19"
+  },
+  {
+    "art": "06019",
+    "language": "en",
+    "path": "/local-assets/cards/en/06019.jpg",
+    "source": "local:bonded-weaknesses/en",
+    "bytes": 152780,
+    "sha256": "dca7755fc3348241f0466e117d1396cfda2845148e7a19fa75f4144f53d87bce"
+  },
+  {
+    "art": "06019",
+    "language": "es",
+    "path": "/local-assets/cards/es/06019.jpg",
+    "source": "local:bonded-weaknesses/es",
+    "bytes": 161668,
+    "sha256": "e3b82045ee549adb2ac6cc9b0aa93c66ad1eb69127dfbe53f4502613b9416099"
+  },
+  {
+    "art": "06024",
+    "language": "en",
+    "path": "/local-assets/cards/en/06024.jpg",
+    "source": "local:bonded-weaknesses/en",
+    "bytes": 173645,
+    "sha256": "505e0f6e150ee668816b280eafebd3c317e8cb3fae0dbcbc74ebfa172ffaabe4"
+  },
+  {
+    "art": "06024",
+    "language": "es",
+    "path": "/local-assets/cards/es/06024.jpg",
+    "source": "local:bonded-weaknesses/es",
+    "bytes": 184536,
+    "sha256": "cd39ca6fcf2f8b4a848184e29c08cefb86e4acbdad1ce85ea5feaca319c428ce"
+  },
+  {
+    "art": "06025",
+    "language": "en",
+    "path": "/local-assets/cards/en/06025.jpg",
+    "source": "local:bonded-weaknesses/en",
+    "bytes": 139392,
+    "sha256": "3367ac3c3948525bd1ddd3dcaf990bb1681430bd6d56d804aac2f308270e2e52"
+  },
+  {
+    "art": "06025",
+    "language": "es",
+    "path": "/local-assets/cards/es/06025.jpg",
+    "source": "local:bonded-weaknesses/es",
+    "bytes": 149429,
+    "sha256": "3fa6833b97338b04fdfdee80e2affa56df2cf46bc5a743941ac8f3fa8e99eec8"
+  },
+  {
+    "art": "06282",
+    "language": "en",
+    "path": "/local-assets/cards/en/06282.jpg",
+    "source": "local:bonded-weaknesses/en",
+    "bytes": 164205,
+    "sha256": "c7d49039c29fe97f8026b42f62f6802cbcb8c16093e17cc26ecfb7e2e6669cae"
+  },
+  {
+    "art": "06282",
+    "language": "es",
+    "path": "/local-assets/cards/es/06282.jpg",
+    "source": "local:bonded-weaknesses/es",
+    "bytes": 170254,
+    "sha256": "5bc112e5a13c9c3843a35ee2c191d1212385ee862f847de2d4d97eede483d855"
+  },
+  {
+    "art": "06283",
+    "language": "en",
+    "path": "/local-assets/cards/en/06283.jpg",
+    "source": "local:bonded-weaknesses/en",
+    "bytes": 154824,
+    "sha256": "05516b68c8a53bab1cec9676eb5c8a18c4c31a742ec8a82cd63ef8251709a069"
+  },
+  {
+    "art": "06283",
+    "language": "es",
+    "path": "/local-assets/cards/es/06283.jpg",
+    "source": "local:bonded-weaknesses/es",
+    "bytes": 164375,
+    "sha256": "5fd2e5c22544fb6e6ea1d8acd5dd09e0c6ebe80a8026979e3eaef3051272d195"
+  },
+  {
+    "art": "06330",
+    "language": "en",
+    "path": "/local-assets/cards/en/06330.jpg",
+    "source": "local:bonded-weaknesses/en",
+    "bytes": 169858,
+    "sha256": "813001323085e153d315dcba1f5bcfa750043833d38852764d54afb63ba7a153"
+  },
+  {
+    "art": "06330",
+    "language": "es",
+    "path": "/local-assets/cards/es/06330.jpg",
+    "source": "local:bonded-weaknesses/es",
+    "bytes": 187343,
+    "sha256": "1ee9c08bd7aef6ab4ccd8942d531a14c3f55d516f413d4b2f361826d996089da"
+  },
+  {
+    "art": "06331",
+    "language": "en",
+    "path": "/local-assets/cards/en/06331.jpg",
+    "source": "local:bonded-weaknesses/en",
+    "bytes": 131879,
+    "sha256": "24b339f491aee0f9293904e984438d5e326efb92abfaad720a4c7d7c9d0b224f"
+  },
+  {
+    "art": "06331",
+    "language": "es",
+    "path": "/local-assets/cards/es/06331.jpg",
+    "source": "local:bonded-weaknesses/es",
+    "bytes": 154903,
+    "sha256": "9f355d293cce8f7b494572f9c47ce933358e54c77fe7d3ea9b1b592aa9c4e8d1"
+  },
+  {
+    "art": "10038",
+    "language": "en",
+    "path": "/local-assets/cards/en/10038.jpg",
+    "source": "local:bonded-weaknesses/en",
+    "bytes": 152939,
+    "sha256": "67e033751dcc71223746968af2afcffad1dbc631ef11ab4eac734ac91be5abde"
+  },
+  {
+    "art": "10038",
+    "language": "es",
+    "path": "/local-assets/cards/es/10038.jpg",
+    "source": "local:bonded-weaknesses/es",
+    "bytes": 169765,
+    "sha256": "ef337377c21dcf55fa09cc4b95b7b80c21500d187dba3303c615d7aa86c0ce34"
+  },
+  {
+    "art": "10039",
+    "language": "en",
+    "path": "/local-assets/cards/en/10039.jpg",
+    "source": "local:bonded-weaknesses/en",
+    "bytes": 166543,
+    "sha256": "0dc7a8c9bd3f05b660d0a5f5881cd22c563d3a5f5b46f5ee8020257c33abc158"
+  },
+  {
+    "art": "10039",
+    "language": "es",
+    "path": "/local-assets/cards/es/10039.jpg",
+    "source": "local:bonded-weaknesses/es",
+    "bytes": 183223,
+    "sha256": "fb0ea720c33cee1fd04b2bb6068e12f81c80405102bfd7e0cc8cfe5e2cd8efea"
+  },
+  {
+    "art": "10062",
+    "language": "en",
+    "path": "/local-assets/cards/en/10062.jpg",
+    "source": "local:bonded-weaknesses/en",
+    "bytes": 178104,
+    "sha256": "8d520937daac76456b01cd25c6564017f75539973675f52b2685a61a928bd506"
+  },
+  {
+    "art": "10062",
+    "language": "es",
+    "path": "/local-assets/cards/es/10062.jpg",
+    "source": "local:bonded-weaknesses/es",
+    "bytes": 190140,
+    "sha256": "014689f35877962956df5e5977b2ebad51de7c5c1a92292e668f397ed5f5b99a"
+  },
+  {
+    "art": "10063",
+    "language": "en",
+    "path": "/local-assets/cards/en/10063.jpg",
+    "source": "local:bonded-weaknesses/en",
+    "bytes": 148568,
+    "sha256": "d660de7fd562a29857ee5f819d6a70cf56e531e39bd39b0ffa48de6d187cd5a6"
+  },
+  {
+    "art": "10063",
+    "language": "es",
+    "path": "/local-assets/cards/es/10063.jpg",
+    "source": "local:bonded-weaknesses/es",
+    "bytes": 163023,
+    "sha256": "cb558bec4d0f6bbb625864513445ce2e2ea474fe843b4238452e6f315a55cbcb"
+  }
+]

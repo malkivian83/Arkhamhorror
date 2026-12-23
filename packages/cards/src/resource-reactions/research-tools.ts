@@ -1,5 +1,6 @@
 // RR: Investigate, Research, Skill Test Results, Printed Cost, Heal, Cancel.
 import {
+  healableBy,
   getInvestigator,
   getLocation,
   playerCardDef,
@@ -235,7 +236,7 @@ export function registerResearchTools(code: string): boolean {
               .filter((i) => !i.eliminated && i.location === getInvestigator(s, by).location)
               .flatMap((i) =>
                 (['damage', 'horror'] as const).flatMap((kind) =>
-                  i[kind] > 0
+                  healableBy(s, by, i, kind)
                     ? [
                         {
                           label: 'choice.chargedHeal',

@@ -107,6 +107,10 @@ const attachedTo = (enemy: string) =>
     (p) => p.placement.type === 'enemy' && p.placement.enemy === enemy,
   )
 const playerBack = computed(() => cardBackImage('player'))
+/** Enemies out of play until the round ends (Ethereal Vortex). */
+const setAside = computed(() =>
+  (props.state.setAsideEnemies ?? []).flatMap((group) => group.enemies.map((e) => e.name)),
+)
 const treacheriesOn = (enemy: string) =>
   Object.values(props.state.treacheries).filter(
     (tr) => tr.placement.type === 'enemy' && tr.placement.enemy === enemy,
@@ -150,6 +154,9 @@ const treacheriesAt = (id: string) =>
       </GameCard>
     </TableTarget>
   </section>
+  <p v-if="setAside.length" class="set-aside-enemies" role="status">
+    {{ t('table.setAsideEnemies', { names: setAside.join(', ') }) }}
+  </p>
   <div class="map" :style="{ width: `${size.width}px`, height: `${size.height}px` }">
     <svg class="edges" :width="size.width" :height="size.height">
       <defs>
@@ -432,6 +439,10 @@ const treacheriesAt = (id: string) =>
 </template>
 
 <style scoped>
+.set-aside-enemies {
+  margin: 0 0 0.4rem;
+  font-size: 0.8rem;
+}
 .global-enemies {
   display: flex;
   justify-content: center;

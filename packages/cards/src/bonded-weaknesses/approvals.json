@@ -1,0 +1,33 @@
+{
+  "sourceBundle": "3c8ee4b5d8100766",
+  "rulesRevision": 1,
+  "presentation": "rendered",
+  "sources": {
+    "en": "ea99d44d79df066ebab1d6440189e6f9eec618e3b9f12731fbd0812cf2564abc",
+    "es": "1e09d471d6fe542cd16ef986082e817a06f43d8aba24cde38e4c6138c54a104b"
+  },
+  "cards": [
+    { "code": "06018", "status": "verified", "module": "hungering-blade", "test": "rules.test.ts" },
+    { "code": "06019", "status": "verified", "module": "hungering-blade", "test": "rules.test.ts" },
+    { "code": "06024", "status": "verified", "module": "crystallizer", "test": "rules.test.ts" },
+    { "code": "06025", "status": "verified", "module": "crystallizer", "test": "rules.test.ts" },
+    { "code": "06282", "status": "verified", "module": "summoned-hound", "test": "rules.test.ts" },
+    { "code": "06283", "status": "verified", "module": "summoned-hound", "test": "rules.test.ts" },
+    {
+      "code": "06330",
+      "status": "verified",
+      "module": "nightmare-bauble",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "06331",
+      "status": "verified",
+      "module": "nightmare-bauble",
+      "test": "rules.test.ts"
+    },
+    { "code": "10038", "status": "verified", "module": "miracle-wish", "test": "rules.test.ts" },
+    { "code": "10039", "status": "verified", "module": "miracle-wish", "test": "rules.test.ts" },
+    { "code": "10062", "status": "verified", "module": "bianca", "test": "rules.test.ts" },
+    { "code": "10063", "status": "verified", "module": "bianca", "test": "rules.test.ts" }
+  ]
+}

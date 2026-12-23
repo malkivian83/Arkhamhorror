@@ -1,4 +1,10 @@
-import { getInvestigator, playerCardDef, registerPlayerCard, type Choice } from '@lcg/engine'
+import {
+  healableBy,
+  getInvestigator,
+  playerCardDef,
+  registerPlayerCard,
+  type Choice,
+} from '@lcg/engine'
 import { ask, cardName, continuation } from '../dunwich-pilot/effects'
 import { assetsHere, atLocation } from '../dunwich-pilot/helpers'
 
@@ -42,7 +48,7 @@ registerPlayerCard({
     const next = left > 1 ? [continuation(code, investigator, 'heal', { left: left - 1 })] : []
     const choices: Choice[] = [
       ...atLocation(state, investigator)
-        .filter((other) => other.damage > 0)
+        .filter((other) => healableBy(state, investigator, other, 'damage'))
         .map((other) => ({
           label: 'choice.healDamageOf',
           params: { name: other.name },

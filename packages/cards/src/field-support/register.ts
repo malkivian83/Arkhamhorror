@@ -1,6 +1,7 @@
 import { resolvedFaces, resolvedPhysical } from '../chaos-allies/common'
 // RR: Drawing Cards, Revelation, Cancel, Search, Healing, Uses, Campaign Play.
 import {
+  healableBy,
   getInvestigator,
   assetBehavior,
   playerCardDef,
@@ -136,7 +137,7 @@ export function registerSupport(code: string): void {
           if (!left) return []
           const choices: Choice[] = [
             ...s.investigators
-              .filter((i) => !i.eliminated && local(s, by, i.id) && i.horror > 0)
+              .filter((i) => !i.eliminated && local(s, by, i.id) && healableBy(s, by, i, 'horror'))
               .map((i) => ({
                 label: 'choice.bonded.healHorror',
                 params: { card: i.name },

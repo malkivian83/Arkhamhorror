@@ -1,4 +1,4 @@
-import { movableDiscard } from '@lcg/engine'
+import { healableBy, movableDiscard } from '@lcg/engine'
 // RR: Triggered Abilities, Fight, Search, Damage, Limits, Uses, Fast.
 import {
   attackBlocked,
@@ -168,7 +168,7 @@ export function registerNathanielCard(code: string): void {
           ? ask(
               by,
               [
-                ...(getInvestigator(s, by).damage > 0
+                ...(healableBy(s, by, getInvestigator(s, by), 'damage')
                   ? [
                       {
                         label: 'choice.randallHeal',

@@ -1,11 +1,17 @@
-import { enemiesAt, getInvestigator, registerPlayerCard, type GameState } from '@lcg/engine'
+import {
+  enemiesAt,
+  getInvestigator,
+  isMassive,
+  registerPlayerCard,
+  type GameState,
+} from '@lcg/engine'
 import { ask, continuation } from '../dunwich-pilot/effects'
 function targets(s: GameState, by: string, used: string[] = []) {
   const i = getInvestigator(s, by)
   return i.eliminated || i.location === null
     ? []
     : enemiesAt(s, i.location).filter(
-        (e) => e.engagedWith !== by && !e.keywords.includes('massive') && !used.includes(e.id),
+        (e) => e.engagedWith !== by && !isMassive(s, e) && !used.includes(e.id),
       )
 }
 export function registerTaunt(code: string, upgraded: boolean): void {
