@@ -45,11 +45,11 @@ export function approvedDefinition(card, approval) {
     throw new Error(`Conduits require their reviewed deck limit and level: ${card.code}`)
   const reviewedDials =
     approval.adapter === 'reviewed-dials-v1' &&
-    ['11046', '11047', '11048'].includes(card.code) &&
+    ['11035', '11046', '11047', '11048'].includes(card.code) &&
     card.deckLimit === 1 &&
     card.factions.join(',') === 'seeker' &&
-    card.numbers.xp?.value === 4
-  if (['11046', '11047', '11048'].includes(card.code) && !reviewedDials)
+    card.numbers.xp?.value === (card.code === '11035' ? 0 : 4)
+  if (['11035', '11046', '11047', '11048'].includes(card.code) && !reviewedDials)
     throw new Error('Dial requires its reviewed model')
   const reviewedFlute =
     approval.adapter === 'reviewed-flute-v1' &&

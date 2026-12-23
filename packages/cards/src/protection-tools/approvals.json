@@ -81,6 +81,7 @@
     {
       "code": "11035",
       "status": "verified",
+      "adapter": "reviewed-dials-v1",
       "module": "card-11035",
       "test": "rules.test.ts",
       "uses": { "count": 0, "type": "charges" }
