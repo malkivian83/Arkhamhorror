@@ -132,6 +132,8 @@ export {
   canAffordEntry,
   canEnter,
   cardCost,
+  copiesBlocked,
+  paymentTests,
   maximumCostX,
   commitBlocked,
   fastAbilitiesBlocked,

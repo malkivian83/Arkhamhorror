@@ -84,6 +84,11 @@
     "preferences": "Preferences",
     "privacySettings": "Privacy · Analytics",
     "changelog": {
+      "phaseControl": {
+        "title": "Phases, payments and sealed tokens",
+        "cards": "The Gold Pocket Watch, Time Warp, Deliverance, Captivating Performance, Shining Trapezohedron, Rite of Sanctification, Nephthys and True Magick.",
+        "rules": "Phases can be skipped or repeated, an action can be undone and a Spell can be paid with a test."
+      },
       "attackSupport": {
         "title": "Attack support and thrown weapons",
         "cards": "Marksmanship, Telescopic Sight, One in the Chamber, Primed for Action, Pitchfork, Hatchet, Remington Model 1858 (levels 0 and 4), Gatling Gun, Robert Castaigne (levels 0 and 4) and Blood of K'n-yan.",
@@ -530,6 +535,7 @@
     "agility": "Agility"
   },
   "prompt": {
+    "payCard": "How do you pay for {card}?",
     "foresight": "You named {card}",
     "shieldCharge": "Choose an asset to remove 1 charge from",
     "shieldCancel": "Choose what to cancel",
@@ -810,6 +816,9 @@
     "playCopy": "Play {physical} as {card}"
   },
   "choice": {
+    "sealRemoved": "Seal {n} bless tokens on {card}",
+    "payWithTest": "Exhaust {asset}: test willpower ({n}) instead of paying",
+    "payNormally": "Pay the cost of {card}",
     "fightUsing_combat": "Fight {enemy} with combat",
     "fightUsing_willpower": "Fight {enemy} with willpower",
     "divideDamage": "{enemy}: 1 more damage (has {n}, {left} left)",
@@ -1711,6 +1720,16 @@
     "upkeep": "Upkeep phase"
   },
   "ability": {
+    "repeatPhase_upkeep": "{card}: repeat the upkeep phase",
+    "skipPhase_upkeep": "{card}: skip the upkeep phase",
+    "repeatPhase_enemy": "{card}: repeat the enemy phase",
+    "skipPhase_enemy": "{card}: skip the enemy phase",
+    "repeatPhase_investigation": "{card}: repeat the investigation phase",
+    "skipPhase_investigation": "{card}: skip the investigation phase",
+    "repeatPhase_mythos": "{card}: repeat the mythos phase",
+    "skipPhase_mythos": "{card}: skip the mythos phase",
+    "returnBlessToDamage": "Exhaust {card} and return {n} bless tokens to the pool: 2 damage to {enemy}",
+    "releaseBless": "Exhaust {card}: release {n} bless tokens",
     "revealToFight": "Exhaust {card}: fight with a Firearm from your hand",
     "discardToFight": "Exhaust {card} and discard {asset} to fight with it",
     "takeControl": "Take control of {card}",
@@ -2336,6 +2355,9 @@
     "ritaEvade": "React after evading"
   },
   "log": {
+    "actionUndone": "The last action of {name} is undone",
+    "phaseRepeated": "A phase is repeated",
+    "phaseSkipped": "A phase is skipped",
     "marketCard": "{card} is revealed from {name}'s deck and set aside.",
     "recklessRevealed": "Reckless is revealed at the end of the turn.",
     "archiveReveal": "Market deck reveals: {card}",
@@ -4204,6 +4226,8 @@
   },
   "offlineCard": {
     "subnames": {
+      "08070": "Reworking Reality",
+      "02305": "Stealing Time",
       "11062": "Still Has Your Back",
       "11051": "Has Your Back",
       "03149": "Acquisitions and Solicitation",
@@ -4447,6 +4471,13 @@
       "scenario": "Scenario"
     },
     "traits": {
+      "08070": "Item. Relic. Tome.",
+      "07019": "Ritual. Blessed.",
+      "06329": "Item. Relic.",
+      "11108": "Ritual.",
+      "11079": "Spirit.",
+      "03311": "Spell. Paradox.",
+      "02305": "Item. Relic.",
       "11114": "Spell.",
       "11062": "Ally. Veteran.",
       "11051": "Ally. Veteran.",
@@ -5652,6 +5683,13 @@
       "01013": "Spell."
     },
     "summary": {
+      "08070": "Uses (1 charge). Replenish this charge at the start of each round.\nYou may resolve abilities on [[Spell]] assets in your hand by revealing them from your hand. Treat True Magick as if it were the revealed asset <i>(to pay its costs, spend charges, perfom its effect, etc)</i>.",
+      "07019": "Seal (up to 5 [bless]). If Rite of Sanctification has no tokens sealed on it, discard it.\n[reaction] When an investigator at your location plays a card, exhaust Rite of Sanctification and release a chaos token sealed on it: Reduce the cost of that card by 2.",
+      "06329": "[reaction] When you would pay the cost of a [[Spell]] card, exhaust Shining Trapezohedron: Instead, test [willpower] (X), where X is the card's resource cost. If you succeed, its resource cost is considered paid. If you fail, cancel the playing of that card without paying any of its costs (<i>including its action cost</i>). For the remainder of the round, you cannot play copies of that card.",
+      "11108": "[[Dreamer]], [[Performer]], [[Sorcerer]] deck only.\nLimit 1 per investigator.\n[reaction] After you perform 3 different types of actions in a row, exhaust Captivating Performance: Take an additional action, which must be a different type from all other actions you have taken this turn <i>(types include activate, draw, engage, evade, fight, investigate, move, play, and resource)</i>.",
+      "11079": "Fast. Play when the \"draw encounter cards\" step of the mythos phase would begin.\nYou draw each encounter card that would normally be drawn this mythos phase. Cards drawn during this mythos phase cannot be cancelled, and the first card drawn gains surge.\nSkip the \"draw encounter cards\" step of the next mythos phase. Max twice per game.",
+      "03311": "Fast. Play immediately after an investigator at your location finishes resolving an action during his or her turn.\nUndo that action <i>(return the game state to exactly the way it was before that action was performed, except for the playing of Time Warp and its costs)</i>.",
+      "02305": "Exceptional.\n[reaction] When a phase begins, remove The Gold Pocket Watch from the game: Skip this phase.\n[reaction] After a phase ends, remove The Gold Pocket Watch from the game: Repeat that phase.",
       "11114": "[[Clairvoyant]], [[Hunter]], [[Sorcerer]] deck only.\n<b>Fight.</b> You may use your [willpower] instead of your [combat] for this attack. For each empty hand slot you have, you get +2 skill value and deal +1 damage for this attack. If this attack defeats a non-[[Elite]] enemy, add that enemy to the victory display and attach Blood of K'n-yan to it.",
       "11062": "You get +1 [combat].\n[fast] Exhaust Robert Castaigne: <b>Fight.</b> Reveal a [[Firearm]] asset that takes up 1 or fewer hand slots from your hand. Resolve a <b>Fight</b> ability on the revealed asset, ignoring all costs. Then, you may either discard the revealed asset to draw 1 card, or play that asset <i>(paying its cost)</i>.",
       "11051": "You get +1 [combat].\n[action] Discard a [[Firearm]] asset that takes up 1 or fewer hand slots from your hand and exhaust Robert Castaigne: Resolve a <b>Fight</b> ability on the discarded asset, ignoring all costs. This does not provoke attacks of opportunity.",
@@ -7313,6 +7351,13 @@
     },
     "victory": "Victory {n}",
     "names": {
+      "08070": "True Magick",
+      "07019": "Rite of Sanctification",
+      "06329": "Shining Trapezohedron",
+      "11108": "Captivating Performance",
+      "11079": "Deliverance",
+      "03311": "Time Warp",
+      "02305": "The Gold Pocket Watch",
       "11114": "Blood of K'n-yan",
       "11062": "Robert Castaigne",
       "11051": "Robert Castaigne",

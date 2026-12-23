@@ -193,6 +193,7 @@ Documentos posteriores, por número:
 - [201 · Control de enemigos y lugares](201-control-enemigos.md)
 - [202 · Búsqueda, préstamos y juego desde otras zonas](202-jugadas-prestadas.md)
 - [203 · Ataques, costes y apoyos que cambian de zona](203-apoyo-ataque.md)
+- [204 · Fases, pagos alternativos y fichas selladas](204-fases-pagos-fichas.md)
 - [182 y 183 · Interpretar las señales e Influencia hipnótica](182-183-senales-influencia.md)
 - [179–181 · Pruebas, acciones y trauma](179-181-pruebas-acciones-trauma.md)
 - [177 y 178 · Memoria eidética y Fortuna o destino](177-178-memoria-fortuna.md)

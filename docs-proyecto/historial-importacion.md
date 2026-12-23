@@ -398,3 +398,5 @@
 
 - 2026-12: [198 · Eventos que se juegan de nuevo](198-eventos-repetidos.md) en main. Seis códigos estándar nuevos y la enlazada 10036, sin reediciones. Quedan 82 estándar y 25 perfiles. Inventario en tmp/lot198/pending-final.json.
 - Lote 198 verificado con todas las pruebas de motor y cartas (8.740), toda la suite web (1.806), inventario, tipos, lint y formato. Repetir si cambia el alcance afectado. 8140 miniaturas.
+
+- Lotes 199 a 203 publicados en `49eb06d8`: [199](199-debilidades-enlazadas.md), [200](200-proteccion-curacion.md), [201](201-control-enemigos.md), [202](202-jugadas-prestadas.md) y [203](203-apoyo-ataque.md). 61 códigos: 54 cartas o niveles nuevos, 1 reedición (01568) y 6 enlazadas. Quedan 27 estándar y 25 perfiles. Inventario en tmp/lot203/pending-final.json.

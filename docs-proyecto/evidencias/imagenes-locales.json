@@ -66097,6 +66097,134 @@
       "source": "local:attack-support/es",
       "bytes": 167637,
       "sha256": "16c2723e297e4e04febf292e43f51fc3930ce82323fb976108f72ab47a38f424"
+    },
+    {
+      "art": "02305",
+      "language": "en",
+      "path": "/local-assets/cards/en/02305.jpg",
+      "source": "local:phase-control/en",
+      "bytes": 141981,
+      "sha256": "78441cc964d1514f4d7aa28f68faa60e12c7e7acc3252791b3afd103e3e8fb61"
+    },
+    {
+      "art": "02305",
+      "language": "es",
+      "path": "/local-assets/cards/es/02305.jpg",
+      "source": "local:phase-control/es",
+      "bytes": 142517,
+      "sha256": "e45e788fbbbb15e0e1a3bbda51b1c590dbb6389d3749a0f8c81e8ecfa48f3b23"
+    },
+    {
+      "art": "03311",
+      "language": "en",
+      "path": "/local-assets/cards/en/03311.jpg",
+      "source": "local:phase-control/en",
+      "bytes": 139627,
+      "sha256": "7304eaee247bc3603ec8915e5245c0360cd73d18eed49a3576bb9d8880ed174d"
+    },
+    {
+      "art": "03311",
+      "language": "es",
+      "path": "/local-assets/cards/es/03311.jpg",
+      "source": "local:phase-control/es",
+      "bytes": 155224,
+      "sha256": "9f5967b753724ab1d5213a590a548e7e265c04dd81af9f0a206d6a4ae6ab7258"
+    },
+    {
+      "art": "11079",
+      "language": "en",
+      "path": "/local-assets/cards/en/11079.jpg",
+      "source": "local:phase-control/en",
+      "bytes": 160300,
+      "sha256": "becf78b10210c21e6e4d6cbc48baf95c01b004a38c6bd9823c729b8f04fbffcd"
+    },
+    {
+      "art": "11079",
+      "language": "es",
+      "path": "/local-assets/cards/es/11079.jpg",
+      "source": "local:phase-control/es",
+      "bytes": 177058,
+      "sha256": "652149c61d562851c8b3753eade68480c3410e0328a03070a67a9d83034a273f"
+    },
+    {
+      "art": "11108",
+      "language": "en",
+      "path": "/local-assets/cards/en/11108.jpg",
+      "source": "local:phase-control/en",
+      "bytes": 164060,
+      "sha256": "ea4171ad7304d9ea4bb0920ca17c0e42586f2221ab10a3d66558653f80f0a57a"
+    },
+    {
+      "art": "11108",
+      "language": "es",
+      "path": "/local-assets/cards/es/11108.jpg",
+      "source": "local:phase-control/es",
+      "bytes": 175800,
+      "sha256": "1dd174c67c7492f0d43b18e5ee2f010eb76f9d96dd79a8a68ab75ed81803b02d"
+    },
+    {
+      "art": "06329",
+      "language": "en",
+      "path": "/local-assets/cards/en/06329.jpg",
+      "source": "local:phase-control/en",
+      "bytes": 178320,
+      "sha256": "4c0d751c2abb5642ac24bc191991bebd812bb3f1ef2dbaa4828edb8a0cb83f94"
+    },
+    {
+      "art": "06329",
+      "language": "es",
+      "path": "/local-assets/cards/es/06329.jpg",
+      "source": "local:phase-control/es",
+      "bytes": 189479,
+      "sha256": "7b7e97ccc6b5062e6969b97c8c826fc06abb3294379de99905ecedcf15edc4af"
+    },
+    {
+      "art": "07019",
+      "language": "en",
+      "path": "/local-assets/cards/en/07019.jpg",
+      "source": "local:phase-control/en",
+      "bytes": 147468,
+      "sha256": "fa180759d87a2293c72d0217c7e18a09e43106c4f10e0611c009249863c5f52f"
+    },
+    {
+      "art": "07019",
+      "language": "es",
+      "path": "/local-assets/cards/es/07019.jpg",
+      "source": "local:phase-control/es",
+      "bytes": 152111,
+      "sha256": "46f71a3d9803a2abbb61ab6ca8f4339319b39df6cd38e4db265e4070e8e4d49a"
+    },
+    {
+      "art": "07262",
+      "language": "en",
+      "path": "/local-assets/cards/en/07262.jpg",
+      "source": "local:phase-control/en",
+      "bytes": 167936,
+      "sha256": "91ec05f67906a4a9df3c2e229f3302cf349df78c506ffbf49bcd1197676f9682"
+    },
+    {
+      "art": "07262",
+      "language": "es",
+      "path": "/local-assets/cards/es/07262.jpg",
+      "source": "local:phase-control/es",
+      "bytes": 185529,
+      "sha256": "b5eb192820a824413ec6bd7e3519f373baa768490db57c54ac0c9da7a9bcef28"
+    },
+    {
+      "art": "08070",
+      "language": "en",
+      "path": "/local-assets/cards/en/08070.jpg",
+      "source": "local:phase-control/en",
+      "bytes": 149672,
+      "sha256": "d00b65f16a17b55deaad7e5efd7178ad624c2583e95c91fde0fc30cf3a07f19d"
+    },
+    {
+      "art": "08070",
+      "language": "es",
+      "path": "/local-assets/cards/es/08070.jpg",
+      "source": "local:phase-control/es",
+      "bytes": 155695,
+      "sha256": "f078d163380e4205eeb2c3114d70c06cba67c62fbdf92d33add9f2ae93a00b52"
     }
   ],
   "missing": [

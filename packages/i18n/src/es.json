@@ -84,6 +84,11 @@
     "preferences": "Preferencias",
     "privacySettings": "Privacidad · Analytics",
     "changelog": {
+      "phaseControl": {
+        "title": "Fases, pagos y fichas selladas",
+        "cards": "El reloj de bolsillo de oro, Distorsión temporal, Liberación, Actuación cautivadora, Trapezoedro brillante, Rito de santificación, Nephthys y Magia auténtica.",
+        "rules": "Una fase puede saltarse o repetirse, una acción puede deshacerse y un Hechizo puede pagarse con una prueba."
+      },
       "attackSupport": {
         "title": "Apoyo al ataque y armas arrojadas",
         "cards": "Puntería, Mira telescópica, Una en la recámara, Dispuesto para la acción, Horca, Destral, Remington Modelo 1858 (niveles 0 y 4), Ametralladora gatling, Robert Castaigne (niveles 0 y 4) y Sangre de K'n-yan.",
@@ -530,6 +535,7 @@
     "agility": "Agilidad"
   },
   "prompt": {
+    "payCard": "¿Cómo pagas {card}?",
     "foresight": "Has nombrado {card}",
     "shieldCharge": "Elige un apoyo del que quitar 1 carga",
     "shieldCancel": "Elige qué cancelar",
@@ -810,6 +816,9 @@
     "playCopy": "Jugar {physical} como {card}"
   },
   "choice": {
+    "sealRemoved": "Sellar {n} fichas de bendición en {card}",
+    "payWithTest": "Agotar {asset}: prueba de voluntad ({n}) en lugar de pagar",
+    "payNormally": "Pagar el coste de {card}",
     "fightUsing_combat": "Atacar a {enemy} con combate",
     "fightUsing_willpower": "Atacar a {enemy} con voluntad",
     "divideDamage": "{enemy}: 1 daño más (lleva {n}, quedan {left})",
@@ -1711,6 +1720,16 @@
     "upkeep": "Fase de Mantenimiento"
   },
   "ability": {
+    "repeatPhase_upkeep": "{card}: repetir la fase de mantenimiento",
+    "skipPhase_upkeep": "{card}: saltar la fase de mantenimiento",
+    "repeatPhase_enemy": "{card}: repetir la fase de enemigos",
+    "skipPhase_enemy": "{card}: saltar la fase de enemigos",
+    "repeatPhase_investigation": "{card}: repetir la fase de investigación",
+    "skipPhase_investigation": "{card}: saltar la fase de investigación",
+    "repeatPhase_mythos": "{card}: repetir la fase de mitos",
+    "skipPhase_mythos": "{card}: saltar la fase de mitos",
+    "returnBlessToDamage": "Agotar {card} y devolver {n} bendiciones a la reserva: 2 de daño a {enemy}",
+    "releaseBless": "Agotar {card}: liberar {n} fichas de bendición",
     "revealToFight": "Agotar {card}: atacar con un Arma de fuego de tu mano",
     "discardToFight": "Agotar {card} y descartar {asset} para atacar con él",
     "takeControl": "Tomar el control de {card}",
@@ -2336,6 +2355,9 @@
     "ritaEvade": "Reacciona tras evitar"
   },
   "log": {
+    "actionUndone": "Se deshace la última acción de {name}",
+    "phaseRepeated": "Se repite una fase",
+    "phaseSkipped": "Se salta una fase",
     "marketCard": "Se revela {card} del mazo de {name} y se aparta.",
     "recklessRevealed": "Se revela Imprudente al final del turno.",
     "archiveReveal": "El mazo de mercado revela: {card}",
@@ -4204,6 +4226,8 @@
   },
   "offlineCard": {
     "subnames": {
+      "08070": "Rehaciendo la realidad",
+      "02305": "Robando tiempo",
       "11062": "Te sigue cubriendo las espaldas",
       "11051": "Te cubre las espaldas",
       "03149": "Adquisiciones y requerimientos",
@@ -4447,6 +4471,13 @@
       "scenario": "Escenario"
     },
     "traits": {
+      "08070": "Objeto. Reliquia. Tomo.",
+      "07019": "Ritual. Bendecido.",
+      "06329": "Objeto. Reliquia.",
+      "11108": "Ritual.",
+      "11079": "Espíritu.",
+      "03311": "Hechizo. Paradoja.",
+      "02305": "Objeto. Reliquia.",
       "11114": "Hechizo.",
       "11062": "Aliado. Veterano.",
       "11051": "Aliado. Veterano.",
@@ -5652,6 +5683,13 @@
       "01013": "Hechizo."
     },
     "summary": {
+      "08070": "Usos (1 carga). Repón esta carga al comienzo de cada ronda.\nPuedes resolver capacidades de Apoyos [[Hechizo]] de tu mano revelándolos de tu mano. Trata Magia auténtica como si fuera el Apoyo revelado <i>(para pagar sus costes, gastar cargas, realizar su efecto, etc)</i>.",
+      "07019": "Sello (hasta 5 [bless]). Si el rito de santificación no tiene fichas selladas en él, descártalo.\n[reaction] Cuando un investigador que esté en tu Lugar juegue una carta, agota el Rito de santificación y libera una ficha de Caos sellada en él: Reduce en 2 el coste de esa carta.",
+      "06329": "[reaction] Cuando fueses a pagar el coste de una carta [[Hechizo]], agota el Trapezoedro brillante: En lugar de pagar el coste, realiza una prueba de [willpower] (X), donde X es el coste de recursos de esa carta. Si tienes éxito, su coste de recursos se considera pagado. Si fracasas, cancela el jugar esa carta sin pagar ninguno de sus costes <i>(incluido su coste de acción)</i>. Durante el resto de la ronda, no puedes jugar copias de esa carta.",
+      "11108": "Sólo para un mazo [[Soñador]], [[Intérprete]], [[Hechicero]].\nLímite de 1 por investigador.\n[reaction] Después de que realices 3 tipos de acciones distintas seguidas, agota Actuación cautivadora: Realiza una acción adicional, que debe ser de un tipo distinto a todas las demás acciones que has realizado en este turno <i>(los tipos incluyen: activar, robar, enfrentarse, evitar, combatir, investigar, mover, jugar, recursos)</i>.",
+      "11079": "Rápido. Juega esta carta cuando fuese a comenzar el paso \"Robar cartas de Encuentro\" de la fase de Mitos.\nTú robas todas las cartas de Encuentro que fuesen a robarse normalmente en esta fase de Mitos. Las cartas robadas durante esta fase de Mitos no pueden ser canceladas, y la primera carta robada obtiene Oleada.\nSáltate el paso \"Robar cartas de Encuentro\" de la siguiente fase de Mitos. Máximo dos veces por partida.",
+      "03311": "Rápido. Juega esta carta inmediatamente después de que un investigador que esté en tu Lugar termine de resolver una acción durante su turno.\nDeshaz esa acción <em>(haz que el estado del juego vuelva a ser exactamente igual a como era antes de que se realizara esa acción, incluyendo el coste de ésta).</em>",
+      "02305": "Excepcional.\n[free] Cuando comience una fase, retira El reloj de bolsillo de oro de la partida: Sáltate esta fase.\n[free] Después de que termine una fase, retira El reloj de bolsillo de oro de la partida: Repite esa fase.",
       "11114": "Sólo para un mazo [[Clarividente]], [[Cazador]], [[Hechicero]].\n<b>Combatir.</b> Puedes usar tu [willpower] en vez de tu [combat] para este ataque. Por cada espacio de mano vacío que tengas, recibes +2 a tu valor de habilidad e infliges +1 de daño para este ataque. Si este ataque derrota a un Enemigo que no sea [[Élite]], añade ese Enemigo a la zona de victoria y vincúlale la Sangre de K'n-yan.",
       "11062": "Recibes +1 [combat].\n[free] Agota a Robert Castaigne: <b>Combatir.</b> Revela un Apoyo [[Arma de fuego]] de tu mano que ocupe 1 o menos espacios de mano. Resuelve una capacidad <b>Combatir</b> del Apoyo revelado, ignorando todos los costes. A continuación, puedes descartar el Apoyo revelado para robar 1 carta o bien jugar ese Apoyo <i>(pagando su coste)</i>.",
       "11051": "Recibes +1 [combat].\n[action] Descarta de tu mano un Apoyo [[Arma de fuego]] que ocupe 1 o menos espacios de mano y agota a Robert Castaigne: Resuelve una capacidad <b>Combatir</b> del Apoyo descartado, ignorando todos los costes. Esto no provoca ataques de oportunidad.",
@@ -7313,6 +7351,13 @@
     },
     "victory": "Victoria {n}",
     "names": {
+      "08070": "Magia auténtica",
+      "07019": "Rito de santificación",
+      "06329": "Trapezoedro brillante",
+      "11108": "Actuación cautivadora",
+      "11079": "Liberación",
+      "03311": "Distorsión temporal",
+      "02305": "El reloj de bolsillo de oro",
       "11114": "Sangre de K'n-yan",
       "11062": "Robert Castaigne",
       "11051": "Robert Castaigne",

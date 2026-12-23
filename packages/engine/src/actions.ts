@@ -120,7 +120,7 @@ export function playableCards(
     if (def.type === 'asset' && limitTitleReached(state, id, code)) return false
     if (playBlocked(state, id, def.type)) return false
     if (scenarioBehavior(state.scenarioId)?.cannotPlay?.(state, id, code)) return false
-    if (!cardAllowed(state, id, code)) return false
+    if (!cardAllowed(state, id, code) || copiesBlocked(state, id, code)) return false
     const behavior = playerCardBehavior(code)
     if (behavior?.cannotPlayAction && !fast) return false
     if (behavior?.cannotPlayFromHand && investigator.hand.includes(code)) return false
@@ -225,6 +225,7 @@ export function canPlayByEffect(
   )
     return false
   if (!['asset', 'event'].includes(def.type) || !cardAllowed(state, id, code)) return false
+  if (copiesBlocked(state, id, code)) return false
   if (
     def.type === 'asset' &&
     (assetsBlocked(state, id) ||
@@ -268,6 +269,8 @@ function minimumPlayCost(
   const behavior = playerCardBehavior(code)
   const variants = behavior?.playVariants?.(state, id)
   if (variants?.length === 0) return Infinity
+  if (optionalModifiers && from !== 'discard' && paymentTests(state, id, code, discount).length)
+    return 0
   const i = getInvestigator(state, id)
   const zones: ('hand' | 'discard')[] = from
     ? [from]
@@ -1268,9 +1271,9 @@ export function cardCost(
     ? playModifierOptions(state, id, code, asFast || printedFast(state, id, code))
     : []
   const optional = optionalModifiers
-    ? controlled.reduce(
+    ? [...new Set(options.map((o) => o.asset))].reduce(
         (n, a) =>
-          n + Math.max(0, ...options.filter((o) => o.asset === a.id).map((o) => o.discount ?? 0)),
+          n + Math.max(0, ...options.filter((o) => o.asset === a).map((o) => o.discount ?? 0)),
         0,
       )
     : 0
@@ -1293,6 +1296,32 @@ export function maximumCostX(
   )
 }
 
+/** Assets that let the investigator take a test instead of paying that card in hand. */
+export function paymentTests(
+  state: GameState,
+  id: InvestigatorId,
+  code: CardCode,
+  discount = 0,
+): { asset: import('./types').Asset; skill: import('./types').SkillType; difficulty: number }[] {
+  // During another test it could not be resolved before the card.
+  if (state.skillTest || playerCardBehavior(code)?.costX || playerCardBehavior(code)?.copyEvents)
+    return []
+  if (!getInvestigator(state, id).hand.includes(code) || assetsBlocked(state, id)) return []
+  const difficulty = cardCost(state, id, code, discount, 0, 'hand', false)
+  if (difficulty <= 0) return []
+  return Object.values(state.assets).flatMap((asset) => {
+    const skill =
+      asset.owner === id ? assetBehavior(state, asset)?.paysWithTest?.(state, asset, code) : null
+    return skill ? [{ asset, skill, difficulty }] : []
+  })
+}
+
+/** A payment failed this round: no copy of that card can be played. */
+export function copiesBlocked(state: GameState, id: InvestigatorId, code: CardCode): boolean {
+  const blocked = getInvestigator(state, id).blockedCopies
+  return blocked?.round === state.round && blocked.names.includes(playerCardDef(code)?.name ?? '')
+}
+
 export function playModifierOptions(
   state: GameState,
   id: InvestigatorId,
@@ -1301,7 +1330,13 @@ export function playModifierOptions(
 ) {
   if (assetsBlocked(state, id)) return []
   return Object.values(state.assets)
-    .filter((a) => a.owner === id && cardAllowed(state, id, a.code))
+    .filter((a) =>
+      a.owner === id
+        ? cardAllowed(state, id, a.code)
+        : !!playerCardBehavior(a.code)?.modifiesNearbyPlays &&
+          getInvestigator(state, id).location !== null &&
+          getInvestigator(state, a.owner).location === getInvestigator(state, id).location,
+    )
     .flatMap((a) =>
       (assetBehavior(state, a)?.playModifiers?.(state, a, code, fast) ?? []).map((o) => ({
         ...o,

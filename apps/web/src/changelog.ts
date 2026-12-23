@@ -1,6 +1,12 @@
 /** Newest first. Add translated copy under app.changelog when publishing an update. */
 export const changelog = [
   {
+    id: 'phase-control',
+    date: '2026-12-23',
+    title: 'app.changelog.phaseControl.title',
+    items: ['app.changelog.phaseControl.cards', 'app.changelog.phaseControl.rules'],
+  },
+  {
     id: 'attack-support',
     date: '2026-12-23',
     title: 'app.changelog.attackSupport.title',

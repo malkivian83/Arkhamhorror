@@ -842,6 +842,16 @@ export interface PlayerCardBehavior {
     noOpportunity?: boolean
     costs: Message[]
   }[]
+  /** Its modifiers also apply to cards played by others at its controller's location. */
+  modifiesNearbyPlays?: boolean
+  /** Skill tested instead of paying that card's resource cost (Shining Trapezohedron). */
+  paysWithTest?: (state: GameState, self: Asset, code: CardCode) => SkillType | null
+  /** Reacts when phases begin and end (The Gold Pocket Watch). */
+  observesPhases?: boolean
+  /** In hand: may undo the action just completed (Time Warp). */
+  undoesActions?: boolean
+  /** May seal on itself the bless tokens a test would remove (Nephthys). */
+  sealsRemovedBless?: boolean
   /** Continuous resource-cost change while controlled (Ceremonial Robes). */
   playedCardCostModifier?: (state: GameState, self: Asset, code: CardCode) => number
   excludesDeckSlots?: SlotType[]
@@ -1451,7 +1461,7 @@ export function assetBehavior(state: GameState, asset: Asset): PlayerCardBehavio
   )
   const parent = asset.attachedTo ? state.assets[asset.attachedTo] : undefined
   const parentBlank = parent && assetBehavior(state, parent)?.blanksAttachedAsset
-  const printed = playerCardBehavior(asset.code)
+  const printed = playerCardBehavior(asset.actsAs ?? asset.code)
   // Out of play it has no constant abilities, reactions or test options.
   if (asset.virtual && state.skillTest?.source !== asset.id)
     return (

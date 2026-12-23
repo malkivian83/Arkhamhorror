@@ -84,6 +84,11 @@ function run(initial: GameState, observer?: EngineObserver): GameState {
     if (steps >= MAX_STEPS) throw new EngineError('Demasiados mensajes: posible bucle')
     const [message, ...rest] = state.queue as [Message, ...Message[]]
     const before = state
+    // The game goes back as a whole: nothing entered or left play because of it.
+    if (message.type === 'UndoAction') {
+      state = handle({ ...state, queue: rest }, message)
+      continue
+    }
     state = synchronizeTurnActions(
       before,
       settleSetAside(

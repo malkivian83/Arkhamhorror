@@ -13,7 +13,7 @@ import type {
 export function assetTraits(asset: Asset): string[] {
   return [
     ...new Set([
-      ...(playerCardDef(asset.code)?.traits ?? []),
+      ...(playerCardDef(asset.actsAs ?? asset.code)?.traits ?? []),
       ...(asset.upgrades ?? []).flatMap((u) => playerCardBehavior(u.code)?.attachedTraits ?? []),
     ]),
   ]

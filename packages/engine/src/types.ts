@@ -188,6 +188,10 @@ export interface Investigator {
   /** Acciones realizadas en este turno. */
   actionsTaken?: number
   actionTypesThisTurn?: { turn: number; types: string[] }
+  /** Types of each of the last three actions completed this turn (Captivating Performance). */
+  actionRun?: { turn: number; kinds: string[][] }
+  /** Titles that cannot be played this round (Shining Trapezohedron). */
+  blockedCopies?: { round: number; names: string[] }
   /**
    * Cartas apartadas durante la mano inicial: debilidades robadas y las que se
    * cambian en el mulligan. Vuelven al mazo al terminar el mulligan.
@@ -721,6 +725,8 @@ export interface Asset {
   attachedTreachery?: Treachery
   /** Its departure is being resolved: the reaction to it does not open again. */
   leaving?: boolean
+  /** Card it is treated as while an ability resolves (True Magick). */
+  actsAs?: CardCode
   /** Not in play: it only lends its ability while that ability resolves. */
   virtual?: boolean
   /** Location this asset is attached to, still under its controller's control (Skeleton Key). */
@@ -1066,6 +1072,7 @@ export interface SkillTest {
 // ---------------------------------------------------------------------------
 
 /** Restrictions on an action explicitly granted by a card, not on ordinary turn actions. */
+export type GamePhase = 'mythos' | 'investigation' | 'enemy' | 'upkeep'
 export interface AttackSupport {
   investigator: InvestigatorId
   asset: AssetId
@@ -1075,6 +1082,8 @@ export interface AttackSupport {
 }
 export interface ImmediateActionRule {
   types?: string[]
+  /** The action must not be of any of these types. */
+  excludes?: string[]
   basic?: boolean
   asset?: AssetId
   traits?: string[]
@@ -1341,7 +1350,8 @@ type MessageBody =
   | { type: 'BoonKeepCard'; investigator: InvestigatorId; card: CardCode }
   | { type: 'BoonOsiris'; investigator: InvestigatorId }
   | { type: 'Round' }
-  | { type: 'MythosPhase' }
+  /** `opened`: the reactions to its beginning are resolved. */
+  | { type: 'MythosPhase'; opened?: boolean }
   | { type: 'BeginMythosEncounterStep' }
   | { type: 'MythosEncounterStep' }
   | { type: 'SkipMythosEncounterStep' }
@@ -1360,8 +1370,8 @@ type MessageBody =
     }
   /** Empieza un paso de fase: la mesa lo resalta y queda en el registro. */
   | { type: 'Step'; step: PhaseStep; investigator?: InvestigatorId }
-  | { type: 'InvestigationPhase' }
-  | { type: 'EnemyPhase' }
+  | { type: 'InvestigationPhase'; opened?: boolean }
+  | { type: 'EnemyPhase'; opened?: boolean }
   | { type: 'UpkeepPhase' }
   | { type: 'EndOfRound' }
   | { type: 'ChooseNextTurn' }
@@ -1370,7 +1380,28 @@ type MessageBody =
   | { type: 'InvestigatorFastWindow' }
   | { type: 'EndTurn'; investigator: InvestigatorId; windowResolved?: boolean }
   | { type: 'ExtendTurn'; investigator: InvestigatorId; amount: number; code: CardCode }
-  | { type: 'TakeAction'; investigator: InvestigatorId; action: Action }
+  | {
+      type: 'TakeAction'
+      investigator: InvestigatorId
+      action: Action
+      /** Paying the card with a test was considered; `paid`: the test succeeded (Trapezohedron). */
+      payment?: 'normal' | 'paid'
+    }
+  /** A failed payment: no copies of that card can be played this round. */
+  | { type: 'BlockCopies'; investigator: InvestigatorId; code: CardCode }
+  /** The current phase does not happen (The Gold Pocket Watch). */
+  | { type: 'SkipPhase'; phase: GamePhase }
+  | { type: 'RepeatPhase'; phase: GamePhase }
+  | { type: 'PhaseEnds'; phase: GamePhase }
+  /** Returns the game to the moment before the last action, except for the card and its cost. */
+  | { type: 'UndoAction'; investigator: InvestigatorId; code: CardCode; cost: number }
+  | { type: 'ClearActionSnapshot' }
+  /** Until its ability ends, the asset is treated as that other card (True Magick). */
+  | { type: 'ActAs'; asset: AssetId; code?: CardCode }
+  /** Tokens of this test that would go to the pool are sealed on the asset (Nephthys). */
+  | { type: 'SealRevealedTokens'; asset: AssetId; token: ChaosToken; count: number }
+  /** Deliverance: that investigator draws every card of this step, and the next one is skipped. */
+  | { type: 'TakeEncounterStep'; investigator: InvestigatorId }
   | {
       type: 'CompleteAction'
       investigator: InvestigatorId
@@ -1600,6 +1631,7 @@ type MessageBody =
       afterPlay?: AfterPlay
       fromStored?: { asset: AssetId; index: number }
       modifiersResolved?: boolean
+      paymentConsidered?: boolean
       consideredModifiers?: AssetId[]
       asFast?: boolean
       skillBonus?: number
@@ -2357,6 +2389,7 @@ type MessageBody =
       chooseWith?: string
       investigator: InvestigatorId
       ifEnemy?: Message[]
+      gainsSurge?: boolean
       windowResolved?: boolean
       named?: string[]
     }
@@ -2366,6 +2399,7 @@ type MessageBody =
       investigator: InvestigatorId
       card: EncounterCard
       exhaustAfterDraw?: boolean
+      gainsSurge?: boolean
       fromEncounterDeck?: boolean
       /** Set when only the encounter resolution rules apply, without a draw. */
       withoutDraw?: boolean
@@ -3087,6 +3121,7 @@ export type Trigger =
       location: LocationId
     }
   | { type: 'roundBegins' }
+  | { type: 'whenPhaseBegins' | 'afterPhaseEnds'; phase: GamePhase }
   | { type: 'mythosPhaseBegins' }
   | { type: 'investigationPhaseBegins' }
   | { type: 'whenMythosEncounterStepBegins' }
@@ -3619,6 +3654,11 @@ export interface GameState {
   /** Actual removed bonded copies, retrievable by "find ... even if out of play". */
   /** Gray's Anatomy: bonus for the next healing of, or damage to, a card this round. */
   attackSupport?: AttackSupport
+  /** Game before the action in progress, only while somebody holds a card that undoes it. */
+  actionSnapshot?: { investigator: InvestigatorId; state: GameState }
+  /** Encounter cards drawn this mythos phase cannot be canceled (Deliverance). */
+  encounterCertain?: boolean
+  skipNextEncounterStep?: boolean
   /** Cards played from another investigator's zone, until they return to their owner. */
   borrowedCards?: {
     id: string

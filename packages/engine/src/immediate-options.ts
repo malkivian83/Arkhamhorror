@@ -4,7 +4,8 @@ import { actionKinds, abilityActionKinds, availableActions, availableAbilities }
 import { playerCardBehavior } from './content'
 import type { GameState, ImmediateActionRule, Action, AbilityOption } from './types'
 const matches = (kinds: string[], rule?: ImmediateActionRule) =>
-  !rule?.types || kinds.some((k) => rule.types!.includes(k))
+  !kinds.some((k) => rule?.excludes?.includes(k)) &&
+  (!rule?.types || kinds.some((k) => rule.types!.includes(k)))
 export function filterImmediateActions(
   state: GameState,
   by: string,
