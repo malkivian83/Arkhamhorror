@@ -1,5 +1,4 @@
-import websocket from '@fastify/websocket'
-import type { ClientMessage, HealthResponse, ServerMessage } from '@lcg/shared'
+import type { HealthResponse } from '@lcg/shared'
 import Fastify from 'fastify'
 import cookie from '@fastify/cookie'
 import rateLimit from '@fastify/rate-limit'
@@ -8,7 +7,7 @@ import { database, type Database } from './accounts/database'
 import { authentication } from './accounts/auth'
 import { library } from './accounts/library'
 import { mailer, type SendMail } from './accounts/mail'
-import { ApiError } from './accounts/security'
+import { ApiError, isApiRequest } from './accounts/security'
 import { serveWeb } from './web'
 import { dashboard } from './accounts/dashboard'
 import { LobbyService, onlineLobbies } from './online/lobbies'
@@ -41,7 +40,7 @@ export async function buildApp(
   await app.register(rateLimit, {
     max: 300,
     timeWindow: '1 minute',
-    allowList: (request) => !request.url.startsWith('/api/'),
+    allowList: (request) => !isApiRequest(request),
   })
   app.setErrorHandler((error, req, reply) => {
     if (error instanceof ApiError) return reply.code(error.statusCode).send({ code: error.code })
@@ -86,29 +85,11 @@ export async function buildApp(
     })
   } else
     app.get('/api/auth/me', async () => ({ user: null, csrf: null, enabled: false, google: false }))
-  await app.register(websocket)
 
   app.get('/api/health', async (): Promise<HealthResponse> => ({
     status: 'ok',
     version: SERVER_VERSION,
   }))
-
-  app.get('/api/ws', { websocket: true }, (socket) => {
-    const send = (msg: ServerMessage) => socket.send(JSON.stringify(msg))
-    send({ type: 'hello', serverVersion: SERVER_VERSION })
-
-    socket.on('message', (raw) => {
-      let msg: ClientMessage
-      try {
-        msg = JSON.parse(raw.toString()) as ClientMessage
-      } catch {
-        send({ type: 'error', code: 'invalid_json' })
-        return
-      }
-      // Las partidas se implementan en la fase 2 de la hoja de ruta.
-      send({ type: 'error', code: `not_implemented:${msg.type}` })
-    })
-  })
 
   if (options.webRoot) await serveWeb(app, options.webRoot)
   return app

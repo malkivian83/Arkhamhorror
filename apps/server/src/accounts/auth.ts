@@ -15,6 +15,7 @@ import {
   requireValue,
   token,
   verifyPassword,
+  isApiRequest,
 } from './security'
 
 export interface User {
@@ -49,6 +50,15 @@ export const authSchema = {
     name: { type: 'string', minLength: 1, maxLength: 100 },
     locale: { type: 'string', enum: ['es', 'en'] },
   },
+}
+
+/** Passwords chosen by the registrations still waiting for this mailbox to be proved. */
+export async function pendingPasswords(tx: Database, user: string): Promise<string[]> {
+  const rows = await tx.rows<{ password_hash: string }>(
+    "SELECT password_hash FROM account_tokens WHERE user_id = ? AND purpose = 'verify' AND password_hash IS NOT NULL",
+    [user],
+  )
+  return rows.map((r) => r.password_hash)
 }
 
 export function authentication(
@@ -169,19 +179,15 @@ export function authentication(
   async function consume(
     raw: string,
     purpose: string,
-    change: (
-      transaction: Database,
-      userId: string,
-      passwordHash: string | null,
-    ) => Promise<unknown>,
+    change: (transaction: Database, userId: string) => Promise<unknown>,
   ) {
     await db.transaction(async (tx) => {
-      const [entry] = await tx.rows<{ user_id: string; password_hash: string | null }>(
-        'SELECT user_id, password_hash FROM account_tokens WHERE token_hash = ? AND purpose = ? AND expires_at > ? FOR UPDATE',
+      const [entry] = await tx.rows<{ user_id: string }>(
+        'SELECT user_id FROM account_tokens WHERE token_hash = ? AND purpose = ? AND expires_at > ? FOR UPDATE',
         [digest(raw), purpose, Date.now()],
       )
       requireValue(entry, 'invalid_token')
-      await change(tx, entry.user_id, entry.password_hash ?? null)
+      await change(tx, entry.user_id)
       await tx.exec('DELETE FROM account_tokens WHERE user_id = ? AND purpose = ?', [
         entry.user_id,
         purpose,
@@ -196,7 +202,7 @@ export function authentication(
   }
 
   app.addHook('onRequest', async (req, reply) => {
-    if (!req.url.startsWith('/api/')) return
+    if (!isApiRequest(req)) return
     reply.header('Cache-Control', 'no-store').header('Referrer-Policy', 'no-referrer')
     if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) await protect(req)
   })
@@ -277,18 +283,15 @@ export function authentication(
     '/api/auth/verify-email',
     { config: limited, schema: { body: tokenSchema } },
     async (req) => {
-      await consume(req.body.token, 'verify', async (tx, id, password) => {
-        if (!password) return tx.exec('UPDATE users SET verified = TRUE WHERE id = ?', [id])
-        // Several pending registrations chose passwords: nobody can tell whose is whose, so
-        // none is kept and the owner sets one through "forgot password" (doc 100, S1).
-        const [pending] = await tx.rows<{ n: number }>(
-          "SELECT COUNT(*) AS n FROM account_tokens WHERE user_id = ? AND purpose = 'verify' AND password_hash IS NOT NULL",
-          [id],
+      await consume(req.body.token, 'verify', async (tx, id) => {
+        // Every link proves the mailbox, not who chose the stored password. It is kept only
+        // when a single registration is pending; otherwise nobody can tell whose it is and
+        // the owner sets one through "forgot password" (doc 100, S1). Resent links included.
+        const pending = await pendingPasswords(tx, id)
+        return tx.exec(
+          'UPDATE users SET verified = TRUE, password_hash = ? WHERE id = ? AND verified = FALSE',
+          [pending.length === 1 ? pending[0]! : null, id],
         )
-        return tx.exec('UPDATE users SET verified = TRUE, password_hash = ? WHERE id = ?', [
-          Number(pending?.n ?? 0) > 1 ? null : password,
-          id,
-        ])
       })
       return { ok: true }
     },

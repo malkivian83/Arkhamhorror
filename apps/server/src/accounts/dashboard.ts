@@ -1,7 +1,7 @@
 import type { FastifyInstance } from 'fastify'
 import { canAdminister, type AdminOverview, type AdminUser, type AdminActivity } from '@lcg/shared'
 import type { Database } from './database'
-import type { authentication, User } from './auth'
+import { pendingPasswords, type authentication, type User } from './auth'
 import type { AccountConfig } from './config'
 import { requireValue } from './security'
 
@@ -36,7 +36,14 @@ export function dashboard(
                 req.params.id,
               ])
               requireValue(user, 'not_found', 404)
-              await tx.exec('UPDATE users SET verified = TRUE WHERE id = ?', [user.id])
+              // Several registrations chose a password for this address: none is trusted.
+              const disputed = !user.verified && (await pendingPasswords(tx, user.id)).length > 1
+              await tx.exec(
+                disputed
+                  ? 'UPDATE users SET verified = TRUE, password_hash = NULL WHERE id = ?'
+                  : 'UPDATE users SET verified = TRUE WHERE id = ?',
+                [user.id],
+              )
               await tx.exec("DELETE FROM account_tokens WHERE user_id = ? AND purpose = 'verify'", [
                 user.id,
               ])
