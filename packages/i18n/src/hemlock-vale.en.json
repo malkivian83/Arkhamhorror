@@ -932,6 +932,7 @@
       "hemlock-vale-lost-sister": "Save The Lost Sister",
       "hemlock-vale-thing-in-the-depths": "Discover The Thing in the Depths"
     },
+    "directHorrorToSucceed": "Take 1 direct horror to succeed automatically",
     "directHorror": "Take 1 direct horror",
     "discardRandomTwo": "Discard 2 cards at random from your hand",
     "discardRandom": "Discard 1 card at random from your hand",

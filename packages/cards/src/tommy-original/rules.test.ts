@@ -82,7 +82,7 @@ it('recovers the defeated controlled copy into its owner’s deck without touchi
 })
 it.each([0, 1, 3])('Becky replaces exactly %i resources with ammo', (ammo) => {
   let s = put(put(game(), '06006'), '01018')
-  s = choose(recover(hurt(s)), 'choice.tommyAmmo', { n: ammo })
+  s = choose(recover(hurt(s)), 'choice.tommyBeckyAmmo', { n: ammo })
   expect(asset(s, '06006').uses).toBe(2 + ammo)
   expect(me(s).resources).toBe(8 - ammo)
   expect(me(s).deck).toContain('01018')

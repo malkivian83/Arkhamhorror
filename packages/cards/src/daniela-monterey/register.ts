@@ -128,7 +128,7 @@ export function registerDanielaMontereyCard(code: string): void {
               .map((e) => ({
                 key: a.id + ':provoke',
                 investigator: a.owner,
-                label: 'ability.wrenchProvoke',
+                label: 'ability.provokeAttack',
                 params: { enemy: e.name },
                 then: [
                   { type: 'ExhaustAsset' as const, asset: a.id },

@@ -505,6 +505,8 @@
     "agility": "Agility"
   },
   "prompt": {
+    "searchDeck": "Choose a card",
+    "chooseInvestigator": "Choose an investigator",
     "inspire": "How do you want to resolve the Mystic effect?",
     "tabooMarcus": "Marcus Sengstacke",
     "optionalTestTrigger": "Ignore this effect?",
@@ -764,6 +766,7 @@
     "openingDiscard": "Choose the excess opening cards to discard"
   },
   "action": {
+    "resign": "Resign",
     "draw": "Draw 1 card",
     "resource": "Gain 1 resource",
     "investigate": "Investigate {location}",
@@ -778,6 +781,9 @@
     "playCopy": "Play {physical} as {card}"
   },
   "choice": {
+    "done": "Done",
+    "asset": "{asset}",
+    "discoverClues": "Discover clues: {n}",
     "playOtherCopy": "Play another copy",
     "playDiscardWith": "From your discard pile with {card} (charges: {n})",
     "myconidHeal": "Heal {damage} damage and {horror} horror",
@@ -809,7 +815,7 @@
     "tommyMove": "Move 1 {kind} involving {card}",
     "tommyFromAsset": "Move damage/horror from {card}",
     "tommyToAsset": "Move damage/horror to {card}",
-    "tommyAmmo": "Place {n} ammo on Becky and gain {resources} resources",
+    "tommyBeckyAmmo": "Place {n} ammo on Becky and gain {resources} resources",
     "doubleBeneathIcons": "Double the icons on the card beneath Amanda",
     "placeInvestigatorBeneath": "Place {card} beneath",
     "attackProtector": "{name} receives the attack",
@@ -1626,6 +1632,7 @@
     "upkeep": "Upkeep phase"
   },
   "ability": {
+    "evade": "Evade {enemy}",
     "lastResort": "Discard {card} to cancel a lethal assignment",
     "fieldNotes": "Test intellect (0) with Research Notes",
     "fieldBlank": "Blank {card} until the end of the round",
@@ -1635,7 +1642,7 @@
     "tommyRecover": "Recover {card}: gain {n} resources",
     "buriedInvestigate": "Investigate to discard Buried Secrets",
     "montereyTravel": "Monterey: claim the travel reward",
-    "wrenchProvoke": "Provoke an attack from {enemy}",
+    "provokeAttack": "Provoke an attack from {enemy}",
     "danielaRespond": "React after the attack",
     "winifredDraw": "Winifred: draw 1 card",
     "silasDiscardCall": "Discard Siren Call",
@@ -8738,7 +8745,20 @@
     "morriganPrompt": "Choose the weakness to exclude"
   },
   "online": {
-    "room": "Table {id}",
+    "room": {
+      "title": "Lobby",
+      "leave": "Leave the lobby",
+      "kick": "Remove",
+      "transfer": "Hand over the lobby",
+      "transferTo": "Hand the lobby to {name}",
+      "transferConfirm": "Hand over the lobby? You will no longer be able to start, advance or close the game.",
+      "close": "Close the lobby",
+      "closeConfirm": "Close the lobby for everyone? The game and the campaign will be deleted and cannot be recovered.",
+      "rulesDropped": "The game rules were updated: the scenario was rebuilt and the last {n} decisions were undone.",
+      "rulesKept": "The game rules were updated: the scenario was rebuilt with all your decisions.",
+      "rulesRestarted": "The game rules were updated and the scenario had to start over.",
+      "dismiss": "Got it"
+    },
     "title": "Play with friends",
     "subtitle": "Prepare a private table and choose your deck.",
     "login": "Sign in to play with friends",

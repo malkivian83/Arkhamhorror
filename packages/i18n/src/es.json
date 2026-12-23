@@ -505,6 +505,8 @@
     "agility": "Agilidad"
   },
   "prompt": {
+    "searchDeck": "Elige una carta",
+    "chooseInvestigator": "Elige un investigador",
     "inspire": "¿Cómo quieres resolver el efecto místico?",
     "tabooMarcus": "Marcus Sengstacke",
     "optionalTestTrigger": "¿Quieres ignorar este efecto?",
@@ -764,6 +766,7 @@
     "openingDiscard": "Elige las cartas iniciales sobrantes que descartar"
   },
   "action": {
+    "resign": "Desistir",
     "draw": "Robar 1 carta",
     "resource": "Obtener 1 recurso",
     "investigate": "Investigar {location}",
@@ -778,6 +781,9 @@
     "playCopy": "Jugar {physical} como {card}"
   },
   "choice": {
+    "done": "Terminar",
+    "asset": "{asset}",
+    "discoverClues": "Descubrir pistas: {n}",
     "playOtherCopy": "Jugar otra copia",
     "playDiscardWith": "Desde tu pila de descartes con {card} (cargas: {n})",
     "myconidHeal": "Curar {damage} de daño y {horror} de horror",
@@ -809,7 +815,7 @@
     "tommyMove": "Mover 1 {kind} entre Tommy y {card}",
     "tommyFromAsset": "Mover daño/horror desde {card}",
     "tommyToAsset": "Mover daño/horror a {card}",
-    "tommyAmmo": "Colocar {n} municiones sobre Becky y ganar {resources} recursos",
+    "tommyBeckyAmmo": "Colocar {n} municiones sobre Becky y ganar {resources} recursos",
     "doubleBeneathIcons": "Duplicar los iconos de la carta bajo Amanda",
     "placeInvestigatorBeneath": "Colocar {card} debajo",
     "attackProtector": "{name} recibe el ataque",
@@ -1626,6 +1632,7 @@
     "upkeep": "Fase de Mantenimiento"
   },
   "ability": {
+    "evade": "Evadir a {enemy}",
     "lastResort": "Descartar {card} para cancelar una asignación letal",
     "fieldNotes": "Prueba de intelecto (0) con Notas de investigación",
     "fieldBlank": "Dejar {card} en blanco hasta el final de la ronda",
@@ -1635,7 +1642,7 @@
     "tommyRecover": "Recuperar {card}: ganar {n} recursos",
     "buriedInvestigate": "Investigar para descartar Secretos enterrados",
     "montereyTravel": "Monterrey: obtener el beneficio por desplazarse",
-    "wrenchProvoke": "Provocar un ataque de {enemy}",
+    "provokeAttack": "Provocar un ataque de {enemy}",
     "danielaRespond": "Reaccionar tras el ataque",
     "winifredDraw": "Winifred: robar 1 carta",
     "silasDiscardCall": "Descartar Canto de sirena",
@@ -8738,7 +8745,20 @@
     "morriganPrompt": "Elige la debilidad que quieres excluir"
   },
   "online": {
-    "room": "Mesa {id}",
+    "room": {
+      "title": "Sala",
+      "leave": "Salir de la sala",
+      "kick": "Expulsar",
+      "transfer": "Ceder la sala",
+      "transferTo": "Ceder la sala a {name}",
+      "transferConfirm": "¿Ceder la sala? Dejarás de poder iniciar, avanzar o cerrar la partida.",
+      "close": "Cerrar la sala",
+      "closeConfirm": "¿Cerrar la sala para todos? La partida y la campaña se borrarán y no se pueden recuperar.",
+      "rulesDropped": "Las reglas del juego se han actualizado: el escenario se ha reconstruido y se han deshecho las últimas {n} decisiones.",
+      "rulesKept": "Las reglas del juego se han actualizado: el escenario se ha reconstruido con todas vuestras decisiones.",
+      "rulesRestarted": "Las reglas del juego se han actualizado y el escenario ha tenido que empezar de nuevo.",
+      "dismiss": "Entendido"
+    },
     "title": "Jugar con amigos",
     "subtitle": "Prepara una mesa privada y elige tu mazo.",
     "login": "Inicia sesión para jugar con amigos",
