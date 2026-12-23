@@ -1278,5 +1278,15 @@
     "group": "player",
     "typeCode": "skill",
     "flavor": "It's always watching you."
+  },
+  "05235": {
+    "group": "player",
+    "typeCode": "asset",
+    "flavor": "Ludwig Prinn was its author; he who had perished in the inquisitorial stake in Brussels when the witchcraft trials were at their height. - Robert Bloch, \"The Shambler from the Stars\""
+  },
+  "05320": {
+    "group": "player",
+    "typeCode": "asset",
+    "flavor": "Harpier cries, \"'Tis time, 'tis time.\"\n- William Shakespeare, Macbeth"
   }
 }

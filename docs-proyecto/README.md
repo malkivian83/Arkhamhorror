@@ -187,6 +187,7 @@ Documentos posteriores, por número:
 - [195 · Pruebas de habilidad](195-pruebas-habilidad.md)
 - [196 · Avezado y los rasgos elegidos](196-avezado.md)
 - [197 · Efectos al revelar fichas](197-efectos-revelacion.md)
+- [198 · Eventos que se juegan de nuevo](198-eventos-repetidos.md)
 - [182 y 183 · Interpretar las señales e Influencia hipnótica](182-183-senales-influencia.md)
 - [179–181 · Pruebas, acciones y trauma](179-181-pruebas-acciones-trauma.md)
 - [177 y 178 · Memoria eidética y Fortuna o destino](177-178-memoria-fortuna.md)

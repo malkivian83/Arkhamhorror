@@ -10,6 +10,7 @@ import {
 } from './content'
 import { EngineError } from './errors'
 import type {
+  Asset,
   Agenda,
   CardCode,
   Enemy,
@@ -494,6 +495,19 @@ export function discardLocked(state: GameState, id: InvestigatorId): boolean {
   return engagedEnemies(state, id).some((enemy) => enemyBehavior(enemy.code)?.locksEngagedDiscard)
 }
 
+/** Controlled assets that let their controller play this event from the discard pile. */
+export function discardPlaySources(state: GameState, id: InvestigatorId, code: CardCode): Asset[] {
+  if (
+    playerCardDef(code)?.type !== 'event' ||
+    discardLocked(state, id) ||
+    !actualDiscard(state, id).includes(code)
+  )
+    return []
+  return Object.values(state.assets).filter(
+    (a) => a.owner === id && a.uses > 0 && !!assetBehavior(state, a)?.playsDiscardEvents?.(code),
+  )
+}
+
 export function playableHand(state: GameState, id: InvestigatorId): CardCode[] {
   const investigator = state.investigators.find((i) => i.id === id)
   if (!investigator) return []
@@ -515,11 +529,24 @@ export function playableHand(state: GameState, id: InvestigatorId): CardCode[] {
   const stored = Object.values(state.assets).flatMap((a) =>
     a.owner === id &&
     assetBehavior(state, a)?.playsStoredCards &&
-    !(assetBehavior(state, a)?.exhaustToPlayStored && a.exhausted)
+    !(assetBehavior(state, a)?.exhaustToPlayStored && a.exhausted) &&
+    a.uses >= (assetBehavior(state, a)?.storedUseCost ?? 0)
       ? (a.storedCards ?? []).map((c) => c.code)
       : [],
   )
-  return [...investigator.hand, ...stored, ...(fromDiscard ? [top] : []), ...discarded]
+  const permitted = [...new Set(investigator.discard)].filter(
+    (c) =>
+      !(fromDiscard && c === top) &&
+      !discarded.includes(c) &&
+      discardPlaySources(state, id, c).length > 0,
+  )
+  return [
+    ...investigator.hand,
+    ...stored,
+    ...(fromDiscard ? [top] : []),
+    ...discarded,
+    ...permitted,
+  ]
 }
 
 /** Uses on assets that may pay for `code` as resources (Schoffner's Catalogue), by asset. */

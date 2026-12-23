@@ -10,7 +10,8 @@ export function storedSources(s: GameState, by: string, code?: string) {
   return Object.values(s.assets).flatMap((a) =>
     a.owner === by &&
     assetBehavior(s, a)?.playsStoredCards &&
-    !(assetBehavior(s, a)?.exhaustToPlayStored && a.exhausted)
+    !(assetBehavior(s, a)?.exhaustToPlayStored && a.exhausted) &&
+    a.uses >= (assetBehavior(s, a)?.storedUseCost ?? 0)
       ? (a.storedCards ?? []).flatMap((c, index) =>
           code === undefined || c.code === code ? [{ asset: a, index, card: c }] : [],
         )
@@ -84,6 +85,9 @@ export function prepareStoredPlay(
       originalOwner: source.card.owner,
       ...(assetBehavior(s, source.asset)?.exhaustToPlayStored
         ? { storedPlaySource: source.asset.id }
+        : {}),
+      ...(assetBehavior(s, source.asset)?.keepsPlayedStored
+        ? { afterPlay: { type: 'store' as const, asset: source.asset.id } }
         : {}),
     },
   )

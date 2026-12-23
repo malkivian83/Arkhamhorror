@@ -10,6 +10,8 @@ import {
 import {
   actualDiscard,
   eventDiscardIndex,
+  finishPlayedEvent,
+  replayEvent,
   eventMovementBlocked,
   pendingEvent,
 } from './resolving-events'
@@ -148,6 +150,7 @@ import {
   shroudOf,
   eventsToDeckBottom,
   playableHand,
+  discardPlaySources,
   usesAsResources,
   turnAheadThisRound,
   turnStartedAt,
@@ -176,6 +179,7 @@ import {
   surveyArea,
 } from './valley'
 import type {
+  AfterPlay,
   Action,
   Asset,
   SealHolder,
@@ -4644,8 +4648,72 @@ export function handle(state: GameState, message: Message): GameState {
       if (copyFrame && !message.copyId) return push(state, { ...message, copyId: copyFrame.id })
       if (message.storedPlaySource) {
         const source = state.assets[message.storedPlaySource]
-        if (!source || source.owner !== message.investigator || source.exhausted) return state
+        if (
+          !source ||
+          source.owner !== message.investigator ||
+          source.exhausted ||
+          source.uses < (assetBehavior(state, source)?.storedUseCost ?? 0)
+        )
+          return state
       }
+      // Eldritch Tongue: its permission is bound to this play, never inferred from the zone.
+      if (
+        !message.byEffect &&
+        !message.from &&
+        !message.fromStored &&
+        !message.fromDeck &&
+        !message.copyId &&
+        !message.withoutPermission
+      ) {
+        const sources = discardPlaySources(state, message.investigator, message.code)
+        const blocked = new Set(sources.map((a) => a.id))
+        const other =
+          sources.length > 0 &&
+          playableHand(
+            {
+              ...state,
+              assets: Object.fromEntries(
+                Object.entries(state.assets).filter(([id]) => !blocked.has(id)),
+              ),
+            },
+            message.investigator,
+          ).includes(message.code)
+        const via = (asset: string): Message => ({ ...message, from: 'discard', viaAsset: asset })
+        if (sources.length === 1 && !other) return push(state, via(sources[0]!.id))
+        if (sources.length)
+          return push(state, {
+            type: 'Ask',
+            investigator: message.investigator,
+            question: {
+              kind: 'chooseOne',
+              prompt: 'prompt.storedSource',
+              alwaysAsk: true,
+              choices: [
+                ...(other
+                  ? [
+                      {
+                        label: 'choice.playOtherCopy',
+                        then: [{ ...message, withoutPermission: true }],
+                      },
+                    ]
+                  : []),
+                ...sources.map((a) => ({
+                  label: 'choice.playDiscardWith',
+                  params: { card: playerCardDef(a.code)?.name ?? a.code, n: a.uses },
+                  target: { type: 'asset' as const, id: a.id },
+                  then: [via(a.id)],
+                })),
+              ],
+            },
+          })
+      }
+      if (
+        message.viaAsset &&
+        !discardPlaySources(state, message.investigator, message.code).some(
+          (a) => a.id === message.viaAsset,
+        )
+      )
+        return state
       const stored = prepareStoredPlay(state, message)
       if (stored) return stored
       if (message.fromDeck) {
@@ -4792,7 +4860,7 @@ export function handle(state: GameState, message: Message): GameState {
             message.code,
             message.discount ?? 0,
             message.x ?? 0,
-            fromDiscard ? 'discard' : 'hand',
+            fromDiscard && !message.viaAsset ? 'discard' : 'hand',
             false,
           )
           const meaningful = options.filter(
@@ -4927,7 +4995,8 @@ export function handle(state: GameState, message: Message): GameState {
         })
       if (def.type === 'asset' && uniqueAssetInPlay(state, message.code)) return state
       // Cabina de luces: el aumento del coste se suma también a X.
-      const fromZone = fromDiscard ? 'discard' : 'hand'
+      // Eldritch Tongue plays it as if it were in hand.
+      const fromZone = fromDiscard && !message.viaAsset ? 'discard' : 'hand'
       const costIncrease =
         cardCost(state, investigator.id, message.code, 0, 0, fromZone, false) - (def.cost ?? 0)
       const variants = playerCardBehavior(message.code)?.playVariants?.(state, investigator.id)
@@ -5040,7 +5109,9 @@ export function handle(state: GameState, message: Message): GameState {
         def.type === 'event' &&
         !message.copyId &&
         !playerCardBehavior(message.code)?.removeAfterPlay
-      const toBottom = storeEvent && eventsToDeckBottom(state, investigator.id)
+      const afterPlay: AfterPlay | undefined =
+        message.afterPlay ?? (message.viaAsset ? { type: 'remove' } : undefined)
+      const toBottom = storeEvent && !afterPlay && eventsToDeckBottom(state, investigator.id)
       let resolvingId: string | undefined
       if (storeEvent && !toBottom)
         resolvingId = 'event-resolution:' + investigator.id + ':' + state.log.length
@@ -5079,6 +5150,7 @@ export function handle(state: GameState, message: Message): GameState {
               investigator: investigator.id,
               code: message.code,
               provisional: true,
+              ...(afterPlay ? { afterPlay } : {}),
             },
           ],
         }
@@ -5128,7 +5200,22 @@ export function handle(state: GameState, message: Message): GameState {
         ...spentUses,
         ...additionalCosts,
         ...(message.storedPlaySource
-          ? [{ type: 'ExhaustAsset' as const, asset: message.storedPlaySource }]
+          ? [
+              { type: 'ExhaustAsset' as const, asset: message.storedPlaySource },
+              ...(assetBehavior(state, state.assets[message.storedPlaySource]!)?.storedUseCost
+                ? [
+                    {
+                      type: 'SpendUses' as const,
+                      asset: message.storedPlaySource,
+                      amount: assetBehavior(state, state.assets[message.storedPlaySource]!)!
+                        .storedUseCost!,
+                    },
+                  ]
+                : []),
+            ]
+          : []),
+        ...(message.viaAsset
+          ? [{ type: 'SpendUses' as const, asset: message.viaAsset, amount: 1 }]
           : []),
         ...spent,
         played,
@@ -5144,7 +5231,7 @@ export function handle(state: GameState, message: Message): GameState {
           ...(message.originalOwner ? { originalOwner: message.originalOwner } : {}),
           ...(message.effect ? { effect: message.effect } : {}),
           ...(message.x !== undefined ? { x: message.x } : {}),
-          ...(fromDiscard ? { fromDiscard: true } : {}),
+          ...(fromZone === 'discard' ? { fromDiscard: true } : {}),
           ...(message.entryUses ? { entryUses: message.entryUses } : {}),
         },
       )
@@ -8960,9 +9047,15 @@ export function handle(state: GameState, message: Message): GameState {
         ...i,
         nextFightTokenConversion: { turn: turnStartedAt(state), code: message.code },
       }))
+    case 'ReplayEvent':
+      return replayEvent(state, message)
+
     case 'EndEventResolution': {
-      if (state.resolvingPlayerEvents?.some((f) => f.id === message.eventCopy)) {
-        const remaining = state.resolvingPlayerEvents.filter((f) => f.id !== message.eventCopy)
+      const resolved = state.resolvingPlayerEvents?.find((f) => f.id === message.eventCopy)
+      if (resolved) {
+        const remaining = (state.resolvingPlayerEvents ?? []).filter(
+          (f) => f.id !== message.eventCopy,
+        )
         const { resolvingPlayerEvents: _done, ...rest } = state
         state = remaining.length ? { ...rest, resolvingPlayerEvents: remaining } : rest
       }
@@ -8972,7 +9065,8 @@ export function handle(state: GameState, message: Message): GameState {
       const frame = state.eventCopies?.findLast(
         (f) => f.id === message.eventCopy && f.paid && f.as === message.code,
       )
-      return {
+      if (!frame) state = markResting(state, message.code, resolved)
+      const ended: GameState = {
         ...state,
         eventResolutions: events,
         ...(frame && frame.destination !== 'play'
@@ -8987,6 +9081,7 @@ export function handle(state: GameState, message: Message): GameState {
             }
           : {}),
       }
+      return resolved ? finishPlayedEvent(ended, resolved) : ended
     }
     case 'PlayerCardEffect':
       return push(
@@ -14630,8 +14725,9 @@ export function handle(state: GameState, message: Message): GameState {
         },
       }
       const vitals = assetVitals(target, moved)
-      return (vitals.health !== undefined && target.damage >= vitals.health) ||
-        (vitals.sanity !== undefined && target.horror >= vitals.sanity)
+      return !message.deferDefeat &&
+        ((vitals.health !== undefined && target.damage >= vitals.health) ||
+          (vitals.sanity !== undefined && target.horror >= vitals.sanity))
         ? push(
             moved,
             { type: 'DiscardAsset', asset: target.id, defeated: true },
@@ -15450,6 +15546,37 @@ function recordSupplemental(
         },
       }
     : state
+}
+/** Tell Double, Double where the card that finished resolving is, if it can be played again. */
+function markResting(
+  state: GameState,
+  code: string,
+  resolved: NonNullable<GameState['resolvingPlayerEvents']>[number] | undefined,
+): GameState {
+  const at = state.queue.findIndex(
+    (m) => m.type === 'Forced' && m.trigger.type === 'afterEventPlayed' && m.trigger.code === code,
+  )
+  const next = state.queue[at]
+  if (next?.type !== 'Forced' || next.trigger.type !== 'afterEventPlayed') return state
+  const by = next.trigger.investigator
+  if (
+    !Object.values(state.assets).some(
+      (a) => a.owner === by && assetBehavior(state, a)?.replaysEvents,
+    )
+  )
+    return state
+  const resting = resolved
+    ? resolved.provisional && !resolved.afterPlay
+      ? ('discard' as const)
+      : undefined
+    : !playerCardBehavior(code)?.removeAfterPlay &&
+        eventsToDeckBottom(state, by) &&
+        getInvestigator(state, by).deck.at(-1) === code
+      ? ('deck' as const)
+      : undefined
+  if (!resting) return state
+  const trigger = { ...next.trigger, resting }
+  return { ...state, queue: state.queue.map((m, n) => (n === at ? { ...next, trigger } : m)) }
 }
 // The symbol and its scenario consequences are separate from the Mystic card effect.
 function inspireReveal(
@@ -17714,6 +17841,16 @@ export function skillTestValue(state: GameState): {
         name: playerCardDef(b.code)?.name ?? b.code,
         amount: b.amount === 'horror' ? investigator.horror : b.amount,
       })),
+  )
+  // Eyes of Valusia: anyone fighting, evading or parleying with the chosen enemy.
+  const foe =
+    test.kind.type === 'fight' || test.kind.type === 'evade' || test.tags?.includes('parley')
+      ? testEnemy(state, test)
+      : undefined
+  phaseSources.push(
+    ...(foe ? activeEnemyModifiers(state, foe.id) : [])
+      .filter((m) => m.skillBonus)
+      .map((m) => ({ name: playerCardDef(m.source)?.name ?? m.source, amount: m.skillBonus! })),
   )
   const phaseBonus = phaseSources.reduce((sum, b) => sum + b.amount, 0)
   const addition = (investigator.roundSkillAdditions ?? [])

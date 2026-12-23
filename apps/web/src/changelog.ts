@@ -1,6 +1,12 @@
 /** Newest first. Add translated copy under app.changelog when publishing an update. */
 export const changelog = [
   {
+    id: 'event-replays',
+    date: '2026-12-22',
+    title: 'app.changelog.eventReplays.title',
+    items: ['app.changelog.eventReplays.cards', 'app.changelog.eventReplays.rules'],
+  },
+  {
     id: 'reveal-effects',
     date: '2026-12-19',
     title: 'app.changelog.revealEffects.title',

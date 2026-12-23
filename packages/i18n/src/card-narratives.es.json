@@ -1408,5 +1408,15 @@
     "group": "player",
     "typeCode": "skill",
     "flavor": "Siempre te está observando"
+  },
+  "05235": {
+    "group": "player",
+    "typeCode": "asset",
+    "flavor": "Su autor fue Ludwig Prinn, que murió en la hoguera de la Inquisición en Bruselas en pleno apogeo de los juicios por brujería. <cite>Robert Bloch, \"El vampiro estelar\""
+  },
+  "05320": {
+    "group": "player",
+    "typeCode": "asset",
+    "flavor": "La arpía ha dado la señal de comenzar el encanto.\n- William Shakespeare, Macbeth"
   }
 }

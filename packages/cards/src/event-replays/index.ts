@@ -1,0 +1,10 @@
+import '../core-2026/player-cards'
+import './card-05235'
+import './card-05279'
+import './card-05320'
+import './card-10035'
+import './card-10061'
+import './card-10128'
+import './card-10036'
+import approvals from './approvals.json'
+export const EVENT_REPLAYS_RENDERED_CODES = approvals.cards.map((c) => c.code)

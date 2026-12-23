@@ -84,6 +84,11 @@
     "preferences": "Preferences",
     "privacySettings": "Privacy · Analytics",
     "changelog": {
+      "eventReplays": {
+        "title": "Playing events again",
+        "cards": "Double, Double, Dayana Esperence, De Vermis Mysteriis, Eldritch Tongue, Eyes of Valusia with its Blade of Yoth, and the Nurturing Strain of Ravenous Myconid.",
+        "rules": "Events played through these cards stay attached or leave the game when they finish resolving, as each card says."
+      },
       "revealEffects": {
         "title": "Tests, shots and chaos tokens",
         "rules": "Sixth Sense (4), Sharpshooter and Eldritch Inspiration (0 and 1)."
@@ -773,6 +778,11 @@
     "playCopy": "Play {physical} as {card}"
   },
   "choice": {
+    "playOtherCopy": "Play another copy",
+    "playDiscardWith": "From your discard pile with {card} (charges: {n})",
+    "myconidHeal": "Heal {damage} damage and {horror} horror",
+    "myconidDamage": "Move 1 damage from {name} ({left} left)",
+    "myconidHorror": "Move 1 horror from {name} ({left} left)",
     "inspireRepeat": "{card} ({level}) · Resolve the effect of {source} twice",
     "inspireCancel": "{card} ({level}) · Cancel the effect of {source}",
     "sixthAdditional": "{card} · Also investigate {location} (shroud {shroud})",
@@ -1674,6 +1684,12 @@
       "parley": "Exhaust {card}: take another parley action"
     },
     "carnamagos": "Exhaust {card}: reveal 5 tokens for {enemy}",
+    "replayEvent": "{card}: play {event} again",
+    "valusiaSwap": "{card}: swap it with {other}",
+    "valusiaParley": "{card}: parley with {enemy}",
+    "valusiaFight": "{card}: fight {enemy} using {skill} (charges spent: {n})",
+    "myconidHeal": "{card}: remove all growth ({n}) to heal it",
+    "myconidMove": "{card}: remove all growth ({n}) to move damage or horror to it",
     "advancedTest": "{card}: use ability",
     "bonded": {
       "search": "{card}: search your bonded cards",
@@ -4065,6 +4081,11 @@
   },
   "offlineCard": {
     "subnames": {
+      "10036": "The Father's Ire",
+      "10061": "Nurturing Strain",
+      "10035": "The Mother's Cunning",
+      "05279": "Deals with \"Devils\"",
+      "05235": "Signs of the Black Stars",
       "11123": "Oath of Wisdom",
       "11122": "Oath of Order",
       "11121": "Oath of Loyalty",
@@ -4295,6 +4316,13 @@
       "scenario": "Scenario"
     },
     "traits": {
+      "10036": "Item. Relic. Weapon. Melee.",
+      "10128": "Ritual.",
+      "10061": "Flora. Science.",
+      "10035": "Item. Relic. Spell.",
+      "05320": "Ritual.",
+      "05279": "Ally. Witch.",
+      "05235": "Item. Tome.",
       "60420": "Spell. Spirit.",
       "60327": "Talent.",
       "05322": "Spell.",
@@ -5432,6 +5460,13 @@
       "01013": "Spell."
     },
     "summary": {
+      "10036": "Bonded (Eyes of Valusia).\n[action] Spend 1-3 charges: <b>Fight.</b> For this attack, you may use [willpower] instead of [combat]. You get +2 skill value and deal +1 damage for each charge spent as part of this action's cost.\n[fast]: Search your bonded cards for Eyes of Valusia and swap it with Blade of Yoth, discarding all charges.",
+      "10128": "Uses (4 charges).\nYou may play events with \"parley\" from your discard pile as if they were in your hand. As an additional cost to play an event this way, spend 1 charge from Eldritch Tongue. After that event resolves, remove it from the game.",
+      "10061": "Researched. Limit 1 per deck.\n[fast]: Search your bonded cards for Uncanny Growth and add it to your hand. (Limit once per round.)\n[fast] Remove all growth from Ravenous Myconid: Either heal that much damage/horror from Ravenous Myconid, or move that much damage/horror from investigators or [[Ally]] assets at your location to Ravenous Myconid.",
+      "10035": "[action]: <b>Parley.</b> Choose an enemy at your location. Until the end of the round, each investigator gets +1 skill value while fighting, evading, or parleying with the chosen enemy. Place 1 resource on Eyes of Valusia, as a charge.\n[fast]: Search your bonded cards for Blade of Yoth and swap it with Eyes of Valusia, moving all charges from Eyes of Valusia to Blade of Yoth.",
+      "05320": "Exceptional.\n[reaction] After you play an event, exhaust Double, Double: Play that event again as if it were in your hand.",
+      "05279": "Uses (3 secrets).\n[fast]: Attach a non-weakness [[Spell]] event from your hand to Dayana Esperence. Limit 1 event attached to her.\nThe attached event may be played as if it were in your hand. It is not placed in your discard pile after it is played <i>(it remains attached)</i>. As an additional cost to play the attached event, exhaust Dayana Esperence and spend 1 secret.",
+      "05235": "[action] Exhaust De Vermis Mysteriis and place 1 doom on it: Play a [[Spell]] or [[Insight]] event from your discard pile, reducing its resource cost by 1. After that event resolves, remove it from the game.",
       "60420": "Fast. Play when you would resolve an effect on a [mystic] card that triggers \"when,\" \"if,\" or \"after\" a chaos token is revealed.\nEither cancel that effect, or resolve it an additional time.",
       "60327": "[reaction] When you use a fight ability on a [[Firearm]] asset, exhaust Sharpshooter: Choose one, or both - \n- This attack uses [agility] instead of [combat]. All modifiers to your [combat] for this attack modify your [agility] instead.\n- Use the attacked enemy's evade value for this attack, instead of their fight value.",
       "05322": "[action]: <b>Investigate.</b> Investigate using [willpower] instead of [intellect]. You get +2 [willpower] for this investigation. If a [skull], [cultist], [tablet], or [elder_thing] symbol is revealed during this test, you may choose a revealed location up to 2 connections away from your current location; you are now investigating as if you were at the chosen location in addition to your location (you may use either shroud value).",
@@ -7025,6 +7060,13 @@
     },
     "victory": "Victory {n}",
     "names": {
+      "10036": "Blade of Yoth",
+      "10128": "Eldritch Tongue",
+      "10061": "Ravenous Myconid",
+      "10035": "Eyes of Valusia",
+      "05320": "Double, Double",
+      "05279": "Dayana Esperence",
+      "05235": "De Vermis Mysteriis",
       "60420": "Eldritch Inspiration",
       "60327": "Sharpshooter",
       "05322": "Sixth Sense",

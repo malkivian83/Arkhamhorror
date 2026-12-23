@@ -54,6 +54,11 @@ La protección de partidas guardadas y la corrección de fallos que impidan juga
 
 Completados los diez códigos de A, quedan **88** del inventario de partida. El siguiente es el grupo B.
 
+### Grupo B, en curso
+
+- [x] **[Eventos que se juegan de nuevo](198-eventos-repetidos.md).** Resueltos 05235, 05279, 05320, 10035, 10061 y 10128. El destino de cada evento queda ligado a su jugada.
+- [ ] **Cartas con debilidades enlazadas.** Faltan 06018, 06024, 06282, 06330, 10038 y 10062 con sus vinculadas 06019, 06025, 06283, 06331, 10039 y 10063.
+
 ### Grupos siguientes
 
 | Grupo | Mecánica compartida | Caso que debe quedar cubierto |

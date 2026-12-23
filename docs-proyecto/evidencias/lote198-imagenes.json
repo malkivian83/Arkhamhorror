@@ -1,0 +1,98 @@
+[
+  {
+    "art": "05235",
+    "language": "en",
+    "path": "/local-assets/cards/en/05235.jpg",
+    "source": "local:event-replays/en",
+    "bytes": 134565,
+    "sha256": "79f67507a279cf7d330aa7d62e2c0674206f7eb7b40f04cd715d55e91b82e0b9"
+  },
+  {
+    "art": "05235",
+    "language": "es",
+    "path": "/local-assets/cards/es/05235.jpg",
+    "source": "local:event-replays/es",
+    "bytes": 145660,
+    "sha256": "9c26ebad79313e45aefbffd73c5f13ea9767165645be6550277d0458c8a23565"
+  },
+  {
+    "art": "05279",
+    "language": "en",
+    "path": "/local-assets/cards/en/05279.jpg",
+    "source": "local:event-replays/en",
+    "bytes": 169838,
+    "sha256": "738cd31f2bfd92455f01d49e4702bff98c9e9f06cc3c2e90d10e9460f707dd74"
+  },
+  {
+    "art": "05279",
+    "language": "es",
+    "path": "/local-assets/cards/es/05279.jpg",
+    "source": "local:event-replays/es",
+    "bytes": 178431,
+    "sha256": "fba425695f03763d611ff9078380a9e30f3be5dcb6ff1b19c61b6bdacc553af0"
+  },
+  {
+    "art": "05320",
+    "language": "en",
+    "path": "/local-assets/cards/en/05320.jpg",
+    "source": "local:event-replays/en",
+    "bytes": 111241,
+    "sha256": "ff52bc91032b5697e7db9a056c5f7b1fc0d8d1308903d2d37bd3a424e7656e22"
+  },
+  {
+    "art": "05320",
+    "language": "es",
+    "path": "/local-assets/cards/es/05320.jpg",
+    "source": "local:event-replays/es",
+    "bytes": 114615,
+    "sha256": "05cd7adaad3be2491e4f8ef271b5fdc6775593f8ab030957d4694347ecbf485c"
+  },
+  {
+    "art": "10035",
+    "language": "en",
+    "path": "/local-assets/cards/en/10035.jpg",
+    "source": "local:event-replays/en",
+    "bytes": 180176,
+    "sha256": "2b966d7f87b2a9811f1858f9f864d9a63c8790e8e0b17cc3f1557b167f265ef2"
+  },
+  {
+    "art": "10035",
+    "language": "es",
+    "path": "/local-assets/cards/es/10035.jpg",
+    "source": "local:event-replays/es",
+    "bytes": 193858,
+    "sha256": "c4f3501d45d25017b3cf343b5ef02e49390b580998d4d1746a3e9d282a0864ea"
+  },
+  {
+    "art": "10061",
+    "language": "en",
+    "path": "/local-assets/cards/en/10061.jpg",
+    "source": "local:event-replays/en",
+    "bytes": 159330,
+    "sha256": "4352509c9e778a6f1af4068e9fdb734816b4c52a066a67d040daf80cf2c6e0a7"
+  },
+  {
+    "art": "10061",
+    "language": "es",
+    "path": "/local-assets/cards/es/10061.jpg",
+    "source": "local:event-replays/es",
+    "bytes": 169025,
+    "sha256": "d5bfb2df60852e770c3fa97f45b7cc91ab34be9e08580b7ff2590d611129dd3b"
+  },
+  {
+    "art": "10036",
+    "language": "en",
+    "path": "/local-assets/cards/en/10036.jpg",
+    "source": "local:event-replays/en",
+    "bytes": 168053,
+    "sha256": "747c7509d81e5960993b47bba15c6b90ccc1f60bccd3ac5305a220d8f09427ce"
+  },
+  {
+    "art": "10036",
+    "language": "es",
+    "path": "/local-assets/cards/es/10036.jpg",
+    "source": "local:event-replays/es",
+    "bytes": 184808,
+    "sha256": "09cb8f8ef00099c52f14264ffa5fb67c82ab91332b798baefbbcf74436f1a573"
+  }
+]

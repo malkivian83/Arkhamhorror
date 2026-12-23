@@ -84,6 +84,11 @@
     "preferences": "Preferencias",
     "privacySettings": "Privacidad · Analytics",
     "changelog": {
+      "eventReplays": {
+        "title": "Eventos que se juegan de nuevo",
+        "cards": "Doble, Doble, Dayana Esperence, De Vermis Mysteriis, Lengua arcana, Ojos de Valusia con su Hoja de Yoth y la Cepa nutritiva del Micónido voraz.",
+        "rules": "Los eventos jugados con estas cartas quedan vinculados o se retiran de la partida al terminar de resolverse, según indique cada una."
+      },
       "revealEffects": {
         "title": "Pruebas, disparos y fichas de caos",
         "rules": "Sexto sentido (4), Tirador de primera e Inspiración esotérica (0 y 1)."
@@ -773,6 +778,11 @@
     "playCopy": "Jugar {physical} como {card}"
   },
   "choice": {
+    "playOtherCopy": "Jugar otra copia",
+    "playDiscardWith": "Desde tu pila de descartes con {card} (cargas: {n})",
+    "myconidHeal": "Curar {damage} de daño y {horror} de horror",
+    "myconidDamage": "Mover 1 de daño de {name} (quedan {left})",
+    "myconidHorror": "Mover 1 de horror de {name} (quedan {left})",
     "inspireRepeat": "{card} ({level}) · Resolver el efecto de {source} dos veces",
     "inspireCancel": "{card} ({level}) · Cancelar el efecto de {source}",
     "sixthAdditional": "{card} · Investigar también {location} (velo {shroud})",
@@ -1674,6 +1684,12 @@
       "parley": "Agota {card}: otra acción de parlamentar"
     },
     "carnamagos": "Agota {card}: revela 5 fichas para {enemy}",
+    "replayEvent": "{card}: jugar de nuevo {event}",
+    "valusiaSwap": "{card}: intercambiar con {other}",
+    "valusiaParley": "{card}: negociar con {enemy}",
+    "valusiaFight": "{card}: combatir contra {enemy} con {skill} (cargas gastadas: {n})",
+    "myconidHeal": "{card}: retirar todo el crecimiento ({n}) para curarlo",
+    "myconidMove": "{card}: retirar todo el crecimiento ({n}) para moverle daño u horror",
     "advancedTest": "{card}: usar capacidad",
     "bonded": {
       "search": "{card}: buscar entre tus cartas enlazadas",
@@ -4065,6 +4081,11 @@
   },
   "offlineCard": {
     "subnames": {
+      "10036": "La ira del Padre",
+      "10061": "Cepa nutritiva",
+      "10035": "La astucia de la Madre",
+      "05279": "Trata con \"demonios\"",
+      "05235": "Señales de las estrellas negras",
       "11123": "Juramento de sabiduría",
       "11122": "Juramento de orden",
       "11121": "Juramento de lealtad",
@@ -4295,6 +4316,13 @@
       "scenario": "Escenario"
     },
     "traits": {
+      "10036": "Objeto. Reliquia. Arma. Cuerpo a Cuerpo.",
+      "10128": "Ritual.",
+      "10061": "Flora. Ciencia.",
+      "10035": "Objeto. Reliquia. Hechizo.",
+      "05320": "Ritual.",
+      "05279": "Aliado. Bruja.",
+      "05235": "Objeto. Tomo.",
       "60420": "Hechizo. Espíritu.",
       "60327": "Talento.",
       "05322": "Hechizo.",
@@ -5432,6 +5460,13 @@
       "01013": "Hechizo."
     },
     "summary": {
+      "10036": "Enlazada (Ojos de Valusia).\n[action] Gasta 1-3 cargas: <b>Combatir.</b> Puedes usar [willpower] en lugar de [combat] para este ataque. Por cada carga gastada como parte del coste de esta acción, recibes +2 a tu valor de habilidad e infliges +1 de daño.\n[fast]: Busca entre tus cartas enlazadas los Ojos de Valusia e intercámbialos con la Hoja de Yoth, descartando todas las cargas.",
+      "10128": "Usos (4 cargas).\nPuedes jugar Eventos con \"Negociar\" desde tu pila de descartes como si estuvieran en tu mano. Como coste adicional para jugar un Evento de este modo, gasta 1 carga de Lengua arcana. Después de que ese Evento se resuelva, retíralo de la partida.",
+      "10061": "Investigado. Límite de 1 por mazo.\n[fast]: Busca entre tus cartas enlazadas el Crecimiento prodigioso y añádelo a tu mano. Límite de una vez por ronda.\n[fast] Retira todo el crecimiento del Micónido voraz: Cura esa misma cantidad de daño/horror del Micónido voraz, o bien mueve al Micónido voraz esa misma cantidad de daño/horror de investigadores o Apoyos [[Aliado]] que estén en tu Lugar.",
+      "10035": "[action]: <b>Negociar.</b> Elige a un Enemigo que esté en tu Lugar. Hasta el final de la ronda, cada investigador recibe +1 a su valor de habilidad al combatir, evitar o negociar con el Enemigo elegido. Coloca 1 recurso en los Ojos de Valusia, como carga.\n[fast]: Busca entre tus cartas enlazadas la Hoja de Yoth e intercámbiala con los Ojos de Valusia, moviendo todas las cargas de los Ojos de Valusia a la Hoja de Yoth.",
+      "05320": "Excepcional.\n[reaction] Después de que juegues un Evento, agota Doble, Doble: Juega ese Evento de nuevo como si estuviera en tu mano.",
+      "05279": "Usos (3 secretos).\n[free]: Vincula a Dayana Esperence un Evento [[Hechizo]] que no sea Debilidad de tu mano. Límite de 1 Evento vinculado a ella.\nSe puede jugar el Evento vinculado como si estuviera en tu mano. No se coloca en tu pila de descartes tras ser jugado <i>(permanece vinculado)</i>. Como coste adicional para jugar el Evento vinculado, agota a Dayana Esperence y gasta 1 secreto.",
+      "05235": "[action] Agota De Vermis Mysteriis y coloca 1 ficha de Perdición sobre él: Juega un Evento [[Hechizo]] o [[Inspiración]] de tu pila de descartes, reduciendo en 1 su coste de recursos. Después de que ese Evento se resuelva, retíralo de la partida.",
       "60420": "Rápido. Juega esta carta cuando vayas a resolver un efecto de una carta [mystic] que se active «si» es revelada una ficha de Caos o «cuando» o «después» de que sea revelada una ficha de Caos.\nCancela ese efecto o bien resuélvelo una vez adicional.",
       "60327": "[reaction] Cuando uses una capacidad <b>Combatir</b> de un Apoyo [[Arma de fuego]], agota Tirador de primera: Elige una o ambas opciones:\n— Este ataque usa [agility] en lugar de [combat]. Todos los modificadores a tu [combat] para este ataque modifican tu [agility] en su lugar.\n- Usa el valor de evitar del Enemigo atacado para este ataque en lugar de su valor de combatir.",
       "05322": "[action]: <b>Investigar.</b> Investiga usando [willpower] en lugar de [intellect]. Recibes +2 [willpower] para esta investigación. Si se revela un símbolo [skull], [cultist], [tablet] o [elder_thing] durante esta prueba, puedes elegir un Lugar revelado que esté a un máximo de 2 conexiones de distancia de tu Lugar; ahora estás investigando como si estuvieras en el Lugar elegido además de en tu Lugar (puedes usar cualquiera de los valores de velo).",
@@ -7025,6 +7060,13 @@
     },
     "victory": "Victoria {n}",
     "names": {
+      "10036": "Hoja de Yoth",
+      "10128": "Lengua arcana",
+      "10061": "Micónido voraz",
+      "10035": "Ojos de Valusia",
+      "05320": "Doble, Doble",
+      "05279": "Dayana Esperence",
+      "05235": "De Vermis Mysteriis",
       "60420": "Inspiración esotérica",
       "60327": "Tirador de primera",
       "05322": "Sexto sentido",
