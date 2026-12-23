@@ -319,6 +319,7 @@ registerPlayerCard({
 // Additional discard costs are chosen before this event's effect (and any opportunity attacks).
 registerPlayerCard({
   code: '60217',
+  fightAction: true,
   noAttacksOfOpportunity: true,
   canPlay: (s, by) => targets({ action: 'fight' }, s, by).length > 0,
   additionalPlayDiscard: { max: 2 },

@@ -1428,7 +1428,7 @@ registerLocation({
     const targets = Object.values(state.assets).filter(
       (a) =>
         a.owner === investigator &&
-        ['ammo', 'supplies'].includes(playerCardDef(a.code)?.uses?.type ?? ''),
+        ['ammo', 'supply'].includes(playerCardDef(a.code)?.uses?.type ?? ''),
     )
     return targets.map((a): AbilityOption => ({
       key: `${self.id}:uses`,

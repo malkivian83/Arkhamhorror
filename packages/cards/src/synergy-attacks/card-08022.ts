@@ -4,6 +4,7 @@ import { controlledClasses } from '../synergy/classes'
 // RR: Fight, Lasting Effects, Limbo. Each class grants both bonuses dynamically.
 registerPlayerCard({
   code: '08022',
+  fightAction: true,
   noAttacksOfOpportunity: true,
   canPlay: (s, by) => attackable(s, by).length > 0,
   play: (s, by) =>

@@ -1411,7 +1411,7 @@ registerLocation({
     return Object.values(state.assets)
       .filter((a) => {
         const uses = playerCardDef(a.code)?.uses?.type
-        return a.owner === investigator && (uses === 'charges' || uses === 'secrets')
+        return a.owner === investigator && (uses === 'charge' || uses === 'secret')
       })
       .map((a) => ({
         key: `${self.id}:charge`,

@@ -443,6 +443,7 @@ export function registerNathanielCard(code: string): void {
       code,
       fightAction: true,
       noAttacksOfOpportunity: true,
+      engageAction: true,
       ...(code === '60123' ? { playInAnyFastWindow: true } : {}),
       canPlay: (s, by) => inRange(s, by, code === '60123' ? 2 : 1).length > 0,
       play: (s, by) =>
@@ -527,7 +528,6 @@ export function registerNathanielCard(code: string): void {
   if (code === '60125') {
     registerPlayerCard({
       code,
-      fightAction: true,
       noAttacksOfOpportunity: true,
       canPlay: (s, by) => turnActionTiming(s, by) === 'early' && engagedEnemies(s, by).length > 0,
       play: (s, by) =>

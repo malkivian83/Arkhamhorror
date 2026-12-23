@@ -122,7 +122,7 @@
     "xp": 0,
     "icons": { "intellect": 1 },
     "slots": [],
-    "uses": { "count": 5, "type": "supplie" }
+    "uses": { "count": 5, "type": "supply" }
   },
   {
     "code": "60461",

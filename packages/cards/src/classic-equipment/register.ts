@@ -83,6 +83,7 @@ export function registerEquipment(code: string): void {
   } else if (family === 'backstab')
     registerPlayerCard({
       code,
+      fightAction: true,
       noAttacksOfOpportunity: true,
       canPlay: (s, i) => attackable(s, i).length > 0,
       play: (s, i) =>

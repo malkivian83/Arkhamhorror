@@ -1304,8 +1304,23 @@ export function investigatorBehavior(code: CardCode): InvestigatorBehavior | und
 const playerCards = new Map<CardCode, PlayerCardDef>()
 const playerBehaviors = new Map<CardCode, PlayerCardBehavior>()
 
+/**
+ * Card data names the same uses in singular or plural ("Uses (3 charges)", "Uses (1 charge)").
+ * Every registered card has the singular type, so cards compare a single name.
+ */
+const USE_TYPES: Record<string, string> = {
+  charges: 'charge',
+  offerings: 'offering',
+  resources: 'resource',
+  secrets: 'secret',
+  supplies: 'supply',
+}
+
 export function registerPlayerCards(defs: PlayerCardDef[]): void {
-  for (const def of defs) playerCards.set(def.code, def)
+  for (const def of defs) {
+    const type = USE_TYPES[def.uses?.type ?? '']
+    playerCards.set(def.code, type ? { ...def, uses: { ...def.uses!, type } } : def)
+  }
 }
 
 export function registerPlayerCard(behavior: PlayerCardBehavior): void {
@@ -1396,9 +1411,6 @@ export function assetBehavior(state: GameState, asset: Asset): PlayerCardBehavio
   }
 }
 
-/** Data spells use types in singular or plural ("secret", "secrets"). */
-const useKind = (type: string | undefined) => type?.replace(/s$/, '')
-
 /** Other assets of its controller whose uses may be spent as if they were on `asset`. */
 export function usesLenders(state: GameState, asset: Asset): Asset[] {
   const def = playerCardDef(asset.code)
@@ -1414,8 +1426,8 @@ export function usesLenders(state: GameState, asset: Asset): Asset[] {
     return (
       !!lends &&
       (lends.types
-        ? lends.types.includes(useKind(def.uses!.type) ?? '')
-        : useKind(playerCardDef(lender.code)?.uses?.type) === useKind(def.uses!.type)) &&
+        ? lends.types.includes(def.uses!.type)
+        : playerCardDef(lender.code)?.uses?.type === def.uses!.type) &&
       (lends.traits.length === 0 || def.traits.some((t) => lends.traits.includes(t)))
     )
   })
@@ -1430,7 +1442,7 @@ export function deckOptionAllows(option: DeckOption, card: PlayerCardDef): boole
     (option.classes.length === 0 ||
       (card.classes ?? [card.class]).some((f) => option.classes.includes(f))) &&
     (!option.traits || card.traits.some((t) => option.traits!.includes(t))) &&
-    (!option.uses || card.uses?.type === option.uses || card.uses?.type === option.uses + 's')
+    (!option.uses || card.uses?.type === option.uses)
   )
 }
 

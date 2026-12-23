@@ -127,7 +127,7 @@ export function actionFlags(spec: BasicEvent): Partial<PlayerCardBehavior> {
     ? { investigateAction: true }
     : spec.action === 'evade'
       ? { evadeAction: true, noAttacksOfOpportunity: true }
-      : { noAttacksOfOpportunity: true }
+      : { fightAction: true, noAttacksOfOpportunity: true }
 }
 
 export function registerBasicEvent(
@@ -137,7 +137,6 @@ export function registerBasicEvent(
 ): void {
   for (const code of [codes].flat())
     registerPlayerCard({
-      fightAction: spec.action === 'fight',
       code,
       ...actionFlags(spec),
       canPlay: (state, investigator) =>

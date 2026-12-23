@@ -1,5 +1,6 @@
 // RR: Reaction opportunities, Costs, Skill Tests.
 import {
+  barredByPeril,
   getInvestigator,
   registerPlayerCard,
   type Asset,
@@ -13,20 +14,14 @@ import { cardName } from '../dunwich-pilot/effects'
 export { ask, cardName, continuation } from '../dunwich-pilot/effects'
 /** RR Peril: only the drawer may play cards, trigger abilities or commit during its revelation. */
 export function mayParticipate(s: GameState, by: string, test = s.skillTest): boolean {
-  for (const source of [...(s.revelationContexts ?? [])].reverse()) {
-    if (!s.treacheries[source]?.keywords.includes('peril')) continue
-    const draw = s.queue.find((m) => m.type === 'AfterRevelation' && m.treachery === source)
-    const drawer = draw?.type === 'AfterRevelation' ? draw.investigator : test?.investigator
-    if (drawer) return drawer === by
-  }
-  return !test?.tags?.includes('peril') || test.investigator === by
+  return !barredByPeril(s, by, test)
 }
 export function registerAdvancedCard(b: PlayerCardBehavior): void {
   const { reactions, handReactions, testOptions, abilities, canCommit, ...rest } = b
   registerPlayerCard({
     ...rest,
     canCommit: (s, t, by, zone) =>
-      mayParticipate(s, by, t) && (canCommit?.(s, t, by, zone) ?? true),
+      (by === t.investigator || mayParticipate(s, by, t)) && (canCommit?.(s, t, by, zone) ?? true),
     ...(reactions
       ? { reactions: (s, t, a) => (mayParticipate(s, a.owner) ? reactions(s, t, a) : []) }
       : {}),

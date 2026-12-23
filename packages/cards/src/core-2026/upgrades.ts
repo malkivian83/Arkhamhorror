@@ -248,6 +248,7 @@ registerPlayerCard({
 // enemigo, ganas 5 recursos.
 registerPlayerCard({
   code: code(55),
+  fightAction: true,
   // Es una acción de Luchar: no provoca ataques de oportunidad.
   noAttacksOfOpportunity: true,
   canPlay: (state, investigator) => attackable(state, investigator).length > 0,
@@ -319,6 +320,7 @@ registerPlayerCard({
 // descartar una traición Terror o Hex de la zona de amenaza de un investigador.
 registerPlayerCard({
   code: code(70),
+  investigateAction: true,
   play: (state, investigator) => {
     const me = getInvestigator(state, investigator)
     if (me.location === null) return []

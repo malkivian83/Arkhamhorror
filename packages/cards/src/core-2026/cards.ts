@@ -714,6 +714,7 @@ registerPlayerCard({
 // puedes evitar automáticamente a un enemigo de la localización. No provoca ataques.
 registerPlayerCard({
   code: code(50),
+  investigateAction: true,
   noAttacksOfOpportunity: true,
   play: (state, investigator) => {
     const me = getInvestigator(state, investigator)
@@ -751,6 +752,7 @@ registerPlayerCard({
 // un enemigo no Élite, róbalo y gana recursos igual a su salud impresa.
 registerPlayerCard({
   code: code(51),
+  parley: true,
   noAttacksOfOpportunity: true,
   play: (_state, investigator) => [{ type: 'SearchEncounterForEnemy', investigator, top: 9 }],
 })
