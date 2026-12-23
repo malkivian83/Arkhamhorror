@@ -135,3 +135,21 @@ it.each(['es', 'en'] as const)(
     expect(html).toContain('aria-disabled="true"')
   },
 )
+
+it('asks which spell to brand and offers the second random upgrade', async () => {
+  const brands = await mount(UpgradeExchange, {
+    option: { ...option, code: '11080', needsRemoval: false, brands: ['01060'] },
+    removable: [],
+    xp: 10,
+  })
+  expect(brands).toContain(messages.es.campaign.brand.choose)
+  expect(brands).toContain('value="01060"')
+  // Nothing can be bought until a spell is chosen.
+  expect(brands).toMatch(/<button[^>]*disabled/)
+  const analysis = await mount(UpgradeExchange, {
+    option: { ...option, code: '02262', replaces: '02021', needsRemoval: false, analysis: true },
+    removable: [],
+    xp: 10,
+  })
+  expect(analysis).toContain(messages.es.campaign.analysis.choose)
+})

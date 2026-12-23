@@ -383,9 +383,11 @@
     "11073": "/local-assets/cards/en/11073.avif",
     "11074": "/local-assets/cards/en/11074.avif",
     "11075": "/local-assets/cards/en/11075.jpg",
+    "11076": "/local-assets/cards/en/11076.jpg",
     "11077": "/local-assets/cards/en/11077.avif",
     "11078": "/local-assets/cards/en/11078.avif",
     "11079": "/local-assets/cards/en/11079.jpg",
+    "11080": "/local-assets/cards/en/11080.jpg",
     "11081": "/local-assets/cards/en/11081.avif",
     "11082": "/local-assets/cards/en/11082.avif",
     "11083": "/local-assets/cards/en/11083.avif",
@@ -4324,7 +4326,11 @@
     "06329": "/local-assets/cards/en/06329.jpg",
     "07019": "/local-assets/cards/en/07019.jpg",
     "07262": "/local-assets/cards/en/07262.jpg",
-    "08070": "/local-assets/cards/en/08070.jpg"
+    "08070": "/local-assets/cards/en/08070.jpg",
+    "04106": "/local-assets/cards/en/04106.jpg",
+    "05196": "/local-assets/cards/en/05196.jpg",
+    "11068a": "/local-assets/cards/en/11068a.jpg",
+    "11068b": "/local-assets/cards/en/11068b.jpg"
   },
   "es": {
     "10019": "/local-assets/cards/es/10019.avif",
@@ -4710,9 +4716,11 @@
     "11073": "/local-assets/cards/es/11073.avif",
     "11074": "/local-assets/cards/es/11074.avif",
     "11075": "/local-assets/cards/es/11075.jpg",
+    "11076": "/local-assets/cards/es/11076.jpg",
     "11077": "/local-assets/cards/es/11077.avif",
     "11078": "/local-assets/cards/es/11078.avif",
     "11079": "/local-assets/cards/es/11079.jpg",
+    "11080": "/local-assets/cards/es/11080.jpg",
     "11081": "/local-assets/cards/es/11081.avif",
     "11082": "/local-assets/cards/es/11082.avif",
     "11083": "/local-assets/cards/es/11083.avif",
@@ -8279,6 +8287,10 @@
     "06329": "/local-assets/cards/es/06329.jpg",
     "07019": "/local-assets/cards/es/07019.jpg",
     "07262": "/local-assets/cards/es/07262.jpg",
-    "08070": "/local-assets/cards/es/08070.jpg"
+    "08070": "/local-assets/cards/es/08070.jpg",
+    "04106": "/local-assets/cards/es/04106.jpg",
+    "05196": "/local-assets/cards/es/05196.jpg",
+    "11068a": "/local-assets/cards/es/11068a.jpg",
+    "11068b": "/local-assets/cards/es/11068b.jpg"
   }
 }

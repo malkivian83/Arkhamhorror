@@ -1,6 +1,12 @@
 /** Newest first. Add translated copy under app.changelog when publishing an update. */
 export const changelog = [
   {
+    id: 'campaign-identity',
+    date: '2026-12-23',
+    title: 'app.changelog.campaignIdentity.title',
+    items: ['app.changelog.campaignIdentity.cards', 'app.changelog.campaignIdentity.rules'],
+  },
+  {
     id: 'phase-control',
     date: '2026-12-23',
     title: 'app.changelog.phaseControl.title',

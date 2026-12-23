@@ -14,6 +14,8 @@ import { useDecksStore } from '../stores/decks'
 
 const props = defineProps<{ campaign: OnlineCampaignView; disabled: boolean }>()
 const trauma = ref<'' | 'physical' | 'mental'>('')
+const analysis = ref(false)
+const brand = ref('')
 const emit = defineEmits<{ action: [action: OnlineProgressAction] }>()
 const { t } = useI18n()
 function decideCheckpoint(decision: 'search' | 'leave' | 'fight' | 'flee') {
@@ -71,6 +73,8 @@ function buy() {
   emit('action', {
     action: 'purchase',
     ...(option.value.chooseTrauma && trauma.value ? { healTrauma: trauma.value } : {}),
+    ...(option.value.analysis && analysis.value ? { analysis: true } : {}),
+    ...(option.value.brands ? { brand: brand.value } : {}),
     card: option.value.code,
     upgrade: !!(option.value.replaces || option.value.exchange),
     ...(option.value.replaces ? { replaces: option.value.replaces } : {}),
@@ -235,6 +239,18 @@ function buy() {
             <option value="mental">{{ t('campaign.healTrauma.mental') }}</option>
           </select></label
         >
+        <label v-if="option?.analysis">
+          <input v-model="analysis" type="checkbox" /> {{ t('campaign.analysis.choose') }}
+        </label>
+        <label v-if="option?.brands"
+          >{{ t('campaign.brand.choose') }}
+          <select v-model="brand">
+            <option disabled value="">{{ t('campaign.brand.choose') }}</option>
+            <option v-for="code in option?.brands" :key="code" :value="code">
+              {{ name(code) }}
+            </option>
+          </select></label
+        >
         <label v-if="option?.needsRemoval"
           >{{ t('online.campaignPlay.remove') }}
           <select v-model="remove">
@@ -254,6 +270,7 @@ function buy() {
           :disabled="
             !option ||
             (option.chooseTrauma && !trauma) ||
+            (option.brands && !option.brands.includes(brand)) ||
             (option.needsRemoval && !campaign.own.removable.includes(remove))
           "
           @click="buy"

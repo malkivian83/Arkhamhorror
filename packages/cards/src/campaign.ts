@@ -101,6 +101,7 @@ import {
   type Customizations,
   createGame,
   shuffle,
+  nextInt,
   seedRng,
   emptyCampaignLog,
   deckOptionAllows,
@@ -321,6 +322,9 @@ export function newCampaign(
   )
     throw new Error('Contenido de mazo desconocido')
   for (const investigator of investigators) assertDeck(investigator, true, rewards)
+  // It is unique: a second copy could never enter play.
+  if (investigators.filter((i) => i.deck.includes(GREAT_WORK)).length > 1)
+    throw new Error('deck.problem.greatWorkGroup')
   const log = emptyCampaignLog(investigators.map((i) => i.id))
   if (openingScenario) log.values.openingScenario = openingScenario
   for (const [n, investigator] of investigators.entries()) {
@@ -665,7 +669,8 @@ export function replaceableMembers(campaign: Campaign): InvestigatorId[] {
 export function replacementOptions(campaign: Campaign): DeckKey[] {
   return (Object.keys(STARTER_DECKS) as DeckKey[]).filter((key) => {
     const list = STARTER_DECKS[key]!
-    return !campaign.log.investigators[list.investigatorCode ?? code(list.investigator)]
+    const id = list.investigatorCode ?? code(list.investigator)
+    return !campaign.log.investigators[id] && !campaign.log.values[USURPED + id]
   })
 }
 
@@ -715,9 +720,16 @@ export function replaceInvestigator(
   const joining = fresh.investigators[0]!
   if (
     campaign.log.investigators[joining.id] ||
+    campaign.log.values[USURPED + joining.id] ||
     activeMembers(campaign).some((i) => i.id !== leaving && sameInvestigatorTitle(i.id, joining.id))
   )
     throw new Error('Un investigador no puede repetirse')
+  if (
+    joining.deck.includes(GREAT_WORK) &&
+    (campaign.log.investigators[HOMUNCULUS] ||
+      activeMembers(campaign).some((i) => i.deck.includes(GREAT_WORK)))
+  )
+    throw new Error('deck.problem.greatWorkGroup')
   const next: Campaign = {
     ...campaign,
     investigators: [...campaign.investigators, joining],
@@ -731,6 +743,83 @@ export function replaceInvestigator(
     },
   }
   return { ...next, log: transferFromLeavers(next, next.log) }
+}
+
+/** Log key of an investigator whose place was taken by the homunculus. */
+const USURPED = 'usurped:'
+
+/** Investigator that a player controls from now on: their own, or the one that usurped it. */
+export const currentInvestigator = (campaign: Campaign, id: InvestigatorId): InvestigatorId =>
+  campaign.log.values[USURPED + id] ?? id
+
+/**
+ * The Great Work: a defeated owner is replaced for the rest of the campaign. The deck stays,
+ * with a random basic weakness instead of each signature card.
+ */
+function usurp(campaign: Campaign, game: GameState): Campaign {
+  const owner = campaign.investigators.find((i) => {
+    const played = game.investigators.find((x) => x.id === i.id)
+    return i.deck.includes(GREAT_WORK) && played?.eliminated && !played.resigned
+  })
+  if (!owner) return campaign
+  const old = owner.id
+  let rng = game.rng
+  const taken = campaign.investigators.flatMap((i) => i.deck)
+  const deck = owner.deck
+    .filter((c) => c !== GREAT_WORK)
+    .map((c) => {
+      if (!isSignature(c)) return c
+      const all = basicWeaknessPool()
+      const free = all.filter((w) => !taken.includes(w))
+      const pool = free.length ? free : all
+      let index: number
+      ;[index, rng] = nextInt(rng, pool.length)
+      taken.push(pool[index]!)
+      return pool[index]!
+    })
+  const { [old]: record, ...others } = campaign.log.investigators
+  // Everything recorded for that player follows the card in front of them.
+  const renamed = (key: string) =>
+    key.endsWith(':' + old) ? key.slice(0, -old.length) + HOMUNCULUS : key
+  return {
+    ...campaign,
+    investigators: campaign.investigators.map((i) =>
+      i.id === old ? { ...i, id: HOMUNCULUS, deck } : i,
+    ),
+    ...(campaign.weaknessChoices
+      ? {
+          weaknessChoices: Object.fromEntries(
+            Object.entries(campaign.weaknessChoices).map(([id, c]) => [
+              id === old ? HOMUNCULUS : id,
+              c,
+            ]),
+          ),
+        }
+      : {}),
+    log: {
+      ...campaign.log,
+      notes: campaign.log.notes.map(renamed),
+      values: {
+        ...Object.fromEntries(
+          Object.entries(campaign.log.values).map(([k, v]) => [
+            renamed(k),
+            v === old ? HOMUNCULUS : v,
+          ]),
+        ),
+        [USURPED + old]: HOMUNCULUS,
+      },
+      investigators: {
+        ...others,
+        // Trauma and the fate of the previous investigator do not pass to the new one.
+        [HOMUNCULUS]: {
+          xp: record?.xp ?? 0,
+          physicalTrauma: 0,
+          mentalTrauma: 0,
+          storyAssets: record?.storyAssets ?? [],
+        },
+      },
+    },
+  }
 }
 
 /** Cierra el escenario terminado: guarda su registro y pasa al siguiente. */
@@ -800,13 +889,24 @@ export function finishScenario(campaign: Campaign, game: GameState): Campaign {
         experience.push({ investigator: i.id, bonus: 2, victory: 0, amount: 2 })
       }
     }
+  if (game.scenarioMeta?.skipped !== 1)
+    for (const i of campaign.investigators) {
+      const record = log.investigators[i.id]
+      const playedBy = game.investigators.find((x) => x.id === i.id)
+      if (!record || !playedBy) continue
+      // "Forced - When you are defeated: You are killed."
+      if (i.id === HOMUNCULUS && playedBy.eliminated && !playedBy.resigned) record.killed = true
+      if (!i.deck.includes(GREAT_WORK) || i.deck.includes('11095')) continue
+      record.xp += 1
+      experience.push({ investigator: i.id, bonus: 1, victory: 0, amount: 1 })
+    }
   const xp = Object.fromEntries(
     campaign.investigators.map((i) => [
       i.id,
       (log.investigators[i.id]?.xp ?? 0) - (campaign.log.investigators[i.id]?.xp ?? 0),
     ]),
   )
-  return {
+  const finished: Campaign = {
     ...campaign,
     scenarioIndex: campaign.scenarioIndex + 1,
     investigators: campaign.investigators.map(
@@ -862,6 +962,7 @@ export function finishScenario(campaign: Campaign, game: GameState): Campaign {
       },
     ],
   }
+  return usurp(finished, game)
 }
 
 // ---------------------------------------------------------------------------
@@ -899,6 +1000,9 @@ function memberDeckProblems(
   campaignStart: boolean,
   rewards: CardCode[],
 ): DeckProblem[] {
+  // The homunculus keeps the deck of the investigator it usurped, whatever its options.
+  if (member.id === HOMUNCULUS)
+    return campaignStart ? [{ key: 'deck.problem.unknownInvestigator' }] : []
   return validateDeck(
     {
       id: member.id,
@@ -941,6 +1045,10 @@ export interface PurchaseOption {
   /** Hace falta quitar otra carta para no pasar del tamaño del mazo. */
   needsRemoval: boolean
   implemented: boolean
+  /** Shrewd Analysis: a second copy may be upgraded for free, both versions at random. */
+  analysis?: boolean
+  /** Spell assets one of which must be branded when buying this card (Eldritch Brand). */
+  brands?: CardCode[]
   exchange?: boolean
 }
 
@@ -958,6 +1066,10 @@ export function purchaseOptions(
   const blocked =
     campaignScenarios(campaign)[campaign.scenarioIndex - 1]?.allowDeckChangesAfter === false
   const { deck } = member(campaign, investigator)
+  if (investigator === HOMUNCULUS) return []
+  const brand = brandedSpell(campaign.log, investigator)
+  const analysis = deck.includes(SHREWD_ANALYSIS)
+  const brands = brandCandidates(deck)
   const xp = campaign.log.investigators[investigator]?.xp ?? 0
   const options = byCode(investigator)?.deckOptions ?? []
   const full = deckSize(deck) >= deckSizeOf(investigator, deck)
@@ -1037,15 +1149,22 @@ export function purchaseOptions(
           : Math.max(0, price(card.code) - price(replaces) - upgradeDiscount(self, replaces)),
         replaces,
         needsRemoval: false,
+        ...(analysis && UNKNOWN_CARDS.has(replaces) && deck.filter((c) => c === replaces).length > 1
+          ? { analysis: true }
+          : {}),
       }))
       // Carta nueva: como máximo 2 copias por título; cuesta al menos 1 experiencia.
       const add: PurchaseOption[] =
         !playerCardBehavior(card.code)?.requiredResearch &&
+        (card.code !== ELDRITCH_BRAND || brands.length > 0) &&
         copies.length <
-          (deck.includes('08046') && !isPermanent(card.code) ? 1 : (card.deckLimit ?? 2))
+          (card.name === brand || (deck.includes('08046') && !isPermanent(card.code))
+            ? 1
+            : (card.deckLimit ?? 2))
           ? [
               {
                 ...base,
+                ...(card.code === ELDRITCH_BRAND ? { brands } : {}),
                 cost:
                   myriadCreditSource(self, card.code) ||
                   (short && base.level === 0 && !isPermanent(card.code))
@@ -1072,7 +1191,8 @@ export function purchaseOptions(
         (self.planning?.swaps ?? 0) < 2 * deck.filter((c) => c === '02110').length &&
         base.level === 0 &&
         !isPermanent(card.code) &&
-        copies.length < (deck.includes('08046') ? 1 : (card.deckLimit ?? 2)) &&
+        copies.length <
+          (card.name === brand || deck.includes('08046') ? 1 : (card.deckLimit ?? 2)) &&
         removableCards(campaign, investigator).some(
           (c) => (byCode(c)?.xp ?? 0) === 0 && c !== card.code,
         )
@@ -1081,6 +1201,34 @@ export function purchaseOptions(
       return [...(blocked ? [] : [...upgrade, ...add]), ...exchanges].filter((o) => o.cost <= xp)
     })
 }
+
+const SHREWD_ANALYSIS = '04106'
+/** Cards with the (Unidentified) or (Untranslated) subtitle; some old data lack it. */
+const UNKNOWN_CARDS = new Set([
+  '02021',
+  '03025',
+  '04022',
+  '06112',
+  '07022',
+  '08033',
+  '10044',
+  '11035',
+  '60210',
+  '60259',
+])
+const ELDRITCH_BRAND = '11080'
+const GREAT_WORK = '11068a'
+/** Investigator that takes the place of a defeated owner of The Great Work. */
+export const HOMUNCULUS = '11068b'
+
+/** Name of the Spell recorded as branded by that investigator. */
+export const brandedSpell = (log: CampaignLog, investigator: InvestigatorId) =>
+  log.values['branded:' + investigator]
+const brandCandidates = (deck: CardCode[]) =>
+  [...new Set(deck)].filter((c) => {
+    const card = byCode(c)
+    return card?.type === 'asset' && card.traits.includes('Spell') && isStandard(c)
+  })
 
 const DEJA_VU = '60531'
 /** Myriad copies share their title and level, including different print codes. */
@@ -1120,7 +1268,7 @@ export class DeckProblemError extends Error {
  */
 export function removableCards(campaign: Campaign, investigator: InvestigatorId): CardCode[] {
   const { deck } = member(campaign, investigator)
-  return [...new Set(deck.filter(countsForSize))]
+  return investigator === HOMUNCULUS ? [] : [...new Set(deck.filter(countsForSize))]
 }
 
 /**
@@ -1136,8 +1284,15 @@ export function purchase(
     upgrade?: boolean
     replaces?: CardCode
     healTrauma?: 'physical' | 'mental'
+    /** Shrewd Analysis: upgrade two copies, each into a version chosen at random. */
+    analysis?: boolean
+    /** Randomness of that choice. */
+    seed?: number
+    /** Spell asset to brand with Eldritch Brand. */
+    brand?: CardCode
   } = {},
 ): Campaign {
+  if (options.analysis) return analyze(campaign, investigator, card, options)
   // Sin indicar qué versión se mejora, la más barata (la de mayor nivel).
   const [option] = purchaseOptions(campaign, investigator)
     .filter(
@@ -1158,6 +1313,15 @@ export function purchase(
   const deck = [...member(campaign, investigator).deck]
   if (out) deck.splice(deck.indexOf(out), 1)
   deck.push(card)
+  // "Your deck cannot include more than 1 copy of your branded spell", whatever its level.
+  const brand = options.brand ? byCode(options.brand)?.name : undefined
+  if (option.brands ? !option.brands.includes(options.brand ?? '') : options.brand !== undefined)
+    throw new Error('campaign.brand.choose')
+  if (brand)
+    for (const code of deck.filter((c) => byCode(c)?.name === brand && c !== options.brand))
+      deck.splice(deck.indexOf(code), 1)
+  while (options.brand && deck.filter((c) => c === options.brand).length > 1)
+    deck.splice(deck.indexOf(options.brand), 1)
   const offClassLimit = byCode(investigator)?.offClassLevelZeroLimit
   if (
     offClassLimit !== undefined &&
@@ -1250,6 +1414,7 @@ export function purchase(
     }),
     log: {
       ...campaign.log,
+      ...(brand ? { values: { ...campaign.log.values, ['branded:' + investigator]: brand } } : {}),
       investigators: {
         ...campaign.log.investigators,
         [investigator]: {
@@ -1265,6 +1430,62 @@ export function purchase(
       },
     },
   }
+}
+
+/**
+ * Shrewd Analysis: the upgrade is paid once and applied to two copies. Each version is chosen
+ * at random among those the deck may include; both may be the same one.
+ */
+function analyze(
+  campaign: Campaign,
+  investigator: InvestigatorId,
+  card: CardCode,
+  options: { replaces?: CardCode; seed?: number },
+): Campaign {
+  const offered = (from: Campaign) =>
+    purchaseOptions(from, investigator).filter(
+      (o) => o.replaces && o.implemented && (!options.replaces || o.replaces === options.replaces),
+    )
+  const first = offered(campaign).find((o) => o.code === card && o.analysis)
+  if (!first) throw new Error(`No se puede mejorar una segunda copia de ${card}`)
+  const xp = campaign.log.investigators[investigator]!.xp
+  let rng = seedRng(options.seed ?? xp + 31 * campaign.scenarioIndex + campaign.results.length)
+  const upgradeOne = (from: Campaign, free: boolean): Campaign => {
+    const record = from.log.investigators[investigator]!
+    const withXp = (c: Campaign, amount: number): Campaign => ({
+      ...c,
+      log: {
+        ...c.log,
+        investigators: {
+          ...c.log.investigators,
+          [investigator]: { ...c.log.investigators[investigator]!, xp: amount },
+        },
+      },
+    })
+    // The second copy costs nothing, so its price never makes it ineligible.
+    const funded = free ? withXp(from, Number.MAX_SAFE_INTEGER) : from
+    const versions = offered(funded).filter(
+      (o) => o.replaces === first.replaces && o.name === first.name && o.level === first.level,
+    )
+    // Drawing again after an illegal version is the same as drawing among the legal ones.
+    while (versions.length) {
+      let index: number
+      ;[index, rng] = nextInt(rng, versions.length)
+      const [version] = versions.splice(index, 1)
+      let next: Campaign
+      try {
+        next = purchase(funded, investigator, version!.code, {
+          upgrade: true,
+          replaces: first.replaces!,
+        })
+      } catch {
+        continue
+      }
+      return free ? withXp(next, record.xp) : next
+    }
+    throw new Error('campaign.analysis.none')
+  }
+  return upgradeOne(upgradeOne(campaign, false), true)
 }
 
 /**
@@ -1299,6 +1520,7 @@ export function customize(
     throw new Error('customization.unavailable')
   const self = member(campaign, investigator)
   const record = campaign.log.investigators[investigator]
+  if (investigator === HOMUNCULUS) throw new Error('customization.unavailable')
   if (!record || record.killed || record.insane || !isImplemented(code))
     throw new Error('customization.unavailable')
   const previous = self.customizations?.[code] ?? {}

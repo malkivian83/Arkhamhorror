@@ -1,0 +1,79 @@
+[
+  {
+    "code": "04106",
+    "name": "Shrewd Analysis",
+    "type": "asset",
+    "class": "seeker",
+    "traits": ["Talent"],
+    "xp": 0,
+    "icons": {},
+    "slots": [],
+    "deckLimit": 1
+  },
+  {
+    "code": "05196",
+    "name": "The Council's Coffer",
+    "type": "asset",
+    "class": "neutral",
+    "traits": ["Item", "Relic"],
+    "cost": 0,
+    "unique": true,
+    "subname": "What’s in the Box?",
+    "xp": 2,
+    "icons": { "wild": 1 },
+    "slots": [],
+    "uses": { "count": 1, "type": "lock" }
+  },
+  {
+    "code": "11068a",
+    "name": "The Great Work",
+    "type": "asset",
+    "class": "mystic",
+    "traits": ["Pact", "Science"],
+    "unique": true,
+    "subname": "Divide and Unite",
+    "xp": 0,
+    "icons": {},
+    "slots": [],
+    "deckLimit": 1
+  },
+  {
+    "code": "11068b",
+    "name": "Lost Homunculus",
+    "type": "investigator",
+    "class": "mystic",
+    "traits": ["Construct", "Scion"],
+    "unique": true,
+    "subname": "The Forgotten Child",
+    "xp": 0,
+    "icons": {},
+    "slots": [],
+    "health": 6,
+    "sanity": 6,
+    "deckLimit": 1,
+    "skills": { "willpower": 2, "intellect": 2, "combat": 2, "agility": 2 }
+  },
+  {
+    "code": "11076",
+    "name": "Transfiguration",
+    "type": "event",
+    "class": "mystic",
+    "traits": ["Ritual"],
+    "cost": 0,
+    "xp": 2,
+    "icons": { "willpower": 1, "intellect": 1, "wild": 1 },
+    "slots": []
+  },
+  {
+    "code": "11080",
+    "name": "Eldritch Brand",
+    "type": "asset",
+    "class": "mystic",
+    "traits": ["Pact"],
+    "xp": 5,
+    "icons": {},
+    "slots": [],
+    "exceptional": true,
+    "deckLimit": 1
+  }
+]

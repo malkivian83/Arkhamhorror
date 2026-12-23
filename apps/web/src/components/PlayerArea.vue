@@ -273,7 +273,13 @@ const slots = computed(() => {
         </header>
         <div class="identity">
           <TableTarget class="investigator-card" :target="`investigator:${i.id}`">
-            <GameCard :code="i.id" :name="i.name" :width="110" landscape :color="color" />
+            <GameCard
+              :code="i.front ?? i.id"
+              :name="i.name"
+              :width="110"
+              landscape
+              :color="color"
+            />
           </TableTarget>
 
           <div class="stats">

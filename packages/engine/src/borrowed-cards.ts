@@ -1,7 +1,7 @@
 // RR: Ownership and Control, Play, Costs, Leaves Play, Set Aside, Out of Play.
 import { canPlayByEffect, cardCost, spendableFor } from './actions'
 import { playerCardDef } from './content'
-import { getInvestigator, push, updateInvestigator } from './state'
+import { discardLocked, getInvestigator, push, updateInvestigator } from './state'
 import type { CardCode, GameState, InvestigatorId, Message } from './types'
 
 type Play = Extract<Message, { type: 'PlayCard' }>
@@ -51,6 +51,11 @@ export function prepareBorrowedPlay(s: GameState, m: Play): GameState | undefine
     const at = getInvestigator(s, owner).deck.indexOf(m.code)
     if (at < 0) return s
     taken = updateInvestigator(s, owner, (i) => ({ ...i, deck: without(i.deck, at) }))
+  } else if (zone === 'discard') {
+    if (discardLocked(s, owner)) return s
+    const at = getInvestigator(s, owner).discard.lastIndexOf(m.code)
+    if (at < 0) return s
+    taken = updateInvestigator(s, owner, (i) => ({ ...i, discard: without(i.discard, at) }))
   } else if (zone === 'market') {
     const at = marketCards(s).findIndex((c) => c.code === m.code && c.owner === owner)
     if (at < 0) return s
@@ -131,7 +136,9 @@ export function settleBorrowedPlay(s: GameState, id: string): GameState {
         : updateInvestigator(returned, b.owner, (i) =>
             b.zone === 'deck'
               ? { ...i, deck: [...i.deck, b.code] }
-              : { ...i, hand: [...i.hand, b.code] },
+              : b.zone === 'discard'
+                ? { ...i, discard: [...i.discard, b.code] }
+                : { ...i, hand: [...i.hand, b.code] },
           ),
     rest,
   )

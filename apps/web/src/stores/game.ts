@@ -319,11 +319,18 @@ export const useGameStore = defineStore('game', () => {
       upgrade?: boolean
       replaces?: CardCode
       healTrauma?: 'physical' | 'mental'
+      analysis?: boolean
+      brand?: CardCode
     } = {},
   ) {
     if (!campaign.value || latest) return
     try {
-      setCampaign(purchase(campaign.value, investigator, card, options))
+      setCampaign(
+        purchase(campaign.value, investigator, card, {
+          ...options,
+          ...(options.analysis ? { seed: crypto.getRandomValues(new Uint32Array(1))[0]! } : {}),
+        }),
+      )
       persist()
       error.value = null
     } catch (e) {

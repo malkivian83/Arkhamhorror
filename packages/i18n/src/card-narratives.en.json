@@ -1292,5 +1292,10 @@
     "typeCode": "event",
     "flavor": "\"Really? You're going to haggle with me now?\""
   },
-  "05231": { "group": "player", "typeCode": "event", "flavor": "... and power corrupts." }
+  "05231": { "group": "player", "typeCode": "event", "flavor": "... and power corrupts." },
+  "11068b": {
+    "group": "player",
+    "typeCode": "investigator",
+    "flavor": "You always wanted to be human."
+  }
 }

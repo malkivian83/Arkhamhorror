@@ -1,6 +1,6 @@
 import {
   activeEnemyBehavior,
-  investigatorBehavior,
+  frontBehavior,
   assetBehavior,
   assetOwnerVitals,
   playerCardBehavior,
@@ -502,7 +502,7 @@ export function activeInvestigators(state: GameState): Investigator[] {
 export function cardAllowed(state: GameState, id: InvestigatorId, code: CardCode): boolean {
   const investigator = state.investigators.find((i) => i.id === id)
   if (!investigator) return true
-  return investigatorBehavior(investigator.id)?.canUseCard?.(state, investigator, code) ?? true
+  return frontBehavior(investigator)?.canUseCard?.(state, investigator, code) ?? true
 }
 
 /**

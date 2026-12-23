@@ -63,15 +63,15 @@ Completados los diez códigos de A, quedan **88** del inventario de partida. El 
 - [x] **[Grupo F](202-jugadas-prestadas.md).** Trece cartas que se juegan o usan desde otras zonas.
 - [x] **[Grupo G](203-apoyo-ataque.md).** Doce cartas de ataque y apoyos que cambian de zona.
 - [x] **[Grupo H](204-fases-pagos-fichas.md).** Ocho cartas de fases, pagos y fichas.
+- [x] **[Grupo I](205-decisiones-campana.md).** Cinco cartas de campaña e identidad. Observado (54013) espera los textos del Tarot.
 
-Quedan **19** códigos estándar de los grupos D e I.
+Quedan **14** códigos estándar: los trece del grupo D y 54013 del grupo I.
 
 ### Grupos siguientes
 
 | Grupo | Mecánica compartida | Caso que debe quedar cubierto |
 | --- | --- | --- |
 | D | Trece personalizables restantes tras Avezado | Guardar selecciones, experiencia invertida y combinaciones de mejoras. Recargar una partida anterior y volver a abrir la hoja de mejora. |
-| I | Preparación, identidad y experiencia de campaña | Conservar las elecciones de compra y los límites por campaña. Restaurar el perfil original al terminar un efecto temporal. |
 
 Los grupos organizan el trabajo por dependencia principal. Se pueden reunir varios en una entrega de 30–50 cartas si comparten infraestructura y pruebas. Si requieren reglas distintas, conviene avanzar en bloques de 10–20 y mantener abierto el lote hasta completar al menos cinco variantes nuevas mientras queden suficientes cartas viables. Las reediciones se cuentan aparte.
 

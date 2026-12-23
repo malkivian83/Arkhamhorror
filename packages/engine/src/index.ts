@@ -39,6 +39,7 @@ export {
   registerAgenda,
   registerEnemy,
   registerInvestigator,
+  frontBehavior,
   investigatorBehavior,
   registerLocation,
   registerPlayerCard,

@@ -400,3 +400,5 @@
 - Lote 198 verificado con todas las pruebas de motor y cartas (8.740), toda la suite web (1.806), inventario, tipos, lint y formato. Repetir si cambia el alcance afectado. 8140 miniaturas.
 
 - Lotes 199 a 203 publicados en `49eb06d8`: [199](199-debilidades-enlazadas.md), [200](200-proteccion-curacion.md), [201](201-control-enemigos.md), [202](202-jugadas-prestadas.md) y [203](203-apoyo-ataque.md). 61 códigos: 54 cartas o niveles nuevos, 1 reedición (01568) y 6 enlazadas. Quedan 27 estándar y 25 perfiles. Inventario en tmp/lot203/pending-final.json.
+
+- Lote 204 publicado en `fb1e6fb4`: [204](204-fases-pagos-fichas.md). Ocho cartas nuevas, ninguna reedición. Quedaban 19 estándar y 25 perfiles.

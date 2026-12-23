@@ -197,6 +197,8 @@ export function gameView(lobby: Lobby, user: string): OnlineGame {
                         cost: o.cost,
                         needsRemoval: o.needsRemoval,
                         ...(o.chooseTrauma ? { chooseTrauma: true } : {}),
+                        ...(o.analysis ? { analysis: true } : {}),
+                        ...(o.brands ? { brands: [...o.brands] } : {}),
                         ...(o.exchange ? { exchange: true } : {}),
                         ...(o.replaces ? { replaces: o.replaces } : {}),
                       }))

@@ -1430,5 +1430,10 @@
     "typeCode": "event",
     "flavor": "¿En serio? ¿Te vas a poner a regatear ahora?"
   },
-  "05231": { "group": "player", "typeCode": "event", "flavor": "…y el poder corrompe." }
+  "05231": { "group": "player", "typeCode": "event", "flavor": "…y el poder corrompe." },
+  "11068b": {
+    "group": "player",
+    "typeCode": "investigator",
+    "flavor": "Siempre quisiste ser humano."
+  }
 }

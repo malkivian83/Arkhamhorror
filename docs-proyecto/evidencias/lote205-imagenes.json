@@ -1,0 +1,98 @@
+[
+  {
+    "art": "04106",
+    "language": "en",
+    "path": "/local-assets/cards/en/04106.jpg",
+    "source": "local:campaign-identity/en",
+    "bytes": 143745,
+    "sha256": "bee4ef45ee7324f0ce34c818263542f4cbd644f6f3c9fc10319e62b482f28f85"
+  },
+  {
+    "art": "04106",
+    "language": "es",
+    "path": "/local-assets/cards/es/04106.jpg",
+    "source": "local:campaign-identity/es",
+    "bytes": 164978,
+    "sha256": "6f6916e267b3311dc79b613225a27e97119096ec8766e6e43fa54003ac1f6449"
+  },
+  {
+    "art": "05196",
+    "language": "en",
+    "path": "/local-assets/cards/en/05196.jpg",
+    "source": "local:campaign-identity/en",
+    "bytes": 180979,
+    "sha256": "741a2ce8d1e1b262240322315ad0a0cae892730eaacf51e4222acab091f1dd75"
+  },
+  {
+    "art": "05196",
+    "language": "es",
+    "path": "/local-assets/cards/es/05196.jpg",
+    "source": "local:campaign-identity/es",
+    "bytes": 182060,
+    "sha256": "f56208b87e8d4dc2127b77d5e5d9314765ab29f5e1ff7da887f76a24f83daccd"
+  },
+  {
+    "art": "11068a",
+    "language": "en",
+    "path": "/local-assets/cards/en/11068a.jpg",
+    "source": "local:campaign-identity/en",
+    "bytes": 162500,
+    "sha256": "243d3e373341422214711fed95e3b91258fc9e7080bd581900124f6def833454"
+  },
+  {
+    "art": "11068a",
+    "language": "es",
+    "path": "/local-assets/cards/es/11068a.jpg",
+    "source": "local:campaign-identity/es",
+    "bytes": 170230,
+    "sha256": "873d8e0961b2ae978f551001ff343a7d6fd6a92b77ff346096f63d6b2074f6c1"
+  },
+  {
+    "art": "11068b",
+    "language": "en",
+    "path": "/local-assets/cards/en/11068b.jpg",
+    "source": "local:campaign-identity/en",
+    "bytes": 147775,
+    "sha256": "c1aed84b224477ee31cf290903aba3554a9ee287dafb1f02ff0ccfc56d369eb3"
+  },
+  {
+    "art": "11068b",
+    "language": "es",
+    "path": "/local-assets/cards/es/11068b.jpg",
+    "source": "local:campaign-identity/es",
+    "bytes": 154902,
+    "sha256": "ccae0c39eb864a8645e2e53bb7c0e20ccf16a29b4f0b326938b316f06326b34c"
+  },
+  {
+    "art": "11076",
+    "language": "en",
+    "path": "/local-assets/cards/en/11076.jpg",
+    "source": "local:campaign-identity/en",
+    "bytes": 140797,
+    "sha256": "3d13e5d11a4abfc458ee5b66602176e623f7702b2fe12a3146cb31b2a124b2f0"
+  },
+  {
+    "art": "11076",
+    "language": "es",
+    "path": "/local-assets/cards/es/11076.jpg",
+    "source": "local:campaign-identity/es",
+    "bytes": 152825,
+    "sha256": "db0f55e6b725984f3be8a8d741529d128a5f903571a014758b260fa349710238"
+  },
+  {
+    "art": "11080",
+    "language": "en",
+    "path": "/local-assets/cards/en/11080.jpg",
+    "source": "local:campaign-identity/en",
+    "bytes": 162577,
+    "sha256": "dca844dbedef3483ce5380ecbc0d0c32b9552a3597f8fa4b56ee755ce649dfba"
+  },
+  {
+    "art": "11080",
+    "language": "es",
+    "path": "/local-assets/cards/es/11080.jpg",
+    "source": "local:campaign-identity/es",
+    "bytes": 169715,
+    "sha256": "c3a6cfaedca405285456350a86c6186e5207d0f802f96beb1172d1940e325f9f"
+  }
+]

@@ -107,7 +107,7 @@ const STORY_BACKS: Record<string, string> = { ...DIM_CARCOSA_STORIES, '01121b': 
 /** Caras `a`/`b` de una misma carta (Constance 03076a/b, Daniel 03182a/b, El organista 03221a/b). */
 const A_SIDES = new Set(
   [
-    ...['01121a', '03076a', '03182a', '03221a', '03321a', '88034a'],
+    ...['01121a', '03076a', '03182a', '03221a', '03321a', '88034a', '11068a'],
     // La fiesta del Valle de la Cicuta: caras de Día/Noche y cartas de doble cara con código propio.
     ...['10583', '10584', '10593', '10594', '10595', '10596', '10597', '10598', '10599'],
     ...['10607', '10610', '10611', '10662', '10663', '10664', '10665', '10690', '10691'],

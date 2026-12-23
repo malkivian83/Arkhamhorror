@@ -16,6 +16,7 @@ import {
   restfulNight,
   type AttackDecision,
   type DisappearanceDecision,
+  brandedSpell,
   deckSize,
   deckSizeOf,
   onePrintingEach,
@@ -181,12 +182,18 @@ const customizableFor = (deck: string[]) =>
     .filter((c) => c.customizable)
     .map((c) => c.code)
     .filter((code) => deck.includes(code) || options.value.some((o) => o.code === code))
-function buy(o: PurchaseOption, remove?: string, healTrauma?: 'physical' | 'mental') {
+function buy(
+  o: PurchaseOption,
+  remove?: string,
+  healTrauma?: 'physical' | 'mental',
+  extras?: { analysis?: boolean; brand?: string },
+) {
   if (!shopping.value) return
   game.buy(shopping.value, o.code, {
     upgrade: !!(o.replaces || o.exchange),
     ...(o.replaces ? { replaces: o.replaces } : {}),
     ...(healTrauma ? { healTrauma } : {}),
+    ...extras,
     ...(remove ? { remove } : {}),
   })
 }
@@ -346,6 +353,10 @@ function abandon() {
                   })
                 }}
               </dd>
+              <template v-if="brandedSpell(campaign.log, i.id)">
+                <dt>{{ t('campaign.brand.title') }}</dt>
+                <dd>{{ localName(brandedSpell(campaign.log, i.id)!) }}</dd>
+              </template>
               <template v-if="campaign.log.investigators[i.id]?.storyAssets.length">
                 <dt>{{ t('campaign.storyAssets') }}</dt>
                 <dd>

@@ -1,6 +1,6 @@
 // Doc 100, C1–C6: buying and upgrading between scenarios keeps the deck legal and pays
 // what the rules ask (RR pp. 21–22 and 29, FAQ 1.8 and 1.18, customizable cards).
-import { allPlayerCardDefs, playerCardDef } from '@lcg/engine'
+import { playerCardBehavior, allPlayerCardDefs, playerCardDef } from '@lcg/engine'
 import { describe, expect, it } from 'vitest'
 import {
   basicWeaknessPool,
@@ -130,8 +130,10 @@ describe('tienda entre escenarios', () => {
     expect(fills.length).toBeGreaterThan(0)
     expect(fills.every((o) => o.cost >= 1)).toBe(true)
     const xp = c.log.investigators[id]!.xp
-    c = purchase(c, id, fills[0]!.code)
-    expect(c.log.investigators[id]!.xp).toBe(xp - fills[0]!.cost)
+    // A permanent card does not fill the gap.
+    const fill = fills.find((o) => !playerCardBehavior(o.code)?.permanent)!
+    c = purchase(c, id, fill.code)
+    expect(c.log.investigators[id]!.xp).toBe(xp - fill.cost)
     expect(c.investigators[0]!.owedFills).toBeUndefined()
     expect(deckIssues(c)).toEqual([])
   })

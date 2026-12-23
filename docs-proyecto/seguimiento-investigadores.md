@@ -82,7 +82,7 @@ Agatha Crane, Alessandra Zorzi, Amina Zidane, Bob Jenkins, Carson Sinclair, Char
 | 11011 | Michael McGlen | tdcp | Principal | Sin perfil | — | — | — | — |
 | 11014 | Gloria Goldberg | tdcp | Principal | Sin perfil | — | — | — | — |
 | 11017 | George Barnaby | tdcp | Principal | Sin perfil | — | — | — | — |
-| 11068b | Lost Homunculus | tdcp | Cara vinculada | Sin perfil | — | — | — | — |
+| 11068b | Lost Homunculus | tdcp | Cara vinculada | Sin perfil | — | — | en, es | — |
 | 12001 | Daniela Reyes | core_2026 | Principal | Disponible | daniela | 12002, 12003 | en, es | — |
 | 12004 | Joe Diamond | core_2026 | Principal | Disponible | joe | 12005, 12006 | en, es | — |
 | 12007 | Trish Scarborough | core_2026 | Principal | Disponible | trish | 12008, 12009 | en, es | — |

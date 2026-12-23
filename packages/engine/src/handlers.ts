@@ -105,6 +105,7 @@ import {
   agendaBehavior,
   activeEnemyBehavior,
   enemyBehavior,
+  frontBehavior,
   investigatorBehavior,
   isPermanent,
   onScenarioCard,
@@ -1895,7 +1896,7 @@ export function handle(state: GameState, message: Message): GameState {
             movedThisTurn: false,
             actionsTaken: 0,
             engageActionsUsed: 0,
-            extraEvade: investigatorBehavior(i.id)?.extraEvadeAction ?? false,
+            extraEvade: frontBehavior(i)?.extraEvadeAction ?? false,
             ...(i.handPlayActionsUsed ? { handPlayActionsUsed: 0 } : {}),
             ...(i.traitActionUsed ? { traitActionUsed: false } : {}),
           }),
@@ -3568,7 +3569,7 @@ export function handle(state: GameState, message: Message): GameState {
       // las cartas que quiera, robar otras tantas y barajar las apartadas.
       const investigator = getInvestigator(state, message.investigator)
       const count = message.count ?? 0
-      if (investigatorBehavior(investigator.id)?.openingReplacement)
+      if (frontBehavior(investigator)?.openingReplacement)
         return push(state, { type: 'FinishMulligan', investigator: investigator.id, count: 0 })
       const finish: Message = { type: 'FinishMulligan', investigator: investigator.id, count }
       const options = [...new Set(investigator.hand)]
@@ -3660,8 +3661,7 @@ export function handle(state: GameState, message: Message): GameState {
         return { ...rest, deck: [...i.deck, ...aside] }
       })
       // "Después de robar tu mano inicial" (Lola Hayes).
-      const after =
-        investigatorBehavior(investigator.id)?.afterOpeningHand?.(next, investigator) ?? []
+      const after = frontBehavior(investigator)?.afterOpeningHand?.(next, investigator) ?? []
       if (aside.length === 0) return push(next, ...after)
       return push(next, { type: 'ShuffleDeck', investigator: investigator.id }, ...after)
     }
@@ -5744,9 +5744,9 @@ export function handle(state: GameState, message: Message): GameState {
                   (n, a) => n + (assetBehavior(state, a)?.initialUsesBonus?.(message.code) ?? 0),
                   0,
                 ) +
-              (investigatorBehavior(
-                getInvestigator(state, message.investigator).id,
-              )?.initialUsesBonus?.(message.code) ?? 0) +
+              (frontBehavior(getInvestigator(state, message.investigator))?.initialUsesBonus?.(
+                message.code,
+              ) ?? 0) +
               (message.entryUses ?? 0),
             ...(getInvestigator(state, message.investigator).customizations?.[message.code]
               ? {
@@ -5825,9 +5825,7 @@ export function handle(state: GameState, message: Message): GameState {
       if (
         message.defeated &&
         !message.windowResolved &&
-        state.investigators.some(
-          (i) => !i.eliminated && investigatorBehavior(i.id)?.observesAssetDefeat,
-        )
+        state.investigators.some((i) => !i.eliminated && frontBehavior(i)?.observesAssetDefeat)
       )
         return push(
           state,
@@ -6138,7 +6136,7 @@ export function handle(state: GameState, message: Message): GameState {
       if (state.skillTest?.commitWindowClosed) return state
       if (state.skillTest && !state.skillTest.investigatorCommitResolved) {
         const i = getInvestigator(state, state.skillTest.investigator)
-        const start = investigatorBehavior(i.id)?.startCommitWindow
+        const start = frontBehavior(i)?.startCommitWindow
         if (start)
           return push(
             { ...state, skillTest: { ...state.skillTest, investigatorCommitResolved: true } },
@@ -6604,7 +6602,7 @@ export function handle(state: GameState, message: Message): GameState {
         )
       const next = { ...state, skillTest: { ...test, commitWindowClosed: true } }
       const options = activeInvestigators(next)
-        .flatMap((i) => investigatorBehavior(i.id)?.afterCommitOptions?.(next, i) ?? [])
+        .flatMap((i) => frontBehavior(i)?.afterCommitOptions?.(next, i) ?? [])
         .filter(
           (o) =>
             !fastAbilitiesBlocked(next, o.investigator) &&
@@ -6728,9 +6726,7 @@ export function handle(state: GameState, message: Message): GameState {
       if (!canCommitFrom(state, investigator.id, message.code, iconZone, message.byEffect, message))
         return state
       const trackCopy =
-        state.investigators.some(
-          (i) => !i.eliminated && investigatorBehavior(i.id)?.observesCommitCopies,
-        ) ||
+        state.investigators.some((i) => !i.eliminated && frontBehavior(i)?.observesCommitCopies) ||
         playerCardBehavior(message.code)?.observesCommitCopies ||
         Object.values(state.assets).some(
           (a) => a.owner === investigator.id && assetBehavior(state, a)?.observesCommitCopies,
@@ -6926,7 +6922,8 @@ export function handle(state: GameState, message: Message): GameState {
     case 'RecordNote':
       return updateCampaignLog(state, (c) => ({
         ...c,
-        notes: c.notes.includes(message.note) ? c.notes : [...c.notes, message.note],
+        notes:
+          message.hidden || c.notes.includes(message.note) ? c.notes : [...c.notes, message.note],
         values:
           message.value === undefined ? c.values : { ...c.values, [message.note]: message.value },
       }))
@@ -7877,7 +7874,7 @@ export function handle(state: GameState, message: Message): GameState {
         { type: 'CommitWindow' },
         ...(state.investigators.some(
           (i) =>
-            investigatorBehavior(i.id)?.afterCommitOptions ||
+            frontBehavior(i)?.afterCommitOptions ||
             i.hand.some((code) => playerCardBehavior(code)?.mandatoryCommit),
         )
           ? [{ type: 'FinishCommitWindow' } as Message]
@@ -9650,7 +9647,7 @@ export function handle(state: GameState, message: Message): GameState {
         const test = state.skillTest
         const source = test.source ? state.assets[test.source] : undefined
         const before = [
-          ...(investigatorBehavior(test.investigator)?.beforeTestEnds?.(
+          ...(frontBehavior(getInvestigator(state, test.investigator))?.beforeTestEnds?.(
             state,
             test,
             getInvestigator(state, test.investigator),
@@ -11564,7 +11561,7 @@ export function handle(state: GameState, message: Message): GameState {
     }
 
     case 'ResolveEnemyAttack': {
-      if (state.investigators.some((i) => investigatorBehavior(i.id)?.observesAttackHistory))
+      if (state.investigators.some((i) => frontBehavior(i)?.observesAttackHistory))
         state = updateInvestigator(state, message.investigator, (i) => ({
           ...i,
           enemiesAttackedSinceTurnEnd: [
@@ -11575,7 +11572,8 @@ export function handle(state: GameState, message: Message): GameState {
       if (state.canceledAttack === message.enemy)
         return push(
           { ...state, canceledAttack: null },
-          ...(investigatorBehavior(message.investigator)?.observesCanceledAttacks ||
+          ...(frontBehavior(getInvestigator(state, message.investigator))
+            ?.observesCanceledAttacks ||
           getInvestigator(state, message.investigator).hand.some(
             (c) => playerCardBehavior(c)?.observesCanceledAttacks,
           )
@@ -11884,12 +11882,7 @@ export function handle(state: GameState, message: Message): GameState {
         return log(state, 'log.enemyImmunePlayerCards', { enemy: previous.name })
       if (message.by && !message.replacementResolved) {
         const by = getInvestigator(state, message.by)
-        const replacement = investigatorBehavior(by.id)?.replaceEvade?.(
-          state,
-          by,
-          previous,
-          message,
-        )
+        const replacement = frontBehavior(by)?.replaceEvade?.(state, by, previous, message)
         if (replacement) return push(state, ...replacement)
       }
       const evaded = updateEnemy(state, message.enemy, (e) => ({
@@ -12045,6 +12038,27 @@ export function handle(state: GameState, message: Message): GameState {
         }),
         'log.actionUndone',
         { name: getInvestigator(state, state.actionSnapshot!.investigator).name },
+      )
+    }
+    case 'ReplaceFront': {
+      const card = playerCardDef(message.code)
+      if (!card) return state
+      const before = getInvestigator(state, message.investigator)
+      return push(
+        log(
+          updateInvestigator(state, before.id, (i) => ({
+            ...i,
+            front: card.code,
+            name: card.name,
+            skills: { ...i.skills, ...card.skills },
+            health: card.health ?? i.health,
+            sanity: card.sanity ?? i.sanity,
+            elderSignModifier: card.elderSignModifier ?? 0,
+          })),
+          'log.frontReplaced',
+          { name: before.name, card: card.name },
+        ),
+        { type: 'CheckDefeat', investigator: before.id },
       )
     }
     case 'ActAs': {
@@ -12688,7 +12702,7 @@ export function handle(state: GameState, message: Message): GameState {
           investigator: i.id,
           amount:
             1 +
-            (investigatorBehavior(i.id)?.upkeepResources ?? 0) +
+            (frontBehavior(i)?.upkeepResources ?? 0) +
             // Marcus Sengstacke: assets that give additional upkeep resources.
             Object.values(state.assets)
               .filter((a) => a.owner === i.id)
@@ -16453,7 +16467,7 @@ function fastInvestigatorOptions(state: GameState, skipHandOf?: InvestigatorId):
       ),
     // Whispers in Your Head (Anxiety): sin habilidades [fast]; jugar cartas rápidas sí.
     ...[
-      ...active.flatMap((i) => investigatorBehavior(i.id)?.fastOptions?.(state, i) ?? []),
+      ...active.flatMap((i) => frontBehavior(i)?.fastOptions?.(state, i) ?? []),
       ...Object.values(state.assets)
         .filter(
           (a) =>
@@ -16480,7 +16494,7 @@ function fastInvestigatorOptions(state: GameState, skipHandOf?: InvestigatorId):
 
 function testOptions(state: GameState, test: SkillTest): ReactionOption[] {
   const investigator = getInvestigator(state, test.investigator)
-  const own = investigatorBehavior(investigator.id)?.testOptions?.(state, test, investigator) ?? []
+  const own = frontBehavior(investigator)?.testOptions?.(state, test, investigator) ?? []
   const assets = Object.values(state.assets)
     .filter(
       (a) =>
@@ -16700,7 +16714,7 @@ function reactionOptions(state: GameState, trigger: Trigger): ReactionOption[] {
   state = supplementalWindowState(state, trigger)
   const active = activeInvestigators(state)
   const fromInvestigators = active.flatMap(
-    (i) => investigatorBehavior(i.id)?.reactions?.(state, trigger, i) ?? [],
+    (i) => frontBehavior(i)?.reactions?.(state, trigger, i) ?? [],
   )
   const assets = Object.values(state.assets)
   // Un apoyo que acaba de ser derrotado aún reacciona "al ser derrotado".
@@ -17758,7 +17772,7 @@ function forcedAbilities(state: GameState, trigger: Trigger): Message[] {
     )
   return [
     ...activeInvestigators(state).flatMap(
-      (i) => investigatorBehavior(i.id)?.forced?.(state, trigger, i) ?? [],
+      (i) => frontBehavior(i)?.forced?.(state, trigger, i) ?? [],
     ),
     ...fromScenario,
     ...fromHands,
@@ -17901,8 +17915,7 @@ function resolveToken(state: GameState, token: ChaosToken, investigator: string)
   const effect = {
     ...base,
     modifier:
-      investigatorBehavior(self.id)?.tokenModifier?.(state, self, token, base.modifier) ??
-      base.modifier,
+      frontBehavior(self)?.tokenModifier?.(state, self, token, base.modifier) ?? base.modifier,
   }
   const test = state.skillTest
   const target =
@@ -17943,10 +17956,10 @@ function resolveBaseToken(state: GameState, token: ChaosToken, investigator: str
     case 'elderSign': {
       const self = getInvestigator(state, investigator)
       return withEffectSource(
-        investigatorBehavior(self.id)?.elderSign?.(state, self) ?? {
+        frontBehavior(self)?.elderSign?.(state, self) ?? {
           modifier: self.elderSignModifier,
         },
-        playerCardDef(self.id)?.name ?? self.name,
+        playerCardDef(self.front ?? self.id)?.name ?? self.name,
         self.id,
       )
     }
@@ -18971,7 +18984,7 @@ export function skillTestValue(state: GameState): {
     return actual + (combat === (value({ ...test, skill: 'resource' }) ?? 0) ? 0 : combat)
   }
   const investigatorBonus = bonus((t) =>
-    investigatorBehavior(investigator.id)?.skillModifier?.(state, investigator, t),
+    frontBehavior(investigator)?.skillModifier?.(state, investigator, t),
   )
   const handSources = investigator.hand.map((code) => ({
     name: playerCardDef(code)?.name ?? code,

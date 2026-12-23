@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { canPlayNext, isStandard, newCampaign, purchase, startScenario } from '@lcg/cards'
-import { playerCardDef } from '@lcg/engine'
+import { playerCardBehavior, playerCardDef } from '@lcg/engine'
 import { expect, it } from 'vitest'
 import { LobbyService, type Lobby } from './lobbies'
 import type { Database } from '../accounts/database'
@@ -103,7 +103,9 @@ it('keeps the shop open for a short deck and refuses only the next scenario', as
       revision: saved.revision,
     }),
   ).rejects.toMatchObject({ code: 'invalid_deck' })
-  const fill = view.campaign!.own!.options.find((o) => !o.replaces && o.cost >= 1 && o.cost <= 3)!
+  const fill = view.campaign!.own!.options.find(
+    (o) => !o.replaces && o.cost >= 1 && o.cost <= 3 && !playerCardBehavior(o.code)?.permanent,
+  )!
   const filled = await service.progress(saved.id, 'host', {
     action: 'purchase',
     card: fill.code,

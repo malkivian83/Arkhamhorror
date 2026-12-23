@@ -120,6 +120,8 @@ export interface Investigator {
   /** Acciones básicas realizadas en la ronda indicada, por tipo (Frozen in Fear). */
   roundActions?: { round: number; kinds: Action['kind'][] }
   id: InvestigatorId
+  /** Investigator card whose front replaces the printed one (Transfiguration). */
+  front?: CardCode
   name: string
   skills: Record<SkillType, number>
   health: number
@@ -1387,6 +1389,8 @@ type MessageBody =
       /** Paying the card with a test was considered; `paid`: the test succeeded (Trapezohedron). */
       payment?: 'normal' | 'paid'
     }
+  /** Until the end of the game, the front of the investigator card is that other one. */
+  | { type: 'ReplaceFront'; investigator: InvestigatorId; code: CardCode }
   /** A failed payment: no copies of that card can be played this round. */
   | { type: 'BlockCopies'; investigator: InvestigatorId; code: CardCode }
   /** The current phase does not happen (The Gold Pocket Watch). */
@@ -1613,7 +1617,7 @@ type MessageBody =
       /** Card in another zone, played as if it were in hand and still its owner's. */
       borrowed?: {
         owner: InvestigatorId
-        zone: 'hand' | 'market' | 'deck' | 'collection'
+        zone: 'hand' | 'market' | 'deck' | 'discard' | 'collection'
         /** Resolved after the play, only if the card was played. */
         then?: Message[]
       }
@@ -2596,7 +2600,8 @@ type MessageBody =
   /** Texto de historia para leer; el investigador jefe lo cierra o elige una opción. */
   | { type: 'Story'; entry: StoryEntry; choices?: Choice[] }
   // ----- Registro de campaña -----
-  | { type: 'RecordNote'; note: string; value?: string }
+  /** `hidden`: only the value is kept, without a line in the list of notes. */
+  | { type: 'RecordNote'; note: string; value?: string; hidden?: boolean }
   | { type: 'SetFlexibleSlot'; asset: AssetId; slot: SlotType }
   | { type: 'EndPlaySkillBonus'; id: string }
   | { type: 'AdjustSuccessMargin'; amount: number }
@@ -3665,7 +3670,7 @@ export interface GameState {
     code: CardCode
     owner: InvestigatorId
     holder: InvestigatorId
-    zone: 'hand' | 'market' | 'deck' | 'collection'
+    zone: 'hand' | 'market' | 'deck' | 'discard' | 'collection'
     played: boolean
     then?: Message[]
   }[]

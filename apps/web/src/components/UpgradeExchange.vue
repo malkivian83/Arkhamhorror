@@ -17,8 +17,15 @@ const props = defineProps<{
   deck?: string[] | undefined
 }>()
 const trauma = ref<'' | 'physical' | 'mental'>('')
+const analysis = ref(false)
+const brand = ref('')
 const emit = defineEmits<{
-  buy: [option: PurchaseOption, remove?: string, healTrauma?: 'physical' | 'mental']
+  buy: [
+    option: PurchaseOption,
+    remove?: string,
+    healTrauma?: 'physical' | 'mental',
+    extras?: { analysis?: boolean; brand?: string },
+  ]
   close: []
 }>()
 const { t, locale } = useI18n()
@@ -45,6 +52,7 @@ const blocker = computed(() => {
 const canBuy = computed(
   () =>
     (!props.option.chooseTrauma || !!trauma.value) &&
+    (!props.option.brands || props.option.brands.includes(brand.value)) &&
     !blocker.value &&
     props.option.cost <= props.xp,
 )
@@ -60,7 +68,11 @@ async function changeRemoval() {
 function buy() {
   if (!canBuy.value) return
   const remove = choosesRemoval.value ? removal.value : undefined
-  if (props.option.chooseTrauma && trauma.value) emit('buy', props.option, remove, trauma.value)
+  if (props.option.analysis && analysis.value)
+    emit('buy', props.option, remove, undefined, { analysis: true })
+  else if (props.option.brands) emit('buy', props.option, remove, undefined, { brand: brand.value })
+  else if (props.option.chooseTrauma && trauma.value)
+    emit('buy', props.option, remove, trauma.value)
   else emit('buy', props.option, remove)
 }
 </script>
@@ -123,6 +135,16 @@ function buy() {
       <option disabled value="">{{ t('campaign.healTrauma.choose') }}</option>
       <option value="physical">{{ t('campaign.healTrauma.physical') }}</option>
       <option value="mental">{{ t('campaign.healTrauma.mental') }}</option>
+    </select></label
+  >
+  <label v-if="option.analysis">
+    <input v-model="analysis" type="checkbox" /> {{ t('campaign.analysis.choose') }}
+  </label>
+  <label v-if="option.brands"
+    >{{ t('campaign.brand.choose') }}
+    <select v-model="brand">
+      <option disabled value="">{{ t('campaign.brand.choose') }}</option>
+      <option v-for="code in option.brands" :key="code" :value="code">{{ name(code) }}</option>
     </select></label
   >
   <footer class="purchase-footer">

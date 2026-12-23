@@ -84,6 +84,11 @@
     "preferences": "Preferences",
     "privacySettings": "Privacy · Analytics",
     "changelog": {
+      "campaignIdentity": {
+        "title": "Campaign choices and identity",
+        "cards": "Shrewd Analysis, The Council's Coffer, The Great Work with its Lost Homunculus, Transfiguration and Eldritch Brand.",
+        "rules": "Upgrades can apply to a second copy at random, a spell can be branded and an investigator can be replaced by another."
+      },
       "phaseControl": {
         "title": "Phases, payments and sealed tokens",
         "cards": "The Gold Pocket Watch, Time Warp, Deliverance, Captivating Performance, Shining Trapezohedron, Rite of Sanctification, Nephthys and True Magick.",
@@ -816,6 +821,8 @@
     "playCopy": "Play {physical} as {card}"
   },
   "choice": {
+    "playFromDiscardFree": "Play {card} from your discard pile at no cost",
+    "transfigure": "{card} · {skills} · health {health}, sanity {sanity}",
     "sealRemoved": "Seal {n} bless tokens on {card}",
     "payWithTest": "Exhaust {asset}: test willpower ({n}) instead of paying",
     "payNormally": "Pay the cost of {card}",
@@ -1720,6 +1727,11 @@
     "upkeep": "Upkeep phase"
   },
   "ability": {
+    "playBranded": "Play your branded spell: {card} (cost {n})",
+    "openCoffer_agility": "Open the coffer: test agility ({n})",
+    "openCoffer_combat": "Open the coffer: test combat ({n})",
+    "openCoffer_intellect": "Open the coffer: test intellect ({n})",
+    "openCoffer_willpower": "Open the coffer: test willpower ({n})",
     "repeatPhase_upkeep": "{card}: repeat the upkeep phase",
     "skipPhase_upkeep": "{card}: skip the upkeep phase",
     "repeatPhase_enemy": "{card}: repeat the enemy phase",
@@ -2355,6 +2367,7 @@
     "ritaEvade": "React after evading"
   },
   "log": {
+    "frontReplaced": "{name} becomes {card}",
     "actionUndone": "The last action of {name} is undone",
     "phaseRepeated": "A phase is repeated",
     "phaseSkipped": "A phase is skipped",
@@ -2952,6 +2965,7 @@
       "escapedRewards": "Those who resigned earn the victory display experience plus 3 and suffer 3 mental trauma."
     },
     "note": {
+      "councilsCofferOpened": "The Council's Coffer was opened",
       "identifiedGateway": "You have identified the gateway.",
       "translatedGrimoire": "You have translated the grimoire.",
       "calculatedReckoning": "You have calculated the day of reckoning.",
@@ -3748,6 +3762,13 @@
     "horror": "horror"
   },
   "campaign": {
+    "analysis": {
+      "choose": "Shrewd Analysis: also upgrade a second copy for free. Both versions are chosen at random."
+    },
+    "brand": {
+      "choose": "Choose the spell to brand",
+      "title": "Branded spell"
+    },
     "healTrauma": {
       "choose": "Choose which trauma to remove",
       "physical": "Physical trauma",
@@ -3969,6 +3990,7 @@
   "deck": {
     "problem": {
       "ancestralSkills": "Ancestral Knowledge requires at least 10 skills in your deck.",
+      "greatWorkGroup": "Only one investigator of the group can include The Great Work.",
       "campaignOnly": "Ascetic can only be included in campaign mode.",
       "levelZeroSwap": "Adaptable must replace a level 0 card that counts toward deck size.",
       "unknownInvestigator": "Unknown investigator.",
@@ -4226,6 +4248,9 @@
   },
   "offlineCard": {
     "subnames": {
+      "11068b": "The Forgotten Child",
+      "11068a": "Divide and Unite",
+      "05196": "What’s in the Box?",
       "08070": "Reworking Reality",
       "02305": "Stealing Time",
       "11062": "Still Has Your Back",
@@ -4471,6 +4496,12 @@
       "scenario": "Scenario"
     },
     "traits": {
+      "11080": "Pact.",
+      "11076": "Ritual.",
+      "11068b": "Construct. Scion.",
+      "11068a": "Pact. Science.",
+      "05196": "Item. Relic.",
+      "04106": "Talent.",
       "08070": "Item. Relic. Tome.",
       "07019": "Ritual. Blessed.",
       "06329": "Item. Relic.",
@@ -5683,6 +5714,12 @@
       "01013": "Spell."
     },
     "summary": {
+      "11080": "Permanent. Exceptional.\nWhen you purchase this card, choose a non-signature [[Spell]] asset in your deck and record <i>[spell's name] was branded</i> in your campaign log. This is your branded spell. Your deck cannot include more than 1 copy of your branded spell.\n[reaction] Before you draw your opening hand: Search your deck for your branded spell and play it <i>(paying its cost)</i>.",
+      "11076": "Choose another investigator card from your collection. Until the end of the game, treat the front of your investigator card as if it were the front of the chosen card, instead <i>(including your skill values, traits, abilities, and elder sign effect)</i>. Max once per game.",
+      "11068b": "Cannot be chosen as a starting investigator.\nYou cannot add, remove, or upgrade cards from your deck.\nYou get +2 skill value while resolving abilities on [[Spell]] cards.\n<b>Forced</b> - When you are defeated: You are <b>killed</b>.\n[elder_sign] effect: +0. Draw 1 card.",
+      "11068a": "Permanent. Limit 1 per deck. Purchase only at deck creation.\nYou earn 1 additional experience after each scenario of this campaign. If you are defeated, you are usurped by the homunculus (replace each signature card in your deck with a random basic weakness, flip this card, and swap it with your investigator for the remainder of the campaign).",
+      "05196": "Uses (1 [per_investigator] locks). If there are no locks on The Council's Coffer, each investigator searches his or her deck or discard pile for any card and immediately plays it at no cost. Exile The Council's Coffer. (Max once per campaign.)\n[action][action]: Test any skill (5). If you succeed, remove 1 lock. Any investigator at your location may activate this ability.\n<b>Card design by The Council at Arkham Nights 2017.</b>",
+      "04106": "Permanent. Limit 1 per deck.\nAnytime you upgrade a card with the <i>(Unidentified)</i> or <i>(Untranslated)</i> subtitle, you may upgrade a second copy of that card at no experience cost. If you do, the two upgraded versions are chosen at random from among the eligible options. <i>(You must still meet all deckbuilding restrictions.)</i>",
       "08070": "Uses (1 charge). Replenish this charge at the start of each round.\nYou may resolve abilities on [[Spell]] assets in your hand by revealing them from your hand. Treat True Magick as if it were the revealed asset <i>(to pay its costs, spend charges, perfom its effect, etc)</i>.",
       "07019": "Seal (up to 5 [bless]). If Rite of Sanctification has no tokens sealed on it, discard it.\n[reaction] When an investigator at your location plays a card, exhaust Rite of Sanctification and release a chaos token sealed on it: Reduce the cost of that card by 2.",
       "06329": "[reaction] When you would pay the cost of a [[Spell]] card, exhaust Shining Trapezohedron: Instead, test [willpower] (X), where X is the card's resource cost. If you succeed, its resource cost is considered paid. If you fail, cancel the playing of that card without paying any of its costs (<i>including its action cost</i>). For the remainder of the round, you cannot play copies of that card.",
@@ -7351,6 +7388,12 @@
     },
     "victory": "Victory {n}",
     "names": {
+      "11080": "Eldritch Brand",
+      "11076": "Transfiguration",
+      "11068b": "Lost Homunculus",
+      "11068a": "The Great Work",
+      "05196": "The Council's Coffer",
+      "04106": "Shrewd Analysis",
       "08070": "True Magick",
       "07019": "Rite of Sanctification",
       "06329": "Shining Trapezohedron",

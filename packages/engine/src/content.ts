@@ -842,6 +842,8 @@ export interface PlayerCardBehavior {
     noOpportunity?: boolean
     costs: Message[]
   }[]
+  /** Any investigator at its controller's location may activate its abilities. */
+  sharedAbilities?: boolean
   /** Its modifiers also apply to cards played by others at its controller's location. */
   modifiesNearbyPlays?: boolean
   /** Skill tested instead of paying that card's resource cost (Shining Trapezohedron). */
@@ -1369,6 +1371,10 @@ export function registerInvestigator(behavior: InvestigatorBehavior): void {
 export function investigatorBehavior(code: CardCode): InvestigatorBehavior | undefined {
   return investigatorBehaviors.get(code)
 }
+
+/** Rules of the investigator card in front of the player, which may have been replaced. */
+export const frontBehavior = (self: Investigator): InvestigatorBehavior | undefined =>
+  investigatorBehavior(self.front ?? self.id)
 
 const playerCards = new Map<CardCode, PlayerCardDef>()
 const playerBehaviors = new Map<CardCode, PlayerCardBehavior>()

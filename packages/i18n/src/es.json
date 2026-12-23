@@ -84,6 +84,11 @@
     "preferences": "Preferencias",
     "privacySettings": "Privacidad · Analytics",
     "changelog": {
+      "campaignIdentity": {
+        "title": "Decisiones de campaña e identidad",
+        "cards": "Análisis astuto, El cofre del consejo, La gran obra con su Homúnculo perdido, Transfiguración y Marca arcana.",
+        "rules": "Una mejora puede alcanzar a una segunda copia al azar, un hechizo puede marcarse y un investigador puede sustituirse por otro."
+      },
       "phaseControl": {
         "title": "Fases, pagos y fichas selladas",
         "cards": "El reloj de bolsillo de oro, Distorsión temporal, Liberación, Actuación cautivadora, Trapezoedro brillante, Rito de santificación, Nephthys y Magia auténtica.",
@@ -816,6 +821,8 @@
     "playCopy": "Jugar {physical} como {card}"
   },
   "choice": {
+    "playFromDiscardFree": "Jugar {card} de tu descarte sin coste",
+    "transfigure": "{card} · {skills} · salud {health}, cordura {sanity}",
     "sealRemoved": "Sellar {n} fichas de bendición en {card}",
     "payWithTest": "Agotar {asset}: prueba de voluntad ({n}) en lugar de pagar",
     "payNormally": "Pagar el coste de {card}",
@@ -1720,6 +1727,11 @@
     "upkeep": "Fase de Mantenimiento"
   },
   "ability": {
+    "playBranded": "Jugar tu hechizo marcado: {card} (coste {n})",
+    "openCoffer_agility": "Abrir el cofre: prueba de agilidad ({n})",
+    "openCoffer_combat": "Abrir el cofre: prueba de combate ({n})",
+    "openCoffer_intellect": "Abrir el cofre: prueba de intelecto ({n})",
+    "openCoffer_willpower": "Abrir el cofre: prueba de voluntad ({n})",
     "repeatPhase_upkeep": "{card}: repetir la fase de mantenimiento",
     "skipPhase_upkeep": "{card}: saltar la fase de mantenimiento",
     "repeatPhase_enemy": "{card}: repetir la fase de enemigos",
@@ -2355,6 +2367,7 @@
     "ritaEvade": "Reacciona tras evitar"
   },
   "log": {
+    "frontReplaced": "{name} se transforma en {card}",
     "actionUndone": "Se deshace la última acción de {name}",
     "phaseRepeated": "Se repite una fase",
     "phaseSkipped": "Se salta una fase",
@@ -2952,6 +2965,7 @@
       "escapedRewards": "Los que desistieron ganan la experiencia de la zona de victoria más 3 y sufren 3 trauma mental."
     },
     "note": {
+      "councilsCofferOpened": "El cofre del consejo se abrió",
       "identifiedGateway": "Los investigadores han identificado el portal.",
       "translatedGrimoire": "Has traducido el grimorio.",
       "calculatedReckoning": "Has calculado el día del juicio.",
@@ -3748,6 +3762,13 @@
     "horror": "horror"
   },
   "campaign": {
+    "analysis": {
+      "choose": "Análisis astuto: mejorar gratis una segunda copia. Las dos versiones se eligen al azar."
+    },
+    "brand": {
+      "choose": "Elige el hechizo que quieres marcar",
+      "title": "Hechizo marcado"
+    },
     "healTrauma": {
       "choose": "Elige qué trauma eliminar",
       "physical": "Trauma físico",
@@ -3969,6 +3990,7 @@
   "deck": {
     "problem": {
       "ancestralSkills": "Conocimiento ancestral requiere al menos 10 habilidades en tu mazo.",
+      "greatWorkGroup": "Solo un investigador del grupo puede llevar La gran obra.",
       "campaignOnly": "Asceta solo puede incluirse en modo campaña.",
       "levelZeroSwap": "Adaptable debe sustituir una carta de nivel 0 que cuente para el tamaño del mazo.",
       "unknownInvestigator": "Investigador desconocido.",
@@ -4226,6 +4248,9 @@
   },
   "offlineCard": {
     "subnames": {
+      "11068b": "El hijo olvidado",
+      "11068a": "Dividir y unir",
+      "05196": "¿Qué hay en la caja?",
       "08070": "Rehaciendo la realidad",
       "02305": "Robando tiempo",
       "11062": "Te sigue cubriendo las espaldas",
@@ -4471,6 +4496,12 @@
       "scenario": "Escenario"
     },
     "traits": {
+      "11080": "Pacto.",
+      "11076": "Ritual.",
+      "11068b": "Constructo. Vástago.",
+      "11068a": "Pacto. Ciencia.",
+      "05196": "Objeto. Reliquia.",
+      "04106": "Talento.",
       "08070": "Objeto. Reliquia. Tomo.",
       "07019": "Ritual. Bendecido.",
       "06329": "Objeto. Reliquia.",
@@ -5683,6 +5714,12 @@
       "01013": "Hechizo."
     },
     "summary": {
+      "11080": "Permanente. Excepcional.\nCuando adquieras esta carta, elige un Apoyo [[Hechizo]] de tu mazo que no sea una carta característica y anota que <i>[nombre de hechizo] ha sido marcado</i> en tu registro de campaña. Éste es tu hechizo marcado. Tu mazo no puede incluir más de 1 copia de tu hechizo marcado.\n[reaction] Antes de que robes tu mano inicial: Busca en tu mazo tu hechizo marcado y juégalo <i>(pagando su coste)</i>.",
+      "11076": "Elige otra carta de Investigador de tu colección. Hasta el final de la partida, trata el anverso de tu carta de Investigador como si fuera el anverso de la carta elegida en vez de la tuya <i>(incluyendo tus valores de habilidad, rasgos, capacidades y efecto del símbolo arcano)</i>. Máximo de una vez por partida.",
+      "11068b": "No se puede elegir como investigador inicial.\nNo puedes añadir, retirar o mejorar cartas de tu mazo.\nRecibes +2 a tu valor de habilidad al resolver capacidades de cartas [[Hechizo]].\n<b>Obligado -</b> Cuando seas derrotado: <b>Mueres</b>.\nEfecto [elder_sign]: +0. Roba 1 carta.",
+      "11068a": "Permanente. Límite de 1 por mazo. Sólo puedes adquirir esta carta al crear el mazo.\nGanas 1 punto de experiencia adicional después de cada escenario de esta campaña. Si eres derrotado, el Homúnculo te usurpa (reemplaza cada carta característica de tu mazo por una Debilidad básica aleatoria, dale la vuelta a esta carta y reemplaza tu investigador con ella durante el resto de la campaña).",
+      "05196": "Usos (1 cierre[per_investigator]). Si no hay cierres en El cofre del consejo, cada investigador busca en su mazo o pila de descartes cualquier carta y la juega inmediatamente sin coste. Exilia El cofre del consejo. Máximo de una vez por campaña.\n[action][action]: Realiza una prueba de cualquier habilidad (5). Si tienes éxito, retira 1 cierre. Cualquier investigador que esté en tu Lugar puede activar esta capacidad.",
+      "04106": "Permanent. Límite de 1 por mazo.\nEn cualquier momento en el que mejores una carta con el subtítulo <em>(Sin identificar)</em> o <em>(Sin traducir)</em>, puedes mejorar una segunda copia de esa carta sin coste de experiencia. Si lo haces, las dos versiones mejoradas se eligen al azar de entre las opciones posibles. <em>(Debes cumplir todas las restricciones de creación de mazos en cualquier caso.)</em>",
       "08070": "Usos (1 carga). Repón esta carga al comienzo de cada ronda.\nPuedes resolver capacidades de Apoyos [[Hechizo]] de tu mano revelándolos de tu mano. Trata Magia auténtica como si fuera el Apoyo revelado <i>(para pagar sus costes, gastar cargas, realizar su efecto, etc)</i>.",
       "07019": "Sello (hasta 5 [bless]). Si el rito de santificación no tiene fichas selladas en él, descártalo.\n[reaction] Cuando un investigador que esté en tu Lugar juegue una carta, agota el Rito de santificación y libera una ficha de Caos sellada en él: Reduce en 2 el coste de esa carta.",
       "06329": "[reaction] Cuando fueses a pagar el coste de una carta [[Hechizo]], agota el Trapezoedro brillante: En lugar de pagar el coste, realiza una prueba de [willpower] (X), donde X es el coste de recursos de esa carta. Si tienes éxito, su coste de recursos se considera pagado. Si fracasas, cancela el jugar esa carta sin pagar ninguno de sus costes <i>(incluido su coste de acción)</i>. Durante el resto de la ronda, no puedes jugar copias de esa carta.",
@@ -7351,6 +7388,12 @@
     },
     "victory": "Victoria {n}",
     "names": {
+      "11080": "Marca arcana",
+      "11076": "Transfiguración",
+      "11068b": "Homúnculo perdido",
+      "11068a": "La gran obra",
+      "05196": "El cofre del consejo",
+      "04106": "Análisis astuto",
       "08070": "Magia auténtica",
       "07019": "Rito de santificación",
       "06329": "Trapezoedro brillante",

@@ -516,6 +516,35 @@ describe('private online lobbies', () => {
       service.progress(id, 'host', progressCommand(view.revision, { action: 'next' })),
     ).rejects.toMatchObject({ code: 'campaign_cannot_continue' })
   })
+  it('goes on with the homunculus after the owner of The Great Work is defeated', async () => {
+    const { service, id, data, revision } = await ended()
+    const lobby = JSON.parse(data.get(id)!) as Lobby
+    const old = lobby.decks!.friend!.investigator
+    lobby.campaign!.investigators.find((i) => i.id === old)!.deck.push('11068a')
+    Object.assign(
+      lobby.game!.investigators.find((i) => i.id === old)!,
+      {
+        eliminated: true,
+        resigned: false,
+      },
+    )
+    data.set(id, JSON.stringify(lobby))
+    let view = await service.progress(id, 'host', progressCommand(revision, { action: 'finish' }))
+    const own = (await service.game(id, 'friend')).campaign!.own!
+    expect(own.options).toEqual([])
+    expect(own.removable).toEqual([])
+    const stored = JSON.parse(data.get(id)!) as Lobby
+    expect(stored.decks!.friend!.investigator).toBe('11068b')
+    expect(stored.decks!.friend!.cards).toEqual(own.deck)
+    for (const user of ['host', 'friend'])
+      view = await service.progress(
+        id,
+        user,
+        progressCommand(view.revision, { action: 'ready', ready: true }),
+      )
+    view = await service.progress(id, 'host', progressCommand(view.revision, { action: 'next' }))
+    expect(view.investigators.map((i) => i.id)).toContain('11068b')
+  })
   it('checks replacement requirements and available XP at purchase time', async () => {
     const { service, data, id, revision } = await ended()
     const view = await service.progress(id, 'host', progressCommand(revision, { action: 'finish' }))

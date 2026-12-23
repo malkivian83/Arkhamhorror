@@ -3,7 +3,7 @@ import {
   actBehavior,
   agendaBehavior,
   activeEnemyBehavior,
-  investigatorBehavior,
+  frontBehavior,
   locationBehavior,
   assetBehavior,
   playerCardBehavior,
@@ -517,14 +517,14 @@ export function engageActionsAvailable(state: GameState, id: InvestigatorId): nu
  */
 export function traitActionTrait(state: GameState, id: InvestigatorId): string | null {
   return traitActionAvailable(state, id)
-    ? (investigatorBehavior(id)?.traitAction?.trait ?? null)
+    ? (frontBehavior(getInvestigator(state, id))?.traitAction?.trait ?? null)
     : null
 }
 
 /** RR Additional Actions: the investigator's restricted additional action is unused and active. */
 export function traitActionAvailable(state: GameState, id: InvestigatorId): boolean {
   const investigator = getInvestigator(state, id)
-  const extra = investigatorBehavior(id)?.traitAction
+  const extra = frontBehavior(investigator)?.traitAction
   return (
     !!extra &&
     !investigator.traitActionUsed &&
@@ -560,7 +560,7 @@ export function handPlayActionAvailable(
 
 /** The restricted additional action may pay for playing this card (Marie: Spell; Miguel: event). */
 export function traitActionCard(state: GameState, id: InvestigatorId, code: CardCode): boolean {
-  const extra = investigatorBehavior(id)?.traitAction
+  const extra = frontBehavior(getInvestigator(state, id))?.traitAction
   const def = playerCardDef(code)
   return (
     !!extra &&
@@ -918,7 +918,12 @@ function printedAbilities(state: GameState, id: InvestigatorId): AbilityOption[]
   // The Necronomicon: no se pueden usar las habilidades de los propios apoyos.
   const assets = assetsBlocked(state, id)
     ? []
-    : Object.values(state.assets).filter((a) => a.owner === id && cardAllowed(state, id, a.code))
+    : Object.values(state.assets).filter((a) =>
+        a.owner === id
+          ? cardAllowed(state, id, a.code)
+          : assetBehavior(state, a)?.sharedAbilities &&
+            getInvestigator(state, a.owner).location === here,
+      )
   const withTarget = (options: AbilityOption[], target: ChoiceTarget) =>
     options.map((o) => ({ target, ...o }))
   const options = [
@@ -1001,7 +1006,7 @@ function printedAbilities(state: GameState, id: InvestigatorId): AbilityOption[]
     ...(scenarioBehavior(state.scenarioId)?.abilities?.(state, null, id) ?? []),
     ...keyAbilities(state, id),
     // Abilities printed on the investigator card (Tommy Muldoon).
-    ...withTarget(investigatorBehavior(id)?.abilities?.(state, investigator, id) ?? [], {
+    ...withTarget(frontBehavior(investigator)?.abilities?.(state, investigator, id) ?? [], {
       type: 'investigator',
       id,
     }),

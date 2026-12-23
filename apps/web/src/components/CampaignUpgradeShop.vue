@@ -22,7 +22,12 @@ const props = defineProps<{
   deck?: string[]
 }>()
 const emit = defineEmits<{
-  buy: [option: PurchaseOption, remove?: string, healTrauma?: 'physical' | 'mental']
+  buy: [
+    option: PurchaseOption,
+    remove?: string,
+    healTrauma?: 'physical' | 'mental',
+    extras?: { analysis?: boolean; brand?: string },
+  ]
 }>()
 const { t, locale } = useI18n()
 const uid = useId()
@@ -90,10 +95,16 @@ async function showMore() {
   await nextTick()
   list.value?.querySelectorAll<HTMLButtonElement>('.choose')[first]?.focus()
 }
-function buy(option: PurchaseOption, remove?: string, healTrauma?: 'physical' | 'mental') {
+function buy(
+  option: PurchaseOption,
+  remove?: string,
+  healTrauma?: 'physical' | 'mental',
+  extras?: { analysis?: boolean; brand?: string },
+) {
   const out = option.replaces ?? remove
   pending.value = { incoming: localName(option.name), ...(out ? { outgoing: name(out) } : {}) }
-  emit('buy', option, remove, healTrauma)
+  if (extras) emit('buy', option, remove, healTrauma, extras)
+  else emit('buy', option, remove, healTrauma)
   dialog.value?.close()
   // La fila elegida puede desaparecer de la lista: el foco vuelve al encabezado.
   heading.value?.focus()
