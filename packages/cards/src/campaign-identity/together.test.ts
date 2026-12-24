@@ -55,8 +55,9 @@ const everything = (s: GameState, seed: number) => {
     play(s, random(seed++), { ...o, type: 'UseAbility', investigator: 'a' } as Message)
 }
 
+// Test files share the registry: leave out the made-up cards that others register.
 const FRONTS = allPlayerCardDefs().filter(
-  (c) => c.type === 'investigator' && investigatorBehavior(c.code),
+  (c) => /^\d/.test(c.code) && c.type === 'investigator' && investigatorBehavior(c.code),
 )
 it.each(FRONTS)('$code $name works as a transfigured front', ({ code }) => {
   const s = run(scene(), { type: 'ReplaceFront', investigator: 'a', code })

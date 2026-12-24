@@ -102,9 +102,13 @@ it('all of them work together', () => {
     everything(scene([WARP, DELIVERANCE], [WATCH, SHOW, STONE, RITE, LADY, TOME]), 700 + round * 31)
 })
 
+// Test files share the registry: leave out the made-up cards that others register.
 const SPELLS = allPlayerCardDefs().filter(
   (c) =>
-    c.traits.includes('Spell') && ['asset', 'event'].includes(c.type) && c.class !== 'weakness',
+    /^\d/.test(c.code) &&
+    c.traits.includes('Spell') &&
+    ['asset', 'event'].includes(c.type) &&
+    c.class !== 'weakness',
 )
 it.each(SPELLS)('$code $name can be paid with Shining Trapezohedron', ({ code }) => {
   for (let round = 0; round < 2; round++) {
