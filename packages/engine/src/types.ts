@@ -1459,6 +1459,8 @@ type MessageBody =
       type: 'DrawCards'
       /** Draw this set-aside card instead of taking the top of the deck. */
       fromPile?: CardCode
+      /** The effects for an empty deck were already offered during this draw. */
+      emptyDeckOffered?: boolean
       drawnCount?: number
       drawnCards?: CardCode[]
       investigator: InvestigatorId
@@ -1507,6 +1509,8 @@ type MessageBody =
       type: 'DrawOpeningHand'
       investigator: InvestigatorId
       amount: number
+      /** The first draw of the opening hand, not a mulligan. */
+      opening?: boolean
       replacementDone?: boolean
     }
   /** Lola Hayes: su papel (una clase o `neutral`). */
@@ -1516,11 +1520,24 @@ type MessageBody =
   /** Cada investigador hace su mulligan, en orden de jugadores (empezando por el jefe). */
   | { type: 'InvestigatorsMulligan' }
   /** Mulligan: el investigador aparta las cartas que quiera de su mano inicial (una vez). */
-  | { type: 'Mulligan'; investigator: InvestigatorId; count?: number }
-  | { type: 'MulliganCard'; investigator: InvestigatorId; card: CardCode; count: number }
+  /** `taken`: mulligans already taken, when a card allows more than one. */
+  | { type: 'Mulligan'; investigator: InvestigatorId; count?: number; taken?: number }
+  | {
+      type: 'MulliganCard'
+      investigator: InvestigatorId
+      card: CardCode
+      count: number
+      taken?: number
+    }
   /** Roba tantas cartas como apartó y baraja las apartadas en el mazo. */
   /** `startingDone`: the Starting card search was offered. */
-  | { type: 'FinishMulligan'; investigator: InvestigatorId; count: number; startingDone?: boolean }
+  | {
+      type: 'FinishMulligan'
+      investigator: InvestigatorId
+      count: number
+      startingDone?: boolean
+      taken?: number
+    }
   | {
       type: 'DiscardFromHand'
       onDiscard?: Message[]

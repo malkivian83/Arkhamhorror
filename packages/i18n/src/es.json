@@ -84,6 +84,11 @@
     "preferences": "Preferencias",
     "privacySettings": "Privacidad · Analytics",
     "changelog": {
+      "tarotReading": {
+        "title": "Observado y el mazo de Tarot",
+        "cards": "Observado ya se puede comprar y jugar: antes de cada partida robas 3 de las 22 cartas de Tarot y eliges 1.",
+        "rules": "La carta elegida y su texto se muestran junto a tus cartas en juego y solo te afectan a ti."
+      },
       "customSheets": {
         "title": "Cartas personalizables",
         "cards": "Las 13 cartas personalizables que faltaban de Las Llaves Escarlata ya se pueden comprar, mejorar y jugar.",
@@ -545,6 +550,13 @@
     "agility": "Agilidad"
   },
   "prompt": {
+    "extraMulligan": "Cambio adicional: aparta las cartas de tu mano inicial que quieras cambiar",
+    "tarotWorld": "El Mundo: puedes quitarte 1 trauma",
+    "tarotMoon": "La Luna: tu mazo se ha quedado sin cartas",
+    "tarotTower": "La Torre: elige una Debilidad básica para retirarla de esta partida",
+    "tarotDevil": "El Diablo: elige el tipo de tu espacio adicional",
+    "tarotStrength": "La Fuerza: puedes jugar un Apoyo aplicando -2 a su coste",
+    "tarot": "Observado: elige tu carta de Tarot para esta partida",
     "friendsLook": "Cartas miradas: {cards}",
     "payCard": "¿Cómo pagas {card}?",
     "foresight": "Has nombrado {card}",
@@ -827,6 +839,9 @@
     "playCopy": "Jugar {physical} como {card}"
   },
   "choice": {
+    "tarotMental": "Quitarte 1 trauma mental",
+    "tarotPhysical": "Quitarte 1 trauma físico",
+    "tarotMoon": "Barajar en tu mazo las {n} cartas inferiores de tus descartes",
     "instinctTwo": "Realizar 2 acciones y retirarla de la partida",
     "instinctOne": "Realizar 1 acción",
     "friendsNext": "{n}: {card}",
@@ -1786,6 +1801,8 @@
     "upkeep": "Fase de Mantenimiento"
   },
   "ability": {
+    "tarotStar": "La Estrella: curarte 1 punto de daño o 1 punto de horror",
+    "tarotWheel": "La Rueda de la Fortuna: cancelar el fallo automático y considerarlo un 0",
     "testimonyThere": "{card}: investigar {location}, pruebas contra {enemy}",
     "testimony": "{card}: investigar, pruebas contra {enemy}",
     "hypothesis_proof": "{card}: gastar {n} pruebas, descubrir 1 pista",
@@ -3818,6 +3835,30 @@
     "veil": "Más allá del velo",
     "ash": "Ceniza y brasas"
   },
+  "tarot": {
+    "fool": "El Loco · 0: Si no eres derrotado durante esta partida, obtienes 2 puntos de experiencia adicionales.",
+    "magician": "El Mago · I: Comienzas la partida con 3 recursos adicionales.",
+    "highPriestess": "La Suma Sacerdotisa · II: Durante la primera prueba de intelecto que realices en cada ronda, recibes +1 de intelecto.",
+    "empress": "La Emperatriz · III: Durante la primera prueba de agilidad que realices en cada ronda, recibes +1 de agilidad.",
+    "emperor": "El Emperador · IV: Durante la primera prueba de combate que realices en cada ronda, recibes +1 de combate.",
+    "hierophant": "El Sumo Sacerdote · V: Durante la primera prueba de voluntad que realices en cada ronda, recibes +1 de voluntad.",
+    "lovers": "Los Amantes · VI: Cuando comience la partida, busca en tu mazo un Apoyo Aliado y añádelo a tu mano. Baraja tu mazo.",
+    "chariot": "El Carro · VII: Comienzas la partida con 2 cartas adicionales en tu mano inicial.",
+    "strength": "La Fuerza · VIII: Cuando comience la partida, puedes jugar un Apoyo de tu mano aplicando -2 a su coste.",
+    "hermit": "El Ermitaño · IX: Tu tamaño de mano máximo aumenta en 3.",
+    "wheelOfFortune": "La Rueda de la Fortuna · X: Una vez por cada acto, cuando reveles una ficha de fallo automático, puedes cancelarla y considerarla como una ficha 0 en su lugar.",
+    "justice": "La Justicia · XI: Cancela la primera ficha de Perdición que fuese a colocarse sobre el último plan de la partida.",
+    "hangedMan": "El Ahorcado · XII: Durante la preparación, puedes cambiar tu mano inicial hasta 2 veces adicionales.",
+    "death": "La Muerte · XIII: Recibes +1 de salud.",
+    "temperance": "La Templanza · XIV: Recibes +1 de cordura.",
+    "devil": "El Diablo · XV: Tienes 1 espacio adicional de un tipo que eliges cuando comience la partida.",
+    "tower": "La Torre · XVI: Elige 1 Debilidad básica de tu mazo y retírala de la partida. Vuelve cuando acabe la partida.",
+    "star": "La Estrella · XVII: Después de que reveles una ficha de símbolo arcano durante una prueba de habilidad, puedes curarte 1 punto de daño o 1 punto de horror.",
+    "moon": "La Luna · XVIII: La primera vez que tu mazo fuese a quedarse sin cartas, puedes barajar en él las 10 cartas inferiores de tu pila de descartes.",
+    "sun": "El Sol · XIX: Durante tu primer turno, puedes realizar 2 acciones adicionales.",
+    "judgement": "El Juicio · XX: Cuando comience la partida, sustituye una ficha de calavera de la bolsa del caos por una ficha 0. Vuelve a intercambiarlas cuando acabe la partida.",
+    "world": "El Mundo · XXI: Si no eres derrotado durante esta partida, puedes quitarte 1 trauma de tu elección cuando acabe."
+  },
   "slot": {
     "tarot": "Tarot",
     "label": "Ranuras",
@@ -4568,6 +4609,7 @@
       "scenario": "Escenario"
     },
     "traits": {
+      "54013": "Bendecido.",
       "09100": "Improvisado. Trampa",
       "09081": "Hechizo.",
       "09080": "Invocación.",
@@ -5799,6 +5841,7 @@
       "01013": "Hechizo."
     },
     "summary": {
+      "54013": "Permanente. Límite de 1 por investigador.\nAntes de preparar cada partida, roba 3 cartas aleatorias del mazo de Tarot y elige 1. Coloca la carta elegida frente a ti, de pie. Cada uno de los demás investigadores ignora sus efectos. Devuelve el resto al mazo de Tarot y barájalo.",
       "09100": "Personalizable. Usos (2 de tiempo). Si la Trampa improvisada no tiene tiempo, descártala.\nVincula esta carta a tu Lugar.\nCada Enemigo que no sea [[Élite]] que esté en el Lugar vinculado recibe -1 a combate y -1 a evitar.\n<b>Obligado</b> - Al final de la ronda: Retira 1 de tiempo de la Trampa improvisada.",
       "09081": "Personalizable. Rápido. Juega esta carta sólo durante tu turno.\nVincula esta carta a un Enemigo que no sea [[Élite]] que esté en tu Lugar.\n[action] Si el Enemigo vinculado está en tu Lugar: <b>Negociar.</b> Dale una orden (límite de una vez por ronda y por orden) -\n- <i>\"Vete\"</i>. Este Enemigo se mueve una vez en una dirección de tu elección.\n- <i>\"Acobárdate\"</i>. Este Enemigo se agota.",
       "09080": "Personalizable. Como coste adicional para jugar el Servidor invocado, debes descartar otro Apoyo que controles.\nEl Servidor invocado entra en juego en tu Lugar. Puede realizar 1 acción durante cada uno de tus turnos, que sólo se puede usar para realizar la siguiente acción:\n- Mueve el Servidor invocado a un Lugar revelado conectado.",
@@ -7486,6 +7529,7 @@
     },
     "victory": "Victoria {n}",
     "names": {
+      "54013": "Observado",
       "09100": "Trampa improvisada",
       "09081": "Palabra de poder",
       "09080": "Servidor invocado",

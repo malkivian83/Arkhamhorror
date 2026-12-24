@@ -404,3 +404,5 @@
 - Lote 204 publicado en `fb1e6fb4`: [204](204-fases-pagos-fichas.md). Ocho cartas nuevas, ninguna reedición. Quedaban 19 estándar y 25 perfiles.
 
 - Lote 205 publicado en `7fe4c651`: [205](205-decisiones-campana.md). Cinco cartas nuevas y un investigador de reverso, ninguna reedición. Quedaban 14 estándar y 25 perfiles.
+
+- Lote 206 publicado en `4c5b9934`: [206](206-cartas-personalizables.md). Trece cartas personalizables nuevas, ninguna reedición. Quedaban 1 estándar y 25 perfiles.

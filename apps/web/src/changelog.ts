@@ -1,6 +1,12 @@
 /** Newest first. Add translated copy under app.changelog when publishing an update. */
 export const changelog = [
   {
+    id: 'tarot-reading',
+    date: '2026-12-24',
+    title: 'app.changelog.tarotReading.title',
+    items: ['app.changelog.tarotReading.cards', 'app.changelog.tarotReading.rules'],
+  },
+  {
     id: 'custom-sheets',
     date: '2026-12-23',
     title: 'app.changelog.customSheets.title',

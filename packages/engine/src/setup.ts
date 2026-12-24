@@ -306,6 +306,7 @@ export function prepareGame({
             { type: 'Forced', trigger: { type: 'beforeOpeningHand', investigator: setup.id } },
             {
               type: 'DrawOpeningHand',
+              opening: true,
               investigator: setup.id,
               amount:
                 5 +

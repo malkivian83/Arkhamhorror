@@ -895,6 +895,24 @@ export function handle(state: GameState, message: Message): GameState {
           { type: 'Forced', trigger: { type: 'whenScenarioDoom' } },
           { ...message, doomWindowResolved: true },
         )
+      const last =
+        message.agenda === 'second' && second
+          ? second.index === second.agendas.length - 1
+          : state.agendaIndex === state.agendas.length - 1
+      const canceled =
+        last && message.amount > 0
+          ? Object.values(state.assets)
+              .map((a) => assetBehavior(state, a)?.cancelsFinalDoom?.(state, a) ?? [])
+              .find((m) => m.length)
+          : undefined
+      if (canceled)
+        return push(
+          state,
+          ...canceled,
+          ...(message.amount > 1
+            ? [{ ...message, amount: message.amount - 1, doomWindowResolved: true }]
+            : []),
+        )
       if (message.agenda === 'second' && second)
         return push(
           { ...state, secondAgenda: { ...second, doom: second.doom + message.amount } },
@@ -2698,6 +2716,12 @@ export function handle(state: GameState, message: Message): GameState {
       ]
       if (message.amount <= 0) return push(state, ...finish(message.revelations ?? []))
       if (!message.fromPile && investigator.deck.length === 0) {
+        if (!message.emptyDeckOffered && !discardLocked(state, investigator.id)) {
+          const effects = Object.values(state.assets)
+            .filter((a) => a.owner === investigator.id)
+            .flatMap((a) => assetBehavior(state, a)?.whenDeckEmpty?.(state, a) ?? [])
+          if (effects.length) return push(state, ...effects, { ...message, emptyDeckOffered: true })
+        }
         const [deck, rng] = discardLocked(state, investigator.id)
           ? ([[], state.rng] as [string[], typeof state.rng])
           : shuffle(actualDiscard(state, investigator.id), state.rng)
@@ -3545,6 +3569,11 @@ export function handle(state: GameState, message: Message): GameState {
     }
 
     case 'DrawOpeningHand': {
+      if (message.opening) {
+        const { opening: _first, ...draw } = message
+        const extra = ownedTotal(state, message.investigator, 'openingHandCards')
+        return push(state, { ...draw, amount: message.amount + extra })
+      }
       const rule = investigatorBehavior(message.investigator)?.openingReplacement
       if (rule && !message.replacementDone) {
         const delta = message.amount - 5
@@ -3590,9 +3619,15 @@ export function handle(state: GameState, message: Message): GameState {
       // las cartas que quiera, robar otras tantas y barajar las apartadas.
       const investigator = getInvestigator(state, message.investigator)
       const count = message.count ?? 0
+      const taken = message.taken ? { taken: message.taken } : {}
       if (frontBehavior(investigator)?.openingReplacement)
         return push(state, { type: 'FinishMulligan', investigator: investigator.id, count: 0 })
-      const finish: Message = { type: 'FinishMulligan', investigator: investigator.id, count }
+      const finish: Message = {
+        type: 'FinishMulligan',
+        investigator: investigator.id,
+        count,
+        ...taken,
+      }
       const options = [...new Set(investigator.hand)]
       if (!state.interactive) return push(state, finish)
       return push(state, {
@@ -3601,7 +3636,7 @@ export function handle(state: GameState, message: Message): GameState {
         question: {
           kind: 'chooseOne',
           alwaysAsk: true,
-          prompt: 'prompt.mulligan',
+          prompt: message.taken ? 'prompt.extraMulligan' : 'prompt.mulligan',
           mulligan: true,
           choices: [
             {
@@ -3619,6 +3654,7 @@ export function handle(state: GameState, message: Message): GameState {
                   investigator: investigator.id,
                   card: code,
                   count: count + 1,
+                  ...taken,
                 },
               ],
             })),
@@ -3637,17 +3673,26 @@ export function handle(state: GameState, message: Message): GameState {
           hand: [...i.hand.slice(0, at), ...i.hand.slice(at + 1)],
           setAsideOpening: [...(i.setAsideOpening ?? []), message.card],
         })),
-        { type: 'Mulligan', investigator: investigator.id, count: message.count },
+        {
+          type: 'Mulligan',
+          investigator: investigator.id,
+          count: message.count,
+          ...(message.taken ? { taken: message.taken } : {}),
+        },
       )
     }
 
     case 'FinishMulligan': {
       const investigator = getInvestigator(state, message.investigator)
       if (message.count > 0) {
+        const taken = (message.taken ?? 0) + 1
         return push(
           state,
           { type: 'DrawOpeningHand', investigator: investigator.id, amount: message.count },
-          { ...message, count: 0 },
+          ...(taken <= ownedTotal(state, investigator.id, 'extraMulligans')
+            ? // Declining it finishes the mulligan with nothing to replace.
+              [{ type: 'Mulligan' as const, investigator: investigator.id, taken }]
+            : [{ ...message, count: 0 }]),
         )
       }
       // RR Starting: after the mulligan (before shuffling the set-aside cards back), they may
@@ -16206,12 +16251,26 @@ export function cardsInHand(state: GameState, investigator: string): number {
   return hand.length + hidden.length * weight
 }
 
+/** What the assets of an investigator add to one of the steps of setup. */
+function ownedTotal(
+  state: GameState,
+  investigator: InvestigatorId,
+  rule: 'openingHandCards' | 'extraMulligans',
+): number {
+  return Object.values(state.assets)
+    .filter((a) => a.owner === investigator)
+    .reduce((n, a) => n + (assetBehavior(state, a)?.[rule]?.(state, a) ?? 0), 0)
+}
+
 /** Tamaño máximo de mano: 8 más lo que den sus apoyos. */
 export function handSize(state: GameState, investigator: string): number {
   return Object.values(state.assets)
     .filter((a) => a.owner === investigator)
     .reduce(
-      (size, a) => size + (assetBehavior(state, a)?.handSize ?? 0),
+      (size, a) =>
+        size +
+        (assetBehavior(state, a)?.handSize ?? 0) +
+        (assetBehavior(state, a)?.currentHandSize?.(state, a) ?? 0),
       MAX_HAND_SIZE +
         getInvestigator(state, investigator).hand.reduce(
           (n, c) => n + (playerCardBehavior(c)?.handSizeInHand ?? 0),

@@ -63,14 +63,14 @@ Completados los diez códigos de A, quedan **88** del inventario de partida. El 
 - [x] **[Grupo F](202-jugadas-prestadas.md).** Trece cartas que se juegan o usan desde otras zonas.
 - [x] **[Grupo G](203-apoyo-ataque.md).** Doce cartas de ataque y apoyos que cambian de zona.
 - [x] **[Grupo H](204-fases-pagos-fichas.md).** Ocho cartas de fases, pagos y fichas.
-- [x] **[Grupo I](205-decisiones-campana.md).** Cinco cartas de campaña e identidad. Observado (54013) espera los textos del Tarot.
+- [x] **[Grupo I](205-decisiones-campana.md).** Cinco cartas de campaña e identidad. Observado (54013) se completó en el [lote 207](207-observado-tarot.md).
 - [x] **[Grupo D](206-cartas-personalizables.md).** Las trece cartas personalizables restantes.
 
-Queda **1** código estándar: 54013, del grupo I, bloqueado.
+No quedan códigos estándar pendientes.
 
 ### Grupos siguientes
 
-No quedan grupos de cartas de jugador por empezar. 54013 se retomará cuando haya una fuente de los textos de Tarot.
+No quedan grupos de cartas de jugador por empezar. Siguen los 25 perfiles de investigador.
 
 Los grupos organizan el trabajo por dependencia principal. Se pueden reunir varios en una entrega de 30–50 cartas si comparten infraestructura y pruebas. Si requieren reglas distintas, conviene avanzar en bloques de 10–20 y mantener abierto el lote hasta completar al menos cinco variantes nuevas mientras queden suficientes cartas viables. Las reediciones se cuentan aparte.
 

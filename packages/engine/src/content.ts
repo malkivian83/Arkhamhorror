@@ -1274,6 +1274,16 @@ export interface PlayerCardBehavior {
   removeAtTestEnd?: boolean
   /** Aumenta el tamaño máximo de mano de su controlador. */
   handSize?: number
+  /** Hand size that depends on what this copy recorded (Observed). */
+  currentHandSize?: (state: GameState, self: Asset) => number
+  /** Additional cards in its owner's opening hand, once recorded (Observed). */
+  openingHandCards?: (state: GameState, self: Asset) => number
+  /** Additional mulligans its owner may take during setup (Observed). */
+  extraMulligans?: (state: GameState, self: Asset) => number
+  /** Its owner needs a card from an empty deck: resolved before the discard pile is shuffled. */
+  whenDeckEmpty?: (state: GameState, self: Asset) => Message[]
+  /** Cancels 1 of the doom about to be placed on the final agenda; resolved if it does. */
+  cancelsFinalDoom?: (state: GameState, self: Asset) => Message[]
   /** Only one copy by title counts toward the hand limit (Dream-Enhancing Serum). */
   ignoresDuplicateHandCards?: boolean
   /** Optional additional clue before a local discovery while its controller has none. */

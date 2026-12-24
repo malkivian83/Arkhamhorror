@@ -1,0 +1,13 @@
+[
+  {
+    "code": "54013",
+    "name": "Observed",
+    "type": "asset",
+    "class": "neutral",
+    "traits": ["Blessed"],
+    "xp": 4,
+    "icons": {},
+    "slots": [],
+    "deckLimit": 1
+  }
+]

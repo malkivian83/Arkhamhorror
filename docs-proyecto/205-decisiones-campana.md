@@ -1,6 +1,6 @@
 # 205 · Decisiones de campaña e identidad
 
-Grupo I. Cinco cartas nuevas (04106, 05196, 11068a, 11076 y 11080), el investigador del reverso de La gran obra (11068b) y ninguna reedición. 54013 sigue pendiente.
+Grupo I. Cinco cartas nuevas (04106, 05196, 11068a, 11076 y 11080), el investigador del reverso de La gran obra (11068b) y ninguna reedición. 54013 se completó en el [lote 207](207-observado-tarot.md).
 
 ## Decisiones y límites
 
@@ -10,10 +10,6 @@ Grupo I. Cinco cartas nuevas (04106, 05196, 11068a, 11076 y 11080), el investiga
 - **Homúnculo perdido (11068b).** No puede elegirse al empezar ni cambiar su mazo. Muere si es derrotado.
 - **Transfiguración (11076).** Cambia nombre, habilidades, salud, cordura, capacidades y símbolo arcano. El reverso sigue siendo el propio, así que las cartas características se conservan. Se ofrecen los investigadores jugables que nadie usa. El daño ya sufrido puede derrotar a quien tenga menos salud con el nuevo anverso.
 - **Marca arcana (11080).** El hechizo se elige al comprarla y se guarda por su nombre, así que las mejoras siguen marcadas. Las copias sobrantes se retiran. Si se compra al crear el mazo, se elige en la primera partida entre los hechizos con una sola copia.
-
-## Pendiente
-
-**Observado (54013)** da a elegir entre las 22 cartas de Tarot de Regreso a El círculo roto. Ninguna fuente consultada da sus textos: ArkhamDB solo publica las cartas de jugador, arkham606 no los incluye y el documento de FFG no respondió. Hace falta una fuente fiable o fotos de las cartas.
 
 ## Comprobaciones
 

@@ -505,6 +505,13 @@ const slots = computed(() => {
       </div>
       <div class="zone play mat-slot">
         <h4 class="mat-label">{{ t('table.inPlay') }}</h4>
+        <p
+          v-for="asset in assets.filter((a) => a.abilityState?.tarot)"
+          :key="'tarot:' + asset.id"
+          class="asset-upgrades tarot"
+        >
+          {{ t('tarot.' + asset.abilityState!.tarot) }}
+        </p>
         <div
           v-for="asset in assets.filter((a) => a.storedCards?.length)"
           :key="'stored:' + asset.id"

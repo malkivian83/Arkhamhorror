@@ -196,6 +196,7 @@ Documentos posteriores, por número:
 - [204 · Fases, pagos alternativos y fichas selladas](204-fases-pagos-fichas.md)
 - [205 · Decisiones de campaña e identidad](205-decisiones-campana.md)
 - [206 · Cartas personalizables](206-cartas-personalizables.md)
+- [207 · Observado y el mazo de Tarot](207-observado-tarot.md)
 - [182 y 183 · Interpretar las señales e Influencia hipnótica](182-183-senales-influencia.md)
 - [179–181 · Pruebas, acciones y trauma](179-181-pruebas-acciones-trauma.md)
 - [177 y 178 · Memoria eidética y Fortuna o destino](177-178-memoria-fortuna.md)

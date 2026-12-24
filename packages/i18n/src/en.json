@@ -84,6 +84,11 @@
     "preferences": "Preferences",
     "privacySettings": "Privacy · Analytics",
     "changelog": {
+      "tarotReading": {
+        "title": "Observed and the tarot deck",
+        "cards": "Observed can be bought and played: before each game you draw 3 of the 22 tarot cards and keep 1.",
+        "rules": "The chosen card and its text are shown next to your cards in play, and only affect you."
+      },
       "customSheets": {
         "title": "Customizable cards",
         "cards": "The 13 remaining customizable cards of The Scarlet Keys can be bought, upgraded and played.",
@@ -545,6 +550,13 @@
     "agility": "Agility"
   },
   "prompt": {
+    "extraMulligan": "Additional mulligan: set aside any cards you want to replace",
+    "tarotWorld": "The World: you may remove 1 trauma",
+    "tarotMoon": "The Moon: your deck has run out of cards",
+    "tarotTower": "The Tower: choose a basic weakness to remove from this game",
+    "tarotDevil": "The Devil: choose the type of your additional slot",
+    "tarotStrength": "Strength: you may play an asset at -2 cost",
+    "tarot": "Observed: choose your tarot card for this game",
     "friendsLook": "Cards looked at: {cards}",
     "payCard": "How do you pay for {card}?",
     "foresight": "You named {card}",
@@ -827,6 +839,9 @@
     "playCopy": "Play {physical} as {card}"
   },
   "choice": {
+    "tarotMental": "Remove 1 mental trauma",
+    "tarotPhysical": "Remove 1 physical trauma",
+    "tarotMoon": "Shuffle the bottom {n} cards of your discard pile into your deck",
     "instinctTwo": "Take 2 actions and remove it from the game",
     "instinctOne": "Take 1 action",
     "friendsNext": "{n}: {card}",
@@ -1786,6 +1801,8 @@
     "upkeep": "Upkeep phase"
   },
   "ability": {
+    "tarotStar": "The Star: heal 1 damage or 1 horror",
+    "tarotWheel": "Wheel of Fortune: cancel the automatic failure and treat it as a 0",
     "testimonyThere": "{card}: investigate {location}, evidence against {enemy}",
     "testimony": "{card}: investigate, evidence against {enemy}",
     "hypothesis_proof": "{card}: spend {n} evidence, discover 1 clue",
@@ -3818,6 +3835,30 @@
     "veil": "Beyond the veil",
     "ash": "Ash and embers"
   },
+  "tarot": {
+    "fool": "The Fool · 0: If you are not defeated during this game, you earn 2 additional experience.",
+    "magician": "The Magician · I: You begin the game with 3 additional resources.",
+    "highPriestess": "The High Priestess · II: During the first intellect test you perform each round, you get +1 intellect.",
+    "empress": "The Empress · III: During the first agility test you perform each round, you get +1 agility.",
+    "emperor": "The Emperor · IV: During the first combat test you perform each round, you get +1 combat.",
+    "hierophant": "The Hierophant · V: During the first willpower test you perform each round, you get +1 willpower.",
+    "lovers": "The Lovers · VI: When the game begins, search your deck for an Ally asset and add it to your hand. Shuffle your deck.",
+    "chariot": "The Chariot · VII: You begin the game with 2 additional cards in your opening hand.",
+    "strength": "Strength · VIII: When the game begins, you may play an asset from your hand at -2 cost.",
+    "hermit": "The Hermit · IX: Your maximum hand size is increased by 3.",
+    "wheelOfFortune": "Wheel of Fortune · X: Once each act, when you reveal an automatic failure token, you may cancel it and treat it as a 0 token instead.",
+    "justice": "Justice · XI: Cancel the first doom that would be placed on the final agenda of the game.",
+    "hangedMan": "The Hanged Man · XII: During setup, you may take up to 2 additional mulligans.",
+    "death": "Death · XIII: You get +1 health.",
+    "temperance": "Temperance · XIV: You get +1 sanity.",
+    "devil": "The Devil · XV: You have 1 additional slot of a type you choose when the game begins.",
+    "tower": "The Tower · XVI: Choose 1 basic weakness in your deck and remove it from the game. It returns after the game ends.",
+    "star": "The Star · XVII: After you reveal an elder sign token during a skill test, you may heal 1 damage or 1 horror.",
+    "moon": "The Moon · XVIII: The first time your deck would run out of cards, you may shuffle the bottom 10 cards of your discard pile back into your deck.",
+    "sun": "The Sun · XIX: During your first turn, you may take 2 additional actions.",
+    "judgement": "Judgement · XX: When the game begins, replace a skull token in the chaos bag with a 0 token. Swap them back after the game ends.",
+    "world": "The World · XXI: If you are not defeated during this game, you may remove 1 trauma of your choice when it ends."
+  },
   "slot": {
     "tarot": "Tarot",
     "label": "Slots",
@@ -4568,6 +4609,7 @@
       "scenario": "Scenario"
     },
     "traits": {
+      "54013": "Blessed.",
       "09100": "Improvised. Trap.",
       "09081": "Spell.",
       "09080": "Summon.",
@@ -5799,6 +5841,7 @@
       "01013": "Spell."
     },
     "summary": {
+      "54013": "Permanent. Limit 1 per investigator.\nBefore setting up each game, draw 3 random cards from the tarot deck and choose 1. Place the chosen card in front of you, in the upright position. Each other investigator ignores its effects. Shuffle the rest back into the tarot deck.",
       "09100": "Customizable. Uses (2 time). If Makeshift Trap has no time, discard it.\nAttach to your location.\nEach non-[[Elite]] enemy at attached location get -1 fight and -1 evade.\n<b>Forced</b> - At the end of the round: Remove 1 time from Makeshift Trap.",
       "09081": "Customizable. Fast. Play only during your turn.\nAttach to a non-[[Elite]] enemy at your location.\n[action] If attached enemy is at your location: <b>Parley.</b> Give it a command (limit once per round per command) -\n- <i>\"Go.\"</i> This enemy moves once in a direction of your choice.\n- <i>\"Cower.\"</i> This enemy exhausts.",
       "09080": "Customizable. As an additional cost to play Summoned Servitor, you must discard another asset you control.\nSummoned Servitor enters play at your location. It can take 1 action during each of your turns, which can only be used to take the following action:\n- Move Summoned Servitor to a connecting revealed location.",
@@ -7486,6 +7529,7 @@
     },
     "victory": "Victory {n}",
     "names": {
+      "54013": "Observed",
       "09100": "Makeshift Trap",
       "09081": "Power Word",
       "09080": "Summoned Servitor",
