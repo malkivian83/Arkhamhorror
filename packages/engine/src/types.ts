@@ -87,6 +87,12 @@ export interface Investigator {
   roundSkillAdditions?: { from: SkillType; skills: SkillType[]; code: CardCode; round: number }[]
   /** Purchased checkboxes, shared by this investigator's copies of each customizable card. */
   refinedCard?: CardCode
+  /** Other cards whose sheet gained a checkbox during the game (The Raven Quill). */
+  markedSheets?: CardCode[]
+  /** The next card played costs this much less (Research Grant). */
+  nextCardDiscount?: number
+  /** Cards in hand with an additional wild icon until the end of the phase (Bolstering). */
+  phaseWildCards?: { cards: CardCode[]; phase: Phase; round: number }
   customizations?: Record<CardCode, Record<string, number>>
   /** Lola Hayes: papel elegido (una clase o `neutral`). */
   role?: string
@@ -605,12 +611,32 @@ export interface ExtraDeckOption {
   count: number
 }
 
+/** Printed characteristics changed by a completed customization option. */
+export interface CustomizationEffect {
+  cost?: number
+  health?: number
+  sanity?: number
+  uses?: number
+  deckLimit?: number
+  traits?: string[]
+  /** Slots it takes up instead of the printed ones. */
+  slots?: SlotType[]
+  /** The slot recorded on the sheet is no longer taken up. */
+  freesChosenSlot?: boolean
+  fast?: boolean
+  anyFastWindow?: boolean
+  /** Playing it does not provoke attacks of opportunity. */
+  quietPlay?: boolean
+}
+
 export interface PlayerCardDef {
   victory?: number
   /** Printed subtitle distinguishes mechanically different researched upgrades sharing a title. */
   subname?: string
   /** Upgrade sheet: stable option id -> number of experience checkboxes required. */
   customizable?: Record<string, number>
+  /** What each completed option of the sheet changes on the card itself. */
+  customizationEffects?: Record<string, CustomizationEffect>
   code: CardCode
   name: string
   /** Investigadores: tamaño del mazo, opciones de construcción y cartas exclusivas. */
@@ -755,6 +781,8 @@ export interface Asset {
     owner: InvestigatorId
     exhausted?: boolean
     uses?: number
+    /** Purchased checkboxes of its owner's copy. */
+    customization?: Record<string, number>
   }[]
   /** Skill bonus for the next fight using this asset this turn (Iron Sights). */
   nextFightBonus?: number
@@ -1431,6 +1459,8 @@ type MessageBody =
       type: 'DrawCards'
       /** Draw this set-aside card instead of taking the top of the deck. */
       fromPile?: CardCode
+      /** The effects for an empty deck were already offered during this draw. */
+      emptyDeckOffered?: boolean
       drawnCount?: number
       drawnCards?: CardCode[]
       investigator: InvestigatorId
@@ -1479,6 +1509,8 @@ type MessageBody =
       type: 'DrawOpeningHand'
       investigator: InvestigatorId
       amount: number
+      /** The first draw of the opening hand, not a mulligan. */
+      opening?: boolean
       replacementDone?: boolean
     }
   /** Lola Hayes: su papel (una clase o `neutral`). */
@@ -1488,11 +1520,24 @@ type MessageBody =
   /** Cada investigador hace su mulligan, en orden de jugadores (empezando por el jefe). */
   | { type: 'InvestigatorsMulligan' }
   /** Mulligan: el investigador aparta las cartas que quiera de su mano inicial (una vez). */
-  | { type: 'Mulligan'; investigator: InvestigatorId; count?: number }
-  | { type: 'MulliganCard'; investigator: InvestigatorId; card: CardCode; count: number }
+  /** `taken`: mulligans already taken, when a card allows more than one. */
+  | { type: 'Mulligan'; investigator: InvestigatorId; count?: number; taken?: number }
+  | {
+      type: 'MulliganCard'
+      investigator: InvestigatorId
+      card: CardCode
+      count: number
+      taken?: number
+    }
   /** Roba tantas cartas como apartó y baraja las apartadas en el mazo. */
   /** `startingDone`: the Starting card search was offered. */
-  | { type: 'FinishMulligan'; investigator: InvestigatorId; count: number; startingDone?: boolean }
+  | {
+      type: 'FinishMulligan'
+      investigator: InvestigatorId
+      count: number
+      startingDone?: boolean
+      taken?: number
+    }
   | {
       type: 'DiscardFromHand'
       onDiscard?: Message[]
@@ -1808,11 +1853,16 @@ type MessageBody =
   | { type: 'RemoveUses'; asset: AssetId; amount: number }
   | {
       type: 'RefineCard'
-      trait?: string
+      /** Entries recorded because of the new checkbox (traits, card names, skills, a slot). */
+      choices?: string[]
+      /** Not counted as the only upgrade of the game made by Refine. */
+      additional?: true
       investigator: InvestigatorId
       code: CardCode
       option: string
     }
+  | { type: 'DiscountNextCard'; investigator: InvestigatorId; amount: number }
+  | { type: 'GrantPhaseWildIcon'; investigator: InvestigatorId; card: CardCode }
   | { type: 'SetAssetForm'; asset: AssetId; form: string }
   | { type: 'ReplaceSkillTestResults'; then: Message[] }
   | { type: 'NextAssetFast'; investigator: InvestigatorId }
@@ -3132,6 +3182,15 @@ export type Trigger =
   | { type: 'whenMythosEncounterStepBegins' }
   | { type: 'afterHunterMove'; enemy: EnemyId }
   | { type: 'agendaAdvances'; code?: CardCode }
+  | { type: 'actAdvances'; code?: CardCode }
+  | {
+      type: 'treacheryEntersThreatArea'
+      treachery: TreacheryId
+      investigator: InvestigatorId
+    }
+  | { type: 'handEmptied'; investigator: InvestigatorId }
+  /** An investigator discarded an encounter card from play. */
+  | { type: 'discardedFromPlay'; investigator: InvestigatorId }
   | { type: 'afterGainClues'; investigator: InvestigatorId; amount: number }
   | { type: 'encounterCardDiscarded'; card: EncounterCard; investigator?: InvestigatorId }
   | { type: 'beforeEnemySpawns'; location: LocationId; card: EnemyCard }

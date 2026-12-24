@@ -1,0 +1,31 @@
+[
+  {
+    "pack_code": "rttcu",
+    "pack_name": "Regreso a El círculo roto",
+    "type_code": "asset",
+    "type_name": "Apoyo",
+    "faction_code": "neutral",
+    "faction_name": "Neutral",
+    "position": 13,
+    "exceptional": false,
+    "myriad": false,
+    "code": "54013",
+    "name": "Observado",
+    "real_name": "Observed",
+    "text": "Permanente. Límite de 1 por investigador.\nAntes de preparar cada partida, roba 3 cartas aleatorias del mazo de Tarot y elige 1. Coloca la carta elegida frente a ti, de pie. Cada uno de los demás investigadores ignora sus efectos. Devuelve el resto al mazo de Tarot y barájalo.",
+    "real_text": "Permanent. Limit 1 per investigator.\nBefore setting up each game, draw 3 random cards from the tarot deck and choose 1. Place the chosen card in front of you, in the upright position. Each other investigator ignores its effects. Shuffle the rest back into the tarot deck.",
+    "quantity": 1,
+    "xp": 4,
+    "health_per_investigator": false,
+    "deck_limit": 1,
+    "traits": "Bendecido.",
+    "real_traits": "Blessed.",
+    "illustrator": "Allan Bednar",
+    "is_unique": false,
+    "permanent": true,
+    "double_sided": false,
+    "octgn_id": "509ebed0-b96f-4ffa-9158-2b76111e92a7",
+    "url": "https://es.arkhamdb.com/card/54013",
+    "imagesrc": "/bundles/cards/54013.png"
+  }
+]

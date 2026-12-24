@@ -41,6 +41,7 @@ import {
   turnActionTiming,
   usesAsResources,
 } from './state'
+import { ownedCardDef } from './customizations'
 import type {
   AbilityLimit,
   AbilityOption,
@@ -68,7 +69,7 @@ export function copyChoices(
 ): string[] {
   return copyTargets(s, by, physical).filter(
     (c) =>
-      (!anyWindow || playerCardBehavior(c)?.playInAnyFastWindow) &&
+      (!anyWindow || anyFastWindow(s, by, c)) &&
       playableCards(copyPreview(s, by, physical, c), by, fast, true).includes(c),
   )
 }
@@ -89,9 +90,18 @@ export function uniqueAssetInPlay(state: GameState, code: CardCode): boolean {
   )
 }
 
+/** Playable in any fast window, by its text or by a completed customization. */
+export const anyFastWindow = (state: GameState, id: InvestigatorId, code: CardCode): boolean =>
+  !!playerCardBehavior(code)?.playInAnyFastWindow ||
+  !!ownedCardDef(state, id, code)?.effects.some((e) => e.anyFastWindow)
+/** Playing this card never provokes attacks of opportunity. */
+export const quietPlay = (state: GameState, id: InvestigatorId, code: CardCode): boolean =>
+  !!ownedCardDef(state, id, code)?.effects.some((e) => e.quietPlay)
+
 export function printedFast(state: GameState, id: InvestigatorId, code: CardCode) {
   return (
-    !!playerCardDef(code)?.fast && !(code === '60563' && getInvestigator(state, id).taboo === '1.2')
+    !!(ownedCardDef(state, id, code)?.def ?? playerCardDef(code))?.fast &&
+    !(code === '60563' && getInvestigator(state, id).taboo === '1.2')
   )
 }
 
@@ -912,7 +922,11 @@ function printedAbilities(state: GameState, id: InvestigatorId): AbilityOption[]
         (!t.hidden && getInvestigator(state, p.investigator).location === here)
       )
     }
-    if (p.type === 'enemy') return state.enemies[p.enemy]?.location === here
+    if (p.type === 'enemy')
+      return (
+        state.enemies[p.enemy]?.location === here ||
+        !!activeTreacheryBehavior(state, t)?.abilitiesFrom?.(state, t, here)
+      )
     return false
   })
   // The Necronomicon: no se pueden usar las habilidades de los propios apoyos.
@@ -969,10 +983,14 @@ function printedAbilities(state: GameState, id: InvestigatorId): AbilityOption[]
       }),
     ),
     ...assets.flatMap((a) =>
-      withTarget(assetBehavior(state, a)?.abilities?.(state, a, id) ?? [], {
-        type: 'asset',
-        id: a.id,
-      }),
+      withTarget(
+        (assetBehavior(state, a)?.abilities?.(state, a, id) ?? []).map((o) =>
+          o.actions > 0 && a.upgrades?.some((u) => playerCardBehavior(u.code)?.attachedQuiet?.(u))
+            ? { ...o, provokes: false }
+            : o,
+        ),
+        { type: 'asset', id: a.id },
+      ),
     ),
     // RR: Attachments. Abilities printed on events attached to your assets.
     ...Object.values(state.assets)
@@ -1243,7 +1261,7 @@ export function cardCost(
   asFast = false,
   unclamped = false,
 ): number {
-  const printed = playerCardDef(code)?.cost ?? 0
+  const printed = (ownedCardDef(state, id, code)?.def ?? playerCardDef(code))?.cost ?? 0
   const change =
     (scenarioBehavior(state.scenarioId)?.cardCostModifier?.(state, id, code) ?? 0) +
     (playerCardBehavior(code)?.selfCostModifier?.(
@@ -1283,7 +1301,16 @@ export function cardCost(
       )
     : 0
   const adjusted =
-    printed + change + passive + fromHand + increase - discount - improvised - announced - optional
+    printed +
+    change +
+    passive +
+    fromHand +
+    increase -
+    discount -
+    improvised -
+    announced -
+    (investigator?.nextCardDiscount ?? 0) -
+    optional
   return unclamped ? adjusted : Math.max(0, adjusted)
 }
 

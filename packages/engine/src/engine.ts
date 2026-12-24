@@ -188,6 +188,33 @@ function run(initial: GameState, observer?: EngineObserver): GameState {
           trigger: { type: 'deckEmptied', investigator: i.id },
         })),
       )
+    if (
+      Object.values(state.assets).some((a) => playerCardBehavior(a.code)?.observesHandAndDiscards)
+    ) {
+      const noticed: Message[] = state.investigators
+        .filter(
+          (i) =>
+            !i.eliminated &&
+            i.hand.length === 0 &&
+            (before.investigators.find((old) => old.id === i.id)?.hand.length ?? 0) > 0,
+        )
+        .map((i) => ({ type: 'Forced', trigger: { type: 'handEmptied', investigator: i.id } }))
+      const gone =
+        (message.type === 'DiscardTreachery' &&
+          before.treacheries[message.treachery] &&
+          !before.treacheries[message.treachery]!.owner &&
+          !state.treacheries[message.treachery]) ||
+        (message.type === 'DiscardEnemy' &&
+          before.enemies[message.enemy] &&
+          !before.enemies[message.enemy]!.owner &&
+          !state.enemies[message.enemy])
+      if (gone && message.effectController)
+        noticed.push({
+          type: 'Forced',
+          trigger: { type: 'discardedFromPlay', investigator: message.effectController },
+        })
+      if (noticed.length) state = push(state, ...noticed)
+    }
     if (state.encounterDiscard !== before.encounterDiscard) {
       const previous = new Map<unknown, number>()
       for (const card of before.encounterDiscard) previous.set(card, (previous.get(card) ?? 0) + 1)

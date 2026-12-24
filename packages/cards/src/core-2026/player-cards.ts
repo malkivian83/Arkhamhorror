@@ -1,4 +1,6 @@
 import spiritualHealing from '../data/spiritual-healing.json'
+import tarotReading from '../data/tarot-reading.json'
+import customSheets from '../data/custom-sheets.json'
 import campaignIdentity from '../data/campaign-identity.json'
 import phaseControl from '../data/phase-control.json'
 import attackSupport from '../data/attack-support.json'
@@ -24,6 +26,8 @@ import sprintLifeline from '../data/sprint-lifeline.json'
 import memoryFortune from '../data/memory-fortune.json'
 import butterflyEffect from '../data/butterfly-effect.json'
 registerPlayerCards(spiritualHealing as PlayerCardDef[])
+registerPlayerCards(tarotReading as PlayerCardDef[])
+registerPlayerCards(customSheets as PlayerCardDef[])
 registerPlayerCards(campaignIdentity as PlayerCardDef[])
 registerPlayerCards(phaseControl as PlayerCardDef[])
 registerPlayerCards(attackSupport as PlayerCardDef[])

@@ -6,7 +6,8 @@
 import {
   allPlayerCardDefs,
   customizedCard,
-  customizationCost,
+  sheetChoices,
+  type SheetChoices,
   validCustomizations,
   type Customizations,
   deckOptionAllows,
@@ -285,7 +286,7 @@ export function validateDeck(
     const title =
       name(code) +
       (playerCardBehavior(code)?.deckLimitBySubtitle ? ' · ' + byCode(code)?.subname : '')
-    const limit = deck.cards.includes('08046') ? 1 : (byCode(code)?.deckLimit ?? 2)
+    const limit = deck.cards.includes('08046') ? 1 : (cardFor(code)?.deckLimit ?? 2)
     const seen = perTitle.get(title)
     perTitle.set(title, { n: (seen?.n ?? 0) + 1, limit: Math.min(seen?.limit ?? limit, limit) })
   }
@@ -422,6 +423,17 @@ export function arkhamDbDeckId(input: string): { kind: 'decklist' | 'deck'; id: 
   return /^\d+$/.test(text) ? { kind: 'decklist', id: text } : null
 }
 
+/** Value recorded on ArkhamDB (a trait, a card code, a skill or the position of a slot). */
+function importedChoice(rule: SheetChoices, code: string, value: string): string | undefined {
+  const name =
+    rule.kind === 'asset'
+      ? (byCode(value)?.name ?? value)
+      : rule.kind === 'slot'
+        ? (byCode(code)?.slots?.[Number(value)] ?? value)
+        : value
+  return rule.values().find((v) => v.toLowerCase() === name.toLowerCase())
+}
+
 /**
  * Conserva códigos y cantidades, salvo el marcador de debilidad aleatoria.
  * `unknown` informa de las definiciones pendientes sin sustituir ediciones.
@@ -459,17 +471,28 @@ export function deckFromArkhamDb(
       if (!key.startsWith('cus_') || typeof value !== 'string') continue
       const code = key.slice(4)
       if (!cards.includes(code)) continue
-      const options = Object.keys(byCode(code)?.customizable ?? {})
-      if (!options.length) throw new Error(`Unsupported customization: ${code}`)
+      const rule = sheetChoices(code)
+      // Cards that record something when purchased list that choice before their options.
+      const options = [
+        ...(rule?.base ? [''] : []),
+        ...Object.keys(byCode(code)?.customizable ?? {}),
+      ]
+      if (!byCode(code)?.customizable) throw new Error(`Unsupported customization: ${code}`)
       const sheet: Record<string, number> = {}
       for (const part of value.split(',').filter(Boolean)) {
-        const [index, boxes] = part.split('|').map(Number)
+        const [index, boxes] = part.split('|').slice(0, 2).map(Number)
         const option = options[index!]
+        for (const value of (part.split('|')[2] ?? '').split('^').filter(Boolean)) {
+          const choice = rule && importedChoice(rule, code, value)
+          if (!choice) throw new Error('Invalid customization')
+          sheet[rule.prefix + choice] = 0
+        }
+        if (option === '') continue
         if (!option || boxes === undefined || Object.hasOwn(sheet, option))
           throw new Error('Invalid customization')
         sheet[option] = boxes
       }
-      if (customizationCost(sheet)) customizations[code] = sheet
+      if (Object.keys(sheet).length) customizations[code] = sheet
     }
   }
   if (!validCustomizations(cards, customizations)) throw new Error('Invalid customization')

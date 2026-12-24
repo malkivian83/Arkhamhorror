@@ -106,9 +106,16 @@ export { attackDamage } from './combat'
 export { releaseOrphanedSeals } from './seals'
 export {
   testEnemy,
+  assetDef,
+  cardSheet,
+  completedOption,
   encounterTraits,
+  ownedCardDef,
+  recordedChoices,
   recordedTraits,
-  requiredTraits,
+  requiredChoices,
+  sheetChoices,
+  type SheetChoices,
   customizationCost,
   refinableOptions,
   customizedCard,
@@ -223,6 +230,7 @@ export {
   recomputeConnections,
   activeEnemyModifiers,
   attachmentsAt,
+  enemyHeld,
   enemyBarredFrom,
   enemyModifierActive,
 } from './state'

@@ -1,0 +1,26 @@
+/** The 22 cards of the tarot deck, in order (0 to XXI). Labels live in `tarot.*`. */
+export const TAROT = [
+  'fool',
+  'magician',
+  'highPriestess',
+  'empress',
+  'emperor',
+  'hierophant',
+  'lovers',
+  'chariot',
+  'strength',
+  'hermit',
+  'wheelOfFortune',
+  'justice',
+  'hangedMan',
+  'death',
+  'temperance',
+  'devil',
+  'tower',
+  'star',
+  'moon',
+  'sun',
+  'judgement',
+  'world',
+] as const
+export type Tarot = (typeof TAROT)[number]

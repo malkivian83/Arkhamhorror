@@ -318,6 +318,10 @@ export interface TreacheryBehavior {
   /** Habilidades forzadas mientras está en juego. */
   forced?: (state: GameState, trigger: Trigger, self: Treachery) => Message[]
   abilities?: AbilitiesFn<Treachery>
+  /** Attached to an enemy elsewhere: its abilities can still be used from here (Bonded). */
+  abilitiesFrom?: (state: GameState, self: Treachery, location: LocationId) => boolean
+  /** Fast abilities usable in any player window. */
+  fastOptions?: (state: GameState, self: Treachery) => ReactionOption[]
   /** En la zona de amenaza: su dueño no puede jugar apoyos ni usar los de sus apoyos (The Necronomicon). */
   blocksAssets?: boolean
   /** Healed as if it were a single point of damage or horror on you, then discarded (Frostbitten). */
@@ -680,6 +684,8 @@ export function actBehavior(code: CardCode | undefined): ActBehavior | undefined
 // Cartas de jugador
 // ---------------------------------------------------------------------------
 
+export type AssetUpgrade = NonNullable<Asset['upgrades']>[number]
+
 export interface PlayerCardBehavior {
   /** Replace normal played-asset entry, e.g. entry under another investigator's control. */
   playAsset?: (
@@ -690,7 +696,8 @@ export interface PlayerCardBehavior {
   /** Play this physical event as one of these events; it is removed instead of discarded. */
   copyFromDiscard?: boolean
   /** Optional triggered effects during a test. Static restrictions remain in force. */
-  ignoreLocalTriggersDuringInvestigation?: boolean
+  ignoreLocalTriggersDuringInvestigation?:
+    boolean | ((state: GameState, test: SkillTest) => boolean)
   ignoreTriggersWhileCommitted?: boolean
   observesTurnEnding?: boolean
   observesScenarioDoom?: boolean
@@ -844,6 +851,10 @@ export interface PlayerCardBehavior {
   }[]
   /** Any investigator at its controller's location may activate its abilities. */
   sharedAbilities?: boolean
+  /** Reacts to emptied hands and to encounter cards discarded from play by an effect. */
+  observesHandAndDiscards?: boolean
+  /** Replaces the usual rule about whose damage it may be assigned (Summoned Servitor). */
+  soaksFor?: (state: GameState, self: Asset, investigator: InvestigatorId) => boolean | undefined
   /** Its modifiers also apply to cards played by others at its controller's location. */
   modifiesNearbyPlays?: boolean
   /** Skill tested instead of paying that card's resource cost (Shining Trapezohedron). */
@@ -949,9 +960,32 @@ export interface PlayerCardBehavior {
   /** A play action is forbidden, but playing through a card effect remains legal. */
   cannotPlayAction?: boolean
   /** Bonus to each skill while resolving a triggered ability of the host asset. */
-  attachedResolvingSkills?: number
+  attachedResolvingSkills?: number | ((self: AssetUpgrade) => number)
   /** Skill bonus while attacking with the host asset. */
-  attachedAttackSkill?: number
+  attachedAttackSkill?: number | ((self: AssetUpgrade) => number)
+  /** Extra damage dealt by successful attacks with the host asset. */
+  attachedAttackDamage?: (state: GameState, test: SkillTest, self: AssetUpgrade) => number
+  /** Failed attacks with the host deal no damage to another investigator. */
+  attachedSparesOthers?: (self: AssetUpgrade) => boolean
+  /** The host does not take up any slots. */
+  attachedSlotless?: (self: AssetUpgrade) => boolean
+  /** Action abilities of the host do not provoke attacks of opportunity. */
+  attachedQuiet?: (self: AssetUpgrade) => boolean
+  /** Fast abilities printed on this event, usable in any player window. */
+  attachedFastOptions?: (state: GameState, host: Asset, index: number) => ReactionOption[]
+  /** After its owner attaches another card to the host. */
+  afterHostUpgraded?: (host: Asset, index: number, code: CardCode) => Message[]
+  /** After an event of its owner spends or places uses of the host. */
+  afterHostUsesByEvent?: (host: Asset, index: number, event: CardCode) => Message[]
+  /** After its owner resolves an action ability of the host. */
+  afterHostAction?: (host: Asset, index: number) => Message[]
+  /** Its owner resigned or the game ended while attached. */
+  attachedGameEnd?: (
+    state: GameState,
+    host: Asset,
+    index: number,
+    reason: 'gameEnds' | 'elimination',
+  ) => Message[]
   /** Extra damage dealt to Monster enemies by successful attacks with the host asset. */
   attachedMonsterDamage?: number
   /** Hand/accessory slots the host stops taking up while attached (Tinker). */
@@ -1073,6 +1107,12 @@ export interface PlayerCardBehavior {
   locationAttachmentEnemyKeywords?: EnemyKeyword[]
   /** Event attached to a location: non-[[Elite]] enemies cannot move into it (Barricade). */
   locationAttachmentBarsEnemies?: boolean
+  /** Event attached to a location: modifiers of each non-[[Elite]] enemy there. */
+  locationAttachmentEnemyStats?: NonNullable<TreacheryBehavior['attachedEnemy']>
+  /** Non-[[Elite]] enemies there cannot move or make attacks of opportunity (Net). */
+  locationAttachmentHoldsEnemies?: (state: GameState, self: LocationAttachment) => boolean
+  /** When it is discarded from its location. */
+  locationAttachmentDiscarded?: (state: GameState, self: LocationAttachment) => Message[]
   locationAttachmentRedirectsSpawn?: boolean
   /** Event attached to a location: enemies moving in the enemy phase go toward it (Lure). */
   locationAttachmentLure?: boolean
@@ -1234,6 +1274,16 @@ export interface PlayerCardBehavior {
   removeAtTestEnd?: boolean
   /** Aumenta el tamaño máximo de mano de su controlador. */
   handSize?: number
+  /** Hand size that depends on what this copy recorded (Observed). */
+  currentHandSize?: (state: GameState, self: Asset) => number
+  /** Additional cards in its owner's opening hand, once recorded (Observed). */
+  openingHandCards?: (state: GameState, self: Asset) => number
+  /** Additional mulligans its owner may take during setup (Observed). */
+  extraMulligans?: (state: GameState, self: Asset) => number
+  /** Its owner needs a card from an empty deck: resolved before the discard pile is shuffled. */
+  whenDeckEmpty?: (state: GameState, self: Asset) => Message[]
+  /** Cancels 1 of the doom about to be placed on the final agenda; resolved if it does. */
+  cancelsFinalDoom?: (state: GameState, self: Asset) => Message[]
   /** Only one copy by title counts toward the hand limit (Dream-Enhancing Serum). */
   ignoresDuplicateHandCards?: boolean
   /** Optional additional clue before a local discovery while its controller has none. */

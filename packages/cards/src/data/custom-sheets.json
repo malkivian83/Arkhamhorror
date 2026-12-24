@@ -1,0 +1,297 @@
+[
+  {
+    "code": "09021",
+    "name": "Hunter's Armor",
+    "type": "asset",
+    "class": "guardian",
+    "traits": ["Item", "Armor"],
+    "cost": 4,
+    "xp": 0,
+    "icons": { "willpower": 1 },
+    "slots": ["body"],
+    "health": 2,
+    "sanity": 2,
+    "customizable": {
+      "enchanted": 1,
+      "protectiveRunes": 2,
+      "durable": 2,
+      "hallowed": 2,
+      "lightweight": 2,
+      "hexdrinker": 3,
+      "armorOfThorns": 3
+    },
+    "customizationEffects": {
+      "enchanted": { "traits": ["Relic"], "slots": ["arcane"] },
+      "durable": { "health": 2 },
+      "hallowed": { "sanity": 2 },
+      "lightweight": { "cost": -1, "quietPlay": true }
+    }
+  },
+  {
+    "code": "09022",
+    "name": "Runic Axe",
+    "type": "asset",
+    "class": "guardian",
+    "traits": ["Item", "Weapon", "Melee"],
+    "cost": 4,
+    "unique": true,
+    "xp": 0,
+    "icons": { "combat": 1 },
+    "slots": ["hand", "hand"],
+    "uses": { "count": 4, "type": "charge" },
+    "customizable": {
+      "heirloom": 1,
+      "inscriptionGlory": 1,
+      "inscriptionElders": 1,
+      "inscriptionHunt": 1,
+      "inscriptionFury": 1,
+      "ancientPower": 3,
+      "saga": 3,
+      "scriptweaver": 4
+    },
+    "customizationEffects": { "heirloom": { "cost": -1, "traits": ["Relic"] } }
+  },
+  {
+    "code": "09023",
+    "name": "Custom Modifications",
+    "type": "event",
+    "class": "guardian",
+    "traits": ["Upgrade", "Supply"],
+    "cost": 3,
+    "xp": 0,
+    "icons": { "combat": 1, "agility": 1 },
+    "slots": [],
+    "customizable": {
+      "notchedSight": 1,
+      "extendedStock": 2,
+      "counterbalance": 2,
+      "leatherGrip": 3,
+      "extendedMagazine": 3,
+      "quicksilverBullets": 4
+    },
+    "customizationEffects": { "leatherGrip": { "cost": -1, "fast": true } }
+  },
+  {
+    "code": "09040",
+    "name": "Alchemical Distillation",
+    "type": "asset",
+    "class": "seeker",
+    "traits": ["Item", "Science"],
+    "cost": 2,
+    "xp": 0,
+    "icons": { "willpower": 1 },
+    "slots": ["hand"],
+    "uses": { "count": 3, "type": "supplies" },
+    "customizable": {
+      "mendingDistillate": 1,
+      "calmingDistillate": 1,
+      "enlighteningDistillate": 1,
+      "quickeningDistillate": 1,
+      "refined": 2,
+      "empowered": 4,
+      "perfected": 5
+    },
+    "customizationEffects": { "refined": { "uses": 2 } }
+  },
+  {
+    "code": "09041",
+    "name": "Empirical Hypothesis",
+    "type": "asset",
+    "class": "seeker",
+    "traits": ["Talent", "Science"],
+    "cost": 2,
+    "xp": 0,
+    "icons": { "intellect": 1 },
+    "slots": [],
+    "uses": { "count": 0, "type": "evidence" },
+    "customizable": {
+      "pessimisticOutlook": 1,
+      "trialAndError": 1,
+      "independentVariable": 1,
+      "fieldResearch": 1,
+      "peerReview": 2,
+      "researchGrant": 2,
+      "irrefutableProof": 3,
+      "alternativeHypothesis": 4
+    }
+  },
+  {
+    "code": "09042",
+    "name": "The Raven Quill",
+    "type": "event",
+    "class": "seeker",
+    "traits": ["Item", "Relic", "Upgrade"],
+    "cost": 3,
+    "unique": true,
+    "xp": 0,
+    "icons": { "intellect": 2 },
+    "slots": [],
+    "customizable": {
+      "livingQuill": 1,
+      "spectralBinding": 1,
+      "mysticVane": 2,
+      "endlessInkwell": 2,
+      "energySap": 2,
+      "interwovenInk": 3,
+      "supernaturalRecord": 4
+    }
+  },
+  {
+    "code": "09059",
+    "name": "Damning Testimony",
+    "type": "asset",
+    "class": "rogue",
+    "traits": ["Item", "Illicit"],
+    "cost": 4,
+    "xp": 0,
+    "icons": { "intellect": 1 },
+    "slots": ["hand"],
+    "uses": { "count": 3, "type": "evidence" },
+    "customizable": {
+      "searchWarrant": 1,
+      "fabricatedEvidence": 2,
+      "blackmail": 2,
+      "extort": 3,
+      "surveil": 3,
+      "expose": 4
+    },
+    "customizationEffects": { "fabricatedEvidence": { "uses": 2 } }
+  },
+  {
+    "code": "09060",
+    "name": "Friends in Low Places",
+    "type": "event",
+    "class": "rogue",
+    "traits": ["Favor"],
+    "cost": 0,
+    "xp": 0,
+    "icons": { "intellect": 1, "agility": 1 },
+    "slots": [],
+    "customizable": {
+      "helpful": 1,
+      "versatile": 2,
+      "bolstering": 2,
+      "clever": 2,
+      "prompt": 2,
+      "experienced": 3,
+      "swift": 3
+    },
+    "customizationEffects": { "prompt": { "fast": true, "anyFastWindow": true } }
+  },
+  {
+    "code": "09061",
+    "name": "Honed Instinct",
+    "type": "event",
+    "class": "rogue",
+    "traits": ["Gambit"],
+    "cost": 1,
+    "xp": 0,
+    "icons": { "agility": 1 },
+    "slots": [],
+    "fast": true,
+    "customizable": {
+      "reflexResponse": 1,
+      "situationalAwareness": 1,
+      "killerInstinct": 1,
+      "gutReaction": 1,
+      "muscleMemory": 1,
+      "sharpenedTalent": 2,
+      "impulseControl": 3,
+      "forceOfHabit": 5
+    },
+    "customizationEffects": { "impulseControl": { "cost": -1, "deckLimit": 3 } }
+  },
+  {
+    "code": "09079",
+    "name": "Living Ink",
+    "type": "asset",
+    "class": "mystic",
+    "traits": ["Ritual"],
+    "cost": 0,
+    "xp": 0,
+    "icons": {},
+    "slots": ["body"],
+    "uses": { "count": 3, "type": "charge" },
+    "customizable": {
+      "shiftingInk": 1,
+      "subtleDepiction": 1,
+      "imbuedInk": 2,
+      "eldritchInkTwo": 2,
+      "eldritchInkThree": 3,
+      "macabreDepiction": 3,
+      "vibrancy": 3
+    },
+    "customizationEffects": { "imbuedInk": { "uses": 2, "slots": ["arcane"] } }
+  },
+  {
+    "code": "09080",
+    "name": "Summoned Servitor",
+    "type": "asset",
+    "class": "mystic",
+    "traits": ["Summon"],
+    "cost": 2,
+    "unique": true,
+    "xp": 0,
+    "icons": { "willpower": 1 },
+    "slots": ["ally", "arcane"],
+    "customizable": {
+      "armoredCarapace": 1,
+      "claws": 1,
+      "jaws": 1,
+      "eyes": 1,
+      "wings": 1,
+      "dominance": 2,
+      "dreamingCall": 3,
+      "daemonicInfluence": 5
+    },
+    "customizationEffects": {
+      "armoredCarapace": { "health": 3 },
+      "dominance": { "freesChosenSlot": true }
+    }
+  },
+  {
+    "code": "09081",
+    "name": "Power Word",
+    "type": "event",
+    "class": "mystic",
+    "traits": ["Spell"],
+    "cost": 3,
+    "xp": 0,
+    "icons": { "intellect": 1 },
+    "slots": [],
+    "fast": true,
+    "customizable": {
+      "betray": 1,
+      "mercy": 1,
+      "confess": 1,
+      "distract": 1,
+      "greaterControl": 2,
+      "bonded": 3,
+      "tonguetwister": 3,
+      "thriceSpoken": 3
+    },
+    "customizationEffects": { "thriceSpoken": { "deckLimit": 3 } }
+  },
+  {
+    "code": "09100",
+    "name": "Makeshift Trap",
+    "type": "event",
+    "class": "survivor",
+    "traits": ["Improvised", "Trap"],
+    "cost": 1,
+    "xp": 0,
+    "icons": { "intellect": 1, "agility": 1 },
+    "slots": [],
+    "uses": { "count": 2, "type": "time" },
+    "customizable": {
+      "improvedTimer": 1,
+      "tripwire": 1,
+      "simple": 2,
+      "poisonous": 2,
+      "remoteConfiguration": 2,
+      "net": 3,
+      "explosiveDevice": 4
+    },
+    "customizationEffects": { "simple": { "fast": true, "anyFastWindow": true } }
+  }
+]

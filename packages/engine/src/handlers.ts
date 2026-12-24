@@ -1,11 +1,14 @@
 import { markForTests, discardOccurrence } from './test-outcomes'
 import { failureConsequences, victorySkillIcons } from './test-outcomes'
 import {
+  cardSheet,
+  choiceLabel,
+  ownedCardDef,
+  recordedChoices,
   refinableOptions,
+  requiredChoices,
+  sheetChoices,
   testEnemy,
-  recordedTraits,
-  requiredTraits,
-  encounterTraits,
 } from './customizations'
 import {
   actualDiscard,
@@ -87,7 +90,9 @@ import {
   canEnter,
   cluesToAdvanceAct,
   describeAction,
+  anyFastWindow,
   playableCards,
+  quietPlay,
   canPlayByEffect,
   provokesAttacksOfOpportunity,
   traitAbility,
@@ -143,6 +148,7 @@ import {
   distancesFrom,
   enemyNeighbours,
   enemyBarredFrom,
+  enemyHeld,
   enemyModifierActive,
   activeEnemyModifiers,
   physicalLocation,
@@ -889,6 +895,24 @@ export function handle(state: GameState, message: Message): GameState {
           { type: 'Forced', trigger: { type: 'whenScenarioDoom' } },
           { ...message, doomWindowResolved: true },
         )
+      const last =
+        message.agenda === 'second' && second
+          ? second.index === second.agendas.length - 1
+          : state.agendaIndex === state.agendas.length - 1
+      const canceled =
+        last && message.amount > 0
+          ? Object.values(state.assets)
+              .map((a) => assetBehavior(state, a)?.cancelsFinalDoom?.(state, a) ?? [])
+              .find((m) => m.length)
+          : undefined
+      if (canceled)
+        return push(
+          state,
+          ...canceled,
+          ...(message.amount > 1
+            ? [{ ...message, amount: message.amount - 1, doomWindowResolved: true }]
+            : []),
+        )
       if (message.agenda === 'second' && second)
         return push(
           { ...state, secondAgenda: { ...second, doom: second.doom + message.amount } },
@@ -1629,7 +1653,18 @@ export function handle(state: GameState, message: Message): GameState {
                 : {}),
             },
           })
-        : next
+        : message.placement.type === 'threatArea' &&
+            !message.hidden &&
+            state.treacheries[message.treachery]?.placement.type !== 'threatArea'
+          ? push(next, {
+              type: 'Forced',
+              trigger: {
+                type: 'treacheryEntersThreatArea',
+                treachery: message.treachery,
+                investigator: message.placement.investigator,
+              },
+            })
+          : next
     }
 
     case 'BlankTreacheryForRound': {
@@ -2323,7 +2358,11 @@ export function handle(state: GameState, message: Message): GameState {
           (a) => a.owner === investigator.id && assetBehavior(state, a)?.engageWithoutOpportunity,
         )
       const attacks =
-        !quietEngage && provokesAttacksOfOpportunity(message.action)
+        !quietEngage &&
+        !(
+          message.action.kind === 'play' && quietPlay(state, investigator.id, message.action.card)
+        ) &&
+        provokesAttacksOfOpportunity(message.action)
           ? opportunityAttacks(
               state,
               investigator,
@@ -2677,6 +2716,12 @@ export function handle(state: GameState, message: Message): GameState {
       ]
       if (message.amount <= 0) return push(state, ...finish(message.revelations ?? []))
       if (!message.fromPile && investigator.deck.length === 0) {
+        if (!message.emptyDeckOffered && !discardLocked(state, investigator.id)) {
+          const effects = Object.values(state.assets)
+            .filter((a) => a.owner === investigator.id)
+            .flatMap((a) => assetBehavior(state, a)?.whenDeckEmpty?.(state, a) ?? [])
+          if (effects.length) return push(state, ...effects, { ...message, emptyDeckOffered: true })
+        }
         const [deck, rng] = discardLocked(state, investigator.id)
           ? ([[], state.rng] as [string[], typeof state.rng])
           : shuffle(actualDiscard(state, investigator.id), state.rng)
@@ -3524,6 +3569,11 @@ export function handle(state: GameState, message: Message): GameState {
     }
 
     case 'DrawOpeningHand': {
+      if (message.opening) {
+        const { opening: _first, ...draw } = message
+        const extra = ownedTotal(state, message.investigator, 'openingHandCards')
+        return push(state, { ...draw, amount: message.amount + extra })
+      }
       const rule = investigatorBehavior(message.investigator)?.openingReplacement
       if (rule && !message.replacementDone) {
         const delta = message.amount - 5
@@ -3569,9 +3619,15 @@ export function handle(state: GameState, message: Message): GameState {
       // las cartas que quiera, robar otras tantas y barajar las apartadas.
       const investigator = getInvestigator(state, message.investigator)
       const count = message.count ?? 0
+      const taken = message.taken ? { taken: message.taken } : {}
       if (frontBehavior(investigator)?.openingReplacement)
         return push(state, { type: 'FinishMulligan', investigator: investigator.id, count: 0 })
-      const finish: Message = { type: 'FinishMulligan', investigator: investigator.id, count }
+      const finish: Message = {
+        type: 'FinishMulligan',
+        investigator: investigator.id,
+        count,
+        ...taken,
+      }
       const options = [...new Set(investigator.hand)]
       if (!state.interactive) return push(state, finish)
       return push(state, {
@@ -3580,7 +3636,7 @@ export function handle(state: GameState, message: Message): GameState {
         question: {
           kind: 'chooseOne',
           alwaysAsk: true,
-          prompt: 'prompt.mulligan',
+          prompt: message.taken ? 'prompt.extraMulligan' : 'prompt.mulligan',
           mulligan: true,
           choices: [
             {
@@ -3598,6 +3654,7 @@ export function handle(state: GameState, message: Message): GameState {
                   investigator: investigator.id,
                   card: code,
                   count: count + 1,
+                  ...taken,
                 },
               ],
             })),
@@ -3616,17 +3673,26 @@ export function handle(state: GameState, message: Message): GameState {
           hand: [...i.hand.slice(0, at), ...i.hand.slice(at + 1)],
           setAsideOpening: [...(i.setAsideOpening ?? []), message.card],
         })),
-        { type: 'Mulligan', investigator: investigator.id, count: message.count },
+        {
+          type: 'Mulligan',
+          investigator: investigator.id,
+          count: message.count,
+          ...(message.taken ? { taken: message.taken } : {}),
+        },
       )
     }
 
     case 'FinishMulligan': {
       const investigator = getInvestigator(state, message.investigator)
       if (message.count > 0) {
+        const taken = (message.taken ?? 0) + 1
         return push(
           state,
           { type: 'DrawOpeningHand', investigator: investigator.id, amount: message.count },
-          { ...message, count: 0 },
+          ...(taken <= ownedTotal(state, investigator.id, 'extraMulligans')
+            ? // Declining it finishes the mulligan with nothing to replace.
+              [{ type: 'Mulligan' as const, investigator: investigator.id, taken }]
+            : [{ ...message, count: 0 }]),
         )
       }
       // RR Starting: after the mulligan (before shuffling the set-aside cards back), they may
@@ -5405,27 +5471,31 @@ export function handle(state: GameState, message: Message): GameState {
       if (storeEvent && !toBottom)
         resolvingId = 'event-resolution:' + investigator.id + ':' + state.log.length
       let paid = log(
-        updateInvestigator(state, investigator.id, ({ nextRoleDiscount, nextAssetFast, ...i }) => ({
-          ...i,
-          ...(nextRoleDiscount && !usedDiscount ? { nextRoleDiscount } : {}),
-          resources: i.resources - (cost - paidWithUses),
-          roundPlays: {
-            round: state.round,
-            codes: [
-              ...(i.roundPlays?.round === state.round ? i.roundPlays.codes : []),
-              message.code,
+        updateInvestigator(
+          state,
+          investigator.id,
+          ({ nextRoleDiscount, nextAssetFast, nextCardDiscount: _spent, ...i }) => ({
+            ...i,
+            ...(nextRoleDiscount && !usedDiscount ? { nextRoleDiscount } : {}),
+            resources: i.resources - (cost - paidWithUses),
+            roundPlays: {
+              round: state.round,
+              codes: [
+                ...(i.roundPlays?.round === state.round ? i.roundPlays.codes : []),
+                message.code,
+              ],
+            },
+            ...(nextAssetFast && def.type !== 'asset' ? { nextAssetFast } : {}),
+            hand: fromDiscard ? i.hand : i.hand.filter((_, n) => n !== index),
+            // Un evento va a la pila de descartes tras resolverse (Wendy's Amulet: al fondo
+            // del mazo).
+            discard: [
+              ...(fromDiscard ? i.discard.filter((_, n) => n !== discardAt) : i.discard),
+              ...(storeEvent && !toBottom ? [message.code] : []),
             ],
-          },
-          ...(nextAssetFast && def.type !== 'asset' ? { nextAssetFast } : {}),
-          hand: fromDiscard ? i.hand : i.hand.filter((_, n) => n !== index),
-          // Un evento va a la pila de descartes tras resolverse (Wendy's Amulet: al fondo
-          // del mazo).
-          discard: [
-            ...(fromDiscard ? i.discard.filter((_, n) => n !== discardAt) : i.discard),
-            ...(storeEvent && !toBottom ? [message.code] : []),
-          ],
-          ...(toBottom ? { deck: [...i.deck, message.code] } : {}),
-        })),
+            ...(toBottom ? { deck: [...i.deck, message.code] } : {}),
+          }),
+        ),
         'log.play',
         { name: investigator.name, card: def.name },
       )
@@ -5638,7 +5708,9 @@ export function handle(state: GameState, message: Message): GameState {
 
     case 'PutAssetIntoPlay': {
       // RR "Equipment Slots": si no hay ranura libre, se descarta un apoyo que la ocupe.
-      const def = playerCardDef(message.code)
+      const holder = message.originalOwner ?? message.investigator
+      const sheet = cardSheet(state, holder, message.code)
+      const def = ownedCardDef(state, holder, message.code)?.def ?? playerCardDef(message.code)
       if (!def) return state
       // Checked before taking it from hand or discard, so the card stays where it was.
       if (playerCardBehavior(message.code)?.cannotEnterPlay?.(state, message.investigator))
@@ -5665,7 +5737,7 @@ export function handle(state: GameState, message: Message): GameState {
         parent.owner === message.investigator &&
         assetBehavior(state, parent)?.attachmentSlots === 'all'
       const full = (message.noSlot || attachedSlotFree ? [] : (def.slots ?? [])).find(
-        (slot) => !slotsFit(state, message.investigator, slot, message.code),
+        (slot) => !slotsFit(state, message.investigator, slot, message.code, undefined, sheet),
       )
       if (full) {
         const occupying = slotOccupants(state, message.investigator, full, message.code)
@@ -5748,13 +5820,7 @@ export function handle(state: GameState, message: Message): GameState {
                 message.code,
               ) ?? 0) +
               (message.entryUses ?? 0),
-            ...(getInvestigator(state, message.investigator).customizations?.[message.code]
-              ? {
-                  customization: {
-                    ...getInvestigator(state, message.investigator).customizations![message.code],
-                  },
-                }
-              : {}),
+            ...(sheet ? { customization: { ...sheet } } : {}),
             ...playerCardBehavior(message.code)?.entersPlayWith,
             ...noSlot,
             ...message.tokens,
@@ -5944,38 +6010,72 @@ export function handle(state: GameState, message: Message): GameState {
       const { investigator, code, option } = message
       const i = getInvestigator(state, investigator),
         sheet = i.customizations?.[code]
-      if (i.refinedCard || !sheet || !refinableOptions(i.id, code, sheet).includes(option))
+      if (
+        (i.refinedCard && !message.additional) ||
+        !sheet ||
+        !refinableOptions(i.id, code, sheet).includes(option)
+      )
         return state
-      const updated = { ...sheet, [option]: (sheet[option] ?? 0) + 1 }
-      if (code === '09101' && requiredTraits(updated) > recordedTraits(sheet).length) {
-        const available = encounterTraits.filter((x) => !recordedTraits(sheet).includes(x))
-        if (!message.trait)
+      const updated: Record<string, number> = { ...sheet, [option]: (sheet[option] ?? 0) + 1 }
+      const rule = sheetChoices(code)
+      if (rule) {
+        const chosen = message.choices ?? []
+        for (const value of chosen) {
+          if (Object.hasOwn(updated, rule.prefix + value) || !rule.values().includes(value))
+            return state
+          updated[rule.prefix + value] = 0
+        }
+        if (requiredChoices(code, updated) > recordedChoices(code, updated).length)
           return push(state, {
             type: 'Ask',
             investigator,
             question: {
               kind: 'chooseOne',
-              prompt: 'customization.chooseTraits',
-              choices: available.map((trait) => ({
-                label: 'recordedTrait.' + trait,
-                params: { trait },
-                then: [{ ...message, trait }],
-              })),
+              prompt: 'customization.choose.' + rule.kind,
+              alwaysAsk: true,
+              choices: rule
+                .values()
+                .filter((value) => !Object.hasOwn(updated, rule.prefix + value))
+                .map((value) => ({
+                  ...choiceLabel(rule, value),
+                  then: [{ ...message, choices: [...chosen, value] }],
+                })),
             },
           })
-        if (!available.includes(message.trait)) return state
-        updated['trait:' + message.trait] = 0
       }
       const assets = { ...state.assets }
       for (const a of Object.values(assets))
         if (a.code === code && (a.originalOwner ?? a.owner) === i.id)
           assets[a.id] = { ...a, customization: { ...updated } }
+        else if (a.upgrades?.some((u) => u.code === code && u.owner === i.id))
+          assets[a.id] = {
+            ...a,
+            upgrades: a.upgrades.map((u) =>
+              u.code === code && u.owner === i.id ? { ...u, customization: { ...updated } } : u,
+            ),
+          }
       return updateInvestigator({ ...state, assets }, i.id, (owner) => ({
         ...owner,
-        refinedCard: code,
+        ...(message.additional
+          ? { markedSheets: [...new Set([...(owner.markedSheets ?? []), code])] }
+          : { refinedCard: code }),
         customizations: { ...owner.customizations, [code]: updated },
       }))
     }
+    case 'DiscountNextCard':
+      return updateInvestigator(state, message.investigator, (i) => ({
+        ...i,
+        nextCardDiscount: (i.nextCardDiscount ?? 0) + message.amount,
+      }))
+    case 'GrantPhaseWildIcon':
+      return updateInvestigator(state, message.investigator, (i) => ({
+        ...i,
+        phaseWildCards: {
+          cards: [...phaseWildCards(state, i.id), message.card],
+          phase: state.phase,
+          round: state.round,
+        },
+      }))
     case 'SetAssetForm': {
       const asset = state.assets[message.asset]
       return asset
@@ -6080,6 +6180,7 @@ export function handle(state: GameState, message: Message): GameState {
               },
             ]
           : []),
+        ...(uses < asset.uses ? usesChangedByEvent(asset, message) : []),
       )
     }
     case 'TransferUses': {
@@ -6702,6 +6803,17 @@ export function handle(state: GameState, message: Message): GameState {
         : investigator
       const iconZone =
         message.fromBeneath !== undefined ? 'beneath' : zone === 'deck' ? 'hand' : zone
+      const marks = phaseWildCards(state, investigator.id)
+      const bolstered = iconZone === 'hand' && zone === 'hand' && marks.includes(message.code)
+      if (bolstered)
+        state = updateInvestigator(state, investigator.id, (i) => ({
+          ...i,
+          phaseWildCards: {
+            cards: marks.filter((_, n) => n !== marks.indexOf(message.code)),
+            phase: state.phase,
+            round: state.round,
+          },
+        }))
       const sourceAsset = message.fromAsset ? state.assets[message.fromAsset] : undefined
       const index =
         message.fromBeneath !== undefined
@@ -6783,6 +6895,7 @@ export function handle(state: GameState, message: Message): GameState {
                   ? { fromDiscard: true }
                   : {}),
                 ...(message.toDeckBottom ? { toDeckBottom: true } : {}),
+                ...(bolstered ? { iconBonus: { wild: 1 } } : {}),
               },
             ],
           }),
@@ -11221,10 +11334,14 @@ export function handle(state: GameState, message: Message): GameState {
         },
       }
       return uses > asset.uses
-        ? push(next, {
-            type: 'Forced',
-            trigger: { type: 'afterUsesAdded', asset: asset.id, amount: uses - asset.uses },
-          })
+        ? push(
+            next,
+            {
+              type: 'Forced',
+              trigger: { type: 'afterUsesAdded', asset: asset.id, amount: uses - asset.uses },
+            },
+            ...usesChangedByEvent(asset, message),
+          )
         : next
     }
 
@@ -12884,7 +13001,11 @@ export function handle(state: GameState, message: Message): GameState {
         return push(state, { type: 'EndScenario', outcome: { type: 'resolution', resolution: 1 } })
       }
       // Las conexiones del escenario pueden depender del acto (Pasadizos en El juramento).
-      return discardUnsupported(recomputeConnections({ ...state, actIndex }))
+      const code = state.acts[state.actIndex]?.code
+      return push(discardUnsupported(recomputeConnections({ ...state, actIndex })), {
+        type: 'Forced',
+        trigger: { type: 'actAdvances', ...(code ? { code } : {}) },
+      })
     }
 
     // ------------------------------------------------------- Habilidades
@@ -12978,7 +13099,8 @@ export function handle(state: GameState, message: Message): GameState {
               ? { ...i, deck: [...i.deck, upgrade.code] }
               : { ...i, discard: [...i.discard, upgrade.code] },
       )
-      return playerCardBehavior(upgrade.code)?.attachedFlexibleSlots?.length
+      return playerCardBehavior(upgrade.code)?.attachedFlexibleSlots?.length ||
+        playerCardBehavior(upgrade.code)?.attachedSlotless?.(upgrade)
         ? push(detached, { type: 'CheckSlots', investigator: asset.owner })
         : detached
     }
@@ -13124,7 +13246,7 @@ export function handle(state: GameState, message: Message): GameState {
       const a = state.locationAttachments?.[message.attachment]
       if (!a) {
         const t = state.treacheries[message.attachment]
-        if (!t?.owner || t.placement.type !== 'location') return state
+        if (!t?.owner || !['location', 'enemy'].includes(t.placement.type)) return state
         const { [t.id]: _removed, ...treacheries } = state.treacheries
         return updateInvestigator({ ...state, treacheries }, t.owner, (i) => ({
           ...i,
@@ -13145,10 +13267,10 @@ export function handle(state: GameState, message: Message): GameState {
       const attachment = state.locationAttachments?.[message.attachment]
       if (!attachment) return state
       const { [attachment.id]: _gone, ...rest } = state.locationAttachments!
-      return toOwnerDiscard(
-        { ...state, locationAttachments: rest },
-        attachment.owner,
-        attachment.code,
+      return push(
+        toOwnerDiscard({ ...state, locationAttachments: rest }, attachment.owner, attachment.code),
+        ...(playerCardBehavior(attachment.code)?.locationAttachmentDiscarded?.(state, attachment) ??
+          []),
       )
     }
 
@@ -13240,6 +13362,9 @@ export function handle(state: GameState, message: Message): GameState {
                   ...(playerCardDef(message.code)?.uses
                     ? { uses: playerCardDef(message.code)!.uses!.count }
                     : {}),
+                  ...(cardSheet(state, owner.id, message.code)
+                    ? { customization: { ...cardSheet(state, owner.id, message.code)! } }
+                    : {}),
                 },
               ],
             },
@@ -13248,9 +13373,17 @@ export function handle(state: GameState, message: Message): GameState {
         owner.id,
         (i) => ({ ...i, [from]: i[from].filter((_, n) => n !== index) }),
       )
-      return playerCardBehavior(message.code)?.attachedExtraSlots?.length
-        ? push(attached, { type: 'CheckSlots', investigator: asset.owner })
-        : attached
+      return push(
+        attached,
+        ...(playerCardBehavior(message.code)?.attachedExtraSlots?.length
+          ? [{ type: 'CheckSlots' as const, investigator: asset.owner }]
+          : []),
+        ...(asset.upgrades ?? []).flatMap((u, n) =>
+          u.owner === owner.id
+            ? (playerCardBehavior(u.code)?.afterHostUpgraded?.(asset, n, message.code) ?? [])
+            : [],
+        ),
+      )
     }
     case 'UseAbility': {
       const investigator = getInvestigator(state, message.investigator)
@@ -13292,6 +13425,14 @@ export function handle(state: GameState, message: Message): GameState {
           ]
         : []
       const host = Object.values(state.assets).find((a) => message.key.startsWith(`${a.id}:`))
+      if (host && (message.printedActions ?? message.actions) > 0)
+        after.push(
+          ...(host.upgrades ?? []).flatMap((u, n) =>
+            u.owner === investigator.id
+              ? (playerCardBehavior(u.code)?.afterHostAction?.(host, n) ?? [])
+              : [],
+          ),
+        )
       if (host && !message.performed && echoes(state, investigator.id))
         after.push(
           activated(investigator.id, host, message.key, message.printedActions ?? message.actions),
@@ -16110,12 +16251,26 @@ export function cardsInHand(state: GameState, investigator: string): number {
   return hand.length + hidden.length * weight
 }
 
+/** What the assets of an investigator add to one of the steps of setup. */
+function ownedTotal(
+  state: GameState,
+  investigator: InvestigatorId,
+  rule: 'openingHandCards' | 'extraMulligans',
+): number {
+  return Object.values(state.assets)
+    .filter((a) => a.owner === investigator)
+    .reduce((n, a) => n + (assetBehavior(state, a)?.[rule]?.(state, a) ?? 0), 0)
+}
+
 /** Tamaño máximo de mano: 8 más lo que den sus apoyos. */
 export function handSize(state: GameState, investigator: string): number {
   return Object.values(state.assets)
     .filter((a) => a.owner === investigator)
     .reduce(
-      (size, a) => size + (assetBehavior(state, a)?.handSize ?? 0),
+      (size, a) =>
+        size +
+        (assetBehavior(state, a)?.handSize ?? 0) +
+        (assetBehavior(state, a)?.currentHandSize?.(state, a) ?? 0),
       MAX_HAND_SIZE +
         getInvestigator(state, investigator).hand.reduce(
           (n, c) => n + (playerCardBehavior(c)?.handSizeInHand ?? 0),
@@ -16175,6 +16330,12 @@ export function testEnemyHasKeyword(
     added ? { ...enemy, keywords: [...enemy.keywords, keyword] } : enemy,
     keyword,
   )
+}
+
+/** Cards in hand with an additional wild icon this phase (Friends in Low Places). */
+function phaseWildCards(state: GameState, id: InvestigatorId): CardCode[] {
+  const marks = getInvestigator(state, id).phaseWildCards
+  return marks?.phase === state.phase && marks.round === state.round ? marks.cards : []
 }
 
 function canCommit(
@@ -16425,7 +16586,7 @@ function fastInvestigatorOptions(state: GameState, skipHandOf?: InvestigatorId):
             (code) =>
               (playerCardBehavior(code)?.copyEvents
                 ? copyChoices(state, i.id, code, true, true).length > 0
-                : playerCardBehavior(code)?.playInAnyFastWindow) ||
+                : anyFastWindow(state, i.id, code)) ||
               (i.nextAssetFast &&
                 state.activeTurn === i.id &&
                 playerCardDef(code)?.type === 'asset'),
@@ -16485,6 +16646,16 @@ function fastInvestigatorOptions(state: GameState, skipHandOf?: InvestigatorId):
       ...Object.values(state.placedAssets ?? {})
         .filter((a) => !a.faceDown)
         .flatMap((a) => playerCardBehavior(a.code)?.placedFastOptions?.(state, a) ?? []),
+      ...Object.values(state.assets)
+        .filter((a) => active.some((i) => i.id === a.owner) && !assetsBlocked(state, a.owner))
+        .flatMap((a) =>
+          (a.upgrades ?? []).flatMap(
+            (u, n) => playerCardBehavior(u.code)?.attachedFastOptions?.(state, a, n) ?? [],
+          ),
+        ),
+      ...Object.values(state.treacheries).flatMap(
+        (t) => activeTreacheryBehavior(state, t)?.fastOptions?.(state, t) ?? [],
+      ),
     ].filter((o) => !fastAbilitiesBlocked(state, o.investigator)),
   ].filter(
     (o) =>
@@ -17064,11 +17235,15 @@ export function attachedEnemyRestriction(
   enemy: string,
   key: 'attachedEnemyCannotAttack' | 'attachedEnemyCannotMove',
 ): boolean {
-  return Object.values(state.treacheries).some(
-    (t) =>
-      t.placement.type === 'enemy' &&
-      t.placement.enemy === enemy &&
-      !!activeTreacheryBehavior(state, t)?.[key],
+  const held = state.enemies[enemy]
+  return (
+    (key === 'attachedEnemyCannotMove' && !!held && enemyHeld(state, held)) ||
+    Object.values(state.treacheries).some(
+      (t) =>
+        t.placement.type === 'enemy' &&
+        t.placement.enemy === enemy &&
+        !!activeTreacheryBehavior(state, t)?.[key],
+    )
   )
 }
 /** An attachment prevents this enemy from readying (Restrained, Handcuffs). */
@@ -17157,6 +17332,11 @@ function toOwnerDiscard(state: GameState, owner: string, code: string): GameStat
   )
 }
 
+function ignoresLocalTriggers(state: GameState, test: SkillTest): boolean {
+  const rule = playerCardBehavior(test.effectSource!)?.ignoreLocalTriggersDuringInvestigation
+  return typeof rule === 'function' ? rule(state, test) : !!rule
+}
+
 function optionalTestTrigger(
   state: GameState,
   source: string,
@@ -17171,7 +17351,7 @@ function optionalTestTrigger(
     test.kind.type === 'investigate' &&
     test.kind.location === location &&
     test.effectSource &&
-    playerCardBehavior(test.effectSource)?.ignoreLocalTriggersDuringInvestigation
+    ignoresLocalTriggers(state, test)
   if (
     !local &&
     !activeCommitted(test).some((c) => playerCardBehavior(c.code)?.ignoreTriggersWhileCommitted)
@@ -18084,7 +18264,12 @@ function skillTestResults(state: GameState, succeeded: boolean, failBy: number):
       }
       const results: Message[] = []
       // RR "Fight": al fallar contra un enemigo enfrentado con otro, el daño va a ese investigador.
-      if (enemy.engagedWith !== null && enemy.engagedWith !== investigator) {
+      const weapon = test.source ? state.assets[test.source] : undefined
+      if (
+        enemy.engagedWith !== null &&
+        enemy.engagedWith !== investigator &&
+        !weapon?.upgrades?.some((u) => playerCardBehavior(u.code)?.attachedSparesOthers?.(u))
+      ) {
         const damage =
           kind.failDamagePerPoint !== undefined
             ? Math.min(kind.failDamagePerPoint, failBy)
@@ -18326,7 +18511,7 @@ function opportunityAttacks(
     )
   if (safe) return []
   return engagedEnemies(state, investigator.id)
-    .filter((e) => !e.exhausted && !e.noOpportunityAttacks)
+    .filter((e) => !e.exhausted && !e.noOpportunityAttacks && !enemyHeld(state, e))
     .filter(
       (e) =>
         !Object.values(state.assets).some(
@@ -18358,6 +18543,13 @@ function gameEndEffects(
     ...Object.values(state.assets)
       .filter((a) => a.owner === id)
       .flatMap((a) => assetBehavior(state, a)?.whenGameEndsInPlay?.(state, a, reason) ?? []),
+    ...Object.values(state.assets).flatMap((a) =>
+      (a.upgrades ?? []).flatMap((u, n) =>
+        u.owner === id
+          ? (playerCardBehavior(u.code)?.attachedGameEnd?.(state, a, n, reason) ?? [])
+          : [],
+      ),
+    ),
     ...Object.values(state.treacheries)
       .filter((t) =>
         t.placement.type === 'threatArea'
@@ -18558,6 +18750,7 @@ function slotsFit(
   slot: SlotType,
   adding?: CardCode,
   grants?: UpgradeSlot[],
+  sheet?: Record<string, number>,
 ): boolean {
   const owned = Object.values(state.assets).filter((a) => a.owner === investigator)
   if (adding && !slotFree(state, investigator, adding))
@@ -18569,6 +18762,7 @@ function slotsFit(
       damage: 0,
       horror: 0,
       uses: 0,
+      ...(sheet ? { customization: sheet } : {}),
     })
   const mirror = owned.some((a) => assetBehavior(state, a)?.emptyArcaneHands)
   const exchange = owned.flatMap((a) => assetBehavior(state, a)?.interchangeableSlots ?? [])
@@ -18746,6 +18940,8 @@ export function commitIcons(
     (code === '60370' || code === '60373') && getInvestigator(state, by).taboo === '1.2'
       ? { ...playerCardDef(code)?.icons, wild: 0 }
       : playerCardDef(code)?.icons
+  // Bolstering: the marked card keeps its icon once committed (as an added icon).
+  const bolstered = zone === 'hand' && phaseWildCards(state, by).includes(code) ? 1 : 0
   const tarot =
     !playerCardDef(code)?.weakness &&
     playerCardDef(code)?.traits.includes('Tarot') &&
@@ -18764,6 +18960,7 @@ export function commitIcons(
     Math.max(
       0,
       tarot +
+        bolstered +
         (wildIcons
           ? [
               printedIcons,
@@ -18797,6 +18994,20 @@ function matchingIcons(icons: Partial<Record<string, number>> | undefined, skill
  * Apoyos que pueden recibir el daño u horror del investigador: los suyos y los
  * de otros investigadores de su localización que lo permitan (Bodyguard).
  */
+/** Uses of an asset spent or placed by an event, for its attachments (Extended Magazine). */
+function usesChangedByEvent(asset: Asset, message: Message): Message[] {
+  const source = message.effectSource
+  if (!source || !asset.upgrades?.length) return []
+  const event = allPlayerCardDefs().find(
+    (d) => d.type === 'event' && (d.code === source || d.name === source),
+  )
+  return event
+    ? asset.upgrades.flatMap(
+        (u, n) => playerCardBehavior(u.code)?.afterHostUsesByEvent?.(asset, n, event.code) ?? [],
+      )
+    : []
+}
+
 /** Costs are paid, not caused by the effect of the card they belong to. */
 function asPayments(costs: Message[] | undefined): Message[] {
   return (costs ?? []).map((m) =>
@@ -18844,7 +19055,9 @@ function soakers(
         return false
     }
     if (direct && (a.owner !== investigator || !assetBehavior(state, a)?.soaksDirect)) return false
-    if (a.owner !== investigator) {
+    const rule = assetBehavior(state, a)?.soaksFor?.(state, a, investigator)
+    if (rule === false) return false
+    if (a.owner !== investigator && !rule) {
       const other = getInvestigator(state, a.owner)
       const behavior = assetBehavior(state, a)
       const guards =

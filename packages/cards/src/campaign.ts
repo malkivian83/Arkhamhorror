@@ -95,6 +95,7 @@ import './asset-utilities'
 import {
   allPlayerCardDefs,
   customizationCost,
+  sheetChoices,
   customizedCard,
   retainedCustomizations,
   validCustomizations,
@@ -533,7 +534,9 @@ export function startScenario(campaign: Campaign, seed: number, interactive = tr
         ? { valley: (({ carry: _carry, ...valley }) => valley)(campaign.log.valley) }
         : {}),
       values: Object.fromEntries(
-        Object.entries(campaign.log.values).filter(([key]) => !key.startsWith('peltShipment:')),
+        Object.entries(campaign.log.values).filter(
+          ([key]) => !/^(peltShipment|ravenQuill):/.test(key),
+        ),
       ),
     },
     scenario: {
@@ -923,23 +926,32 @@ export function finishScenario(campaign: Campaign, game: GameState): Campaign {
         const deck = i.deck.filter((code) => !log.removedCards?.includes(code))
         for (const code of exiled) if (deck.includes(code)) deck.splice(deck.indexOf(code), 1)
         const played = game.investigators.find((player) => player.id === i.id)
-        const refined = played?.refinedCard
-        const sheets =
-          refined && played.customizations?.[refined]
-            ? { ...i.customizations, [refined]: played.customizations[refined] }
-            : i.customizations
+        const marked = [played?.refinedCard, ...(played?.markedSheets ?? [])].filter(
+          (code) => code !== undefined && !!played?.customizations?.[code],
+        ) as CardCode[]
+        const sheets = marked.length
+          ? {
+              ...i.customizations,
+              ...Object.fromEntries(marked.map((code) => [code, played!.customizations![code]!])),
+            }
+          : i.customizations
+        const quill = String(game.campaignLog?.values['ravenQuill:' + i.id] ?? '')
+          .split(',')
+          .filter(Boolean)
         return {
           ...i,
           deck,
           ...(deck.includes('04109') ||
           deck.includes('08059') ||
           deck.includes('02110') ||
+          quill.length > 0 ||
           Number(game.campaignLog?.values['peltShipment:' + i.id] ?? 0) > 0
             ? {
                 planning: {
                   arcane: deck.filter((c) => c === '04109').length,
                   rabbit: deck.includes('08059'),
                   upgrades: 0,
+                  ...(quill.length ? { quill } : {}),
                   pelt: Number(game.campaignLog?.values['peltShipment:' + i.id] ?? 0),
                 },
               }
@@ -1526,17 +1538,16 @@ export function customize(
   const previous = self.customizations?.[code] ?? {}
   if (
     Object.entries(previous).some(
-      ([key, n]) =>
-        (sheet[key] ?? 0) < n || (key.startsWith('trait:') && !Object.hasOwn(sheet, key)),
+      ([key, n]) => (sheet[key] ?? 0) < n || (key.includes(':') && !Object.hasOwn(sheet, key)),
     )
   )
     throw new Error('customization.permanent')
   const copies = options.copies ?? (self.deck.includes(code) ? 0 : 1)
-  if (!Number.isInteger(copies) || copies < 0 || copies > 2)
+  if (!Number.isInteger(copies) || copies < 0 || copies > 3)
     throw new Error('customization.invalid')
   const wasOwned = self.deck.includes(code)
-  // A bare sheet records traits, but the first copy still uses the normal purchase price and free-fill rules.
-  if (code === '09101' && !wasOwned && customizationCost(sheet) === 0) {
+  // A bare sheet records traits, names or skills, but the first copy still uses the normal purchase price and free-fill rules.
+  if (sheetChoices(code)?.base && !wasOwned && customizationCost(sheet) === 0) {
     if (
       copies !== 1 ||
       (options.remove?.length ?? 0) > 1 ||

@@ -1,4 +1,5 @@
-import { assetBehavior, playerCardBehavior, playerCardDef } from './content'
+import { assetBehavior, playerCardBehavior, type AssetUpgrade } from './content'
+import { assetDef, ownAssetDef } from './customizations'
 import { eventsToDeckBottom } from './state'
 import type {
   Asset,
@@ -13,7 +14,7 @@ import type {
 export function assetTraits(asset: Asset): string[] {
   return [
     ...new Set([
-      ...(playerCardDef(asset.actsAs ?? asset.code)?.traits ?? []),
+      ...(assetDef(asset)?.traits ?? []),
       ...(asset.upgrades ?? []).flatMap((u) => playerCardBehavior(u.code)?.attachedTraits ?? []),
     ]),
   ]
@@ -21,7 +22,7 @@ export function assetTraits(asset: Asset): string[] {
 
 // RR: Attach To, Modifiers. A dash cannot gain a health/sanity value.
 export function assetVitals(asset: Asset, state?: GameState): { health?: number; sanity?: number } {
-  const def = playerCardDef(asset.code)
+  const def = ownAssetDef(asset)
   if (playerCardBehavior(asset.code)?.unlimitedVitals) return { health: Infinity, sanity: Infinity }
   const bonus = (stat: 'health' | 'sanity') =>
     (state
@@ -39,6 +40,11 @@ export function assetVitals(asset: Asset, state?: GameState): { health?: number;
   }
 }
 
+const upgradeValue = (
+  value: number | ((u: AssetUpgrade) => number) | undefined,
+  u: AssetUpgrade,
+): number => (typeof value === 'function' ? value(u) : (value ?? 0))
+
 export function resolvingSkillBonus(state: GameState, investigator: string): number {
   // Multiple active abilities on the same asset do not multiply a constant effect.
   return [...new Set(state.resolvingAssets ?? [])].reduce((sum, id) => {
@@ -47,7 +53,7 @@ export function resolvingSkillBonus(state: GameState, investigator: string): num
     return (
       sum +
       (asset.upgrades ?? []).reduce(
-        (n, u) => n + (playerCardBehavior(u.code)?.attachedResolvingSkills ?? 0),
+        (n, u) => n + upgradeValue(playerCardBehavior(u.code)?.attachedResolvingSkills, u),
         0,
       )
     )
@@ -68,8 +74,10 @@ export function attachedAttackSkillBonus(state: GameState, test: SkillTest): num
   if (test.skill !== 'combat') return 0
   const host = attacking(state, test)
   return (
-    upgradeSum(host, (c) => playerCardBehavior(c)?.attachedAttackSkill) +
-    (host?.nextFightBonus ?? 0)
+    (host?.upgrades ?? []).reduce(
+      (n, u) => n + upgradeValue(playerCardBehavior(u.code)?.attachedAttackSkill, u),
+      0,
+    ) + (host?.nextFightBonus ?? 0)
   )
 }
 
@@ -77,8 +85,13 @@ export function attachedAttackSkillBonus(state: GameState, test: SkillTest): num
 export function attachedAttackDamageBonus(state: GameState, test: SkillTest): number {
   if (test.kind.type !== 'fight' || !test.succeeded) return 0
   const enemy = state.enemies[test.kind.enemy]
-  if (!enemy?.traits?.includes('Monster')) return 0
-  return upgradeSum(attacking(state, test), (c) => playerCardBehavior(c)?.attachedMonsterDamage)
+  const host = attacking(state, test)
+  const any = (host?.upgrades ?? []).reduce(
+    (n, u) => n + (playerCardBehavior(u.code)?.attachedAttackDamage?.(state, test, u) ?? 0),
+    0,
+  )
+  if (!enemy?.traits?.includes('Monster')) return any
+  return any + upgradeSum(host, (c) => playerCardBehavior(c)?.attachedMonsterDamage)
 }
 
 /** Tinker: hand slots are reduced first, then accessory slots. */
@@ -86,8 +99,9 @@ export function assetSlots(asset: Asset, state?: GameState): SlotType[] {
   const parent = state && asset.attachedTo ? state.assets[asset.attachedTo] : undefined
   const free = state && parent ? assetBehavior(state, parent)?.attachmentSlots : undefined
   if (free === 'all') return []
+  if (asset.upgrades?.some((u) => playerCardBehavior(u.code)?.attachedSlotless?.(u))) return []
   const slots = [
-    ...(playerCardDef(asset.code)?.slots ?? []),
+    ...(ownAssetDef(asset)?.slots ?? []),
     ...(asset.upgrades ?? []).flatMap((u) => playerCardBehavior(u.code)?.attachedExtraSlots ?? []),
   ].filter((slot) => free !== 'hand' || slot !== 'hand')
   let reduce = upgradeSum(asset, (c) => playerCardBehavior(c)?.attachedSlotReduction)
