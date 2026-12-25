@@ -2,16 +2,16 @@
 
 Inventario 3c8ee4b5d8100766. Actualizar con `pnpm test investigator-tracking.test.ts -u` y revisar el cambio. La prueba ordinaria detecta diferencias.
 
-- 44 perfiles registrados y 44 mazos iniciales. 39 nombres disponibles en total.
-- 44 de 75 versiones principales disponibles. Faltan 31 códigos.
-- 28 de 67 personajes principales sin ninguna versión jugable.
-- 93 códigos distintos de exclusivas y debilidades declaradas en los perfiles.
+- 52 perfiles registrados y 52 mazos iniciales. 47 nombres disponibles en total.
+- 52 de 75 versiones principales disponibles. Faltan 23 códigos.
+- 20 de 67 personajes principales sin ninguna versión jugable.
+- 110 códigos distintos de exclusivas y debilidades declaradas en los perfiles.
 
 Se cuenta una vez cada nombre original del catálogo. Las versiones usan su código propio. La imagen indica presencia en el manifiesto por idioma y el audio solo indica narración de carta. El registro no acredita una revisión manual de todas las reglas.
 
 ## Personajes principales sin versión jugable
 
-Agatha Crane, Alessandra Zorzi, Amina Zidane, Bob Jenkins, Carson Sinclair, Charlie Kane, Darrell Simmons, Diana Stanley, George Barnaby, Gloria Goldberg, Hank Samson, Jacqueline Fine, Kate Winthrop, Kymani Jones, Kōhaku Narukami, Lily Chen, Lucius Galloway, Luke Robinson, Mandy Thompson, Marion Tavares, Michael McGlen, Norman Withers, Patrice Hathaway, Preston Fairmont, Sister Mary, Tony Morgan, Vincent Lee, Wilson Richards.
+Agatha Crane, Amina Zidane, Charlie Kane, Diana Stanley, George Barnaby, Gloria Goldberg, Hank Samson, Jacqueline Fine, Kate Winthrop, Kymani Jones, Kōhaku Narukami, Lily Chen, Luke Robinson, Mandy Thompson, Marion Tavares, Norman Withers, Patrice Hathaway, Preston Fairmont, Vincent Lee, Wilson Richards.
 
 ## Catálogo por código
 
@@ -51,10 +51,10 @@ Agatha Crane, Alessandra Zorzi, Amina Zidane, Bob Jenkins, Carson Sinclair, Char
 | 05006 | Marie Lambeau | tcu | Principal | Disponible | marie | 05018, 05019 | en, es | — |
 | 06001 | Tommy Muldoon | tde | Principal | Disponible | tommy-original | 06006, 06007 | en, es | — |
 | 06002 | Mandy Thompson | tde | Principal | Sin perfil | — | — | — | — |
-| 06003 | Tony Morgan | tde | Principal | Sin perfil | — | — | — | — |
+| 06003 | Tony Morgan | tde | Principal | Disponible | tony | 06010, 06011, 06011, 06012 | en, es | — |
 | 06004 | Luke Robinson | tde | Principal | Sin perfil | — | — | — | — |
 | 06005 | Patrice Hathaway | tde | Principal | Sin perfil | — | — | — | — |
-| 07001 | Sister Mary | tic | Principal | Sin perfil | — | — | — | — |
+| 07001 | Sister Mary | tic | Principal | Disponible | mary | 07006, 07007 | en, es | — |
 | 07002 | Amanda Sharpe | tic | Principal | Disponible | amanda | 07008, 07009 | en, es | — |
 | 07003 | Trish Scarborough | tic | Principal | Disponible | trish-original | 07010, 07011 | en, es | — |
 | 07004 | Dexter Drake | tic | Principal | Disponible | dexter-original | 07012, 07013 | en, es | — |
@@ -63,23 +63,23 @@ Agatha Crane, Alessandra Zorzi, Amina Zidane, Bob Jenkins, Carson Sinclair, Char
 | 08004 | Norman Withers | eoep | Principal | Sin perfil | — | — | — | — |
 | 08007 | Monterey Jack | eoep | Principal | Disponible | monterey | 08008, 08009 | en, es | — |
 | 08010 | Lily Chen | eoep | Principal | Sin perfil | — | — | — | — |
-| 08016 | Bob Jenkins | eoep | Principal | Sin perfil | — | — | — | — |
-| 09001 | Carson Sinclair | tskp | Principal | Sin perfil | — | — | — | — |
+| 08016 | Bob Jenkins | eoep | Principal | Disponible | bob | 08017, 08018 | en, es | — |
+| 09001 | Carson Sinclair | tskp | Principal | Disponible | carson | 09002, 09002, 09003 | en, es | — |
 | 09004 | Vincent Lee | tskp | Principal | Sin perfil | — | — | — | — |
 | 09008 | Kymani Jones | tskp | Principal | Sin perfil | — | — | — | — |
 | 09011 | Amina Zidane | tskp | Principal | Sin perfil | — | — | — | — |
-| 09015 | Darrell Simmons | tskp | Principal | Sin perfil | — | — | — | — |
+| 09015 | Darrell Simmons | tskp | Principal | Disponible | darrell | 09016, 09017 | en, es | — |
 | 09018 | Charlie Kane | tskp | Principal | Sin perfil | — | — | — | — |
 | 10001 | Wilson Richards | fhvp | Principal | Sin perfil | — | — | — | — |
 | 10004 | Kate Winthrop | fhvp | Principal | Sin perfil | — | — | — | — |
-| 10009 | Alessandra Zorzi | fhvp | Principal | Sin perfil | — | — | — | — |
+| 10009 | Alessandra Zorzi | fhvp | Principal | Disponible | alessandra | 10010, 10010, 10010, 10011 | en, es | — |
 | 10012 | Kōhaku Narukami | fhvp | Principal | Sin perfil | — | — | — | — |
 | 10015 | Hank Samson | fhvp | Principal | Sin perfil | — | — | — | — |
 | 11001 | Marion Tavares | tdcp | Principal | Sin perfil | — | — | — | — |
-| 11004 | Lucius Galloway | tdcp | Principal | Sin perfil | — | — | — | — |
+| 11004 | Lucius Galloway | tdcp | Principal | Disponible | lucius | 11005, 11006 | en, es | — |
 | 11007 | Agatha Crane | tdcp | Principal | Sin perfil | — | — | — | — |
 | 11008 | Agatha Crane | tdcp | Principal | Sin perfil | — | — | — | — |
-| 11011 | Michael McGlen | tdcp | Principal | Sin perfil | — | — | — | — |
+| 11011 | Michael McGlen | tdcp | Principal | Disponible | mcglen | 11012, 11013 | en, es | — |
 | 11014 | Gloria Goldberg | tdcp | Principal | Sin perfil | — | — | — | — |
 | 11017 | George Barnaby | tdcp | Principal | Sin perfil | — | — | — | — |
 | 11068b | Lost Homunculus | tdcp | Cara vinculada | Sin perfil | — | — | en, es | — |

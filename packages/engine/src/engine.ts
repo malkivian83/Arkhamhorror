@@ -11,12 +11,18 @@ import { EngineError } from './errors'
 import { settleBorrowedCards } from './borrowed-cards'
 import { handle, settleAttachedTreacheries, settleDepartures } from './handlers'
 import { settleShields } from './interrupts'
+import { influenceBarred } from './isolation'
 import { settleVictorySkills, settleMarks } from './test-outcomes'
 import { prepareGame, type NewGameOptions } from './setup'
 import { releaseOrphanedSeals } from './seals'
 import { effectiveVitals, push } from './state'
-import { assetBehavior, playerCardBehavior, treacheryBehavior } from './content'
-import type { GameState, Message, PlayerInput } from './types'
+import {
+  activeEnemyBehavior,
+  assetBehavior,
+  playerCardBehavior,
+  treacheryBehavior,
+} from './content'
+import type { GameState, Investigator, Message, PlayerInput } from './types'
 
 /** Límite de seguridad contra bucles infinitos de mensajes. */
 const MAX_STEPS = 100_000
@@ -77,6 +83,25 @@ function dynamicVitals(state: GameState): boolean {
   return treacheries
 }
 
+/** Keep up to date which investigators have their text box blank (Stubborn Detective). */
+function settleBlankText(state: GameState): GameState {
+  const blanking = Object.values(state.enemies).filter(
+    (e) => activeEnemyBehavior(e)?.blanksInvestigator,
+  )
+  if (!blanking.length && !state.investigators.some((i) => i.textBlank)) return state
+  const blank = (i: Investigator) =>
+    !i.eliminated && blanking.some((e) => activeEnemyBehavior(e)?.blanksInvestigator?.(state, e, i))
+  if (state.investigators.every((i) => !!i.textBlank === blank(i))) return state
+  return {
+    ...state,
+    investigators: state.investigators.map((i) => {
+      if (!!i.textBlank === blank(i)) return i
+      const { textBlank: was, ...rest } = i
+      return was ? rest : { ...rest, textBlank: true }
+    }),
+  }
+}
+
 /** Procesa la cola hasta vaciarla, hasta que haga falta una decisión o hasta el final. */
 function run(initial: GameState, observer?: EngineObserver): GameState {
   let state = initial
@@ -84,6 +109,10 @@ function run(initial: GameState, observer?: EngineObserver): GameState {
     if (steps >= MAX_STEPS) throw new EngineError('Demasiados mensajes: posible bucle')
     const [message, ...rest] = state.queue as [Message, ...Message[]]
     const before = state
+    if (influenceBarred(state, message)) {
+      state = { ...state, queue: rest }
+      continue
+    }
     // The game goes back as a whole: nothing entered or left play because of it.
     if (message.type === 'UndoAction') {
       state = handle({ ...state, queue: rest }, message)
@@ -103,7 +132,7 @@ function run(initial: GameState, observer?: EngineObserver): GameState {
       ),
       message,
     )
-    state = settleShields(settleAttachedTreacheries(before, state))
+    state = settleBlankText(settleShields(settleAttachedTreacheries(before, state)))
     state = settleDepartures(before, state, message)
     state = settleBorrowedCards(before, state, message)
     state = settleMarks(before, settleVictorySkills(before, state), message)

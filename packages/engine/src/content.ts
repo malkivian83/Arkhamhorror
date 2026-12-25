@@ -8,6 +8,7 @@
  */
 import { assetTraits } from './asset-upgrades'
 import type {
+  AgendaDeck,
   AbilityOption,
   Act,
   Action,
@@ -276,6 +277,21 @@ export interface TreacheryBehavior {
     self: Treachery,
     investigator: InvestigatorId,
   ) => boolean
+  /** In a threat area: modifies its investigator's maximum hand size (Drawing the Sign). */
+  handSize?: number
+  /** Tests that fail on a tie (The 13th Vision). */
+  failsTies?: (state: GameState, self: Treachery, test: SkillTest) => boolean
+  /** In a threat area: kinds of action its investigator cannot take now (Arm Injury). */
+  bansActions?: (state: GameState, self: Treachery) => string[]
+  /** Receives `afterCompletedAction`. */
+  observesCompletedActions?: boolean
+  /** Its investigator cannot take actions, trigger abilities or play cards (Narcolepsy). */
+  paralyzes?: boolean
+  /**
+   * Its investigator cannot commit cards to other investigators' tests, nor affect them with
+   * player card effects, except by causing damage or horror (Self-Centered).
+   */
+  isolates?: boolean
   /** In a threat area: its investigator pays this many resources per matching committed icon. */
   commitCostPerIcon?: number
   /** Printed [reaction] abilities of a treachery in play (Unbroken Web). */
@@ -389,6 +405,8 @@ export interface TreacheryBehavior {
 }
 
 export interface EnemyBehavior {
+  /** This investigator cannot parley with it (Zamacona). */
+  cannotParley?: (state: GameState, self: Enemy, investigator: InvestigatorId) => boolean
   attacksDealDirect?: boolean
   /** An engaged investigator can only discover clues through investigation results. */
   cluesOnlyByInvestigating?: boolean
@@ -403,6 +421,10 @@ export interface EnemyBehavior {
   immuneToPlayerCards?: boolean
   /** An investigator defeated by this attack is killed instead. */
   attackKills?: boolean
+  /** This investigator can neither attack, damage nor defeat it (Your Worst Nightmare). */
+  cannotBeHarmedBy?: (state: GameState, self: Enemy, investigator: InvestigatorId) => boolean
+  /** The printed text box of this investigator is treated as blank (Stubborn Detective). */
+  blanksInvestigator?: (state: GameState, self: Enemy, investigator: Investigator) => boolean
   canBeAttacked?: (
     state: GameState,
     self: Enemy,
@@ -738,6 +760,10 @@ export interface PlayerCardBehavior {
   /** Subscribe to losses of cards, resources or actions caused by encounter cards. */
   observesLosses?: boolean
   observesTreacheryDiscard?: boolean
+  /** Reacts to any treachery entering play (Darrell's Kodak). */
+  observesTreacheryEntry?: boolean
+  /** Who may control an asset its controller is playing (Shrewd Dealings). */
+  choosesController?: (state: GameState, self: Asset, code: CardCode) => InvestigatorId[]
   observesHealing?: boolean
   /** Healing beyond an investigator's damage or horror still counts and is kept on this asset. */
   storesExcessHealing?: boolean
@@ -791,6 +817,8 @@ export interface PlayerCardBehavior {
   blanksAttachedAsset?: boolean
   attachedDoomDiscount?: number
   observesLethalAssignments?: boolean
+  /** Its reactions to assigned damage happen even if that damage defeats it (Guardian Angel). */
+  reactsWhenDefeated?: boolean
   observesAssetDiscards?: boolean
   attachedExtraSlots?: SlotType[]
   attachedTraits?: string[]
@@ -1042,6 +1070,8 @@ export interface PlayerCardBehavior {
   playVariants?: (
     state: GameState,
     investigator: InvestigatorId,
+    /** The action to play it is already spent. */
+    paid?: boolean,
     /** `quiet`: an option with a Fight designator does not provoke attacks of opportunity. */
   ) => { id: number; cost: number; label: string; quiet?: boolean }[]
   /** Pure, serializable continuations for delayed decisions and effects. */
@@ -1168,6 +1198,20 @@ export interface PlayerCardBehavior {
   additionalPlayCosts?: (state: GameState, investigator: InvestigatorId) => Message[]
   /** In play: additional resources its controller gains during the upkeep phase. */
   upkeepResources?: number
+  /** Weakness drawn in an opening hand: it is not replaced and stays there (The Tower • XVI). */
+  staysInOpeningHand?: boolean
+  /** In its owner's hand: they cannot commit cards to skill tests (The Tower • XVI). */
+  blocksCommitsInHand?: boolean
+  /** In its owner's hand: they cannot play any other asset (The Devil • XV). */
+  blocksOtherAssetsInHand?: boolean
+  /** In its owner's hand: matching icons lost by each card they commit (Underprepared). */
+  committedIconLoss?: number
+  /** In play: what its owner cannot do now (Damned). */
+  bars?: (state: GameState, self: Asset) => ('draw' | 'gainResources' | 'playAssets')[]
+  /** Its owner neither takes a mulligan nor replaces the weaknesses of the opening hand. */
+  keepsOpeningHand?: (state: GameState, self: Asset) => boolean
+  /** The final agenda of a deck has just entered play. */
+  onFinalAgenda?: (state: GameState, self: Asset, agenda?: AgendaDeck) => Message[]
   /** Printed prohibition against playing this card from hand (Moonstone). */
   cannotPlayFromHand?: boolean
   /** Reactions of owned cards already in the discard pile (Moonstone). */
@@ -1401,6 +1445,15 @@ export interface InvestigatorBehavior {
     /** Only to play cards of this type (Miguel de la Cruz: events). */
     cardType?: PlayerCardDef['type']
     active: (state: GameState, self: Investigator) => boolean
+    /** Decides by itself what it can pay for, instead of the fields above (Tony Morgan). */
+    fits?: {
+      action?: (state: GameState, self: Investigator, action: Action) => boolean
+      ability?: (
+        state: GameState,
+        self: Investigator,
+        ability: Pick<AbilityOption, 'key' | 'actionKind' | 'parley' | 'then' | 'target'>,
+      ) => boolean
+    }
   }
   /** Additional resources collected in the upkeep phase (Jenny Barnes). */
   upkeepResources?: number
@@ -1424,7 +1477,7 @@ export function investigatorBehavior(code: CardCode): InvestigatorBehavior | und
 
 /** Rules of the investigator card in front of the player, which may have been replaced. */
 export const frontBehavior = (self: Investigator): InvestigatorBehavior | undefined =>
-  investigatorBehavior(self.front ?? self.id)
+  self.textBlank ? undefined : investigatorBehavior(self.front ?? self.id)
 
 const playerCards = new Map<CardCode, PlayerCardDef>()
 const playerBehaviors = new Map<CardCode, PlayerCardBehavior>()
@@ -1573,10 +1626,13 @@ export function deckOptionAllows(option: DeckOption, card: PlayerCardDef): boole
   return (
     (card.xp ?? 0) >= (option.minLevel ?? 0) &&
     (!option.type || card.type === option.type) &&
+    (!option.types || option.types.includes(card.type)) &&
     (card.xp ?? 0) <= option.maxLevel &&
     (option.classes.length === 0 ||
       (card.classes ?? [card.class]).some((f) => option.classes.includes(f))) &&
-    (!option.traits || card.traits.some((t) => option.traits!.includes(t))) &&
+    (!option.traits ||
+      card.traits.some((t) => option.traits!.includes(t)) ||
+      !!option.codes?.includes(card.code)) &&
     (!option.uses || card.uses?.type === option.uses)
   )
 }

@@ -382,3 +382,51 @@ it('exposes the public events beneath Sefina without exposing her private hand',
   expect(table.investigators[0]!.beneath).toEqual(['01088', '01050'])
   expect(table.investigators[0]!.hand).toEqual([])
 })
+
+it('shows everyone the bounties, evidence and tarot card on the table', () => {
+  const g = throughSetup(
+    startScenario(newCampaign('night-of-the-zealot', ['tony', 'darrell'], 'standard'), 8),
+  )
+  const [a, b] = g.investigators
+  const s = dispatch(
+    { ...g, pending: null, queue: [] },
+    {
+      type: 'SpawnEnemy',
+      card: {
+        kind: 'enemy',
+        code: 'test-ghoul',
+        name: 'Ghoul',
+        fight: 2,
+        health: 2,
+        evade: 2,
+        damage: 1,
+        horror: 1,
+        keywords: [],
+      },
+      location: a!.location!,
+      engageWith: null,
+    },
+  )
+  const enemy = Object.values(s.enemies).find((e) => e.code === 'test-ghoul')!
+  const shown = tableView(
+    {
+      ...s,
+      enemies: { [enemy.id]: { ...enemy, bounties: 2, evidence: 1 } },
+      assets: {
+        tarot: {
+          id: 'tarot',
+          code: '54014',
+          owner: a!.id,
+          damage: 0,
+          horror: 0,
+          exhausted: false,
+          uses: 0,
+          abilityState: { tarot: 'death', reversed: true, turnTaken: true },
+        },
+      },
+    },
+    b!.id,
+  )
+  expect(shown.enemies[enemy.id]).toMatchObject({ bounties: 2, evidence: 1 })
+  expect(shown.assets.tarot?.abilityState).toEqual({ tarot: 'death', reversed: true })
+})

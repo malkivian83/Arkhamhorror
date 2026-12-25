@@ -1,6 +1,24 @@
 /** Newest first. Add translated copy under app.changelog when publishing an update. */
 export const changelog = [
   {
+    id: 'basic-weaknesses',
+    date: '2026-12-25',
+    title: 'app.changelog.basicWeaknesses.title',
+    items: ['app.changelog.basicWeaknesses.cards', 'app.changelog.basicWeaknesses.rules'],
+  },
+  {
+    id: 'tony-alessandra-bob-carson',
+    date: '2026-12-25',
+    title: 'app.changelog.bountyProfiles.title',
+    items: ['app.changelog.bountyProfiles.cards', 'app.changelog.bountyProfiles.rules'],
+  },
+  {
+    id: 'mary-lucius-mcglen-darrell',
+    date: '2026-12-24',
+    title: 'app.changelog.fourProfiles.title',
+    items: ['app.changelog.fourProfiles.cards', 'app.changelog.fourProfiles.rules'],
+  },
+  {
     id: 'tarot-reading',
     date: '2026-12-24',
     title: 'app.changelog.tarotReading.title',

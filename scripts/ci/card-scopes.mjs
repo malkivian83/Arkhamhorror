@@ -52,6 +52,18 @@ const modules = {
   'hemlock-vale': ['apps/web/src/game/hemlock-vale-'],
   'edge-of-the-earth': ['apps/web/src/game/edge-of-the-earth-'],
   'finn-calvin': ['apps/web/src/game/finn-calvin', 'scripts/cards-import/finn-calvin.test.mjs'],
+  'basic-weaknesses': [
+    'apps/web/src/game/basic-weaknesses',
+    'scripts/cards-import/basic-weaknesses.test.mjs',
+  ],
+  'tony-alessandra-bob-carson': [
+    'apps/web/src/game/tony-alessandra-bob-carson',
+    'scripts/cards-import/tony-alessandra-bob-carson.test.mjs',
+  ],
+  'mary-lucius-mcglen-darrell': [
+    'apps/web/src/game/mary-lucius-mcglen-darrell',
+    'scripts/cards-import/mary-lucius-mcglen-darrell.test.mjs',
+  ],
   'trish-dexter': ['apps/web/src/game/trish-dexter', 'scripts/cards-import/trish-dexter.test.mjs'],
   'william-yorick': [
     'apps/web/src/game/william-yorick.test.ts',

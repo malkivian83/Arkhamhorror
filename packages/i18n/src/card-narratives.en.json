@@ -1,5 +1,15 @@
 {
-  "10026": { "group": "player", "typeCode": "event", "flavor": "\"H-hands where I can see 'em!\"" },
+  "10009": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "flavor": "\"I love a good party.\"",
+    "backFlavor": "Alessandra's life of carefree luxury enables her to hop from a stately gala in New York City to a banquet with the Maharaja of India with ease. The Countess has sampled every dish, drink, and dame from Marrakesh to Chicago. The regal title is just an act, however: behind the scenes, Alessandra uses her cover to pilfer from art galleries, banks, and the hearts and pocketbooks of the rich and frivolous. Her silver tongue has gotten her into and out of plenty of trouble. A new job with the shadowy Zamacona brought Alessandra to Arkham, Massachusetts, where the Countess learned that more lurks beyond the suggestible rich and frivolous excess than she previously thought."
+  },
+  "10026": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "\"H-hands where I can see 'em!\""
+  },
   "10049": {
     "group": "player",
     "typeCode": "event",
@@ -19,6 +29,23 @@
     "group": "player",
     "typeCode": "skill",
     "flavor": "The dreaming mind is as deep as any sea."
+  },
+  "11004": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "flavor": "\"I'm just glad all my dreams have stayed in my head.\"",
+    "backFlavor": "A Southern transplant raised in New York, Lucius has made quite a name for himself writing dreamy poetry alongside the intellectuals, artists, and musicians of Harlem. What his contemporaries don't know is that the hazy underwater city Lucius describes is inspired not by New York, but by the nightmarish dreams of his missing partner, Rudi. Before he disappeared, Rudi spoke of a cabal of fellow dreamers in Arkham who shared these unsettling visions. Now, Lucius has taken on the role of guest lecturer at Miskatonic University as he searches for his lost lover, and perhaps the source of his own horrifying dreams..."
+  },
+  "11011": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "flavor": "\"Don't care if it's a god. If it crosses me, it's gonna regret it.\"",
+    "backFlavor": "Michael McGlen was a man of few words. He didn't need to talk much; he had Fast Louis for that. The two of them were O'Bannion's best soldiers, making sure the gang was respected throughout Arkham... until the night the thing in the river dragged Louis off the dock to tear him to pieces beneath the water. Michael thought his bosses would call him crazy when he told them what happened, but the truth was worse: they told him they believed him and to let the matter lie. But Michael can't just let the death of his partner, or the things he saw that night, go unpunished. He's still a man of few words. Now he'll let his gun do the talking."
+  },
+  "11013": {
+    "group": "investigators",
+    "typeCode": "treachery",
+    "flavor": "\"You, uh... going hunting, Mr. McGlen?\""
   },
   "11020": {
     "group": "player",
@@ -118,13 +145,32 @@
     "flavor": "You must stop the rite at any cost. You could scour the cistern for a means to stop the cult, or you could try to chop their profane idol to tinder!",
     "backFlavor": "As you chop the burning tree to tinder, an unearthly howl fills the room. Ignoring it, you continue your attack, placing well-timed strike after well-timed strike to destroy the ancient evil. Eventually, the former effigy of the Brethren's goddess lies in pieces."
   },
+  "53012": {
+    "group": "investigators",
+    "typeCode": "asset",
+    "flavor": "\"Plants!\""
+  },
+  "53014": {
+    "group": "investigators",
+    "typeCode": "treachery",
+    "flavor": "Your scarlet signature drips from its surface."
+  },
+  "53015": {
+    "group": "investigators",
+    "typeCode": "treachery",
+    "flavor": "One way or another, the debt shall be repaid."
+  },
   "60301": {
     "group": "investigators",
     "typeCode": "investigator",
     "flavor": "\"I can top that.\"",
     "backFlavor": "Winifred - Weethao as her parents know her, Wini to her friends - was one of the smartest kids in her reservation school. However, her reckless attitude and lack of respect for authority meant she often got herself into trouble. The course of her life changed forever when she found an old biplane in a farmer's garage and decided to \"take it out for a spin.\" The owner, a former pilot in the Great War, was awestruck by her natural talent and offered to teach her what he knew. Now Wini is known as the \"woman without fear,\" showing off her skills in barnstormers all across the country. That nickname would be tested when, during one of her shows, she spotted a creature she could scarcely describe: a thing with leathery wings and a single, mutated, pus-filled eye."
   },
-  "60302": { "group": "investigators", "typeCode": "skill", "flavor": "\"Told you.\"" },
+  "60302": {
+    "group": "investigators",
+    "typeCode": "skill",
+    "flavor": "\"Told you.\""
+  },
   "71002": {
     "group": "gala",
     "typeCode": "agenda",
@@ -413,7 +459,11 @@
     "typeCode": "skill",
     "flavor": "The real war has only just begun."
   },
-  "03008": { "group": "investigators", "typeCode": "treachery", "flavor": "War never changes." },
+  "03008": {
+    "group": "investigators",
+    "typeCode": "treachery",
+    "flavor": "War never changes."
+  },
   "01105": {
     "group": "zealot",
     "typeCode": "agenda",
@@ -587,7 +637,11 @@
     "flavor": "With or without Daniel, you have to get out of this place as soon as you can.",
     "backFlavor": "An orderly's scream echoes across the hall. Within moments, an alarm rings loudly throughout the institution. Nurses and guards rush through the asylum in a desperate attempt to control the situation. You feel dazed, and your vision is spotty, as though you've been struck by something heavy. The walls blur together and twist. Creatures begin to emerge out of the crevices and corners that did not exist moments before."
   },
-  "03167": { "group": "carcosa", "typeCode": "act", "flavor": "All hell has broken loose." },
+  "03167": {
+    "group": "carcosa",
+    "typeCode": "act",
+    "flavor": "All hell has broken loose."
+  },
   "03201": {
     "group": "carcosa",
     "typeCode": "agenda",
@@ -1217,7 +1271,11 @@
     "flavor": "\"Relax, tough guy. I'll handle this. You stand over there and look pretty.\"",
     "backFlavor": "Daniela always figured she had a good life. She had a loving, boisterous family. She had a steady job that used her brains and her hands. She had enough money to spend on fast cars, pretty girls, and her motorcycle, Gabriel. Then her brother, Ramon, got caught up in some trouble. Her mother warned her to be careful, that darkness lay ahead. Daniela set a glass of water behind the door for her mother's sake, to catch evil spirits - just as she'd been taught as a child. When Daniela awoke to find it shattered, she was determined to figure out what happened and fix it. Just like she always did."
   },
-  "08003": { "group": "investigators", "typeCode": "enemy", "flavor": "Debt is a family affair." },
+  "08003": {
+    "group": "investigators",
+    "typeCode": "enemy",
+    "flavor": "Debt is a family affair."
+  },
   "08007": {
     "group": "investigators",
     "typeCode": "investigator",
@@ -1254,7 +1312,11 @@
     "typeCode": "event",
     "flavor": "A grisly future is laid before you.\nDo you turn away? Or do you embrace it?"
   },
-  "09099": { "group": "player", "typeCode": "asset", "flavor": "But wait - there's more!" },
+  "09099": {
+    "group": "player",
+    "typeCode": "asset",
+    "flavor": "But wait - there's more!"
+  },
   "01582": {
     "group": "player",
     "typeCode": "asset",
@@ -1265,13 +1327,21 @@
     "typeCode": "asset",
     "flavor": "\"Do not be frightened by what you see.\nBe frightened by what you cannot see.\""
   },
-  "09065": { "group": "player", "typeCode": "event", "flavor": "\"Thanks! It has pockets!\"" },
+  "09065": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "\"Thanks! It has pockets!\""
+  },
   "05029": {
     "group": "player",
     "typeCode": "event",
     "flavor": "You can't buy happiness, but you can buy pretty much everything else."
   },
-  "06325": { "group": "player", "typeCode": "skill", "flavor": "It's always watching you." },
+  "06325": {
+    "group": "player",
+    "typeCode": "skill",
+    "flavor": "It's always watching you."
+  },
   "05235": {
     "group": "player",
     "typeCode": "asset",
@@ -1292,7 +1362,11 @@
     "typeCode": "event",
     "flavor": "\"Really? You're going to haggle with me now?\""
   },
-  "05231": { "group": "player", "typeCode": "event", "flavor": "... and power corrupts." },
+  "05231": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "... and power corrupts."
+  },
   "11068b": {
     "group": "player",
     "typeCode": "investigator",
@@ -1312,5 +1386,88 @@
     "group": "player",
     "typeCode": "event",
     "flavor": "\"Pleasure doing business with you, Ms. O'Bannion.\""
+  },
+  "07001": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "flavor": "\"The Lord watches over my path. I am armored in faith.\"",
+    "backFlavor": "The more Sister Mary learns of the strange and arcane forces that sometimes manifest in this world, the more certain she is that she has been set upon a path to ward off these forces and protect the innocent wherever possible. Armed only with the trappings of her church and an unshakable faith, Sister Mary seeks out every supernatural threat she hears of through her fellow priests and nuns. Other members of her church may dismiss such things as medieval nonsense, but Sister Mary knows the real evils that exist in the shadows - and she knows that if such evils are left unchecked, they will bring ruin and horror to all of creation."
+  },
+  "09015": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "flavor": "\"The truth is darker than any of us know.\"",
+    "backFlavor": "Even while growing up in Arkham, Darrell always knew that there was something not quite right about the strange little town. After graduating from high school, he went to work for the <i>Arkham Advertiser</i> as a photographer, and in the years since, he's scoured every inch of the city. But on one fateful night, he saw something truly indescribable - a horror that shook his world to the core. His editor says he was just seeing things, but he knows the truth. With his trusty camera in tow, he will not rest until he has captured photographic evidence of the horrors that dwell in the shadows of his hometown and beyond. Just one good shot is all he needs."
+  },
+  "09017": {
+    "group": "investigators",
+    "typeCode": "treachery",
+    "flavor": "Irrefutable proof, reduced to nothing by the light of day."
+  },
+  "06003": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "flavor": "\"When I find that beast, I'll put it down for good.\"",
+    "backFlavor": "Tony's tracked down low-life scum in every lousy corner of the world, but nothing could have prepared him for the thing he killed in Innsmouth. It had the form of a man, more or less, but it was covered in loathsome scales and slime, like some horrid creature of the deep. It stank of salt water, rotten fish, and blood. He should've let it go when it dove into the river, but he'd never let a bounty escape before, and he wasn't about to start then. Ever since, he's found a new kind of dirtbag to hunt. Ordinary mobster or otherworldly monster, Tony will take it down... if someone is willing to pay him for it."
+  },
+  "08016": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "backFlavor": "According to Bob, the secret to success as a salesman is persistence. People just need to be told what it is that they want. Repeatedly. Recently, Bob came into possession of a handful of \"cursed\" golden coins, and he hopes the same persistence he so famously advocates will help him to uncover their origin and purpose. If he plays his cards right, maybe this will be his big score. Maybe he'll finally be able to retire and buy that boat he's had his eye on and spend the rest of his days fishing in a tropical paradise. Or maybe Bob will finally come to see all that glitters is not gold."
+  },
+  "08017": {
+    "group": "investigators",
+    "typeCode": "asset",
+    "flavor": "\"You say the 'end of the world.' I hear 'business opportunity.'\""
+  },
+  "08018": {
+    "group": "investigators",
+    "typeCode": "treachery",
+    "flavor": "Worshipped by its own cult, one might say."
+  },
+  "09001": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "backFlavor": "Carson Sinclair has served three generations of the Webb family in Arkham. Always proper, Carson watched with disapproval as his most recent employer, Hercule Webb, began bringing bizarre artifacts and profane tomes into the house, aided in these endeavors by Webb's business manager, Dupuis. When Mr. Webb was swallowed by a dimensional rift, no one believed Carson's description of the harrowing event. Carson has devoted himself to proving Dupuis's guilt, and to restoring the children as the rightful heirs to the Webb fortune."
+  },
+  "01101": {
+    "group": "investigators",
+    "typeCode": "enemy",
+    "flavor": "You knew you shouldn't have borrowed money from the O'Bannion gang. It seems like they're always looking to collect at the worst times."
+  },
+  "01102": {
+    "group": "investigators",
+    "typeCode": "enemy",
+    "flavor": "You'll never forget the day you learned the true secret of the Silver Twilight Lodge's inner circle. The truth is too terrible for the Lodge to let you live."
+  },
+  "01103": {
+    "group": "investigators",
+    "typeCode": "enemy",
+    "flavor": "Despite everything, he still won't believe you had nothing to do with those murders."
+  },
+  "02037": {
+    "group": "investigators",
+    "typeCode": "treachery",
+    "flavor": "One man's loan is another man's treasure."
+  },
+  "03042": {
+    "group": "investigators",
+    "typeCode": "enemy",
+    "flavor": "To the ends of the earth, and back."
+  },
+  "04042": {
+    "group": "investigators",
+    "typeCode": "treachery",
+    "flavor": "It is meant for you.\nIt always has been."
+  },
+  "05041": {
+    "group": "investigators",
+    "typeCode": "treachery",
+    "flavor": "The first twelve were false…"
+  },
+  "07039": {
+    "group": "investigators",
+    "typeCode": "treachery",
+    "flavor": "We all have wings, but they have not been of any avail to us and if we could tear them off, we would do so.\n - Franz Kafka, \"The Blue Octavo Notebooks\""
   }
 }

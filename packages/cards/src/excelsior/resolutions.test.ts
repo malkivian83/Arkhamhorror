@@ -1,4 +1,4 @@
-import { dispatch, type GameState } from '@lcg/engine'
+import { dispatch, playerCardDef, type GameState } from '@lcg/engine'
 import { choose, during, labels, throughSetup } from '@lcg/engine/testing'
 import { describe, expect, it } from 'vitest'
 import { finishScenario, newCampaign, startScenario } from '../campaign'
@@ -56,8 +56,9 @@ describe('Resoluciones', () => {
     expect(game.campaignLog?.notes).toContain('murdersContinueUnsolved')
     const added = game.campaignLog?.investigators[DANIELA]?.storyAssets ?? []
     expect(added[0]).toBe(CODES.whatHaveYouDone)
-    // Amnesia o Paranoia (Locura) de la caja básica.
-    expect(['12097', '12101']).toContain(added[1])
+    const weakness = playerCardDef(added[1]!)!
+    expect(weakness.weakness).toBe('basicweakness')
+    expect(weakness.traits.some((t) => t === 'Madness' || t === 'Detective')).toBe(true)
   })
 
   it('volver a jugar deja la campaña en el mismo escenario sin experiencia', () => {

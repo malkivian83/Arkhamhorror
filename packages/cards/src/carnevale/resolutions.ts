@@ -1,7 +1,5 @@
 import {
   allPlayerCardDefs,
-  playerCardBehavior,
-  treacheryBehavior,
   leadInvestigator,
   nextInt,
   push,
@@ -10,6 +8,7 @@ import {
   type Message,
   type ScenarioOutcome,
 } from '@lcg/engine'
+import { basicWeaknessesFor } from '../decks'
 import { endScenario, recordNote } from '../scenario-helpers'
 import { C } from './codes'
 import { onSpecific, rescued, sacrificed, specific } from './helpers'
@@ -44,18 +43,13 @@ onSpecific('carnevaleRewards', (s, data) => {
 })
 onSpecific('carnevaleAdditionalRewards', (s) => {
   if (!rescued(s).length && sacrificed(s).length) {
-    const pool = allPlayerCardDefs().filter(
-      (c) =>
-        c.weakness === 'basicweakness' &&
-        (!!playerCardBehavior(c.code) || !!treacheryBehavior(c.code)) &&
-        c.traits.some((t) => ['Madness', 'Injury', 'Monster'].includes(t)),
-    )
     let rng = s.rng
     const messages: Message[] = [{ type: 'Story', entry: story('sacrifice') }]
     for (const i of s.investigators) {
+      const pool = basicWeaknessesFor(s, i.id, ['Madness', 'Injury', 'Monster'])
       const [n, next] = nextInt(rng, pool.length)
       rng = next
-      messages.push({ type: 'AddStoryAsset', investigator: i.id, code: pool[n]!.code })
+      messages.push({ type: 'AddStoryAsset', investigator: i.id, code: pool[n]! })
     }
     return push({ ...s, rng }, ...messages)
   }

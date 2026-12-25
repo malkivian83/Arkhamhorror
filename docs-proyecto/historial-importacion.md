@@ -406,3 +406,7 @@
 - Lote 205 publicado en `7fe4c651`: [205](205-decisiones-campana.md). Cinco cartas nuevas y un investigador de reverso, ninguna reedición. Quedaban 14 estándar y 25 perfiles.
 
 - Lote 206 publicado en `4c5b9934`: [206](206-cartas-personalizables.md). Trece cartas personalizables nuevas, ninguna reedición. Quedaban 1 estándar y 25 perfiles.
+
+- Lote 207 publicado en `75e3ef5b`: [207](207-observado-tarot.md). Una carta nueva, ninguna reedición. Quedaban 0 estándar y 25 perfiles.
+
+- Lotes 208, 209 y 210 publicados juntos: ocho perfiles, 17 exclusivas y 53 códigos de debilidades (48 básicas y 5 enlazadas), ninguna reedición. Quedaban 17 perfiles.

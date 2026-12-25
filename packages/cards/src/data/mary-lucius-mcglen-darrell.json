@@ -1,0 +1,202 @@
+[
+  {
+    "code": "07001",
+    "name": "Sister Mary",
+    "subname": "The Nun",
+    "type": "investigator",
+    "class": "guardian",
+    "traits": ["Believer", "Blessed"],
+    "unique": true,
+    "health": 5,
+    "sanity": 9,
+    "skills": { "willpower": 4, "intellect": 2, "combat": 3, "agility": 3 },
+    "deckSize": 30,
+    "deckOptions": [
+      { "classes": ["guardian", "neutral"], "maxLevel": 5 },
+      { "classes": ["mystic"], "maxLevel": 2 }
+    ],
+    "signatures": ["07006", "07007"]
+  },
+  {
+    "code": "07006",
+    "name": "Guardian Angel",
+    "type": "asset",
+    "class": "neutral",
+    "traits": ["Ritual", "Blessed"],
+    "cost": 2,
+    "xp": 0,
+    "icons": { "willpower": 1, "combat": 1, "wild": 1 },
+    "slots": [],
+    "health": 3
+  },
+  {
+    "code": "07007",
+    "name": "Crisis of Faith",
+    "type": "treachery",
+    "class": "neutral",
+    "traits": ["Madness"],
+    "xp": 0,
+    "icons": {},
+    "slots": [],
+    "weakness": "weakness"
+  },
+  {
+    "code": "09015",
+    "name": "Darrell Simmons",
+    "subname": "The Photographer",
+    "type": "investigator",
+    "class": "survivor",
+    "traits": ["Reporter"],
+    "unique": true,
+    "health": 6,
+    "sanity": 8,
+    "skills": { "willpower": 2, "intellect": 5, "combat": 2, "agility": 3 },
+    "deckSize": 30,
+    "deckOptions": [
+      { "classes": ["survivor", "neutral"], "maxLevel": 5 },
+      { "classes": ["seeker"], "maxLevel": 2 }
+    ],
+    "signatures": ["09016", "09017"]
+  },
+  {
+    "code": "09016",
+    "name": "Darrell's Kodak",
+    "subname": "Proof in the Pudding",
+    "type": "asset",
+    "class": "neutral",
+    "traits": ["Item", "Tool"],
+    "cost": 2,
+    "xp": 0,
+    "icons": { "intellect": 1, "agility": 1, "wild": 1 },
+    "slots": [],
+    "uses": { "count": 0, "type": "evidence" }
+  },
+  {
+    "code": "09017",
+    "name": "Ruined Film",
+    "type": "treachery",
+    "class": "neutral",
+    "traits": ["Blunder"],
+    "xp": 0,
+    "icons": {},
+    "slots": [],
+    "weakness": "weakness"
+  },
+  {
+    "code": "11004",
+    "name": "Lucius Galloway",
+    "subname": "The Poet",
+    "type": "investigator",
+    "class": "seeker",
+    "traits": ["Scholar", "Dreamer"],
+    "unique": true,
+    "health": 8,
+    "sanity": 6,
+    "skills": { "willpower": 2, "intellect": 4, "combat": 1, "agility": 5 },
+    "deckSize": 30,
+    "deckOptions": [
+      { "classes": ["seeker", "neutral"], "maxLevel": 5 },
+      { "classes": ["rogue"], "maxLevel": 2 }
+    ],
+    "signatures": ["11005", "11006"]
+  },
+  {
+    "code": "11005",
+    "name": "Book of Verse",
+    "subname": "Un-Commonplace Book",
+    "type": "asset",
+    "class": "neutral",
+    "traits": ["Item", "Tome"],
+    "unique": true,
+    "cost": 2,
+    "xp": 0,
+    "icons": { "wild": 2 },
+    "slots": [],
+    "uses": { "count": 1, "type": "inspiration" }
+  },
+  {
+    "code": "11006",
+    "name": "Dreams of the Flood",
+    "type": "treachery",
+    "class": "neutral",
+    "traits": ["Omen", "Endtimes"],
+    "xp": 0,
+    "icons": {},
+    "slots": [],
+    "weakness": "weakness"
+  },
+  {
+    "code": "11011",
+    "name": "Michael McGlen",
+    "subname": "The Gangster",
+    "type": "investigator",
+    "class": "rogue",
+    "traits": ["Criminal", "Hunter"],
+    "unique": true,
+    "health": 9,
+    "sanity": 5,
+    "skills": { "willpower": 3, "intellect": 1, "combat": 5, "agility": 3 },
+    "deckSize": 30,
+    "deckOptions": [
+      { "classes": ["rogue"], "maxLevel": 3 },
+      { "classes": ["neutral"], "maxLevel": 5 },
+      {
+        "classes": [],
+        "traits": ["Firearm"],
+        "codes": [
+          "01026",
+          "01526",
+          "03304",
+          "04104",
+          "04193",
+          "05229",
+          "05230",
+          "06161",
+          "08087",
+          "08089",
+          "08122",
+          "09023",
+          "09029",
+          "11023",
+          "11030",
+          "11051",
+          "11057",
+          "11062",
+          "52002",
+          "60153",
+          "60159",
+          "60162",
+          "60163",
+          "60172",
+          "60175",
+          "60181",
+          "60327"
+        ],
+        "maxLevel": 5
+      }
+    ],
+    "signatures": ["11012", "11013"]
+  },
+  {
+    "code": "11012",
+    "name": "\"Viola\" Case",
+    "type": "asset",
+    "class": "neutral",
+    "traits": ["Item", "Illicit"],
+    "cost": 2,
+    "xp": 0,
+    "icons": { "willpower": 1, "combat": 1, "agility": 1, "wild": 1 },
+    "slots": ["accessory"]
+  },
+  {
+    "code": "11013",
+    "name": "Confiscation",
+    "type": "treachery",
+    "class": "neutral",
+    "traits": ["Blunder"],
+    "xp": 0,
+    "icons": {},
+    "slots": [],
+    "weakness": "weakness"
+  }
+]

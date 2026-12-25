@@ -13,7 +13,7 @@ El corte corresponde al lote 194 sobre `fa989852`, incluidos los lotes locales 1
 | Indicador | Situación al corte | Objetivo |
 | --- | --- | --- |
 | Códigos estándar del inventario | 1.432 de 1.530 jugables en local, 98 pendientes | Cero pendientes y ninguna impresión duplicada en la tienda |
-| Investigadores | 25 perfiles pendientes, contados aparte | Cada perfil con mazo válido, exclusivas y preparación verificadas |
+| Investigadores | 17 perfiles pendientes, contados aparte | Cada perfil con mazo válido, exclusivas y preparación verificadas |
 | Relaciones entre cartas pendientes | Ocho cartas con enlazadas y una con otra cara | Comprobar cantidades, destino y recuperación sin ofrecer las enlazadas en la tienda |
 | Material de referencia | 97 módulos para 98 códigos y 17 archivos de pruebas específicos para 18 códigos | Cubrir cada regla con pruebas propias, incluidas las que carecen de ejemplo externo |
 
@@ -70,7 +70,7 @@ No quedan códigos estándar pendientes.
 
 ### Grupos siguientes
 
-No quedan grupos de cartas de jugador por empezar. Siguen los 25 perfiles de investigador.
+No quedan grupos de cartas de jugador por empezar. Las debilidades básicas están completas ([lote 210](210-debilidades-basicas.md)). Siguen 17 perfiles de investigador, tras el [lote 209](209-tony-alessandra-bob-carson.md).
 
 Los grupos organizan el trabajo por dependencia principal. Se pueden reunir varios en una entrega de 30–50 cartas si comparten infraestructura y pruebas. Si requieren reglas distintas, conviene avanzar en bloques de 10–20 y mantener abierto el lote hasta completar al menos cinco variantes nuevas mientras queden suficientes cartas viables. Las reediciones se cuentan aparte.
 

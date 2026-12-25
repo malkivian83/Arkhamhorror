@@ -1,4 +1,10 @@
 {
+  "10009": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "flavor": "\"Me encanta una buena fiesta.\"",
+    "backFlavor": "La despreocupada vida de lujos de Alessandra le permite pasar de una elegante gala en Nueva York a un banquete con el maharajá de la India con total facilidad. La condesa ha probado todos los platos, bebidas y damas de Marrakech a Chicago. Sin embargo, el título nobiliario es pura fachada, porque entre bambalinas emplea su tapadera para saquear galerías de arte, bancos y los corazones y carteras de los ricos y frívolos. Su pico de oro la ha metido en tantos problemas como la ha sacado de ellos. Un trabajito con el turbio Zamacona ha traído a Alessandra a Arkham, Massachusetts, donde la condesa ha descubierto que tras los sugestionables ricos y frívolos excesos se oculta mucho más de lo que pensaba."
+  },
   "10026": {
     "group": "player",
     "typeCode": "event",
@@ -24,12 +30,33 @@
     "typeCode": "skill",
     "flavor": "La mente que sueña es tan profunda como cualquier mar."
   },
+  "11004": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "flavor": "\"Me alegro mucho de que todos mis sueños se hayan quedado dentro de mi cabeza.\"",
+    "backFlavor": "Lucius es un sureño emigrado a Nueva York que se ha labrado cierta reputación entre los intelectuales, artistas y músicos de Harlem escribiendo poesía ensoñadora. Lo que no saben sus contemporáneos es que la nebulosa ciudad subacuática que describe Lucius no está inspirada en Nueva York, sino en los sueños de pesadilla de Rudi, su pareja desaparecida. Antes de desaparecer, Rudi habló de una cábala en Arkham de otros soñadores que compartían esas desasosegantes visiones. Ahora, Lucius es profesor invitado en la Universidad Miskatonic mientras busca a su amante perdido, y tal vez el origen de sus propios sueños horripilantes..."
+  },
+  "11011": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "flavor": "\"Me da igual que sea un dios. Si me la juega, se arrepentirá.\"",
+    "backFlavor": "Michael McGlen era un hombre de pocas palabras. No tenía que hablar mucho, porque para eso tenía a Louis el Rápido. Ambos eran los mejores soldados de O’Bannion y se aseguraban de que se respetase a la banda por todo Arkham... hasta la noche en que la cosa del río arrastró a Louis desde el muelle y lo hizo pedazos bajo el agua. Michael pensó que sus jefes lo tacharían de loco si les contaba lo ocurrido, pero la verdad fue peor: le dijeron que le creían y dejaron estar el tema. Michael no puede dejar que la muerte de su socio o las cosas que vio aquella noche queden impunes. Sigue siendo un hombre de pocas palabras. Ahora deja que su arma hable por él."
+  },
+  "11013": {
+    "group": "investigators",
+    "typeCode": "treachery",
+    "flavor": "\"Esto... ¿Se va de caza, Sr. McGlen?\""
+  },
   "11020": {
     "group": "player",
     "typeCode": "asset",
     "flavor": "\"Quien desea combatir primero debe valorar el coste.\""
   },
-  "11116": { "group": "player", "typeCode": "event", "flavor": "\"Pues sí, se lo han tragado.\"" },
+  "11116": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "\"Pues sí, se lo han tragado.\""
+  },
   "12106": {
     "group": "ceniza",
     "typeCode": "agenda",
@@ -118,13 +145,32 @@
     "flavor": "Debes detener el rito a toda costa. Podrías registrar la cisterna en busca de alguna forma de detener a la secta, ¡o bien podrías hacer leña de su ídolo profano!",
     "backFlavor": "Mientras haces leña del árbol ardiente, un aullido sobrenatural llena la cámara. Lo ignoras y prosigues tu ataque, asestando un certero golpe tras otro para destruir el mal primordial. Al final, la antigua efigie de la diosa de los Hermanos yace hecha pedazos."
   },
+  "53012": {
+    "group": "investigators",
+    "typeCode": "asset",
+    "flavor": "\"¡Plantas!\""
+  },
+  "53014": {
+    "group": "investigators",
+    "typeCode": "treachery",
+    "flavor": "Tu firma escarlata gote de su superficie."
+  },
+  "53015": {
+    "group": "investigators",
+    "typeCode": "treachery",
+    "flavor": "Pagarás tu deuda de un modo u otro."
+  },
   "60301": {
     "group": "investigators",
     "typeCode": "investigator",
     "flavor": "\"Puedo mejorar eso.\"",
     "backFlavor": "Winifred —Weethao para sus padres, Wini para sus amigos— se contaba entre los alumnos más listos del colegio de su reserva. Sin embargo, su actitud imprudente y su falta de respeto por la autoridad solían meterla en problemas. El rumbo de su vida cambió para siempre cuando encontró un viejo biplano en el garaje de un granjero y decidió «llevárselo para dar una vuelta». El dueño, que había sido piloto en la Gran Guerra, quedó impresionado por su talento natural y se ofreció a enseñarle lo que sabía. Ahora, Wini es conocida como «la mujer sin miedo» y demuestra sus habilidades en espectáculos de acrobacias por todo el país. Pusieron a prueba ese apodo cuando, durante una de las actuaciones, vio a una criatura que apenas pudo describir: una cosa con alas coriáceas y un único ojo mutado y lleno de pus."
   },
-  "60302": { "group": "investigators", "typeCode": "skill", "flavor": "Te lo dije." },
+  "60302": {
+    "group": "investigators",
+    "typeCode": "skill",
+    "flavor": "Te lo dije."
+  },
   "71002": {
     "group": "gala",
     "typeCode": "agenda",
@@ -710,7 +756,11 @@
     "flavor": "Tienes que salir de este lugar lo antes posible, con Daniel o sin él.",
     "backFlavor": "El grito de un auxiliar resuena en el pasillo. En pocos instantes, una alarma comienza a sonar ruidosamente por toda la institución. Las enfermeras y los guardias empiezan a correr por todo el manicomio intentando controlar la situación. Te notas aturdido, y tu visión es borrosa, como si te hubieran golpeado con algo pesado. Las paredes son un borrón que se funde y retuerce. Comienzan a surgir criaturas de grietas y rincones que no existían hace unos instantes."
   },
-  "03167": { "group": "carcosa", "typeCode": "act", "flavor": "Se ha armado un buen cristo." },
+  "03167": {
+    "group": "carcosa",
+    "typeCode": "act",
+    "flavor": "Se ha armado un buen cristo."
+  },
   "03201": {
     "group": "carcosa",
     "typeCode": "agenda",
@@ -1392,7 +1442,11 @@
     "typeCode": "event",
     "flavor": "Ante ti se presenta un espeluznante futuro. ¿Te das media vuelta? ¿O lo aceptas?"
   },
-  "09099": { "group": "player", "typeCode": "asset", "flavor": "Espera, ¡que hay más!" },
+  "09099": {
+    "group": "player",
+    "typeCode": "asset",
+    "flavor": "Espera, ¡que hay más!"
+  },
   "01582": {
     "group": "player",
     "typeCode": "asset",
@@ -1403,13 +1457,21 @@
     "typeCode": "asset",
     "flavor": "\"Que no te asuste lo que ves. Asústate por lo que no puedes ver.\""
   },
-  "09065": { "group": "player", "typeCode": "event", "flavor": "¡Gracias! ¡Tiene bolsillos!" },
+  "09065": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "¡Gracias! ¡Tiene bolsillos!"
+  },
   "05029": {
     "group": "player",
     "typeCode": "event",
     "flavor": "No puedes comprar la felicidad, pero si que puedes comprar casi todo lo demás."
   },
-  "06325": { "group": "player", "typeCode": "skill", "flavor": "Siempre te está observando" },
+  "06325": {
+    "group": "player",
+    "typeCode": "skill",
+    "flavor": "Siempre te está observando"
+  },
   "05235": {
     "group": "player",
     "typeCode": "asset",
@@ -1430,7 +1492,11 @@
     "typeCode": "event",
     "flavor": "¿En serio? ¿Te vas a poner a regatear ahora?"
   },
-  "05231": { "group": "player", "typeCode": "event", "flavor": "…y el poder corrompe." },
+  "05231": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "…y el poder corrompe."
+  },
   "11068b": {
     "group": "player",
     "typeCode": "investigator",
@@ -1441,10 +1507,97 @@
     "typeCode": "asset",
     "flavor": "Improvisaste este atuendo con los restos de una armadura antigua, mezclados con un blindaje \"a prueba de balas\" más moderno que se usó en la Gran Guerra. Todavía no es gran cosa, pero podría ser suficiente tras hacerle algunas mejoras."
   },
-  "09023": { "group": "player", "typeCode": "event", "flavor": "Es como empuñar una vieja amiga." },
+  "09023": {
+    "group": "player",
+    "typeCode": "event",
+    "flavor": "Es como empuñar una vieja amiga."
+  },
   "09060": {
     "group": "player",
     "typeCode": "event",
     "flavor": "\"Un placer hacer negocios con usted, Srta. O'Bannion.\""
+  },
+  "07001": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "flavor": "El Señor vela en mi camino. Estoy protegida por la fe.",
+    "backFlavor": "Cuantas más cosas descubre la hermana Mary sobre las fuerzas extrañas y arcanas que se manifiestan a veces en este mundo, más segura está de que su destino es seguir un camino para detener a esas fuerzas y proteger a los inocentes donde sea posible. Armada únicamente con los símbolos de su iglesia y una fe inquebrantable, la hermana Mary busca todas las amenazas sobrenaturales de las que tiene noticias a través de otras monjas o sacerdotes. Hay miembros de su iglesia que consideran esas cosas simples supercherías medievales, pero la hermana Mary conoce el mal verdadero que existe en las sombras; y sabe que, si esos males no se atajan, traerán la perdición y el horror a toda la creación."
+  },
+  "09015": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "flavor": "\"La verdad es más siniestra de lo que ninguno sabemos.\"",
+    "backFlavor": "Incluso durante su infancia y adolescencia en Arkham, Darrell siempre supo que había algo que no iba bien en la extraña ciudad. Tras graduarse en el instituto, empezó a trabajar en el Arkham Advertiser como fotógrafo, y en los años que han pasado desde entonces, ha recorrido hasta el último rincón de la ciudad. Sin embargo, una fatídica noche, vio algo verdaderamente indescriptible: un horror que hizo estremecerse su mundo por completo. Su editor dice que está viendo visiones, pero él sabe la verdad. Con su fiel cámara en ristre, no descansará hasta haber capturado pruebas fotográficas de los horrores que moran en las sombras de su ciudad natal y más allá. Sólo necesita una buena foto."
+  },
+  "09017": {
+    "group": "investigators",
+    "typeCode": "treachery",
+    "flavor": "Pruebas irrefutables reducidas a nada por la luz del día."
+  },
+  "06003": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "flavor": "\"Cuando encuentre a ese animal, acabaré con él para siempre.\"",
+    "backFlavor": "Tony ha seguido el rastro de los tipos más infames en los rincones más terribles del mundo, pero nada podría haberlo preparado para la cosa que mató en Innsmouth. Tenía forma de hombre, más o menos, pero estaba cubierto de repugnantes escamas y baba, cómo alguna horrenda criatura de las profundidades. Hedía a agua salada, peces podridos y sangre. Tendría que haberla dejado ir cuando se zambulló en el río, pero jamás había dejado escapar una recompensa, y no iba a empezar entonces. Desde entonces, ha encontrado un nuevo tipo de escoria a la que dar caza. Sean matones normales o monstruos sobrenaturales, Tony acabará con ellos… Si alguien está dispuesto a pagar por que lo haga."
+  },
+  "08016": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "backFlavor": "Según Bob, el secreto del éxito de un vendedor es la persistencia. Hay que decirle a la gente lo que quieren. Repetidamente. Hace poco, Bob se hizo con un puñado de monedas de oro \"malditas\" y espera que la misma persistencia por la que aboga lo ayude a descubrir cuál es su origen y a qué propósito sirven. Si juega bien sus cartas, tal vez sea el mayor negocio de su vida. Quizás pueda jubilarse por fin, comprar el barco al que le tiene echado el ojo y pasar el resto de sus días pescando en un paraíso tropical. O a lo mejor Bob acabe por ver finalmente que no es oro todo lo que reluce."
+  },
+  "08017": {
+    "group": "investigators",
+    "typeCode": "asset",
+    "flavor": "Tú dices \"fin del mundo\", pero yo oigo \"oportunidad de negocio\"."
+  },
+  "08018": {
+    "group": "investigators",
+    "typeCode": "treachery",
+    "flavor": "Podría decirse que lo adora su propia secta."
+  },
+  "09001": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "backFlavor": "Carson Sinclair ha servido a tres generaciones de la familia Webb en Arkham. Siempre correcto, Carson observó con desaprobación cómo su patrón más reciente, Hercule Webb empezaba a traer extraños artefactos y tomos profanos a casa, ayudado en estas actividades por Dupuis, el encargado de los negocios de Webb. Cuando el Sr. Webb fue engullido por una grieta dimensional, nadie creyó la descripción del suceso que hizo Carson, quien se ha entregado a la causa de demostrar la culpabilidad de Dupuis y de lograr que los niños vuelvan a ser los herederos legítimos de la fortuna Webb."
+  },
+  "01101": {
+    "group": "investigators",
+    "typeCode": "enemy",
+    "flavor": "Sabías que no deberías haberle pedido prestado dinero a la banda de O'Bannion. Parece que siempre quieren cobrar en el peor momento posible."
+  },
+  "01102": {
+    "group": "investigators",
+    "typeCode": "enemy",
+    "flavor": "Nunca olvidarás el día en el que descubriste los verdaderos secretos del círculo interno de la Logia del Crepúsculo de Plata. La verdad es demasiado terrible como para que la Logia te deje vivir."
+  },
+  "01103": {
+    "group": "investigators",
+    "typeCode": "enemy",
+    "flavor": "A pesar de todo, sigue sin creerse que no tuvieras nada que ver con esos asesinatos."
+  },
+  "02037": {
+    "group": "investigators",
+    "typeCode": "treachery",
+    "flavor": "El préstamo que pide un hombre es el tesoro de otro."
+  },
+  "03042": {
+    "group": "investigators",
+    "typeCode": "enemy",
+    "flavor": "Hasta los confines de la tierra y más allá"
+  },
+  "04042": {
+    "group": "investigators",
+    "typeCode": "treachery",
+    "flavor": "Es por ti.\nSiempre lo ha sido."
+  },
+  "05041": {
+    "group": "investigators",
+    "typeCode": "treachery",
+    "flavor": "Las doce primeras eran falsas…"
+  },
+  "07039": {
+    "group": "investigators",
+    "typeCode": "treachery",
+    "flavor": "\"todos nosotros tenemos alas, pero no nos han servido de nada y, si pudiésemos, nos las arrancaríamos.\" —Franz Kafka, Redonda"
   }
 }

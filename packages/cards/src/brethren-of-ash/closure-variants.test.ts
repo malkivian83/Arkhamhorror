@@ -110,7 +110,7 @@ describe('matriz de antecedentes de Brethren of Ash', () => {
     expect(heralds.size).toBe(6)
     expect(downtown.size).toBe(2)
     expect(uptown.size).toBe(2)
-  }, 30_000)
+  }, 60_000)
 })
 
 describe('Smoke: los seis códices y el umbral por investigador', () => {

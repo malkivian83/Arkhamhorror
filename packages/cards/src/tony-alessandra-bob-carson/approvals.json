@@ -1,0 +1,102 @@
+{
+  "sourceBundle": "3c8ee4b5d8100766",
+  "rulesRevision": 1,
+  "presentation": "rendered",
+  "sources": {
+    "en": "f84396a106829b912feaf615e1f39c73b8d2eb98d6e110231ac715c845d19642",
+    "es": "bdb88389a479836e7aa7132d36bc244be86ac79bd041693323a2e1e4be6e2ba0"
+  },
+  "cards": [
+    {
+      "code": "06003",
+      "status": "verified",
+      "adapter": "tony-alessandra-bob-carson-v1",
+      "module": "card-06003",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "06010",
+      "status": "verified",
+      "adapter": "tony-alessandra-bob-carson-v1",
+      "module": "card-06010",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "06011",
+      "status": "verified",
+      "adapter": "tony-alessandra-bob-carson-v1",
+      "module": "card-06011",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "06012",
+      "status": "verified",
+      "adapter": "tony-alessandra-bob-carson-v1",
+      "module": "card-06012",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "08016",
+      "status": "verified",
+      "adapter": "tony-alessandra-bob-carson-v1",
+      "module": "card-08016",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "08017",
+      "status": "verified",
+      "adapter": "tony-alessandra-bob-carson-v1",
+      "module": "card-08017",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "08018",
+      "status": "verified",
+      "adapter": "tony-alessandra-bob-carson-v1",
+      "module": "card-08018",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "09001",
+      "status": "verified",
+      "adapter": "tony-alessandra-bob-carson-v1",
+      "module": "card-09001",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "09002",
+      "status": "verified",
+      "adapter": "tony-alessandra-bob-carson-v1",
+      "module": "card-09002",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "09003",
+      "status": "verified",
+      "adapter": "tony-alessandra-bob-carson-v1",
+      "module": "card-09003",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "10009",
+      "status": "verified",
+      "adapter": "tony-alessandra-bob-carson-v1",
+      "module": "card-10009",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "10010",
+      "status": "verified",
+      "adapter": "tony-alessandra-bob-carson-v1",
+      "module": "card-10010",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "10011",
+      "status": "verified",
+      "adapter": "tony-alessandra-bob-carson-v1",
+      "module": "card-10011",
+      "test": "rules.test.ts"
+    }
+  ]
+}

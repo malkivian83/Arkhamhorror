@@ -59,6 +59,12 @@ export type ScenarioTokenValues = Partial<
 // ---------------------------------------------------------------------------
 
 export interface Investigator {
+  /** Last round in which they parleyed. */
+  parleyRound?: number
+  /** Turn (turnStartedAt) in which they last committed a card to another investigator's test. */
+  helpedAtTurn?: number
+  /** Round and turn (turnStartedAt) in which clues were last discovered. */
+  lastDiscovery?: { round: number; turn?: number }
   taboo?: '1.2'
   /** Opt-in history, including canceled attacks, cleared after this investigator's turn. */
   enemiesAttackedSinceTurnEnd?: EnemyId[]
@@ -196,6 +202,10 @@ export interface Investigator {
   /** Acciones realizadas en este turno. */
   actionsTaken?: number
   actionTypesThisTurn?: { turn: number; types: string[] }
+  /** Kinds of skill test (investigate, fight, evade) succeeded at this round. */
+  roundSuccesses?: { round: number; kinds: string[] }
+  /** Its printed text box is treated as blank (Stubborn Detective). */
+  textBlank?: boolean
   /** Types of each of the last three actions completed this turn (Captivating Performance). */
   actionRun?: { turn: number; kinds: string[][] }
   /** Titles that cannot be played this round (Shining Trapezohedron). */
@@ -320,6 +330,10 @@ export interface EnemyCard {
 }
 
 export interface Enemy extends EnemyCard {
+  /** Bounties placed on it (Tony Morgan). */
+  bounties?: number
+  /** Resources placed on it as evidence (Darrell's Kodak). */
+  evidence?: number
   leylines?: number
   /** Keys placed on this enemy (Reawakened Elder Thing). */
   keys?: ChaosToken[]
@@ -428,6 +442,8 @@ export type TreacheryPlacement =
   | { type: 'act'; code: CardCode }
 
 export interface Treachery extends TreacheryCard {
+  /** Resources placed on it as evidence (Darrell's Kodak). */
+  evidence?: number
   /** Printed text is blank through this round, retaining traits and physical placement. */
   blankedUntilRound?: number
   physicalCopy?: { id: string; code: CardCode }
@@ -594,6 +610,14 @@ export interface DeckOption {
   type?: PlayerCardDef['type']
   /** Cards with this printed use type (Akachi: charges). */
   uses?: string
+  /** These cards also qualify, by their printed text (Michael McGlen: names Firearm). */
+  codes?: string[]
+  /** Printed card types, when more than one qualifies (secondary class: event, skill). */
+  types?: PlayerCardDef['type'][]
+  /** At most this many cards may rely on this option (Bob Jenkins: 5 level 0 Rogue). */
+  limit?: number
+  /** Every card relying on this option belongs to one chosen class of `classes`. */
+  oneClass?: boolean
   /** Empty: any class, when the option is defined by traits. */
   classes: string[]
   maxLevel: number
@@ -673,6 +697,10 @@ export interface PlayerCardDef {
   /** "Máximo 1 comprometida por prueba de habilidad". */
   commitLimit?: number
   weakness?: string
+  /** Basic weaknesses: "Campaign Mode only", "Multiplayer only", "[class] investigator only". */
+  weaknessOnly?: { campaign?: boolean; multiplayer?: boolean; class?: string }
+  /** Becoming the bearer of this weakness gives this much experience (Offer You Cannot Refuse). */
+  bearerExperience?: number
   unique?: boolean
   /** Recompensa: solo si se ha ganado y solo al crear el mazo. */
   reward?: boolean
@@ -907,6 +935,7 @@ export type SealHolder =
   | { type: 'investigator'; id: InvestigatorId }
   | { type: 'asset'; id: AssetId }
   | { type: 'enemy'; id: EnemyId }
+  | { type: 'treachery'; id: TreacheryId }
   | { type: 'committed'; code: CardCode; by: InvestigatorId }
   | { type: 'event'; code: CardCode; by: InvestigatorId }
 
@@ -1691,6 +1720,8 @@ type MessageBody =
       additionalActionsPaid?: boolean
       investigator: InvestigatorId
       code: CardCode
+      /** The asset enters play under this investigator's control (Bob Jenkins). */
+      controller?: InvestigatorId
       /** Play the revealed top card of this investigator's deck (Montmartre). */
       fromDeck?: InvestigatorId
       originalOwner?: InvestigatorId
@@ -1719,6 +1750,9 @@ type MessageBody =
       investigator: InvestigatorId
       code: CardCode
       originalOwner?: InvestigatorId
+      controller?: InvestigatorId
+      /** Its player already chose who controls it (Shrewd Dealings). */
+      controllerChosen?: boolean
       effect?: Message[]
       x?: number
       /** It was played from the discard pile (Winging It). */
@@ -2138,6 +2172,12 @@ type MessageBody =
   /** El enemigo se mueve una vez hacia la localización; si se enfrenta, ataca. */
   | { type: 'HuntOnce'; enemy: EnemyId; toward: LocationId; attack?: boolean }
   | { type: 'AddUses'; asset: AssetId; amount: number }
+  /** Place this many bounties on an enemy (Tony Morgan). */
+  | { type: 'PlaceBounties'; enemy: EnemyId; amount: number }
+  | { type: 'AfterParley'; investigator: InvestigatorId; location: LocationId | null }
+  /** Place 1 evidence on an enemy or treachery, or move 1 from it to `to`. */
+  | { type: 'PlaceEvidence'; on: { type: 'enemy' | 'treachery'; id: string } }
+  | { type: 'MoveEvidence'; from: { type: 'enemy' | 'treachery'; id: string }; to: AssetId }
   | { type: 'AttackIfEngaged'; enemy: EnemyId }
   // ----- Queen of Ash -----
   | { type: 'HealEnemy'; enemy: EnemyId; amount: number }
@@ -2666,6 +2706,24 @@ type MessageBody =
       investigator?: InvestigatorId
     }
   | { type: 'AddStoryAsset'; investigator: InvestigatorId; code: CardCode }
+  /**
+   * A weakness leaves its bearer's deck for the rest of the campaign and another one takes its
+   * place, also in the campaign deck (Dark Pact, Doomed, Offer You Cannot Refuse).
+   */
+  | {
+      type: 'ReplaceWeakness'
+      investigator: InvestigatorId
+      from: CardCode
+      to: CardCode
+      /** Where the new one goes during this game; nowhere once the game is ending. */
+      zone?: 'discard' | 'deckBottom'
+      /** The old one, if it is resolving as a treachery. */
+      treachery?: TreacheryId
+    }
+  /** Remove from the game every copy (same title) of that card its owner has anywhere. */
+  | { type: 'RemoveCopiesFromGame'; investigator: InvestigatorId; code: CardCode }
+  /** A weakness enemy is shuffled into its bearer's deck. */
+  | { type: 'ShuffleEnemyIntoDeck'; enemy: EnemyId }
   | { type: 'InitializeExpedition' }
   | { type: 'InitializeValley' }
   | { type: 'SetValleyTime'; day: ValleyDay; time: ValleyTime }
@@ -3141,6 +3199,7 @@ export type Trigger =
       type: 'afterTokenManipulated'
       investigator: InvestigatorId
       operation: 'seal' | 'cancel' | 'ignore'
+      token?: ChaosToken
     }
   | { type: 'gameBegins'; openingHands: Record<InvestigatorId, CardCode[]> }
   | {
@@ -3208,6 +3267,9 @@ export type Trigger =
       amount?: number
       /** No quedan pistas en la localización. */
       last?: boolean
+      /** First time this investigator discovers clues this round / during this turn of theirs. */
+      firstThisRound?: boolean
+      firstThisTurn?: boolean
     }
   | {
       type: 'afterTakeControlOfClues'
@@ -3372,6 +3434,8 @@ export type Trigger =
     }
   | { type: 'afterCancelRevelation'; card: CardCode; weakness: boolean }
   | { type: 'afterEvade'; investigator: InvestigatorId; enemy: EnemyId }
+  /** Any treachery entering play, only emitted for `observesTreacheryEntry`. */
+  | { type: 'treacheryEntersPlay'; treachery: TreacheryId }
   | {
       type: 'afterTakeDamage'
       investigator: InvestigatorId
@@ -3479,7 +3543,12 @@ export type Trigger =
       excess?: number
     }
   /** Después de realizar una acción de negociar (Salón de baile, Sala de estar). */
-  | { type: 'afterParley'; investigator: InvestigatorId; location: LocationId | null }
+  | {
+      type: 'afterParley'
+      investigator: InvestigatorId
+      location: LocationId | null
+      firstThisRound?: boolean
+    }
 
 /** Parámetros que acompañan a una clave i18n (nombres, cantidades…). */
 export type LabelParams = Record<string, string | number>
@@ -3710,6 +3779,8 @@ export interface TurnActionGrant {
 }
 
 export interface GameState {
+  /** Last asset defeated whose reactions still see the damage it was just assigned. */
+  defeatedByAssignment?: Asset
   /** Only while validating pre-Grimoire histories. */
   legacyReplay?: true
   bondedEncounterPlays?: Record<CardCode, number>
@@ -3922,6 +3993,8 @@ export interface GameState {
   }
   /** Exiled player cards: removed from the game and from their owner's campaign deck. */
   exiled?: { investigator: InvestigatorId; code: CardCode }[]
+  /** Weaknesses replaced by another one in their bearer's campaign deck. */
+  replacedWeaknesses?: { investigator: InvestigatorId; from: CardCode; to: CardCode }[]
   /** Mystifying Song: the agenda cannot advance by its doom threshold during this phase. */
   agendaHeld?: { phase: Phase; round: number }
   /** Ataque cancelado que aún no se ha resuelto. */

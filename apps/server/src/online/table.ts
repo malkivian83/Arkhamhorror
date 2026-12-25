@@ -240,6 +240,8 @@ export function tableView(g: GameState, mine: string | undefined): OnlineTable {
         'doom',
         'clues',
         'leads',
+        'evidence',
+        'bounties',
       ]),
     ),
     assets: entities(g.assets, (a) => ({
@@ -255,6 +257,9 @@ export function tableView(g: GameState, mine: string | undefined): OnlineTable {
         'noSlot',
         'clues',
       ]),
+      ...(a.abilityState?.evidence || a.abilityState?.tarot
+        ? { abilityState: pick(a.abilityState, ['evidence', 'tarot', 'reversed']) }
+        : {}),
       ...(a.flexibleSlot ? { flexibleSlot: a.flexibleSlot } : {}),
       ...(a.attachedTo ? { attachedTo: a.attachedTo } : {}),
       ...(a.storedCards
@@ -310,6 +315,7 @@ export function tableView(g: GameState, mine: string | undefined): OnlineTable {
             'clues',
             'horror',
             'hidden',
+            'evidence',
           ])
     }),
     stories: entities(g.stories ?? {}, (s) =>

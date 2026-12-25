@@ -1,0 +1,258 @@
+[
+  {
+    "art": "07001",
+    "language": "en",
+    "path": "/local-assets/cards/en/07001.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/cards/07001.avif",
+    "bytes": 97540,
+    "sha256": "7aa7c93435f290bff6b802fa5473ff2218994e48b9640ba06b080c0285606dc6"
+  },
+  {
+    "art": "07001b",
+    "language": "en",
+    "path": "/local-assets/cards/en/07001b.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/cards/07001b.avif",
+    "bytes": 98788,
+    "sha256": "286f3e2a9f25ed50a2540edbffb9ea1770d42113df2b7bd9322f62ebfb289399"
+  },
+  {
+    "art": "07006",
+    "language": "en",
+    "path": "/local-assets/cards/en/07006.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/cards/07006.avif",
+    "bytes": 115287,
+    "sha256": "0ac6af705241d54cf44c6aad67d6c78eded9af89e48406c794110a993a21c45e"
+  },
+  {
+    "art": "07007",
+    "language": "en",
+    "path": "/local-assets/cards/en/07007.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/cards/07007.avif",
+    "bytes": 105772,
+    "sha256": "1c60859b0aed02f1eac0bebcfd1c07855b308230a567fd5507a5fee67c650a2a"
+  },
+  {
+    "art": "09015",
+    "language": "en",
+    "path": "/local-assets/cards/en/09015.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/cards/09015.avif",
+    "bytes": 62590,
+    "sha256": "1926e118345979d798502ae9db7fd86029f646953680a5613b1784d2cdd075ee"
+  },
+  {
+    "art": "09015b",
+    "language": "en",
+    "path": "/local-assets/cards/en/09015b.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/cards/09015b.avif",
+    "bytes": 84289,
+    "sha256": "d275df428a351e85fd30075d6911e59ba83738ff954e120eae10dbac0a3ab8f9"
+  },
+  {
+    "art": "09016",
+    "language": "en",
+    "path": "/local-assets/cards/en/09016.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/cards/09016.avif",
+    "bytes": 72077,
+    "sha256": "be50f1400504f819f0a15f60353a328f005017cb92f05a846dacecfa40075a49"
+  },
+  {
+    "art": "09017",
+    "language": "en",
+    "path": "/local-assets/cards/en/09017.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/cards/09017.avif",
+    "bytes": 64964,
+    "sha256": "3d99b2219e3d449dc7b8d60842700537a83cb42a49fc1b6b4217936bcf4ac680"
+  },
+  {
+    "art": "11004",
+    "language": "en",
+    "path": "/local-assets/cards/en/11004.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/cards/11004.avif",
+    "bytes": 88605,
+    "sha256": "f1e9c99578430414a1a6cf2e407aac2c8e8b9bbba7cbb05c7ffb8cb40a479aa1"
+  },
+  {
+    "art": "11004b",
+    "language": "en",
+    "path": "/local-assets/cards/en/11004b.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/cards/11004b.avif",
+    "bytes": 93409,
+    "sha256": "6ac068ee675590dc78abd87e7ee595b8d3f410e3713486aca0df71b650e00041"
+  },
+  {
+    "art": "11005",
+    "language": "en",
+    "path": "/local-assets/cards/en/11005.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/cards/11005.avif",
+    "bytes": 82531,
+    "sha256": "de253b5219a82a0b404eaee174d5a08359f7cf97f4ae857b6df2a5e06baf5c66"
+  },
+  {
+    "art": "11006",
+    "language": "en",
+    "path": "/local-assets/cards/en/11006.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/cards/11006.avif",
+    "bytes": 73403,
+    "sha256": "52cec5dc28426034c79b02ab36da3a6c346fa4ae2d9a95db4be48985d3646f48"
+  },
+  {
+    "art": "11011",
+    "language": "en",
+    "path": "/local-assets/cards/en/11011.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/cards/11011.avif",
+    "bytes": 73304,
+    "sha256": "b54f7347d351533b0f5c13025d83866613813fc5888e5344cdd2a79075321796"
+  },
+  {
+    "art": "11011b",
+    "language": "en",
+    "path": "/local-assets/cards/en/11011b.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/cards/11011b.avif",
+    "bytes": 90889,
+    "sha256": "37a775ddeb91503789b5e3eea2f7fadc04eb7fc39b7f3194ace36e231e64591c"
+  },
+  {
+    "art": "11012",
+    "language": "en",
+    "path": "/local-assets/cards/en/11012.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/cards/11012.avif",
+    "bytes": 105520,
+    "sha256": "f0cf245931b4011adc007932791f0377367ee32ffaebfe282c20157abad4f6f3"
+  },
+  {
+    "art": "11013",
+    "language": "en",
+    "path": "/local-assets/cards/en/11013.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/cards/11013.avif",
+    "bytes": 78437,
+    "sha256": "c5a5a1ce17d32a33439c9b5dcef0d30eb9a32718883226cf033baf179546ce96"
+  },
+  {
+    "art": "07001",
+    "language": "es",
+    "path": "/local-assets/cards/es/07001.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/es/cards/07001.avif",
+    "bytes": 87121,
+    "sha256": "f46fead05f361d52ffc6f3e2e7ead19d39b8d9a926dce7c74c41fb8bdf60dc65"
+  },
+  {
+    "art": "07001b",
+    "language": "es",
+    "path": "/local-assets/cards/es/07001b.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/es/cards/07001b.avif",
+    "bytes": 97130,
+    "sha256": "05b5a1abbc55c79e03dff1b8b6fe091df2f2aa36fcd47ccbe2b174744a9668b2"
+  },
+  {
+    "art": "07006",
+    "language": "es",
+    "path": "/local-assets/cards/es/07006.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/es/cards/07006.avif",
+    "bytes": 121822,
+    "sha256": "6294c9ab8995c01622ee38255edba544d97834b08adc83457f6e88f05b6ecd78"
+  },
+  {
+    "art": "07007",
+    "language": "es",
+    "path": "/local-assets/cards/es/07007.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/es/cards/07007.avif",
+    "bytes": 103379,
+    "sha256": "e0fb79a22da4119ee28b2250475463ca29612f151b11e2c01ffb19eeee9b7947"
+  },
+  {
+    "art": "09015",
+    "language": "es",
+    "path": "/local-assets/cards/es/09015.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/es/cards/09015.avif",
+    "bytes": 88448,
+    "sha256": "667a67e9c160d1f871f6d63979edc383195a2bac8c686739a4ababef5cb16fbd"
+  },
+  {
+    "art": "09015b",
+    "language": "es",
+    "path": "/local-assets/cards/es/09015b.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/es/cards/09015b.avif",
+    "bytes": 108031,
+    "sha256": "d2e908c4c492642542ff8a965437b97bc491be2610a4b2ffaa09f274e9236fa3"
+  },
+  {
+    "art": "09016",
+    "language": "es",
+    "path": "/local-assets/cards/es/09016.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/es/cards/09016.avif",
+    "bytes": 94329,
+    "sha256": "a9e0420736ab41f276f097c0442567b9f32c030ba2f9811224cb5a3569d9a4a8"
+  },
+  {
+    "art": "09017",
+    "language": "es",
+    "path": "/local-assets/cards/es/09017.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/es/cards/09017.avif",
+    "bytes": 95595,
+    "sha256": "7444a1141a1feca38942f4d11ec67ddbfb688b0c068b4c923c7a7f5b792d420b"
+  },
+  {
+    "art": "11004",
+    "language": "es",
+    "path": "/local-assets/cards/es/11004.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/es/cards/11004.avif",
+    "bytes": 96163,
+    "sha256": "b85eb175c7ee99fadf9582d201d34fcb0abe6a82fd9f5ebc2b6262a8b27b47e1"
+  },
+  {
+    "art": "11004b",
+    "language": "es",
+    "path": "/local-assets/cards/es/11004b.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/es/cards/11004b.avif",
+    "bytes": 101203,
+    "sha256": "3aa94954c4df5868b25fcfc562da1a4519edb909c3d9b7d121594e6fe345e91c"
+  },
+  {
+    "art": "11005",
+    "language": "es",
+    "path": "/local-assets/cards/es/11005.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/es/cards/11005.avif",
+    "bytes": 101252,
+    "sha256": "36fc66742c15986f8d194232406252a2cbeb01df9f3559de2300e2e510b10140"
+  },
+  {
+    "art": "11006",
+    "language": "es",
+    "path": "/local-assets/cards/es/11006.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/es/cards/11006.avif",
+    "bytes": 98186,
+    "sha256": "6d1a09da2b2f5a6312ffc6abf199644fde3b9e490f0b5a9a71b103233ff45993"
+  },
+  {
+    "art": "11011",
+    "language": "es",
+    "path": "/local-assets/cards/es/11011.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/es/cards/11011.avif",
+    "bytes": 84159,
+    "sha256": "154e9634476cb7c019a92baaf74271144b985717e2e26537e9f14d63d10dc400"
+  },
+  {
+    "art": "11011b",
+    "language": "es",
+    "path": "/local-assets/cards/es/11011b.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/es/cards/11011b.avif",
+    "bytes": 94575,
+    "sha256": "eed93e8659f652684fa438294656e82c476333359c4bd14d6d25ec7f1edf4d3f"
+  },
+  {
+    "art": "11012",
+    "language": "es",
+    "path": "/local-assets/cards/es/11012.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/es/cards/11012.avif",
+    "bytes": 116758,
+    "sha256": "6a555bed35c33a380537768c0de1cf7eda891641f797c46a5d13933faaa6b585"
+  },
+  {
+    "art": "11013",
+    "language": "es",
+    "path": "/local-assets/cards/es/11013.avif",
+    "source": "https://assets.arkhamhorror.app/img/arkham/es/cards/11013.avif",
+    "bytes": 98682,
+    "sha256": "ef2e720ebcf575760aa1e9aa846390d5b7d6823b60c137780b84fe1a6a4f6ab2"
+  }
+]

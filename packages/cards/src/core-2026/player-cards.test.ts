@@ -65,7 +65,9 @@ describe('caja básica 2026: datos', () => {
       const deck = starterInvestigator(key).deck
       const bonus = deck.reduce((n, code) => n + (playerCardDef(code)?.deckSizeBonus ?? 0), 0)
       // Las Permanentes no cuentan para el tamaño (como en la validación de mazos).
-      const permanents = deck.filter(isPermanent).length
+      const permanents = deck.filter(
+        (code) => isPermanent(code) && !investigator.signatures?.includes(code),
+      ).length
       expect(deck, key).toHaveLength(
         (investigator.deckSize ?? 30) +
           bonus +

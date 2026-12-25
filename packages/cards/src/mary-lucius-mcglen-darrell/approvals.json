@@ -1,0 +1,96 @@
+{
+  "sourceBundle": "3c8ee4b5d8100766",
+  "rulesRevision": 1,
+  "decklists": { "07001": "https://arkhamdb.com/decklist/view/51873" },
+  "presentation": "rendered",
+  "sources": {
+    "en": "f2e9a3911b5907561e5caec086ceadb48dca3f4054dbdf941dbb79af56432f38",
+    "es": "0681ecc70e7585cbb02940ac7150927cb9b326dc6a3f480d2daee18aa17fd2ad"
+  },
+  "cards": [
+    {
+      "code": "07001",
+      "status": "verified",
+      "adapter": "mary-lucius-mcglen-darrell-v1",
+      "module": "card-07001",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "07006",
+      "status": "verified",
+      "adapter": "mary-lucius-mcglen-darrell-v1",
+      "module": "card-07006",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "07007",
+      "status": "verified",
+      "adapter": "mary-lucius-mcglen-darrell-v1",
+      "module": "card-07007",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "09015",
+      "status": "verified",
+      "adapter": "mary-lucius-mcglen-darrell-v1",
+      "module": "card-09015",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "09016",
+      "status": "verified",
+      "adapter": "mary-lucius-mcglen-darrell-v1",
+      "module": "card-09016",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "09017",
+      "status": "verified",
+      "adapter": "mary-lucius-mcglen-darrell-v1",
+      "module": "card-09017",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "11004",
+      "status": "verified",
+      "adapter": "mary-lucius-mcglen-darrell-v1",
+      "module": "card-11004",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "11005",
+      "status": "verified",
+      "adapter": "mary-lucius-mcglen-darrell-v1",
+      "module": "card-11005",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "11006",
+      "status": "verified",
+      "adapter": "mary-lucius-mcglen-darrell-v1",
+      "module": "card-11006",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "11011",
+      "status": "verified",
+      "adapter": "mary-lucius-mcglen-darrell-v1",
+      "module": "card-11011",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "11012",
+      "status": "verified",
+      "adapter": "mary-lucius-mcglen-darrell-v1",
+      "module": "card-11012",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "11013",
+      "status": "verified",
+      "adapter": "mary-lucius-mcglen-darrell-v1",
+      "module": "card-11013",
+      "test": "rules.test.ts"
+    }
+  ]
+}

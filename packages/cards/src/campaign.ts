@@ -132,7 +132,13 @@ import {
   prepareEncounterVariant,
   type EncounterSetVariant,
 } from './encounter-variants'
-import { basicWeaknessPool, validateDeck, withRandomBasicWeakness, type DeckProblem } from './decks'
+import {
+  basicWeaknessPool,
+  limitedOptionProblems,
+  validateDeck,
+  withRandomBasicWeakness,
+  type DeckProblem,
+} from './decks'
 import {
   IN_THE_THICK_OF_IT,
   startingExperience,
@@ -279,10 +285,20 @@ export function newCampaign(
   const weaknessChoices: Record<string, CardCode[]> = {}
   // One pool for the whole group: two investigators never get the same weakness (C7).
   const taken: CardCode[] = []
+  const bearer = (investigator: CardCode) => ({
+    investigator,
+    players: members.length,
+    campaign: !definition.standalone,
+  })
   const investigators: CampaignInvestigator[] = members.map((member, n) => {
     if (typeof member !== 'string') {
       // Un mazo propio sin debilidad básica recibe una al azar (reglamento).
-      const deck = withRandomBasicWeakness(member.cards, seed + n, taken)
+      const deck = withRandomBasicWeakness(
+        member.cards,
+        seed + n,
+        taken,
+        bearer(member.investigator),
+      )
       taken.push(...deck.filter((c) => playerCardDef(c)?.weakness === 'basicweakness'))
       return {
         id: member.investigator,
@@ -310,7 +326,7 @@ export function newCampaign(
       )
         continue
       i.deck = i.deck.filter((c) => playerCardDef(c)?.weakness !== 'basicweakness')
-      const [pool] = shuffle(basicWeaknessPool(), seedRng(seed + n))
+      const [pool] = shuffle(basicWeaknessPool(bearer(i.id)), seedRng(seed + n))
       weaknessChoices[i.id] = pool.slice(0, 3)
     }
   }
@@ -354,7 +370,9 @@ export function newCampaign(
   }
   // Father Mateo: bonus experience when the campaign begins.
   for (const investigator of investigators)
-    log.investigators[investigator.id]!.xp += playerCardDef(investigator.id)?.bonusExperience ?? 0
+    log.investigators[investigator.id]!.xp +=
+      (playerCardDef(investigator.id)?.bonusExperience ?? 0) +
+      investigator.deck.reduce((n, c) => n + (playerCardDef(c)?.bearerExperience ?? 0), 0)
   if (rewards.length) log.rewards = [...new Set(rewards)]
   if (boons.includes('ancients') && !campaignDefinition(campaignId).standalone) {
     for (const record of Object.values(log.investigators)) record.xp += 5
@@ -772,7 +790,11 @@ function usurp(campaign: Campaign, game: GameState): Campaign {
     .filter((c) => c !== GREAT_WORK)
     .map((c) => {
       if (!isSignature(c)) return c
-      const all = basicWeaknessPool()
+      const all = basicWeaknessPool({
+        investigator: HOMUNCULUS,
+        players: campaign.investigators.length,
+        campaign: !campaignDefinition(campaign.id).standalone,
+      })
       const free = all.filter((w) => !taken.includes(w))
       const pool = free.length ? free : all
       let index: number
@@ -925,6 +947,19 @@ export function finishScenario(campaign: Campaign, game: GameState): Campaign {
         const exiled = (game.exiled ?? []).filter((e) => e.investigator === i.id).map((e) => e.code)
         const deck = i.deck.filter((code) => !log.removedCards?.includes(code))
         for (const code of exiled) if (deck.includes(code)) deck.splice(deck.indexOf(code), 1)
+        // Dark Pact, Doomed…: another weakness took its place for the rest of the campaign.
+        for (const { investigator, from, to } of game.replacedWeaknesses ?? []) {
+          if (investigator !== i.id) continue
+          const record = log.investigators[i.id]
+          if (deck.includes(from)) deck[deck.indexOf(from)] = to
+          else if (record?.storyAssets.includes(from))
+            log.investigators[i.id] = {
+              ...record,
+              storyAssets: record.storyAssets.map((c, n, all) =>
+                n === all.indexOf(from) ? to : c,
+              ),
+            }
+        }
         const played = game.investigators.find((player) => player.id === i.id)
         const marked = [played?.refinedCard, ...(played?.markedSheets ?? [])].filter(
           (code) => code !== undefined && !!played?.customizations?.[code],
@@ -1190,6 +1225,11 @@ export function purchaseOptions(
                       ),
                 needsRemoval:
                   (full && !isPermanent(card.code)) ||
+                  limitedOptionProblems(
+                    investigator,
+                    [...deck.flatMap((c) => byCode(c) ?? []), card],
+                    extraDeckAllows(deck, card) ? extraCapacity : 0,
+                  ).length > 0 ||
                   (offClassLimit !== undefined &&
                     !options.some((o) => deckOptionAllows(o, card)) &&
                     outsideCount >=
@@ -1344,6 +1384,14 @@ export function purchase(
     ).problems.some((p) => p.key === 'deck.problem.offClassLimit')
   )
     throw new Error(`Máximo ${offClassLimit} cartas de otras clases`)
+  if (
+    limitedOptionProblems(
+      investigator,
+      deck.flatMap((c) => byCode(c) ?? []),
+      deck.reduce((n, c) => n + (byCode(c)?.extraDeckOption?.count ?? 0), 0),
+    ).length
+  )
+    throw new Error('deck.problem.secondaryClass')
   const record = campaign.log.investigators[investigator]
   if (!record) throw new Error(`Sin registro de campaña: ${investigator}`)
   const healing = card === '11098'

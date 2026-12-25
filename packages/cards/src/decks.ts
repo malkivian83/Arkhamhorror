@@ -18,6 +18,7 @@ import {
   playerCardBehavior,
   seedRng,
   type CardCode,
+  type GameState,
   type ExtraDeckOption,
   type PlayerCardDef,
 } from '@lcg/engine'
@@ -144,7 +145,43 @@ export function requiredDeckSize(investigator: CardCode, deck: CardCode[] = []):
   return (byCode(investigator)?.deckSize ?? 30) + bonus
 }
 
+/**
+ * Cards that only fit options with a limit or a chosen class: "up to 10 level 0-1 events or
+ * skills of one class", "no more than 5 level 0 Rogue cards". The class is the one those cards
+ * share, so it needs no separate choice. `spare`: slots granted by other cards (Collector).
+ */
+export function limitedOptionProblems(
+  investigator: CardCode,
+  cards: PlayerCardDef[],
+  spare = 0,
+): DeckProblem[] {
+  const options = byCode(investigator)?.deckOptions ?? []
+  const free = options.filter((o) => o.limit === undefined && !o.oneClass)
+  return options
+    .filter((o) => !free.includes(o))
+    .flatMap((o): DeckProblem[] => {
+      const relying = cards.filter(
+        (c) =>
+          isStandard(c.code) &&
+          !c.reward &&
+          deckOptionAllows(o, c) &&
+          !free.some((f) => deckOptionAllows(f, c)),
+      )
+      const one =
+        !o.oneClass ||
+        o.classes.some((cls) => relying.every((c) => (c.classes ?? [c.class]).includes(cls)))
+      return [
+        ...(relying.length > (o.limit ?? Infinity) + spare
+          ? [{ key: 'deck.problem.optionLimit' as const, params: { n: o.limit! } }]
+          : []),
+        ...(one ? [] : [{ key: 'deck.problem.secondaryClass' as const }]),
+      ]
+    })
+}
+
 export type DeckProblem =
+  | { key: 'deck.problem.optionLimit'; params: { n: number } }
+  | { key: 'deck.problem.secondaryClass' }
   | { key: 'deck.problem.customizations' }
   | { key: 'deck.problem.ancestralSkills' }
   | { key: 'deck.problem.unimplemented'; params: { card: string } }
@@ -231,6 +268,17 @@ export function validateDeck(
     if (count > offClass + extra)
       problems.push({ key: 'deck.problem.offClassLimit', params: { n: offClass } })
   }
+  const known = deck.cards.flatMap((code) => cardFor(code) ?? [])
+  problems.push(
+    ...limitedOptionProblems(
+      deck.investigator,
+      known,
+      Math.min(
+        extraSlots,
+        known.filter((c) => extraOptions(deck.cards).some((o) => matchesExtra(c, o))).length,
+      ),
+    ),
+  )
   const extraFor = (card: PlayerCardDef) => {
     const options = extraOptions(deck.cards)
     const copies = deck.cards.filter((c) => c === card.code).length
@@ -354,15 +402,49 @@ export function validateDeck(
   }
 }
 
+/** Who gets a random basic weakness, for the restrictions printed on some of them. */
+export interface WeaknessBearer {
+  investigator: CardCode
+  /** Investigators in the game. */
+  players: number
+  campaign: boolean
+}
+
+/** Basic weaknesses with any of those traits that this investigator can receive in this game. */
+export const basicWeaknessesFor = (
+  state: GameState,
+  investigator: CardCode,
+  traits: string[],
+): CardCode[] =>
+  basicWeaknessPool({
+    investigator,
+    players: state.investigators.length,
+    campaign: !!state.campaignLog,
+  })
+    .filter((code) => byCode(code)?.traits.some((t) => traits.includes(t)))
+    .sort()
+
+/** "Campaign Mode only", "Multiplayer only", "[class] investigator only". */
+export function weaknessFits(code: CardCode, bearer: WeaknessBearer): boolean {
+  const only = byCode(code)?.weaknessOnly
+  return (
+    !only ||
+    ((!only.campaign || bearer.campaign) &&
+      (!only.multiplayer || bearer.players > 1) &&
+      (!only.class || byCode(bearer.investigator)?.class === only.class))
+  )
+}
+
 /**
  * RR p. 29: the random basic weaknesses come from every implemented basic weakness
  * (the core set and the expansions), not only the 2026 core box (doc 100, C7).
  */
-export function basicWeaknessPool(): CardCode[] {
+export function basicWeaknessPool(bearer?: WeaknessBearer): CardCode[] {
   return [
     ...new Set(
       allPlayerCardDefs()
         .filter((c) => c.weakness === 'basicweakness' && isImplemented(c.code))
+        .filter((c) => !bearer || weaknessFits(c.code, bearer))
         .map((c) => c.code),
     ),
   ]
@@ -376,10 +458,13 @@ export function withRandomBasicWeakness(
   cards: CardCode[],
   seed: number,
   taken: CardCode[] = [],
+  bearer?: WeaknessBearer,
 ): CardCode[] {
   cards = cards.filter((code) => code !== RANDOM_BASIC_WEAKNESS)
+  // A weakness that this bearer cannot have is replaced by another one.
+  if (bearer) cards = cards.filter((c) => !isBasicWeakness(c) || weaknessFits(c, bearer))
   if (cards.some(isBasicWeakness)) return cards
-  const all = basicWeaknessPool()
+  const all = basicWeaknessPool(bearer)
   const free = all.filter((code) => !taken.includes(code))
   const pool = free.length ? free : all
   const [index] = nextInt(seedRng(seed), pool.length)

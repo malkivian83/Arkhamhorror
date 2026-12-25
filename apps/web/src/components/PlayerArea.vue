@@ -436,6 +436,22 @@ const slots = computed(() => {
               />
               <TokenBadge v-if="e.doom" class="corner bl" kind="doom" :value="e.doom" :size="26" />
               <TokenBadge
+                v-if="e.evidence"
+                class="corner tr"
+                kind="resource"
+                :value="e.evidence"
+                :size="26"
+                :title="t('table.evidence')"
+              />
+              <TokenBadge
+                v-if="e.bounties"
+                class="corner tl"
+                kind="resource"
+                :value="e.bounties"
+                :size="26"
+                :title="t('table.bounties')"
+              />
+              <TokenBadge
                 v-if="e.leylines"
                 class="corner tr"
                 kind="resource"
@@ -465,6 +481,14 @@ const slots = computed(() => {
                 t('table.hidden')
               }}</span>
               <!-- Fichas sobre la carta (horror de Telaraña irrompible, pistas, contadores). -->
+              <TokenBadge
+                v-if="tr.evidence"
+                class="corner tl"
+                kind="resource"
+                :value="tr.evidence"
+                :size="26"
+                :title="t('table.evidence')"
+              />
               <TokenBadge
                 v-if="!tr.hidden && tr.tokens"
                 class="corner tr"
@@ -510,7 +534,12 @@ const slots = computed(() => {
           :key="'tarot:' + asset.id"
           class="asset-upgrades tarot"
         >
-          {{ t('tarot.' + asset.abilityState!.tarot) }}
+          {{
+            t(
+              (asset.abilityState!.reversed ? 'tarotReversed.' : 'tarot.') +
+                asset.abilityState!.tarot,
+            )
+          }}
         </p>
         <div
           v-for="asset in assets.filter((a) => a.storedCards?.length)"
@@ -650,6 +679,14 @@ const slots = computed(() => {
               :exhausted="a.exhausted"
               :color="classColor(a.code)"
             >
+              <TokenBadge
+                v-if="a.abilityState?.evidence"
+                class="corner br"
+                kind="resource"
+                :value="Number(a.abilityState.evidence)"
+                :size="26"
+                :title="t('table.evidence')"
+              />
               <TokenBadge
                 v-if="playerCardDef(a.code)?.uses"
                 class="corner tl"

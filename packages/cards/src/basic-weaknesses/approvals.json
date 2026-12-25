@@ -1,0 +1,382 @@
+{
+  "sourceBundle": "3c8ee4b5d8100766",
+  "rulesRevision": 1,
+  "presentation": "rendered",
+  "sources": {
+    "en": "e5815356d68b6fd2c5ef8296e45107c473fd4870a6ef3687195a061f3ecf5164",
+    "es": "a9e9316e699bdd2feccdc836928719096a8a38037780e73de1518821b8b81b8c"
+  },
+  "cards": [
+    {
+      "code": "01098",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-01098",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "01099",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-01099",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "01100",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-01100",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "01101",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-01101",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "01102",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-01102",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "01103",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-01103",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "02037",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-02037",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "02038",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-02038",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "02039",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-02039",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "03041",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-03041",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "03042",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-03042",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "04038",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-04038",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "04039",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-04039",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "04040",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-04040",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "04041",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-04041",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "04042",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-04042",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "05041",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-05041",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "05042",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-05042",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "06035",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-06035",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "06036",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-06036",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "06037",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-06037",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "06038",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-06038",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "07038",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-07038",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "07039",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-07039",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "07040",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-07040",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "08130",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-08130",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "08131",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-08131",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "08132",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-08132",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "08133",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-08133",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "09124",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-09124",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "09125",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-09125",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "09126",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-09126",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "09127",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-09127",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "09128",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-09128",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "10135",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-10135",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "10136",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-10136",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "10137",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-10137",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "10138",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-10138",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "11126",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-11126",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "11127",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-11127",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "11128",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-11128",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "11129",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-11129",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "51011",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-51011",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "52011",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-52011",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "52012",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-52012",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "52013",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-52013",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "53012",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-53012",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "53013",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-53013",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "53014",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-53014",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "53015",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-53015",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "54014",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-54014",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "54015",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-54015",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "60404",
+      "status": "verified",
+      "adapter": "basic-weaknesses-v1",
+      "module": "card-60404",
+      "test": "rules.test.ts"
+    }
+  ]
+}

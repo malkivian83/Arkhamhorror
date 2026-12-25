@@ -145,6 +145,20 @@ const treacheriesAt = (id: string) =>
         />
         <TokenBadge v-if="e.doom" kind="doom" :value="e.doom" :size="22" />
         <TokenBadge
+          v-if="e.evidence"
+          kind="resource"
+          :value="e.evidence"
+          :size="22"
+          :title="t('table.evidence')"
+        />
+        <TokenBadge
+          v-if="e.bounties"
+          kind="resource"
+          :value="e.bounties"
+          :size="22"
+          :title="t('table.bounties')"
+        />
+        <TokenBadge
           v-if="e.leylines"
           kind="resource"
           :value="e.leylines"
@@ -335,6 +349,14 @@ const treacheriesAt = (id: string) =>
           <GameCard :code="tr.code" :name="tr.name" :width="54" color="#b5462f">
             <!-- Fichas sobre la traición (Cerebro extraído). -->
             <TokenBadge
+              v-if="tr.evidence"
+              class="placed-leyline"
+              kind="resource"
+              :value="tr.evidence"
+              :size="20"
+              :title="t('table.evidence')"
+            />
+            <TokenBadge
               v-if="tr.horror"
               class="placed-horror"
               kind="horror"
@@ -388,6 +410,22 @@ const treacheriesAt = (id: string) =>
               :size="22"
               :title="t('table.leylines')"
             />
+            <TokenBadge
+              v-if="e.evidence"
+              class="placed-leyline"
+              kind="resource"
+              :value="e.evidence"
+              :size="22"
+              :title="t('table.evidence')"
+            />
+            <TokenBadge
+              v-if="e.bounties"
+              class="placed-leyline"
+              kind="resource"
+              :value="e.bounties"
+              :size="22"
+              :title="t('table.bounties')"
+            />
             <span v-if="e.keys?.length" class="keys enemy-keys" :title="t('table.keys')">
               <ChaosTokenView v-for="(key, n) in e.keys" :key="n" :token="key" :size="18" />
             </span>
@@ -424,13 +462,15 @@ const treacheriesAt = (id: string) =>
             :key="tr.id"
             :target="`treachery:${tr.id}`"
           >
-            <GameCard
-              :code="tr.code"
-              :name="tr.name"
-              :width="40"
-              class="attached"
-              color="#b5462f"
-            />
+            <GameCard :code="tr.code" :name="tr.name" :width="40" class="attached" color="#b5462f">
+              <TokenBadge
+                v-if="tr.evidence"
+                kind="resource"
+                :value="tr.evidence"
+                :size="18"
+                :title="t('table.evidence')"
+              />
+            </GameCard>
           </TableTarget>
         </TableTarget>
       </div>

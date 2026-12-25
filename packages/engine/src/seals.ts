@@ -9,6 +9,8 @@ export function sealHolderPresent(state: GameState, holder: SealHolder): boolean
       return !!state.assets[holder.id]
     case 'enemy':
       return !!state.enemies[holder.id]
+    case 'treachery':
+      return !!state.treacheries[holder.id]
     case 'committed':
       return !!state.skillTest?.committed.some((c) => c.code === holder.code && c.by === holder.by)
     case 'event':
