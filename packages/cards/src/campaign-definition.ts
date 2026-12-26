@@ -73,6 +73,11 @@ export interface CampaignDefinition {
    * campaña (muerto o enloquecido): El hombre de la máscara pálida en Carcosa.
    */
   transferOnLeave?: CardCode[]
+  /**
+   * Experiencia inicial del sustituto de quien muere en estos escenarios: la mitad, hacia
+   * arriba, de la que ganó su predecesor («Ha llegado ayuda», guía del Valle, p. 51).
+   */
+  inheritExperienceAfter?: string[]
 }
 
 const campaigns = new Map<string, CampaignDefinition>()

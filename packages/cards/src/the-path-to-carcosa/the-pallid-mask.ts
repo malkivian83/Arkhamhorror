@@ -6,9 +6,9 @@
  * derecha, arriba o abajo de otro (posición [columna, fila]) y está conectado con los
  * adyacentes. Las copias repetidas de un Lugar llevan el sufijo `~2` en su id.
  */
+import { basicWeaknessesFor } from '../decks'
 import {
   activeInvestigators,
-  allPlayerCardDefs,
   distancesFrom,
   getInvestigator,
   leadInvestigator,
@@ -526,16 +526,6 @@ function resolutionMessages(state: GameState, outcome: ScenarioOutcome): Message
   ]
 }
 
-/** Debilidades básicas Locura o Pacto del catálogo (para quien lea el acto II). */
-const madnessOrPact = () =>
-  allPlayerCardDefs()
-    .filter(
-      (d) =>
-        d.weakness === 'basicweakness' && d.traits.some((t) => t === 'Madness' || t === 'Pact'),
-    )
-    .map((d) => d.code)
-    .sort()
-
 // ---------------------------------------------------------------------------
 // Escenario
 // ---------------------------------------------------------------------------
@@ -955,11 +945,11 @@ registerScenario({
 
 /** Los lectores del acto II: +2 de experiencia y una Debilidad Locura o Pacto al azar. */
 function readActII(state: GameState, readers: string[]): Message[] {
-  const pool = madnessOrPact()
   let rng = state.rng
   return [
     recordNote('carcosaReadActII', readers.map((id) => getInvestigator(state, id).name).join(', ')),
     ...readers.flatMap((id): Message[] => {
+      const pool = basicWeaknessesFor(state, id, ['Madness', 'Pact'])
       const [n, next] = nextInt(rng, Math.max(1, pool.length))
       rng = next
       return [

@@ -21,6 +21,7 @@ export {
   traitActionTrait,
   traitActionAvailable,
   traitActionCard,
+  isFightAction,
   immuneToPlayerCards,
   canAdvanceAct,
   cluesToAdvanceAct,

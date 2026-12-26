@@ -97,6 +97,8 @@ export interface InvestigatorSetup {
    * conserva esta mano como inicial, sin mulligan, estos recursos, pistas y apoyo.
    */
   carried?: ValleyCarry
+  /** Perdición sobre la carta de Investigador al empezar. */
+  startingDoom?: number
 }
 
 export interface NewGameOptions {
@@ -212,8 +214,9 @@ export function prepareGame({
       health: setup.health,
       sanity: setup.sanity,
       elderSignModifier: setup.elderSignModifier ?? 0,
-      damage: setup.physicalTrauma ?? 0,
-      horror: setup.mentalTrauma ?? 0,
+      damage: Math.max(setup.physicalTrauma ?? 0, setup.carried?.damage ?? 0),
+      ...(setup.startingDoom ? { doom: setup.startingDoom } : {}),
+      horror: Math.max(setup.mentalTrauma ?? 0, setup.carried?.horror ?? 0),
       resources: 0,
       clues: setup.carried?.clues ?? 0,
       location: null,

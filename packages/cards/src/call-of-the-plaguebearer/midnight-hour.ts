@@ -28,7 +28,7 @@ import {
   type ScenarioDefinition,
   type SkillType,
 } from '@lcg/engine'
-import { basicWeaknessPool } from '../decks'
+import { basicWeaknessesFor } from '../decks'
 import { copies, effectTest, endScenario, recordNote } from '../scenario-helpers'
 import { plaguebearerChaosBag } from './campaign'
 import { C, ask, bloodInVeins, damage, lead, on, run, specific } from './helpers'
@@ -290,9 +290,7 @@ on('midnight.wounds', (s, d) => {
 })
 on('midnight.weakness', (s, d) => {
   const by = String(d.investigator)
-  const pool = basicWeaknessPool().filter((code) =>
-    playerCardDef(code)?.traits.some((t) => ['Injury', 'Flaw', 'Curse', 'Endtimes'].includes(t)),
-  )
+  const pool = basicWeaknessesFor(s, by, ['Injury', 'Flaw', 'Curse', 'Endtimes'])
   if (!pool.length) return s
   const [index, rng] = nextInt(s.rng, pool.length)
   const code = pool[index]!

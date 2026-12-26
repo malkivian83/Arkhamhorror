@@ -33,6 +33,9 @@ import { AMANDA_SHARPE_RENDERED_CODES } from './amanda-sharpe'
 import { DANIELA_MONTEREY_RENDERED_CODES } from './daniela-monterey'
 import { SILAS_WINIFRED_RENDERED_CODES } from './silas-winifred'
 import { TRISH_DEXTER_RENDERED_CODES } from './trish-dexter'
+import { BASIC_WEAKNESSES_RENDERED_CODES } from './basic-weaknesses'
+import { TONY_ALESSANDRA_BOB_CARSON_RENDERED_CODES } from './tony-alessandra-bob-carson'
+import { MARY_LUCIUS_MCGLEN_DARRELL_RENDERED_CODES } from './mary-lucius-mcglen-darrell'
 import { FINN_CALVIN_RENDERED_CODES } from './finn-calvin'
 import { YORICK_RENDERED_CODES } from './william-yorick'
 import { RITA_RENDERED_CODES } from './rita-young'
@@ -470,6 +473,9 @@ export const RENDERED_PLAYER_CARD_CODES = [
   ...DANIELA_MONTEREY_RENDERED_CODES,
   ...SILAS_WINIFRED_RENDERED_CODES,
   ...TRISH_DEXTER_RENDERED_CODES,
+  ...BASIC_WEAKNESSES_RENDERED_CODES,
+  ...TONY_ALESSANDRA_BOB_CARSON_RENDERED_CODES,
+  ...MARY_LUCIUS_MCGLEN_DARRELL_RENDERED_CODES,
   ...SEFINA_RENDERED_CODES,
   ...MINH_RENDERED_CODES,
   ...FORGOTTEN_AGE_INVESTIGATORS_RENDERED_CODES,

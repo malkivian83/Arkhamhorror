@@ -28,7 +28,8 @@ import {
   prepareCopyPlay,
   resolvingCopy,
 } from './event-copies'
-import { abilityActionKinds } from './actions'
+import { abilityActionKinds, ownBar, paralyzed, threatAreaTreacheries } from './actions'
+import { influenceBarred, isolated } from './isolation'
 import {
   markBorrowedPlayed,
   prepareBorrowedPlay,
@@ -95,11 +96,11 @@ import {
   quietPlay,
   canPlayByEffect,
   provokesAttacksOfOpportunity,
-  traitAbility,
-  traitActionTrait,
   handPlayActionAvailable,
   traitActionAvailable,
-  traitActionCard,
+  traitActionPays,
+  traitActionPaysAbility,
+  withoutBarredParleys,
   immuneToPlayerCards,
   withinLimit,
   nextAssetDiscounts,
@@ -207,6 +208,7 @@ import {
   surveyArea,
 } from './valley'
 import type {
+  AgendaDeck,
   AfterPlay,
   Action,
   Asset,
@@ -1064,7 +1066,11 @@ export function handle(state: GameState, message: Message): GameState {
         return push(state, { type: 'EndScenario', outcome: { type: 'noResolution' } })
       const advanced = recomputeConnections({ ...state, secondAgenda: { ...second, index } })
       const after = agendaBehavior(second.agendas[second.index]?.code)?.afterAdvance
-      return after ? push(advanced, ...after(advanced)) : advanced
+      return push(
+        advanced,
+        ...(after?.(advanced) ?? []),
+        ...(index === second.agendas.length - 1 ? finalAgenda(advanced, 'second') : []),
+      )
     }
 
     case 'AgendaAdvanced': {
@@ -1075,7 +1081,11 @@ export function handle(state: GameState, message: Message): GameState {
       }
       const advanced = discardUnsupported(recomputeConnections({ ...state, agendaIndex }))
       const after = agendaBehavior(state.agendas[state.agendaIndex]?.code)?.afterAdvance
-      return after ? push(advanced, ...after(advanced)) : advanced
+      return push(
+        advanced,
+        ...(after?.(advanced) ?? []),
+        ...(agendaIndex === state.agendas.length - 1 ? finalAgenda(advanced) : []),
+      )
     }
 
     case 'DrawEncounterCard': {
@@ -1184,7 +1194,7 @@ export function handle(state: GameState, message: Message): GameState {
                 : { drewTreacheryRound: state.round }),
             }))
       if (message.destination === 'discard')
-        return { ...next, queue, encounterDiscard: [...next.encounterDiscard, pending.card] }
+        return toEncounterDiscard({ ...next, queue }, pending.card)
       const [encounterDeck, rng] = shuffle([...next.encounterDeck, pending.card], next.rng)
       return { ...next, queue, encounterDeck, rng }
     }
@@ -1193,7 +1203,7 @@ export function handle(state: GameState, message: Message): GameState {
       const investigator = getInvestigator(state, message.investigator)
       const { card } = message
       if (investigator.eliminated || investigator.location === null) {
-        return { ...state, encounterDiscard: [...state.encounterDiscard, card] }
+        return toEncounterDiscard(state, card)
       }
       if (!message.draw)
         state = log(state, 'log.encounter', {
@@ -1357,8 +1367,7 @@ export function handle(state: GameState, message: Message): GameState {
         })
         const tail = message.exhaustAfterDraw ? [] : after
         const [first] = places
-        if (!first)
-          return push({ ...next, encounterDiscard: [...next.encounterDiscard, card] }, ...after)
+        if (!first) return push(toEncounterDiscard(next, card), ...after)
         // RR Spawn: the investigator spawning the enemy decides among the valid locations.
         if (places.length === 1 || !state.interactive) return push(next, spawn(first), ...tail)
         return push(
@@ -1384,7 +1393,7 @@ export function handle(state: GameState, message: Message): GameState {
       if (card.spawnAt !== undefined) {
         // RR "Enemy": si no se pueden cumplir las instrucciones de aparición, se descarta.
         if (!state.locations[card.spawnAt]) {
-          return push({ ...next, encounterDiscard: [...next.encounterDiscard, card] }, ...after)
+          return push(toEncounterDiscard(next, card), ...after)
         }
         return push(
           next,
@@ -1453,7 +1462,7 @@ export function handle(state: GameState, message: Message): GameState {
         if (!first) {
           const discarded = message.owner
             ? toOwnerDiscard(state, message.owner, message.card.code)
-            : { ...state, encounterDiscard: [...state.encounterDiscard, message.card] }
+            : toEncounterDiscard(state, message.card)
           return push(discarded, ...(message.after ?? []))
         }
         if (!lead || !state.interactive || places.length === 1) return push(state, spawn(first))
@@ -1641,6 +1650,18 @@ export function handle(state: GameState, message: Message): GameState {
           },
         },
       }
+      if (
+        !message.hidden &&
+        state.treacheries[message.treachery]?.placement.type === 'limbo' &&
+        Object.values(state.assets).some((a) => assetBehavior(state, a)?.observesTreacheryEntry)
+      )
+        next.queue = [
+          {
+            type: 'Forced',
+            trigger: { type: 'treacheryEntersPlay', treachery: message.treachery },
+          },
+          ...next.queue,
+        ]
       return message.placement.type === 'location'
         ? push(next, {
             type: 'Forced',
@@ -1678,6 +1699,7 @@ export function handle(state: GameState, message: Message): GameState {
     }
     case 'DiscardTreachery':
       if (
+        !message.own &&
         state.treacheries[message.treachery] &&
         activeTreacheryBehavior(state, state.treacheries[message.treachery]!)?.cannotDiscard
       )
@@ -1850,7 +1872,22 @@ export function handle(state: GameState, message: Message): GameState {
           ...i,
           deck,
         })),
-        (c) => ({ ...c, values: { ...c.values, ['boonWeakness:' + message.investigator]: card } }),
+        (c) => {
+          const record = c.investigators[message.investigator]
+          const xp = playerCardDef(card)?.bearerExperience ?? 0
+          return {
+            ...c,
+            ...(record && xp
+              ? {
+                  investigators: {
+                    ...c.investigators,
+                    [message.investigator]: { ...record, xp: record.xp + xp },
+                  },
+                }
+              : {}),
+            values: { ...c.values, ['boonWeakness:' + message.investigator]: card },
+          }
+        },
       )
     }
     case 'BoonDestiny': {
@@ -2276,8 +2313,7 @@ export function handle(state: GameState, message: Message): GameState {
         !useExtra &&
         !useMove &&
         actionCost(state, investigator.id, message.action) > useFight &&
-        message.action.kind === 'play' &&
-        traitActionCard(state, investigator.id, message.action.card)
+        traitActionPays(state, investigator.id, message.action)
       if (
         !useExtra &&
         !useMove &&
@@ -2452,6 +2488,9 @@ export function handle(state: GameState, message: Message): GameState {
           Object.values(state.assets).some(
             (a) => assetBehavior(state, a)?.observesCompletedActions,
           )) ||
+        Object.values(state.treacheries).some(
+          (t) => activeTreacheryBehavior(state, t)?.observesCompletedActions,
+        ) ||
         undoable
       )
         completed = push(completed, {
@@ -2568,7 +2607,10 @@ export function handle(state: GameState, message: Message): GameState {
     }
 
     case 'GainResources': {
-      if (scenarioBehavior(state.scenarioId)?.cannotGainResources?.(state, message.investigator))
+      if (
+        scenarioBehavior(state.scenarioId)?.cannotGainResources?.(state, message.investigator) ||
+        ownBar(state, message.investigator, 'gainResources')
+      )
         return state
       // Dark Horse: during the upkeep phase its controller may choose not to gain resources.
       if (
@@ -2667,7 +2709,10 @@ export function handle(state: GameState, message: Message): GameState {
       return push(next, ...draws, ...returns)
     }
     case 'DrawCards': {
-      if (scenarioBehavior(state.scenarioId)?.cannotDrawCards?.(state, message.investigator))
+      if (
+        scenarioBehavior(state.scenarioId)?.cannotDrawCards?.(state, message.investigator) ||
+        ownBar(state, message.investigator, 'draw')
+      )
         return state
       const investigator = getInvestigator(state, message.investigator)
       if (investigator.eliminated) return state
@@ -3594,7 +3639,10 @@ export function handle(state: GameState, message: Message): GameState {
       const investigator = getInvestigator(state, message.investigator)
       const [card, ...deck] = investigator.deck
       if (card === undefined) return state
-      const weakness = !!playerCardDef(card)?.weakness
+      const weakness =
+        !!playerCardDef(card)?.weakness &&
+        !playerCardBehavior(card)?.staysInOpeningHand &&
+        !keepsOpeningHand(state, investigator.id)
       const next = updateInvestigator(state, investigator.id, (i) => ({
         ...i,
         deck,
@@ -3620,7 +3668,10 @@ export function handle(state: GameState, message: Message): GameState {
       const investigator = getInvestigator(state, message.investigator)
       const count = message.count ?? 0
       const taken = message.taken ? { taken: message.taken } : {}
-      if (frontBehavior(investigator)?.openingReplacement)
+      if (
+        frontBehavior(investigator)?.openingReplacement ||
+        keepsOpeningHand(state, investigator.id)
+      )
         return push(state, { type: 'FinishMulligan', investigator: investigator.id, count: 0 })
       const finish: Message = {
         type: 'FinishMulligan',
@@ -3628,7 +3679,9 @@ export function handle(state: GameState, message: Message): GameState {
         count,
         ...taken,
       }
-      const options = [...new Set(investigator.hand)]
+      const options = [...new Set(investigator.hand)].filter(
+        (code) => !playerCardBehavior(code)?.staysInOpeningHand,
+      )
       if (!state.interactive) return push(state, finish)
       return push(state, {
         type: 'Ask',
@@ -4168,11 +4221,16 @@ export function handle(state: GameState, message: Message): GameState {
             },
           })
       }
+      const turn = state.activeTurn === investigator.id ? turnStartedAt(state) : undefined
       return push(
         updateInvestigator(
           updateLocation(state, location.id, (l) => ({ ...l, clues: l.clues - amount })),
           investigator.id,
-          (i) => ({ ...i, clues: i.clues + amount }),
+          (i) => ({
+            ...i,
+            clues: i.clues + amount,
+            lastDiscovery: { round: state.round, ...(turn !== undefined ? { turn } : {}) },
+          }),
         ),
         { type: 'Log', key: 'log.clues', params: { name: investigator.name, amount } },
         {
@@ -4183,6 +4241,10 @@ export function handle(state: GameState, message: Message): GameState {
             location: location.id,
             amount,
             last: location.clues - amount === 0,
+            ...(investigator.lastDiscovery?.round !== state.round ? { firstThisRound: true } : {}),
+            ...(turn !== undefined && investigator.lastDiscovery?.turn !== turn
+              ? { firstThisTurn: true }
+              : {}),
           },
         },
         { type: 'Forced', trigger: { type: 'locationCluesRemoved', location: location.id } },
@@ -4913,10 +4975,15 @@ export function handle(state: GameState, message: Message): GameState {
         },
       ]
       return defeated
-        ? push(next, { type: 'DiscardAsset', asset: asset.id, defeated: true }, ...after, {
-            type: 'Forced',
-            trigger: { type: 'assetDefeated', asset: damaged },
-          })
+        ? push(
+            withDefeated(next, damaged),
+            { type: 'DiscardAsset', asset: asset.id, defeated: true },
+            ...after,
+            {
+              type: 'Forced',
+              trigger: { type: 'assetDefeated', asset: damaged },
+            },
+          )
         : push(next, ...after)
     }
 
@@ -4930,7 +4997,10 @@ export function handle(state: GameState, message: Message): GameState {
           const defeated =
             (def.health !== undefined && a.damage >= def.health) ||
             (def.sanity !== undefined && a.horror >= def.sanity)
-          if (defeated) effects.push({ type: 'DiscardAsset', asset: a.id, defeated: true })
+          if (defeated) {
+            state = withDefeated(state, a)
+            effects.push({ type: 'DiscardAsset', asset: a.id, defeated: true })
+          }
           effects.push({
             type: 'Forced',
             trigger: {
@@ -5351,7 +5421,11 @@ export function handle(state: GameState, message: Message): GameState {
       const fromZone = fromDiscard && !message.viaAsset ? 'discard' : 'hand'
       const costIncrease =
         cardCost(state, investigator.id, message.code, 0, 0, fromZone, false) - (def.cost ?? 0)
-      const variants = playerCardBehavior(message.code)?.playVariants?.(state, investigator.id)
+      const variants = playerCardBehavior(message.code)?.playVariants?.(
+        state,
+        investigator.id,
+        true,
+      )
       if (variants && message.variant === undefined) {
         const totalCost = (increase: number) =>
           message.noCost
@@ -5600,6 +5674,7 @@ export function handle(state: GameState, message: Message): GameState {
           investigator: investigator.id,
           code: message.code,
           ...(message.originalOwner ? { originalOwner: message.originalOwner } : {}),
+          ...(message.controller ? { controller: message.controller } : {}),
           ...(message.effect ? { effect: message.effect } : {}),
           ...(message.x !== undefined ? { x: message.x } : {}),
           ...(fromZone === 'discard' ? { fromDiscard: true } : {}),
@@ -5636,20 +5711,45 @@ export function handle(state: GameState, message: Message): GameState {
             })
       }
       if (def.type === 'asset') {
+        const holders = message.controllerChosen
+          ? []
+          : Object.values(state.assets).flatMap((a) =>
+              a.owner === investigator.id
+                ? (assetBehavior(state, a)?.choosesController?.(state, a, message.code) ?? [])
+                : [],
+            )
+        const controller = message.controller ?? investigator.id
+        if (holders.some((id) => id !== controller))
+          return push(state, {
+            type: 'Ask',
+            investigator: investigator.id,
+            question: {
+              kind: 'chooseOne',
+              prompt: 'prompt.chooseController',
+              promptParams: { card: def.name },
+              alwaysAsk: true,
+              choices: [...new Set([controller, ...holders])].map((id) => ({
+                label: 'choice.investigator',
+                params: { name: getInvestigator(state, id).name },
+                target: { type: 'investigator' as const, id },
+                then: [{ ...message, controller: id, controllerChosen: true }],
+              })),
+            },
+          })
+        const owner = message.originalOwner ?? investigator.id
         const entry: Extract<Message, { type: 'PutAssetIntoPlay' }> = {
           type: 'PutAssetIntoPlay',
-          investigator: investigator.id,
+          investigator: controller,
           code: message.code,
           played: true,
-          ...(message.originalOwner ? { originalOwner: message.originalOwner } : {}),
+          ...(controller !== investigator.id ? { playedBy: investigator.id } : {}),
+          ...(owner !== controller ? { originalOwner: owner } : {}),
           ...(message.x !== undefined ? { tokens: { uses: message.x } } : {}),
           ...(message.entryUses ? { entryUses: message.entryUses } : {}),
         }
         return push(
           state,
-          ...(playerCardBehavior(message.code)?.playAsset?.(state, investigator.id, entry) ?? [
-            entry,
-          ]),
+          ...(playerCardBehavior(message.code)?.playAsset?.(state, controller, entry) ?? [entry]),
         )
       }
       state = { ...state, eventResolutions: [...(state.eventResolutions ?? []), message.code] }
@@ -5703,7 +5803,16 @@ export function handle(state: GameState, message: Message): GameState {
           ...after,
         )
       }
-      return push(state, ...playerSourceMessages(effect, message.code), ...after)
+      return push(
+        state,
+        ...playerSourceMessages(
+          playerCardBehavior(message.code)?.parley
+            ? withoutBarredParleys(state, investigator.id, effect)
+            : effect,
+          message.code,
+        ),
+        ...after,
+      )
     }
 
     case 'PutAssetIntoPlay': {
@@ -6844,8 +6953,10 @@ export function handle(state: GameState, message: Message): GameState {
           (a) => a.owner === investigator.id && assetBehavior(state, a)?.observesCommitCopies,
         )
       const commitId = trackCopy ? (test.nextCommitId ?? 0) : undefined
+      const helped = test.investigator === investigator.id ? undefined : turnStartedAt(state)
       state = updateInvestigator(state, investigator.id, (i) => ({
         ...i,
+        ...(helped !== undefined ? { helpedAtTurn: helped } : {}),
         resources:
           i.resources -
           (message.mandatory
@@ -7095,6 +7206,9 @@ export function handle(state: GameState, message: Message): GameState {
     case 'ChooseValleyRoute':
       return updateValley(state, (v) => ({ ...v, route: [...(v.route ?? []), message.scenario] }))
 
+    case 'RecordPreludeDoom':
+      return updateValley(state, (v) => ({ ...v, leadDoom: message.investigator }))
+
     case 'RecordPreludeCarry': {
       const investigator = getInvestigator(state, message.investigator)
       const asset = message.asset ? state.assets[message.asset] : undefined
@@ -7102,6 +7216,8 @@ export function handle(state: GameState, message: Message): GameState {
         hand: [...investigator.hand],
         resources: Math.min(investigator.resources, message.resources),
         clues: investigator.clues,
+        ...(investigator.damage ? { damage: investigator.damage } : {}),
+        ...(investigator.horror ? { horror: investigator.horror } : {}),
         ...(asset && asset.owner === investigator.id ? { asset: asset.code } : {}),
       }
       return updateValley(state, (v) => ({
@@ -7467,8 +7583,84 @@ export function handle(state: GameState, message: Message): GameState {
     case 'AddStoryAsset':
       return updateRecords(state, message.investigator, (r) => ({
         ...r,
+        xp: r.xp + (playerCardDef(message.code)?.bearerExperience ?? 0),
         storyAssets: [...r.storyAssets, message.code],
       }))
+
+    case 'ReplaceWeakness': {
+      const { investigator, from, to, zone, treachery } = message
+      const { [treachery ?? '']: _gone, ...treacheries } = state.treacheries
+      const swapped: GameState = {
+        ...state,
+        treacheries: treachery ? treacheries : state.treacheries,
+        replacedWeaknesses: [...(state.replacedWeaknesses ?? []), { investigator, from, to }],
+      }
+      const next = updateInvestigator(swapped, investigator, (i) => ({
+        ...i,
+        ...(zone === 'discard' ? { discard: [...i.discard, to] } : {}),
+        ...(zone === 'deckBottom' ? { deck: [...i.deck, to] } : {}),
+      }))
+      return log(next, 'log.weaknessReplaced', {
+        name: getInvestigator(state, investigator).name,
+        card: playerCardDef(from)?.name ?? from,
+        other: playerCardDef(to)?.name ?? to,
+      })
+    }
+
+    case 'RemoveCopiesFromGame': {
+      // RR Copy: any other card with the same title.
+      const title = playerCardDef(message.code)?.name
+      const other = (code: CardCode) => playerCardDef(code)?.name !== title
+      const id = message.investigator
+      const next = updateInvestigator(state, id, (i) => ({
+        ...i,
+        hand: i.hand.filter(other),
+        deck: i.deck.filter(other),
+        discard: i.discard.filter(other),
+      }))
+      return push(
+        {
+          ...next,
+          treacheries: Object.fromEntries(
+            Object.entries(next.treacheries).filter(([, t]) => t.owner !== id || other(t.code)),
+          ),
+          ...(next.locationAttachments
+            ? {
+                locationAttachments: Object.fromEntries(
+                  Object.entries(next.locationAttachments).filter(
+                    ([, a]) => a.owner !== id || other(a.code),
+                  ),
+                ),
+              }
+            : {}),
+          assets: Object.fromEntries(
+            Object.entries(next.assets).map(([key, a]) => [
+              key,
+              a.upgrades?.some((u) => u.owner === id && !other(u.code))
+                ? { ...a, upgrades: a.upgrades.filter((u) => u.owner !== id || other(u.code)) }
+                : a,
+            ]),
+          ),
+        },
+        ...Object.values(next.assets)
+          .filter((a) => (a.originalOwner ?? a.owner) === id && !other(a.code))
+          .map((a): Message => ({ type: 'RemoveAssetFromGame', asset: a.id })),
+        { type: 'ShuffleDeck', investigator: id },
+      )
+    }
+
+    case 'ShuffleEnemyIntoDeck': {
+      const enemy = findEnemy(state, message.enemy)
+      if (!enemy?.owner) return state
+      const owner = enemy.owner
+      return push(
+        updateInvestigator(removeEnemy(dropAttached(state, enemy), enemy.id), owner, (i) => ({
+          ...i,
+          deck: [...i.deck, enemy.originalCardCode ?? enemy.code],
+        })),
+        { type: 'ShuffleDeck', investigator: owner },
+      )
+    }
 
     case 'EarnReward':
       return updateCampaignLog(state, (c) =>
@@ -8472,6 +8664,7 @@ export function handle(state: GameState, message: Message): GameState {
               type: 'afterTokenManipulated',
               investigator: message.effectController ?? test.investigator,
               operation: 'ignore',
+              token: revealing.token,
             },
           },
           { type: 'RevealChaosToken' },
@@ -8488,6 +8681,7 @@ export function handle(state: GameState, message: Message): GameState {
             type: 'afterTokenManipulated',
             investigator: message.effectController ?? held.investigator,
             operation: 'ignore',
+            token: held.token,
           },
         },
         {
@@ -8534,6 +8728,7 @@ export function handle(state: GameState, message: Message): GameState {
               type: 'afterTokenManipulated',
               investigator: message.effectController ?? test.investigator,
               operation: 'cancel',
+              token: revealing.token,
             },
           },
           ...(message.redraw ? [{ type: 'RevealChaosToken' } as Message] : []),
@@ -8563,6 +8758,7 @@ export function handle(state: GameState, message: Message): GameState {
           type: 'afterTokenManipulated',
           investigator: message.effectController ?? held.investigator,
           operation: 'cancel',
+          token: held.token,
         },
       })
       return message.redraw
@@ -8729,6 +8925,7 @@ export function handle(state: GameState, message: Message): GameState {
           investigator:
             message.effectController ?? test?.investigator ?? state.tokenReveal!.investigator,
           operation: 'cancel',
+          token: held.token,
         },
       })
     }
@@ -9026,7 +9223,11 @@ export function handle(state: GameState, message: Message): GameState {
       // RR Automatic Success: the test's total difficulty is considered to be 0.
       const automatic = !test.autoFail && !test.forcedSuccess && !!test.autoSucceed
       const succeeded =
-        !test.autoFail && (automatic || !!test.forcedSuccess || modifiedSkill >= test.difficulty)
+        !test.autoFail &&
+        (automatic ||
+          !!test.forcedSuccess ||
+          (modifiedSkill >= test.difficulty &&
+            !(modifiedSkill === test.difficulty && failsTies(state, test))))
       // ST.6: "when you would succeed" reactions may still change the value (Extravagant Ring).
       const would: Trigger = { type: 'whenWouldSucceed', investigator: test.investigator }
       if (
@@ -9056,6 +9257,18 @@ export function handle(state: GameState, message: Message): GameState {
           { type: 'Forced', trigger: failing },
           { ...message, type: 'ResolveSkillTest', failWindowResolved: true },
         )
+      const { type: tested } = test.kind
+      if (succeeded && tested !== 'effect')
+        state = updateInvestigator(state, test.investigator, (i) => ({
+          ...i,
+          roundSuccesses: {
+            round: state.round,
+            kinds: [
+              ...(i.roundSuccesses?.round === state.round ? i.roundSuccesses.kinds : []),
+              tested,
+            ],
+          },
+        }))
       const next = log(
         {
           ...state,
@@ -11316,6 +11529,64 @@ export function handle(state: GameState, message: Message): GameState {
       }
     }
 
+    case 'PlaceBounties':
+      return findEnemy(state, message.enemy)
+        ? updateEnemy(state, message.enemy, (e) => ({
+            ...e,
+            bounties: (e.bounties ?? 0) + message.amount,
+          }))
+        : state
+    case 'AfterParley': {
+      const { investigator, location } = message
+      const first = getInvestigator(state, investigator).parleyRound !== state.round
+      return push(
+        updateInvestigator(state, investigator, (i) => ({ ...i, parleyRound: state.round })),
+        {
+          type: 'Forced',
+          trigger: {
+            type: 'afterParley',
+            investigator,
+            location,
+            ...(first ? { firstThisRound: true } : {}),
+          },
+        },
+      )
+    }
+    case 'PlaceEvidence': {
+      const { type, id } = message.on
+      if (type === 'enemy')
+        return findEnemy(state, id)
+          ? updateEnemy(state, id, (e) => ({ ...e, evidence: (e.evidence ?? 0) + 1 }))
+          : state
+      const treachery = state.treacheries[id]
+      return treachery
+        ? {
+            ...state,
+            treacheries: {
+              ...state.treacheries,
+              [id]: { ...treachery, evidence: (treachery.evidence ?? 0) + 1 },
+            },
+          }
+        : state
+    }
+    case 'MoveEvidence': {
+      const { type, id } = message.from
+      const held = type === 'enemy' ? findEnemy(state, id) : state.treacheries[id]
+      if (!held?.evidence || !state.assets[message.to]) return state
+      const evidence = held.evidence - 1
+      const taken =
+        type === 'enemy'
+          ? updateEnemy(state, id, (e) => ({ ...e, evidence }))
+          : {
+              ...state,
+              treacheries: {
+                ...state.treacheries,
+                [id]: { ...state.treacheries[id]!, evidence },
+              },
+            }
+      return push(taken, { type: 'AddUses', asset: message.to, amount: 1 })
+    }
+
     case 'AddUses': {
       const asset = state.assets[message.asset]
       if (!asset) return state
@@ -11825,6 +12096,7 @@ export function handle(state: GameState, message: Message): GameState {
       if (
         preventedBy &&
         (getInvestigator(state, preventedBy).etherealRound === state.round ||
+          activeEnemyBehavior(enemy)?.cannotBeHarmedBy?.(state, enemy, preventedBy) ||
           activeEnemyModifiers(state, enemy.id).some((m) => m.cannotDamageBy === preventedBy))
       )
         return state
@@ -11926,6 +12198,8 @@ export function handle(state: GameState, message: Message): GameState {
     case 'DefeatEnemy': {
       const enemy = findEnemy(state, message.enemy)
       if (!enemy) return state
+      const by = message.by ?? message.effectController
+      if (by && activeEnemyBehavior(enemy)?.cannotBeHarmedBy?.(state, enemy, by)) return state
       const instead =
         scenarioBehavior(state.scenarioId)?.enemyWouldBeDefeated?.(state, enemy) ??
         activeEnemyBehavior(enemy)?.wouldBeDefeated?.(state, enemy)
@@ -11968,7 +12242,7 @@ export function handle(state: GameState, message: Message): GameState {
                 victoryDisplay: [...removed.victoryDisplay, enemy.code],
                 victoryPoints: (removed.victoryPoints ?? 0) + enemy.victory,
               }
-            : { ...removed, encounterDiscard: [...removed.encounterDiscard, enemyCard(enemy)] }
+            : toEncounterDiscard(removed, enemyCard(enemy))
       // Sluice Control defeats all enemies as part of its final resolution, without
       // opening reactions or changing the ending through Elokoss's objective.
       if (message.withoutWindows) return next
@@ -12002,13 +12276,16 @@ export function handle(state: GameState, message: Message): GameState {
         const replacement = frontBehavior(by)?.replaceEvade?.(state, by, previous, message)
         if (replacement) return push(state, ...replacement)
       }
+      const instead = activeEnemyBehavior(previous)?.insteadOfExhausting?.(state, previous) ?? null
+      const doNotExhaust = message.doNotExhaust || instead !== null
       const evaded = updateEnemy(state, message.enemy, (e) => ({
         ...e,
         engagedWith: message.doNotDisengage ? e.engagedWith : null,
-        exhausted: message.doNotExhaust ? e.exhausted : true,
+        exhausted: doNotExhaust ? e.exhausted : true,
       }))
       return push(
         evaded,
+        ...(instead ?? []),
         ...(message.onEvaded ?? []),
         ...(message.damageInstead
           ? [
@@ -12021,7 +12298,7 @@ export function handle(state: GameState, message: Message): GameState {
               },
             ]
           : []),
-        ...(previous.exhausted || message.doNotExhaust
+        ...(previous.exhausted || doNotExhaust
           ? []
           : [
               {
@@ -12679,6 +12956,18 @@ export function handle(state: GameState, message: Message): GameState {
       if (step === undefined) return state
       const next = updateEnemy(state, enemy.id, (e) => ({ ...e, huntedRound: state.round }))
       const lead = leadInvestigator(state)
+      const moveTo = (location: LocationId): Message[] =>
+        scenarioBehavior(state.scenarioId)?.keywordMove?.(state, enemy, location) ?? [
+          { type: 'MoveEnemy', enemy: enemy.id, location },
+          ...(!patrol
+            ? [
+                {
+                  type: 'Forced' as const,
+                  trigger: { type: 'afterHunterMove' as const, enemy: enemy.id },
+                },
+              ]
+            : []),
+        ]
       if (steps.length > 1 && state.interactive && lead)
         return push(next, {
           type: 'Ask',
@@ -12691,32 +12980,11 @@ export function handle(state: GameState, message: Message): GameState {
               label: 'choice.moveEnemyTo',
               params: { enemy: enemy.name, location: getLocation(state, location).name },
               target: { type: 'location', id: location },
-              then: [
-                { type: 'MoveEnemy', enemy: enemy.id, location },
-                ...(!patrol
-                  ? [
-                      {
-                        type: 'Forced' as const,
-                        trigger: { type: 'afterHunterMove' as const, enemy: enemy.id },
-                      },
-                    ]
-                  : []),
-              ],
+              then: moveTo(location),
             })),
           },
         })
-      return push(
-        next,
-        { type: 'MoveEnemy', enemy: enemy.id, location: step },
-        ...(!patrol
-          ? [
-              {
-                type: 'Forced' as const,
-                trigger: { type: 'afterHunterMove' as const, enemy: enemy.id },
-              },
-            ]
-          : []),
-      )
+      return push(next, ...moveTo(step))
     }
 
     case 'EnemiesAttack':
@@ -13438,8 +13706,8 @@ export function handle(state: GameState, message: Message): GameState {
           activated(investigator.id, host, message.key, message.printedActions ?? message.actions),
         )
       // Marie Lambeau: her restricted additional action pays for a Spell [action] ability.
-      const trait = message.actions > 0 ? traitActionTrait(state, investigator.id) : null
-      const useTrait = !!trait && traitAbility(state, investigator.id, message.key, trait)
+      const useTrait =
+        message.actions > 0 && traitActionPaysAbility(state, investigator.id, message)
       const useEngage =
         message.actionKind === 'engage'
           ? Math.min(engageActionsAvailable(state, investigator.id), message.actions)
@@ -13575,7 +13843,9 @@ export function handle(state: GameState, message: Message): GameState {
               },
             ]
           : []),
-        ...message.then,
+        ...(message.parley
+          ? withoutBarredParleys(state, investigator.id, message.then)
+          : message.then),
         ...(host ? [{ type: 'EndAssetAbility' as const, asset: host.id }] : []),
         // "After you parley" reactions (Salón de baile), for every parley ability.
         ...(message.parley ? [afterParley(investigator.id, investigator.location)] : []),
@@ -13598,10 +13868,7 @@ export function handle(state: GameState, message: Message): GameState {
           enemy.owner,
           enemy.originalCardCode ?? enemy.code,
         )
-      return {
-        ...removeEnemy(dropped, enemy.id),
-        encounterDiscard: [...state.encounterDiscard, enemyCard(enemy)],
-      }
+      return toEncounterDiscard(removeEnemy(dropped, enemy.id), enemyCard(enemy))
     }
 
     case 'MoveEnemy':
@@ -14479,7 +14746,8 @@ export function handle(state: GameState, message: Message): GameState {
       const failing =
         !test.autoFail &&
         !test.forcedSuccess &&
-        Math.max(0, skillTestValue(state).total + test.tokenModifier) < test.difficulty
+        Math.max(0, skillTestValue(state).total + test.tokenModifier) <
+          test.difficulty + (failsTies(state, test) ? 1 : 0)
       const saves = failing
         ? [...new Set(playableHand(state, investigator.id))].filter(
             (code) =>
@@ -16044,7 +16312,10 @@ export function handle(state: GameState, message: Message): GameState {
       // Solo se ofrecen las opciones cuyos requisitos se cumplen ahora mismo;
       // si queda una sola, se resuelve sin preguntar.
       const choices = message.question.choices.filter(
-        (c) => c.requires === undefined || meetsRequirement(state, c.requires),
+        (c) =>
+          (c.requires === undefined || meetsRequirement(state, c.requires)) &&
+          // Self-Centered: an option that could only affect another investigator is not offered.
+          !(c.then.length > 0 && c.then.every((m) => influenceBarred(state, m))),
       )
       const [only] = choices
       if (!only) return state
@@ -16251,6 +16522,17 @@ export function cardsInHand(state: GameState, investigator: string): number {
   return hand.length + hidden.length * weight
 }
 
+const keepsOpeningHand = (state: GameState, investigator: InvestigatorId): boolean =>
+  Object.values(state.assets).some(
+    (a) => a.owner === investigator && assetBehavior(state, a)?.keepsOpeningHand?.(state, a),
+  )
+
+/** Effects of the cards in play when the final agenda of a deck enters play (Damned). */
+const finalAgenda = (state: GameState, agenda?: AgendaDeck): Message[] =>
+  Object.values(state.assets).flatMap(
+    (a) => assetBehavior(state, a)?.onFinalAgenda?.(state, a, agenda) ?? [],
+  )
+
 /** What the assets of an investigator add to one of the steps of setup. */
 function ownedTotal(
   state: GameState,
@@ -16261,6 +16543,12 @@ function ownedTotal(
     .filter((a) => a.owner === investigator)
     .reduce((n, a) => n + (assetBehavior(state, a)?.[rule]?.(state, a) ?? 0), 0)
 }
+
+/** A tie is a failure in this test (The 13th Vision). */
+const failsTies = (state: GameState, test: SkillTest): boolean =>
+  Object.values(state.treacheries).some((t) =>
+    activeTreacheryBehavior(state, t)?.failsTies?.(state, t, test),
+  )
 
 /** Tamaño máximo de mano: 8 más lo que den sus apoyos. */
 export function handSize(state: GameState, investigator: string): number {
@@ -16276,7 +16564,11 @@ export function handSize(state: GameState, investigator: string): number {
           (n, c) => n + (playerCardBehavior(c)?.handSizeInHand ?? 0),
           0,
         ) +
-        (scenarioBehavior(state.scenarioId)?.handSizeModifier?.(state, investigator) ?? 0),
+        (scenarioBehavior(state.scenarioId)?.handSizeModifier?.(state, investigator) ?? 0) +
+        threatAreaTreacheries(state, investigator).reduce(
+          (n, t) => n + (activeTreacheryBehavior(state, t)?.handSize ?? 0),
+          0,
+        ),
     )
 }
 
@@ -16440,6 +16732,7 @@ export function canCommitFrom(
   if (zone === 'beneath' && test.commitRule === 'discardTop') return false
   if (scenarioBehavior(state.scenarioId)?.cannotCommit?.(state, id, code)) return false
   if (commitBlocked(state, id, playerCardDef(code)?.type ?? '')) return false
+  if (id !== test.investigator && isolated(state, id)) return false
   return (
     id === test.investigator ||
     (!barredByPeril(state, id, test) &&
@@ -16697,10 +16990,12 @@ function testOptions(state: GameState, test: SkillTest): ReactionOption[] {
     ),
     ...wouldRevealAssetOptions(state, test.investigator),
     ...treacheries,
+    ...(scenarioBehavior(state.scenarioId)?.testOptions?.(state, test) ?? []),
     ...fastInvestigatorOptions(state),
   ].filter(
     (o) =>
       !barredByPeril(state, o.investigator, test) &&
+      !paralyzed(state, o.investigator) &&
       withinLimit(state, o.key, o.investigator, o.limit),
   )
 }
@@ -16864,6 +17159,11 @@ function supplementalMessages(
     { type: 'Forced', trigger: { type: 'afterRevealChaosToken', investigator, token: face } },
   ]
 }
+const withDefeated = (state: GameState, asset: Asset): GameState =>
+  assetBehavior(state, asset)?.reactsWhenDefeated
+    ? { ...state, defeatedByAssignment: asset }
+    : state
+
 function supplementalWindowState(state: GameState, trigger: Trigger): GameState {
   const held = state.tokenReveal
   return trigger.type === 'whenRevealChaosToken' &&
@@ -16891,6 +17191,14 @@ function reactionOptions(state: GameState, trigger: Trigger): ReactionOption[] {
   // Un apoyo que acaba de ser derrotado aún reacciona "al ser derrotado".
   if (trigger.type === 'assetDefeated' && !state.assets[trigger.asset.id])
     assets.push(trigger.asset)
+  const lost = state.defeatedByAssignment
+  if (
+    lost &&
+    trigger.type === 'afterDamageAssigned' &&
+    !state.assets[lost.id] &&
+    trigger.dealt.some((d) => d.asset === lost.id)
+  )
+    assets.push(lost)
   const fromAssets = assets
     .filter((a) => !assetsBlocked(state, a.owner) && cardAllowed(state, a.owner, a.code))
     .flatMap((a) => {
@@ -17030,7 +17338,9 @@ function reactionOptions(state: GameState, trigger: Trigger): ReactionOption[] {
     ...fromTreacheries,
   ].filter(
     (o) =>
-      !getInvestigator(state, o.investigator).eliminated && !barredByPeril(state, o.investigator),
+      !getInvestigator(state, o.investigator).eliminated &&
+      !barredByPeril(state, o.investigator) &&
+      !paralyzed(state, o.investigator),
   )
 }
 
@@ -17078,7 +17388,17 @@ function discardTreachery(state: GameState, id: string): GameState {
     horror: _horror,
     ...card
   } = treachery
-  return { ...state, treacheries, encounterDiscard: [...state.encounterDiscard, card] }
+  return toEncounterDiscard({ ...state, treacheries }, card)
+}
+
+/** Pila de descartes de Encuentros, salvo que el escenario la sustituya por otra zona. */
+function toEncounterDiscard(state: GameState, card: EncounterCard): GameState {
+  return (
+    scenarioBehavior(state.scenarioId)?.discardEncounterCard?.(state, card) ?? {
+      ...state,
+      encounterDiscard: [...state.encounterDiscard, card],
+    }
+  )
 }
 
 /** A player card without controller, with its attachments, returns to its owner's discard. */
@@ -17098,7 +17418,7 @@ function discardPlaced(state: GameState, placed: PlacedAsset): GameState {
 function discardBeneath(state: GameState, card: EnemyCard & { owner?: InvestigatorId }): GameState {
   return card.owner
     ? toOwnerDiscard(state, card.owner, card.originalCardCode ?? card.code)
-    : { ...state, encounterDiscard: [...state.encounterDiscard, card] }
+    : toEncounterDiscard(state, card)
 }
 
 const PHASES: Record<string, import('./types').GamePhase> = {
@@ -17788,7 +18108,7 @@ function spendActions(
 
 /** Reactions after any parley action (scenario locations such as the Ballroom). */
 function afterParley(investigator: InvestigatorId, location: LocationId | null): Message {
-  return { type: 'Reactions', trigger: { type: 'afterParley', investigator, location } }
+  return { type: 'AfterParley', investigator, location }
 }
 
 /** Restricted additional actions the investigator still has this turn (Trish, Hermes, Marie). */
@@ -18137,7 +18457,7 @@ function resolveBaseToken(state: GameState, token: ChaosToken, investigator: str
       const self = getInvestigator(state, investigator)
       return withEffectSource(
         frontBehavior(self)?.elderSign?.(state, self) ?? {
-          modifier: self.elderSignModifier,
+          modifier: self.textBlank ? 0 : self.elderSignModifier,
         },
         playerCardDef(self.front ?? self.id)?.name ?? self.name,
         self.id,
@@ -18979,11 +19299,19 @@ export function commitIcons(
                 ? undefined
                 : playerCardBehavior(code)?.additionalIcons?.(state, test, by, zone),
               test.skill,
-            )),
+            )) -
+        (zone === 'committed' ? iconLoss(state, by) : 0),
     ) *
     2 ** doublers
   )
 }
+
+/** Matching icons each card committed by this investigator loses (Underprepared). */
+const iconLoss = (state: GameState, by: InvestigatorId): number =>
+  getInvestigator(state, by).hand.reduce(
+    (n, c) => n + (playerCardBehavior(c)?.committedIconLoss ?? 0),
+    0,
+  )
 
 /** Iconos que cuentan para la prueba: los de la habilidad más los comodín. */
 function matchingIcons(icons: Partial<Record<string, number>> | undefined, skill: string): number {
@@ -19397,9 +19725,10 @@ export function successChance(state: GameState): number | null {
   const test = state.skillTest
   if (!test || state.chaosBag.length === 0) return null
   const value = skillTestValue(state).total
+  const needed = test.difficulty + (failsTies(state, test) ? 1 : 0)
   const wins = state.chaosBag.filter((token) => {
     const effect = previewToken(state, token)
-    return !effect.autoFail && Math.max(0, value + effect.modifier) >= test.difficulty
+    return !effect.autoFail && Math.max(0, value + effect.modifier) >= needed
   }).length
   return wins / state.chaosBag.length
 }

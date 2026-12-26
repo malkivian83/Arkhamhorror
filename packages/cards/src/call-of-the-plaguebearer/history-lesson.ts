@@ -79,8 +79,10 @@ on('history.finish', (s) => {
   const lesson: Message = { type: 'Story', entry: story('lesson2') }
   if (!extra) return push(s, lesson)
   // A random basic Madness or Pact weakness from the collection per extra box and investigator.
-  const pool = basicWeaknessPool().filter((code) =>
-    playerCardDef(code)?.traits.some((trait) => trait === 'Madness' || trait === 'Pact'),
+  const pool = basicWeaknessPool().filter(
+    (code) =>
+      !playerCardDef(code)?.weaknessOnly &&
+      playerCardDef(code)?.traits.some((trait) => trait === 'Madness' || trait === 'Pact'),
   )
   if (!pool.length) return push(s, lesson)
   let available = [...pool]

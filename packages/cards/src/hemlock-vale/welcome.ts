@@ -277,9 +277,10 @@ function resolveCodex(state: GameState, n: number, investigator: InvestigatorId)
 }
 
 const codexAvailable = (state: GameState, n: number, investigator: InvestigatorId) =>
+  codexGates[state.scenarioId]?.(state, n, investigator) !== false &&
   !(n === 14 ? codexResolved(state, 14, investigator) : codexResolved(state, n))
 
-const codexAbility = (
+export const codexAbility = (
   state: GameState,
   investigator: InvestigatorId,
   location: string,

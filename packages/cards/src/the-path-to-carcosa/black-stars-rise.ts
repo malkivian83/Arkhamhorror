@@ -6,9 +6,9 @@
  * (03278–03280) el segundo. Uno de los planes 2 sustituye su mazo por un acto (el camino
  * que deben abrir los investigadores); el otro lleva al plan 3 y a la Resolución 3.
  */
+import { basicWeaknessesFor } from '../decks'
 import {
   activeInvestigators,
-  allPlayerCardDefs,
   getInvestigator,
   leadInvestigator,
   nextInt,
@@ -574,15 +574,7 @@ const cultist = (c: EncounterCard) => c.kind === 'enemy' && (c.traits ?? []).inc
 const byakhee = (c: EncounterCard) => c.kind === 'enemy' && (c.traits ?? []).includes('Byakhee')
 
 /** Debilidades básicas Locura, Pacto, Sectario o Detective del catálogo. */
-const setupWeaknesses = () =>
-  allPlayerCardDefs()
-    .filter(
-      (d) =>
-        d.weakness === 'basicweakness' &&
-        d.traits.some((t) => ['Madness', 'Pact', 'Cultist', 'Detective'].includes(t)),
-    )
-    .map((d) => d.code)
-    .sort()
+const SETUP_WEAKNESSES = ['Madness', 'Pact', 'Cultist', 'Detective']
 
 // ---------------------------------------------------------------------------
 // Resoluciones (guía ES p. 27)
@@ -818,10 +810,9 @@ registerScenario({
       case 'bsrWeaknesses': {
         // Cada investigador añade a su mazo una Debilidad básica aleatoria Locura, Pacto,
         // Sectario o Detective.
-        const pool = setupWeaknesses()
-        if (!pool.length) return state
         let rng = state.rng
         const messages = state.investigators.flatMap((i): Message[] => {
+          const pool = basicWeaknessesFor(state, i.id, SETUP_WEAKNESSES)
           const [n, next] = nextInt(rng, pool.length)
           rng = next
           return [

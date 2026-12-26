@@ -2,19 +2,17 @@
  * Asesinato en el hotel Excelsior: preparación, bolsas del caos, tarjeta de
  * referencia, restricciones de movimiento, mensajes comunes y resoluciones.
  */
+import { basicWeaknessesFor } from '../decks'
 import {
   activeInvestigators,
-  allPlayerCardDefs,
   getInvestigator,
   leadInvestigator,
   nextInt,
-  playerCardBehavior,
   playerCardDef,
   push,
   registerScenario,
   seedRng,
   shuffle,
-  treacheryBehavior,
   type ChaosToken,
   type Choice,
   type Difficulty,
@@ -400,19 +398,14 @@ onSpecific('rewards', (state, data) => {
 
 /** Busca en la colección una Debilidad Detective o Locura al azar. */
 onSpecific('randomMadness', (state, data) => {
-  const pool = allPlayerCardDefs().filter(
-    (c) =>
-      c.weakness === 'basicweakness' &&
-      (c.traits.includes('Detective') || c.traits.includes('Madness')) &&
-      (!!treacheryBehavior(c.code) || !!playerCardBehavior(c.code)),
-  )
+  const pool = basicWeaknessesFor(state, String(data.investigator), ['Detective', 'Madness'])
   if (pool.length === 0) return push(state, log('noMadness'))
   const [index, rng] = nextInt(state.rng, pool.length)
-  const card = pool[index]!
+  const code = pool[index]!
   return push(
     { ...state, rng },
-    { type: 'AddStoryAsset', investigator: String(data.investigator), code: card.code },
-    log('madnessAdded', { card: card.name }),
+    { type: 'AddStoryAsset', investigator: String(data.investigator), code },
+    log('madnessAdded', { card: playerCardDef(code)!.name }),
   )
 })
 

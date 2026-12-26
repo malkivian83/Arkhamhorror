@@ -1,0 +1,1 @@
+export{t as default}from"./GameView-CdERm54w.js";

@@ -128,6 +128,7 @@ export function playableCards(
     if (def.type === 'asset' && assetsBlocked(state, id)) return false
     if (def.type === 'asset' && uniqueAssetInPlay(state, code)) return false
     if (def.type === 'asset' && limitTitleReached(state, id, code)) return false
+    if (assetHeldBack(state, id, code)) return false
     if (playBlocked(state, id, def.type)) return false
     if (scenarioBehavior(state.scenarioId)?.cannotPlay?.(state, id, code)) return false
     if (!cardAllowed(state, id, code) || copiesBlocked(state, id, code)) return false
@@ -245,6 +246,7 @@ export function canPlayByEffect(
     return false
   if (
     playBlocked(state, id, def.type) ||
+    assetHeldBack(state, id, code) ||
     scenarioBehavior(state.scenarioId)?.cannotPlay?.(state, id, code)
   )
     return false
@@ -373,6 +375,18 @@ export function playRestriction(
       key: def.type === 'asset' ? 'unplayable.blockedAsset' : 'unplayable.blockedEvent',
       params: by(restriction),
     }
+  if (paralyzed(state, id) || (def.type === 'asset' && ownBar(state, id, 'playAssets')))
+    return { key: 'unplayable.conditions' }
+  if (assetHeldBack(state, id, code))
+    return {
+      key: 'unplayable.blockedAsset',
+      params: {
+        card:
+          playerCardDef(
+            investigator.hand.find((c) => playerCardBehavior(c)?.blocksOtherAssetsInHand)!,
+          )?.name ?? '',
+      },
+    }
   if (scenarioBehavior(state.scenarioId)?.cannotPlay?.(state, id, code))
     return { key: 'unplayable.location' }
   if (!cardAllowed(state, id, code)) return { key: 'unplayable.role' }
@@ -389,8 +403,32 @@ export function playRestriction(
   return null
 }
 
+/** Kinds of action the cards in this threat area forbid now (Arm Injury). */
+function bannedActions(state: GameState, id: InvestigatorId): string[] {
+  return threatAreaTreacheries(state, id).flatMap(
+    (t) => activeTreacheryBehavior(state, t)?.bansActions?.(state, t) ?? [],
+  )
+}
+
 /** Acciones básicas que el investigador puede realizar ahora mismo. */
 export function availableActions(state: GameState, id: InvestigatorId): Action[] {
+  if (paralyzed(state, id)) return []
+  const banned = bannedActions(state, id)
+  const actions = permittedActions(state, id)
+  return banned.length
+    ? actions.filter(
+        (a) =>
+          !actionKinds(a).some((k) => banned.includes(k)) &&
+          !(
+            a.kind === 'play' &&
+            playerCardBehavior(a.as ?? a.card)?.parley &&
+            banned.includes('parley')
+          ),
+      )
+    : actions
+}
+
+function permittedActions(state: GameState, id: InvestigatorId): Action[] {
   const investigator = getInvestigator(state, id)
   if (investigator.eliminated || investigator.location === null) return []
   const here = investigator.location
@@ -403,6 +441,7 @@ export function availableActions(state: GameState, id: InvestigatorId): Action[]
     investigator.actionsRemaining <= 0 &&
     !investigator.extraMove &&
     engageActionsAvailable(state, id) === 0 &&
+    !(frontBehavior(investigator)?.traitAction?.fits && traitActionAvailable(state, id)) &&
     !(investigator.fightActionsThisTurn && state.activeTurn === id)
   ) {
     const evades: Action[] = investigator.extraEvade
@@ -474,8 +513,8 @@ export function availableActions(state: GameState, id: InvestigatorId): Action[]
             ? (investigator.fightActionsThisTurn ?? 0)
             : 0) +
           (trait &&
-          a.kind === 'play' &&
-          (traitActionCard(state, id, a.card) || handPlayActionAvailable(state, id, a.as ?? a.card))
+          (traitActionPays(state, id, a) ||
+            (a.kind === 'play' && handPlayActionAvailable(state, id, a.as ?? a.card)))
             ? 1
             : 0),
   )
@@ -571,6 +610,7 @@ export function handPlayActionAvailable(
 /** The restricted additional action may pay for playing this card (Marie: Spell; Miguel: event). */
 export function traitActionCard(state: GameState, id: InvestigatorId, code: CardCode): boolean {
   const extra = frontBehavior(getInvestigator(state, id))?.traitAction
+  if (extra?.fits) return traitActionPays(state, id, { kind: 'play', card: code })
   const def = playerCardDef(code)
   return (
     !!extra &&
@@ -581,6 +621,57 @@ export function traitActionCard(state: GameState, id: InvestigatorId, code: Card
     (!extra.cardType || def.type === extra.cardType)
   )
 }
+
+/** The restricted additional action may pay for this action. */
+export function traitActionPays(state: GameState, id: InvestigatorId, action: Action): boolean {
+  const self = getInvestigator(state, id)
+  const fits = frontBehavior(self)?.traitAction?.fits
+  if (!fits) return action.kind === 'play' && traitActionCard(state, id, action.card)
+  return (
+    !state.immediateActions?.length &&
+    traitActionAvailable(state, id) &&
+    !!fits.action?.(state, self, action)
+  )
+}
+
+/** The restricted additional action may pay for this [action] ability. */
+export function traitActionPaysAbility(
+  state: GameState,
+  id: InvestigatorId,
+  ability: Pick<AbilityOption, 'key' | 'actionKind' | 'parley' | 'then' | 'target'>,
+): boolean {
+  const self = getInvestigator(state, id)
+  const fits = frontBehavior(self)?.traitAction?.fits
+  if (fits)
+    return (
+      !state.immediateActions?.length &&
+      traitActionAvailable(state, id) &&
+      !!fits.ability?.(state, self, ability)
+    )
+  const trait = traitActionTrait(state, id)
+  return !!trait && traitAbility(state, id, ability.key, trait)
+}
+
+/** "Cannot parley with": effects of a parley without the enemies that forbid it (Zamacona). */
+export function withoutBarredParleys(
+  state: GameState,
+  id: InvestigatorId,
+  messages: Message[],
+): Message[] {
+  const barred = barredParleys(state, id)
+  if (!barred.length) return messages
+  return messages.flatMap((m): Message[] => {
+    if (m.type !== 'Ask' || !('choices' in m.question)) return [m]
+    const choices = m.question.choices.filter(
+      (c) => !(c.target?.type === 'enemy' && barred.includes(c.target.id)),
+    )
+    return choices.length ? [{ ...m, question: { ...m.question, choices } } as Message] : []
+  })
+}
+const barredParleys = (state: GameState, id: InvestigatorId) =>
+  Object.values(state.enemies)
+    .filter((e) => activeEnemyBehavior(e)?.cannotParley?.(state, e, id))
+    .map((e) => e.id)
 
 /** RR Immune: the enemy is immune to player card effects (Feline Hybrid). */
 export function immuneToPlayerCards(enemy: Enemy): boolean {
@@ -1030,8 +1121,25 @@ function printedAbilities(state: GameState, id: InvestigatorId): AbilityOption[]
     }),
   ]
   const noFast = fastAbilitiesBlocked(state, id)
-  const trait = traitActionTrait(state, id)
+  const barred = barredParleys(state, id)
+  const banned = bannedActions(state, id)
+  const asleep = paralyzed(state, id)
   return options
+    .filter(
+      (a) =>
+        (!asleep ||
+          Object.values(state.treacheries).some(
+            (t) => a.key.startsWith(t.id + ':') && !!activeTreacheryBehavior(state, t)?.paralyzes,
+          )) &&
+        (a.actions === 0 || !abilityActionKinds(a).some((k) => banned.includes(k))),
+    )
+    .filter(
+      (a) =>
+        !a.parley ||
+        !barred.some(
+          (e) => (a.target?.type === 'enemy' && a.target.id === e) || a.key.split(':').includes(e),
+        ),
+    )
     .map((a) => {
       const test = a.then.find(
         (m): m is Extract<Message, { type: 'BeginSkillTest' }> => m.type === 'BeginSkillTest',
@@ -1076,7 +1184,7 @@ function printedAbilities(state: GameState, id: InvestigatorId): AbilityOption[]
             state.activeTurn === id
               ? (investigator.fightActionsThisTurn ?? 0)
               : 0) +
-            (trait && a.actions > 0 && traitAbility(state, id, a.key, trait) ? 1 : 0) &&
+            (a.actions > 0 && traitActionPaysAbility(state, id, a) ? 1 : 0) &&
         !(noFast && a.actions === 0) &&
         withinLimit(state, a.key, id, a.limit) &&
         !attacksBlockedEnemy(state, id, a) &&
@@ -1167,11 +1275,38 @@ function restricted(
 export const treacheryBlocksPlay = (state: GameState, id: InvestigatorId, cardType: string) =>
   restricted(state, id, (r) => r.play?.some((type) => type === cardType))
 
+/** Cannot take actions, trigger abilities or play cards (Narcolepsy); `source` is exempt. */
+export function paralyzed(state: GameState, id: InvestigatorId): boolean {
+  return threatAreaTreacheries(state, id).some((t) => activeTreacheryBehavior(state, t)?.paralyzes)
+}
+
+/** What the player cards this investigator controls forbid them (Damned). */
+export function ownBar(
+  state: GameState,
+  id: InvestigatorId,
+  what: 'draw' | 'gainResources' | 'playAssets',
+): boolean {
+  return Object.values(state.assets).some(
+    (a) => a.owner === id && assetBehavior(state, a)?.bars?.(state, a).includes(what),
+  )
+}
+
+/** A card in hand forbids playing this other asset (The Devil • XV). */
+export const assetHeldBack = (state: GameState, id: InvestigatorId, code: CardCode): boolean =>
+  playerCardDef(code)?.type === 'asset' &&
+  getInvestigator(state, id).hand.some(
+    (c) =>
+      playerCardBehavior(c)?.blocksOtherAssetsInHand &&
+      playerCardDef(c)?.name !== playerCardDef(code)?.name,
+  )
+
 /** No puede jugar cartas de este tipo (Languor, Dissonant Voices, Whispers in Your Head). */
 export function playBlocked(state: GameState, id: InvestigatorId, cardType: string): boolean {
   return (
     typeBlocked(getInvestigator(state, id), cardType, state.round) ||
-    treacheryBlocksPlay(state, id, cardType)
+    treacheryBlocksPlay(state, id, cardType) ||
+    paralyzed(state, id) ||
+    (cardType === 'asset' && ownBar(state, id, 'playAssets'))
   )
 }
 
@@ -1179,6 +1314,7 @@ export function playBlocked(state: GameState, id: InvestigatorId, cardType: stri
 export function commitBlocked(state: GameState, id: InvestigatorId, cardType: string): boolean {
   return (
     typeBlocked(getInvestigator(state, id), cardType, state.round) ||
+    getInvestigator(state, id).hand.some((c) => playerCardBehavior(c)?.blocksCommitsInHand) ||
     restricted(state, id, (r) => r.commit?.some((type) => type === cardType))
   )
 }
@@ -1193,6 +1329,7 @@ export function attackBlocked(
   return (
     getInvestigator(state, id).etherealRound === state.round ||
     !!enemy.hasNoStats ||
+    !!activeEnemyBehavior(enemy)?.cannotBeHarmedBy?.(state, enemy, id) ||
     activeEnemyBehavior(enemy)?.canBeAttacked?.(state, enemy, id, source) === false ||
     (source !== undefined && !!playerCardDef(source) && immuneToPlayerCards(enemy)) ||
     restricted(state, id, (r) => !!r.attackTrait && (enemy.traits ?? []).includes(r.attackTrait))
@@ -1215,7 +1352,7 @@ export const damageHealingBlocked = (state: GameState, id: InvestigatorId): bool
 
 /** No puede activar habilidades [fast] (Whispers in Your Head: Anxiety). */
 export const fastAbilitiesBlocked = (state: GameState, id: InvestigatorId): boolean =>
-  restricted(state, id, (r) => r.fastAbilities)
+  paralyzed(state, id) || restricted(state, id, (r) => r.fastAbilities)
 
 /** Ya se ha movido en este turno y no puede moverse más de una vez por turno (Dread). */
 export function moveBlocked(state: GameState, id: InvestigatorId, scenarioEffect = false): boolean {

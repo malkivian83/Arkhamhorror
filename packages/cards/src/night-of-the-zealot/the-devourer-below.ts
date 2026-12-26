@@ -1,11 +1,11 @@
 import { AGENTS_OF_YOG } from '../the-dunwich-legacy/remaining-encounters'
+import { basicWeaknessesFor } from '../decks'
 import { classicSearch } from './encounter-search'
 import { cultistsSpecific } from '../brethren-of-ash/queen-of-ash'
 import type { ScenarioDefinition } from '@lcg/engine'
 /** Revised guide pp. 6–7; original cards 01142–01158. */
 import {
   activeInvestigators,
-  allPlayerCardDefs,
   playerCardDef,
   enemiesAt,
   getInvestigator,
@@ -320,10 +320,7 @@ registerScenario({
       return e ? push(s, { type: 'PlaceDoomOnEnemy', enemy: e.id, amount: 1 }) : s
     }
     if (key === 'devourerMadness') {
-      const pool = allPlayerCardDefs()
-        .filter((c) => c.weakness === 'basicweakness' && c.traits.includes('Madness'))
-        .map((c) => c.code)
-        .sort()
+      const pool = basicWeaknessesFor(s, String(d.investigator), ['Madness'])
       if (!pool.length) throw new Error('Missing Madness weakness collection')
       const [n, rng] = nextInt(s.rng, pool.length)
       const investigator = String(d.investigator),
