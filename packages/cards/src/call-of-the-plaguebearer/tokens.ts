@@ -32,8 +32,8 @@ export const lateRisersTokenEffect: NonNullable<ScenarioBehavior['tokenEffect']>
     }
   if (token === 'skull') {
     const here = getInvestigator(s, investigator).location
-    const distance = here ? distancesFrom(s, here).get(L.omega) : undefined
-    if (distance === undefined) throw new Error('Late Risers: Lab Omega must be reachable')
+    // La mesa en línea previsualiza la bolsa durante la preparación, aún sin Lugar.
+    const distance = here ? (distancesFrom(s, here).get(L.omega) ?? 0) : 0
     return { modifier: -(distance * (hard ? 2 : 1)) }
   }
   if (token === 'tablet')

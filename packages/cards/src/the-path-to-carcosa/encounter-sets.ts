@@ -21,6 +21,7 @@ import {
   registerTreachery,
   shroudOf,
   spendableClues,
+  stuckInPlay,
   shuffle,
   totalDoom,
   type AbilityOption,
@@ -910,7 +911,12 @@ export function danceOfTheYellowKing(state: GameState, investigator: Investigato
 }
 
 /** 03097: resuelve cada entrada antes de continuar; el jefe decide las rutas empatadas. */
-function danceStep(state: GameState, investigator: InvestigatorId, id: string): Message[] {
+function danceStep(
+  state: GameState,
+  investigator: InvestigatorId,
+  id: string,
+  from?: LocationId,
+): Message[] {
   const enemy = state.enemies[id]
   const target = getInvestigator(state, investigator)
   if (!enemy || target.location === null || target.eliminated || target.resigned) return []
@@ -919,6 +925,8 @@ function danceStep(state: GameState, investigator: InvestigatorId, id: string): 
       { type: 'EngageEnemy', enemy: id, investigator },
       { type: 'EnemyAttack', enemy: id, investigator, exhaustAfter: false },
     ]
+  // Algo le impide moverse (p. ej., un vínculo): se queda donde está.
+  if (enemy.location === from) return []
   const distance = distancesFrom(state, enemy.location, enemy).get(target.location)
   if (distance === undefined) return []
   const steps = enemyNeighbours(state, enemy.location, enemy).filter(
@@ -926,7 +934,11 @@ function danceStep(state: GameState, investigator: InvestigatorId, id: string): 
   )
   const move = (location: string): Message[] => [
     { type: 'MoveEnemy', enemy: id, location },
-    { type: 'ScenarioSpecific', key: 'carcosaDanceStep', data: { investigator, enemy: id } },
+    {
+      type: 'ScenarioSpecific',
+      key: 'carcosaDanceStep',
+      data: { investigator, enemy: id, from: enemy.location },
+    },
   ]
   if (steps.length === 1) return move(steps[0]!)
   if (!steps.length) return []
@@ -1003,7 +1015,9 @@ export function corrosionStep(
   discarded: number,
 ): Message[] {
   const me = getInvestigator(state, investigator)
-  const inPlay = Object.values(state.assets).filter((a) => a.owner === me.id && isItem(a.code))
+  const inPlay = Object.values(state.assets).filter(
+    (a) => a.owner === me.id && isItem(a.code) && !stuckInPlay(state, a),
+  )
   const inHand = [...new Set(me.hand.filter(isItem))]
   if (remaining <= 0 || (!inPlay.length && !inHand.length))
     return discarded === 0 ? [{ type: 'GainSurge' }] : []
@@ -1154,7 +1168,16 @@ export function encounterSpecific(
     case 'carcosaDance':
       return investigator ? push(danceOfTheYellowKing(state, investigator)) : state
     case 'carcosaDanceStep':
-      return investigator ? push(danceStep(state, investigator, String(data.enemy))) : state
+      return investigator
+        ? push(
+            danceStep(
+              state,
+              investigator,
+              String(data.enemy),
+              typeof data.from === 'string' ? data.from : undefined,
+            ),
+          )
+        : state
     case 'carcosaCorrosion':
       return investigator
         ? push(corrosionStep(state, investigator, Number(data.remaining), Number(data.discarded)))
