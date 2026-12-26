@@ -11,8 +11,10 @@
     "hemlock-vale-first-evening": "Preludio: La primera tarde",
     "hemlock-vale-dawn-second-day": "Preludio: Alba del segundo día",
     "hemlock-vale-second-evening": "Preludio: La segunda tarde",
-    "hemlock-vale-dawn-final-day": "Preludio: Alba del último día",
-    "hemlock-vale-final-evening": "Preludio: La última tarde"
+    "hemlock-vale-dawn-final-day": "Alba del último día",
+    "hemlock-vale-final-evening": "La última tarde",
+    "hemlock-vale-longest-night": "La noche más larga",
+    "hemlock-vale-fate-of-the-vale": "El destino del Valle"
   },
   "story": {
     "welcome": {
@@ -918,6 +920,590 @@
         "title": "Resolución 6",
         "body": "–No teníamos que involucrarlo. Al fin y al cabo, es mucho mejor en el laboratorio que en el trabajo de campo –dice la Dra. Marquez mientras os lleva fuera–. Hoy me siguió algo desde la cresta. Algo grande y hambriento. Intenté refugiarme en la vieja Granja Atwood, pero tenía puertas y ventanas tapadas con tablones. Había un olor terrible. Ni siquiera estoy segura de lo que oí que sonaba dentro –dice de forma muy seria. Cuando le pedís que se explique, sacude la cabeza.\n\n–Está claro que este sitio no es lo que parece. No sé qué oculta la gente del Valle en esa vieja granja, pero voy a averiguarlo."
       }
+    },
+    "longestNight": {
+      "intro1": {
+        "title": "La noche más larga",
+        "body": "Al acercaros a la Granja Atwood, las nubes se apartan para revelar un crepúsculo del color de la sangre que baña el paisaje de sombras difusas. Seguís a la Dra. Marquez y pasáis junto a un gallinero y granero abandonados hasta el porche trasero de la ruinosa granja. Cuando la profesora mete una palanqueta entre los tablones que tapan una de las ventanas, os fijáis en el revólver que lleva en el bolsillo de atrás.\n\n–Por si acaso –dice.\n\nArrancar los tablones de las ventanas os lleva un tiempo. Cuando entráis tras la profesora, os asalta los sentidos un olor a enfermedad y putrefacción. Después de que la vista se os acostumbre a la penumbra, veis una escena atroz. A lo largo de las paredes hay catres sucios, y el suelo está lleno de desechos. Una docena de gente enfermiza yace en los catres o está sentada contra las paredes. Tienen la piel endurecida y llena de nudos, surcada de afilados espolones y correosas protuberancias. Varias de las personas tienen colgajos de carne que no tardáis en reconocer como extremidades vestigiales. Otras os miran con ojos vidriosos, mientras que otras están inertes, con la piel gris y pulverulenta, mirando el techo fijamente,\n\n–No deberían estar aquí –dice una voz. Un hombre de calvicie incipiente que lleva una ajada capa del Valle avanza hacia vosotros con andar vacilante. La Dra. Marquez entorna los ojos en la penumbra.\n\n–¿Tad? ¿El del almacén general?\n\nAntes de que éste pueda responder, se oyen voces desde el porche delantero. La Dra. Marquez y vosotros corréis tras un montón de muebles rotos justo cuando la puerta delantera suena y se abre de par en par. La madre Rachel entra junto con media docena de figuras ataviadas con capas y varios lugareños enfermos más.\n\nLa matrona se dirige a los de la estancia con expresión radiante.\n\n–Mis Hijos de las Estrellas. Por fin ha llegado vuestro momento. Vosotros prepararéis el camino –Se inclina y coge la mano de una mujer postrada en silla de ruedas–. Todos estáis completos. Y ahora os uniréis a vuestros otros yo en la eternidad."
+      },
+      "intro2": {
+        "title": "La noche más larga",
+        "body": "Salís de vuestro escondite con la Dra. Marquez.\n\n–Esto es inhumano. ¡Estas personas deberían estar en un hospital! –le espeta la profesora a la matrona."
+      },
+      "intro3": {
+        "title": "La noche más larga",
+        "body": "Esperáis en silencio mientras una fétida brisa agita el cargado ambiente. Tad se adelanta para dirigirse a la madre Rachel.\n\n–Los testigos están aquí –le dice mientras señala vuestro escondite. En pocos instantes, os sacan a rastras a vosotros y a la profesora."
+      },
+      "intro4": {
+        "title": "La noche más larga",
+        "body": "La madre Rachel sonríe con benevolencia.\n\n–Hijos míos. Hay cosas que no debemos ver hasta que llega el momento de que las veamos. Pero también supongo que vuestro lugar es ser testigos de nuestra ascensión –explica mientras abre los brazos en pose exultante–. Cada uno de nosotros acepta nuestro sitio en la creación. Hemos sido rehechos más allá de los límites de la medicina convencional. Entiendo que, para los forasteros, puede parecer una necedad o incluso una crueldad, pero todos estamos aquí por voluntad propia. Incluso ustedes.\n\nLos presentes asienten ante sus palabras.\n\n–¡Les están engañando! ¿Es que no lo ven? –dice la Dra. Marquez, furiosa–. ¡Esta gente se muere!\n\nMiráis de un lado a otro de la sala con la esperanza de que alguien os apoye."
+      },
+      "intro5": {
+        "title": "La noche más larga",
+        "body": "Varias figuras encapuchadas se quitan las capuchas y se colocan detrás de vosotros: son los amigos con los que bailasteis hace apenas unas horas. La madre Rachel os mira de uno en uno.\n\n–Sea pues. Nosotros somos el trigo y vosotros, la paja."
+      },
+      "intro6": {
+        "title": "La noche más larga",
+        "body": "Una única figura sale del grupo de la madre Rachel y se pone a vuestro lado. Es la persona con la que bailasteis hace apenas unas horas. La madre Rachel la mira con amargura.\n\n–Sea pues. Nosotros somos el trigo y vosotros, la paja."
+      },
+      "intro7": {
+        "title": "La noche más larga",
+        "body": "La súplica de la Dra. Marquez se queda en el aire, sin respuesta. Los cautivos y los encapuchados permanecen en silencio mientras la madre Rachel os mira con una sonrisa preocupada.\n\n–Ay, hijos míos. La gente del Valle son familia. Cada uno de nosotros conoce su sitio. Tal vez aún podáis aprender cuál es el vuestro."
+      },
+      "intro8": {
+        "title": "La noche más larga",
+        "body": "La madre Rachel tiene los ojos vidriosos de lágrimas mientras se dirige a la sala.\n\n–Vuestro sacrificio no es en vano. Esta noche, cada uno de vosotros cumplirá su papel en la creación y se unirá mañana a nosotros para la gran ascensión.\n\nLa matrona tiene una sonrisa preocupada cuando se dirige a vosotros.\n\n–Éste no es su sacrificio. Por favor, regresen al Valle.\n\nLa Dra. Marquez la fulmina con la mirada. Los ojos de la madre Rachel se llenan de lágrimas cuando se marcha con su séquito.\n\n–¿A qué se refería con lo de cumplir su papel en la creación? –le pregunta la Dra. Marquez a Tad mientras éste se rasca unas protuberancias escamosas que tiene en los antebrazos. El hombre de incipiente calvicie sonríe.\n\n–Mañana, la luna de sangre anuncia nuestra ascensión. Pero esta noche, la más corta del año, todas las criaturas del bosque y de los campos nos ayudarán a completar nuestro viaje.\n\n–Lo siento, pero eso no responde mi pregunta –contesta la profesora.\n\nTad sonríe y le explica: –Todos seremos devorados. Nuestro sitio es éste, seremos el sacrificio.\n\nCuando mira hacia el horizonte, un coro de aullidos plañideros resuena por los campos.\n\nLa profesora mira a Tad horrorizada.\n\n–Y un cuerno –dice. La seguís al exterior.\n\nEn las distantes colinas se recortan oscuras siluetas. La profesora se sume en sus pensamientos brevemente y luego respira hondo.\n\n–Dudo que ninguno de ellos esté en sus cabales. Pero es posible que, si resistimos el tiempo suficiente, podamos conseguirles cuidados y atención.\n\nMiráis más allá de la granja, hacia los extensos campos. No tenéis tiempo de evacuar a los cautivos antes de la puesta de sol. Más aún, no tenéis garantía alguna de que os vayan a seguir. Pero debéis intentarlo.\n\nJunto con la profesora, registráis la destartalada granja en busca de materiales. Encontráis trozos de madera, alambre de espino y viejas trampas para fortificar vuestra posición. Si lográis sobrevivir a la noche, podríais salvar a algunos de los cautivos. Un terrible aullido rompe el silencio cuando se pone el sol.\n\nLa noche más corta del año acaba de convertirse en la más larga."
+      },
+      "codex2": {
+        "title": "Códice 2: Leah Atwood",
+        "body": "Una figura lupina con afilados dientes brillantes carga contra ti, riendo como una hiena. Leah se interpone y descarga su pala sobre la cabeza de la criatura. –¡No te atrevas! –le grita."
+      },
+      "codex3": {
+        "title": "Códice 3: Simeon Atwood",
+        "body": "–¡Hay que atraerlos y hacer que caigan! –exclama Simeon entre risas mientras da vueltas a un carrete de alambre de embalar en torno a una valla caída. Al otro lado de la valla, llena un agujero poco profundo con huesos medio roídos y vísceras. –Ahora hay que esperar –susurra. Su obvio regocijo al colocar trampas letales es cuanto menos preocupante."
+      },
+      "codex4": {
+        "title": "Códice 4: William Cicuta",
+        "body": "–He encontrado esto guardado en el sótano –dice William mientras posa en el suelo una mochila llena de herramientas y chatarra–. Espero que sirva de algo. Debo decir que no soy particularmente manitas. Le das las gracias y te pones a buscar suministros en la mochila."
+      },
+      "codex5": {
+        "title": "Códice 5: River Hawthorne",
+        "body": "Le explicas tu plan a River después de ver un par de brillantes ojos azules al otro lado del terreno. –No te preocupes, cielo. Estoy acostumbrada a atraer todas las miradas. Por suerte para ti, siempre he corrido bastante rápido. River echa a correr por el claro mientras grita improperios que atraen a la criatura."
+      },
+      "codex6": {
+        "title": "Códice 6: Gideon Mizrah",
+        "body": "–Esté muy atento por si ve una puerta o un candado resistentes –te indica Gideon–. Si tenemos cuidado, podríamos atrapar a uno. Me recuerda a cuando estuve a punto de morir en las junglas de Nueva Guinea. Algo me seguía desde... No tardas en perder el hilo de la historia del anciano."
+      },
+      "codex7": {
+        "title": "Códice 7: Judith Park",
+        "body": "–Ya iba siendo hora de que nos trajeran la caza. Estaba harta de tener que patearme toda la lista para tener un poco de acción.\n\nSeñala con su fusil un foso lleno de afilada chatarra.\n\n–Propongo que les esperemos aquí para darles matarile."
+      },
+      "codex8": {
+        "title": "Códice 8: Theo Peters",
+        "body": "La camioneta azul de Theo recorre el camino a toda velocidad dirigiéndose hacia ti, con una manada de voraces criaturas furiosas persiguiéndola.\n\n–¡Suba! –grita Theo mientras frena.\n\nTe metes en la caja de la camioneta mientras revoluciona el motor."
+      },
+      "codexTheta": {
+        "title": "Códice Θ: Dra. Rosa Marquez",
+        "body": "–Esto es como revivir Cantigny –dice la Dra. Marquez mientras arrastra varias cajas pesadas para formar una barrera. Te cuenta más sobre su primera y última batalla en la Gran Guerra y sobre la muerte de su pareja. –No podemos morir. Así no –dice–. Sólo tenemos que aguantar hasta el amanecer."
+      },
+      "codexOmega": {
+        "title": "Códice Ω: Ajax",
+        "body": "El sonido de los relinchos que provienen del granero te pone los nervios en tensión. Te acercas dubitativamente a la estructura, esperando ver otra monstruosidad, pero en vez de eso encuentras un caballo palomino en un sucio establo. Ves el nombre “Ajax” grabado en un letrero junto a él. El noble animal relincha con impaciencia mientras agita la cabeza."
+      },
+      "investigatorDefeat": {
+        "title": "Investigador derrotado",
+        "body": "Lo último que recuerdas antes de que las formas de pesadilla te superen es una sensación de calma intensa. La luz de luna plateada baña la granja de un tono monocromo mientras las criaturas te desgarran la carne. Durante un instante, ves tu sitio en este mundo, como quería la madre Rachel. Eres tan sólo energía que se convierte en otra forma de energía.\n\nNada más parece tan perfecto."
+      },
+      "resolution1": {
+        "title": "Resolución 1",
+        "body": "–Por favor, escuchen –implora la Dra. Marquez a los cautivos–. Cada uno de ustedes se merece vivir una vida plena. ¡Podemos ayudarles! Pueden recibir cuidados en el continente.\n\nTad escupe como respuesta.\n\n–Nos han arrebatado un gran privilegio. Éramos elegidos.\n\nLa Dra. Marquez no puede responder porque la golpean desde atrás en el hombro con un tablón de madera irregular. Uno de los cautivos lo sostiene sobre su cabeza mientras otros se reúnen a su alrededor. Tad dedica una mirada torva a la profesora y gruñe: –Váyanse ya.\n\nLa Dra. Marquez se levanta con cautela y sale de la granja. La seguís.\n\n–Idiotas. Les hemos salvado la vida –dice con sorna. Mientras os marcháis, una chiquilla con máscara de conejo se asoma desde debajo de unos escombros. Reconocéis a Rebecca, la hija de la madre Rachel."
+      },
+      "resolution2": {
+        "title": "Resolución 2",
+        "body": "Tad está en el centro de la granja, con manchas carmesí en su capa del Valle blanca y dorada. En torno a él, los cadáveres medio devorados de los cautivos muertos están dispuestos en una especie de círculo. Al acercaros, el hombre de mediana edad ríe con amargura.\n\n–¿Por qué he sobrevivido yo cuando tantos han muerto? –Se lleva las manos a la cara y se echa a reír presa de la histeria–. ¡¿Por qué es todo tan luminoso?! –exclama mientras se araña los ojos.\n\nOs apartáis y vais fuera con la Dra. Marquez, que está inclinada sobre un montón de restos. Una chiquilla con máscara de conejo sale de debajo de los escombros. Reconocéis a Rebecca, la hija de la madre Rachel."
+      },
+      "resolution3": {
+        "title": "Resolución 3",
+        "body": "–¡No podemos quedarnos! –grita la Dra. Marquez.\n\nCompletamente sobrepasados, huis del combate hacia los campos de maíz. Sombras de pesadilla pasan junto a vosotros, relinchando y aullando. Pensáis en los cautivos de la granja, que ven venir su muerte. Al otro extremo del campo, encontráis a la Dra. Marquez, que sostiene a una chiquilla con máscara de conejo. Reconocéis a Rebecca, la hija de la madre Rachel."
+      },
+      "resolution4": {
+        "title": "Resolución 4",
+        "body": "El sol de la mañana cae sobre vosotros, cegadoramente brillante, mientras atravesáis los campos de vuelta al Valle. De los agostados tallos caen gotas de un líquido oscuro y graso. La Dra. Marquez se detiene y pasa la mano bajo las frágiles hojas.\n\n–Los campos se han teñido de sangre, pero ¿por qué? –Se limpia las manos con un pañuelo y contempla el campo–. ¿Qué clase de monstruo haría esto? Sentenciar a sus seguidores, a su propia hija, a la muerte. Es casi bíblico.\n\nRebecca se quita la máscara y niega con la cabeza.\n\n–Madre dice que es nuestro modo de vida. Y no quiere que muera. Me dijo que me escondiera. Dijo que estábamos jugando a un juego. “Hazte muy pequeña y escóndete cerca de los barriles de queroseno. Allí no te olerán los animales”.\n\n–Pero ¿por qué traeros aquí? –pregunta la profesora.\n\n–Algunas personas no querían ir al granero. Pero cuando mamá les dijo que yo también estaría, dijeron que estaba bien.\n\nEl grupo se queda en silencio cuando sale de un campo y tiene ante sí la vista del Valle con un velo de oro bajo la radiante alba. De repente, la Dra. Marquez se detiene y os lleva aparte.\n\n–Tal vez podamos usar esto como ventaja. Rebecca es la prueba viviente de la hipocresía de la madre Rachel, por horrible que suene. En la fiesta de esta noche estará toda la Isla de la Cicuta. Si le pedimos a Rebecca que les cuente lo que le dijo la madre Rachel, tal vez podamos convencer al menos a algunos para que se marchen. Y si eso no funciona, podemos regresar al continente y poner el asunto en manos de la ley.\n\nLa profesora se vuelve hacia Rebecca.\n\n–¿Jugamos a un juego? ¿Igual que anoche? Tu madre me dijo que quiere que te escondas hasta la fiesta.\n\nLa chiquilla asiente. La Dra. Marquez suelta una risilla excitada, lo cual es muy poco característico respecto a su habitual autocontrol. No podéis evitar reprimir una sonrisa pese a los horrores que acabáis de presenciar."
+      },
+      "setup": {
+        "title": "Preparación del escenario",
+        "body": "La granja está en el centro, rodeada de cinco Lugares Granja Atwood, con un Campo exterior al azar al oeste, al este, al sur y al norte; Los cautivos están en La granja. El mazo de Enemigos es un mazo aparte: cada vez que se coloca perdición en el plan, cada investigador roba su primera carta. El Híbrido úrsido empieza en el Campo exterior del oeste.\n\nCada investigador comienza en un Lugar de su elección. En grupo, colocad 1 barrera [per_investigator], 1 señuelo y 1 trampa.\n\n• Barrera (entre dos Lugares conectados): cuando un Enemigo fuese a cruzarla mediante una palabra clave, se retira y se cancela el movimiento.\n• Señuelo (máximo 1 por Lugar): cuando entra un Enemigo, se retira. Ese Enemigo recibe 1 daño, deja de estar enfrentado, se agota y no puede prepararse durante esta ronda.\n• Trampa (máximo 1 por Lugar): cuando entra un Enemigo, se retira. Ese Enemigo recibe 2 daños.\n\nAlgunos Enemigos ignoran barreras, señuelos o trampas. En la fase de Enemigos, cada Enemigo preparado y sin enfrentar en La granja ataca a Los cautivos."
+      }
+    },
+    "dawnFinalDay": {
+      "intro1": {
+        "title": "Alba del último día",
+        "body": "Tras unas escasas horas de sueño, salís de vuestras habitaciones y encontráis a la Dra. Marquez bebiendo un café caliente. Está como atontada.\n\n–Parecen tener un pie en el otro barrio –bromea. Le decís que su aspecto no es mucho mejor y se ríe sin ganas. –He estado peor. No mucho peor, pero sí peor."
+      },
+      "intro2": {
+        "title": "Alba del último día",
+        "body": "Os despertáis con el sonido de canciones que llegan desde fuera. Bajáis y encontráis a la Dra. Marquez bebiendo un café caliente. Está como atontada y tiene una expresión ceñuda. Cuando le preguntáis por los acontecimientos de la noche anterior, os mira agotada. –Sólo voy a decir que lo que pasara anoche no va a quedar registrado en el informe. Cualquier pregunta posterior recibe el más absoluto silencio."
+      },
+      "intro3": {
+        "title": "Alba del último día",
+        "body": "Tras un desayuno rápido, salís de la pensión y descubrís un ambiente casi de cuento de hadas: lugareños bailando en círculos, cantando melodías rítmicas y unos cuantos reclinados en colchas. Docenas de forasteros con ropa cotidiana se relacionan con los lugareños entre risas. Plenamente conscientes del peligro que os espera, realizáis los preparativos para una última exploración."
+      },
+      "rachel1": {
+        "title": "Códice 1: Madre Rachel",
+        "body": "Una muchedumbre de turistas y de lugareños vestidos con capas blancas y doradas se reúne en torno a la efigie del centro del Valle de la Cicuta. La madre Rachel está entre ellos, mirándolos a todos y cada uno con una sonrisa exultante."
+      },
+      "rachel2": {
+        "title": "Códice 1: Madre Rachel",
+        "body": "Atraviesas la multitud sintiéndote audaz. Los ojos de la matrona se llenan de lágrimas al verte.\n\n–Ay, cuánto he rezado por que regresaran sanos y salvos –Te coge la mano mientras la muchedumbre se dispersa–. No era mi sitio interferir, aunque la culpa me hacía pedazos por dentro. Cuán agradecida estoy de verle con vida."
+      },
+      "rachel3": {
+        "title": "Códice 1: Madre Rachel",
+        "body": "La matrona sonríe con calidez.\n\n–Espero que esta noche esté a mi lado en la fiesta, como invitado de honor.\n\nAntes de que puedas contestar, te atraen al círculo que baila en torno a la efigie."
+      },
+      "rachel4": {
+        "title": "Códice 1: Madre Rachel",
+        "body": "La matrona contesta con una mirada gélida.\n\n–Y yo también sé cómo es. Espero que se una a nosotros en la fiesta.\n\nAntes de que puedas contestar, te atraen al círculo que baila en torno a la efigie."
+      },
+      "leahAlone": {
+        "title": "Códice 2: Leah Atwood",
+        "body": "Leah está sentada en el porche delantero. Levanta la vista para mirarte cuando te acercas.\n\n–Simeon no dejaba de hablar de su “orden secreta minera”. Y... estaba obsesionado con las minas. Decía que estaba practicando para algo. Un “viaje al centro de la tierra” o no sé qué tontería que había estado hablando con ese tal Theo."
+      },
+      "leah": {
+        "title": "Códice 2: Leah Atwood",
+        "body": "La puerta delantera de la Casa Atwood se abre de golpe y Leah sale directa hacia ti.\n\n–Simeon me ha contado lo que hicieron por él. No me puedo creer que... –Se lleva una mano a la cabeza–. Me alegro de que estuvieran allí para ayudar. Gracias, de corazón. Si hay algo que podamos hacer por ustedes, por favor, no duden en pedirlo."
+      },
+      "william1": {
+        "title": "Códice 4: William Cicuta",
+        "body": "Encuentras a William garabateando notas en su libro común.\n\n–Me pregunto si debería citar a Sócrates. No, sería bastante torpe...\n\nCuando le pides que te explique lo que hace, te muestra un poema escrito con letra vistosa:\n\nMe entretengo entre brotes de violetas Celebrando la llegada de lo que supongo que presumes:\n\nUna luminosa dicha incipiente."
+      },
+      "william2": {
+        "title": "Códice 4: William Cicuta",
+        "body": "William tiene un aspecto grave cuando le devuelves su libro.\n\n–Los sucesos de anoche han empañado la fiesta. Desconozco las verdaderas intenciones de la madre Rachel, pero creo que es hora de que los Cicuta se pongan firmes. Quizás sería mejor que River y yo hiciéramos piña..."
+      },
+      "william3": {
+        "title": "Códice 4: William Cicuta",
+        "body": "–¡Ah! Lo tengo –exclama William. Tras un minuto de furioso garrapateo, comparte algo más:\n\nEl resplandor que arde eleva mi corazón completamente hacia el cielo.\n\nMi visión se colma Pues nuestra gloriosa ascensión se acerca."
+      },
+      "river": {
+        "title": "Códice 5: River Hawthorne",
+        "body": "River sale de entre la multitud y te lleva aparte. –Anoche les ayudé, así que ahora necesito algo a cambio. Durante la fiesta de esta noche, tienen que distraer a mi dulce William empleando cualquier medio que sea necesario. ¡Espero su ayuda si se pone violento!"
+      },
+      "riverSauce": {
+        "title": "Códice 5: River Hawthorne",
+        "body": "–Quiero que todo el mundo sepa que arriesgué el pellejo para lograr toda la salsa de arándanos que hay en la fiesta de hoy –dice River mientras mira imperiosamente a quienes la rodean, que escuchan con atención–. Así que espero que todos y cada uno de vosotros no os limitéis a votar por mi salsa en la competición, sino que también os comáis ración doble. Si no consigo el premio, iré derecha a Langston y le pediré que escriba un poema poco halagador sobre cada uno de vosotros."
+      },
+      "gideon": {
+        "title": "Códice 6: Gideon Mizrah",
+        "body": "Gideon está sentado en la parte de atrás de la capilla, con el gorro en las manos. Te sonríe cuando te acercas. –Nunca he sido muy de la religión, pero jamás había oído un sermón como el de la madre Rachel. Nada que ver con New Church Green en Innsmouth. Ésos siempre estaban pidiendo dinero. Y los sermones eran algo sospechosos."
+      },
+      "gideonAsleep": {
+        "title": "Códice 6: Gideon Mizrah",
+        "body": "Gideon está sentado en la parte de atrás del santuario, rezando o dormido. En lugar de molestarlo, te detienes a admirar varias esculturas de madera en espiral."
+      },
+      "judith1": {
+        "title": "Códice 7: Judith Park",
+        "body": "–Hay algo raro –dice Judith mientras levanta la vista hacia el sol con una mano en la funda de su arma. En el firmamento, un oscuro trozo de cielo revolotea y luego desciende como una nube de humo, dispersando a un grupo de turistas. Judith levanta el arma y se prepara para disparar contra el humo."
+      },
+      "judith2": {
+        "title": "Códice 7: Judith Park",
+        "body": "Gritas a la guardaespaldas que no dispare. Ella baja el arma mientras la agitada nube parpadea como un espejismo.\n\n–¡Venga conmigo! –exclama Judith mientras te hace un gesto."
+      },
+      "judith3": {
+        "title": "Códice 7: Judith Park",
+        "body": "La guardaespaldas dispara contra la nube sin pensar. Se escuchan gritos de alarma por todo el cruce de caminos mientras los turistas se ponen a cubierto. La agitada nube parpadea como un espejismo.\n\n–Hay que jod... –espeta Judith, anonadada."
+      },
+      "theo": {
+        "title": "Códice 8: Theo Peters",
+        "body": "–¡Le conseguiré esa máscara de perro enseguida, Sr. Sanders! –grita Theo. El joven se ve inundado de peticiones tanto de lugareños como de turistas, pero cuando te ve, se le ilumina el rostro.\n\n–¡Quédese ahí! Quería hablar con usted sobre lo de anoche –Se toma un descanso y te lleva a una salita oscura que hay en la trastienda–. Sé que el Valle ha cuidado de mí. La madre Rachel ha cuidado de mí. Pero... ya no sé qué pensar. ¿Y si mi hermana tenía razón? ¿Qué cree la madre Rachel que está haciendo? –Se muerde el labio–. Usted es la única persona con la que puedo hablar de esto."
+      },
+      "theoPackage": {
+        "title": "Códice 8: Theo Peters",
+        "body": "–¡Le conseguiré esa máscara de perro enseguida, Sr. Sanders! –grita Theo–. ¿Le importa entregar esto por mí en el salón comunitario? –Te da un paquete–. Es para mis primos de Portland."
+      },
+      "boardingHouse": {
+        "title": "Códice 9: Pensión",
+        "body": "La Srta. Olmstead no puede evitar reírse cuando le preguntas por las festividades y quiénes están trabajando en el Valle."
+      },
+      "crossroadsPlan": {
+        "title": "Códice 10: El cruce de caminos",
+        "body": "El cruce de caminos bulle de actividad. Metes cautelosamente unos fuegos artificiales en el mortero de una valla florecida."
+      },
+      "crossroads": {
+        "title": "Códice 10: El cruce de caminos",
+        "body": "El cruce de caminos bulle de actividad. La madre Rachel contempla cómo se desarrolla todo mientras cuelgan coloridos lazos de la enorme efigie."
+      },
+      "chapelPlan": {
+        "title": "Códice 11: Capilla Cicuta",
+        "body": "Mientras se celebra una especie de ceremonia nupcial en una arboleda cercana, tratas de esconder de forma discreta unos cuantos fuegos artificiales en los aleros de la capilla."
+      },
+      "chapel": {
+        "title": "Códice 11: Capilla Cicuta",
+        "body": "Un gran grupo de gente observa una especie de ceremonia nupcial delante de la capilla. La pareja sonríe y comienza a bailar."
+      },
+      "atwoodHouse": {
+        "title": "Códice 13: La Casa Atwood",
+        "body": "La taciturna fachada de la Casa Atwood destaca entre el mar de brillantes flores y guirnaldas."
+      },
+      "tadsPlan": {
+        "title": "Códice 14: Almacén general de Tad",
+        "body": "El tejado del almacén de Tad es el sitio perfecto para colocar fuegos artificiales. Mientras trepas, notas lo ardiente que es ya el sol de la mañana."
+      },
+      "tads": {
+        "title": "Códice 14: Almacén general de Tad",
+        "body": "El almacén general está a rebosar de visitantes que compran coronas de flores y coloridas colchas mientras los empleados vienen y van."
+      },
+      "schoolhousePlan": {
+        "title": "Códice 15: Escuela del Valle",
+        "body": "La escuela está desierta. Encuentras un gran barril vacío detrás del retrete exterior e intentas colocar los fuegos artificiales."
+      },
+      "schoolhouse": {
+        "title": "Códice 15: Escuela del Valle",
+        "body": "Hoy la escuela está vacía. En la pared hay varios dibujos hechos a mano que muestran docenas de criaturas multicolor."
+      },
+      "commonsPackage": {
+        "title": "Códice 16: El salón comunitario",
+        "body": "Le entregas el paquete a Martha Jean al otro lado del mostrador. Ésta te contempla con una amplia sonrisa. Hay una taza de té hecha añicos en el suelo."
+      },
+      "commons": {
+        "title": "Códice 16: El salón comunitario",
+        "body": "–¿Tiene un regalo para alguien especial? –dice Martha Jean arrastrando las palabras y mirándote fijamente–. ¿Por qué no me pidió bailar anoche? Habría dicho que sí."
+      },
+      "bertieJoins": {
+        "title": "La decisión de Bertie",
+        "body": "Os reunís con la Dra. Marquez en la pensión. Bertie se os acerca con un brillo fanático en los ojos y llevando la capa blanca y dorada del Valle.\n\n–He decidido que hoy me voy a unir a la fiesta. Todo el día. Entiendo que esto puede poner en peligro mi beca, pero...\n\nAntes de que la Dra. Marquez pueda reprenderlo, el joven se marcha junto a un grupo de danzantes."
+      },
+      "bertieChoice": {
+        "title": "La decisión de Bertie",
+        "body": "Os reunís con la Dra. Marquez en la pensión. Bertie se os acerca con palpable emoción.\n\n–He tenido una revelación sobre la Isla de la Cicuta. La cadena alimentaria es puro caos. Depredadores cazados por presas, ¿verdad que es poético? Hay algo en la comida o en el agua que induce un frenesí; de hecho, toda esta celebración es como un frenesí –explica mientras señala con un gesto a las exaltadas personas y a los niños que bailan."
+      },
+      "noResolution": {
+        "title": "Sin resolución",
+        "body": "Un círculo de aldeanos con máscaras de animales os levantan. Cuando estáis en pie, no podéis evitar sonreír cuando os invade una dicha apaciguadora. Una mujer con máscara de ciervo os acompaña de vuelta a la pensión para que sigáis el estudio."
+      },
+      "resolution1": {
+        "title": "Resolución 1",
+        "body": "La Dra. Marquez asiente ante la observación de Bertie.\n\n–Llevas razón. La dicha es casi como una especie de cebo. Atrae a la presa, la anestesia frente al dolor y la deja sin facultades para luego devorar lo que queda –explica la profesora, arqueando una ceja–. Tendría que ser un depredador alfa altamente evolucionado. Aunque sigo sospechando que los comportamientos extraños se deben a un gas tóxico."
+      },
+      "resolution2": {
+        "title": "Resolución 2",
+        "body": "La Dra. Marquez parece completamente agotada cuando sube su mochila a la caja de la camioneta azul de Theo.\n\n–Hoy es el último día –dice–. Vamos a aprovecharlo al máximo."
+      },
+      "setup": {
+        "title": "Preparación del preludio",
+        "body": "El estudio llega a su tercer y último día. Se juega como los primeros preludios: no hay mazo de Encuentros y los Lugares solo se conectan por sus símbolos.\n\nCada investigador comienza en la Pensión. La madre Rachel y Judith Park están en El cruce de caminos. Colocad sobre el plan una perdición por investigador.\n\nSi el plan de Simeon está en marcha, podéis esconder fuegos artificiales por el Valle: necesita 1 [per_investigator]."
+      },
+      "survey": {
+        "title": "El último estudio",
+        "body": "Elegid la última zona que vais a estudiar."
+      }
+    },
+    "finalEvening": {
+      "intro1": {
+        "title": "La última tarde",
+        "body": "Una florida procesión repleta de llamativos colores recorre el pueblo hacia el cruce de caminos. Esta noche debe de haber varios cientos de personas, si no más. Seguís el ritmo de la Dra. Marquez hacia la efigie macabra que gira con las luces reflejadas. La madre Rachel está en el centro de la multitud, extendiendo los brazos como si fueran ramas frente al árbol de espejos."
+      },
+      "intro2": {
+        "title": "La última tarde",
+        "body": "La profesora avanza llevando a Rebecca de la mano. Toda la celebración cesa y la madre Rachel se da la vuelta.\n\n–¡Escuchad todos! Anoche, la madre Rachel condenó a muerte a una casa llena de enfermos. Yo estaba allí. No estaban en sus cabales –La Dra. Marquez suplica a los participantes en la fiesta–. Pero eso no es todo. Bajo esta isla vive algo que está sorbiendo la vida de todo lo que lo rodea y que podría devastar todo el pueblo. ¡Debemos irnos de la isla de inmediato! La madre Rachel os mira con expresión herida. –¿De qué me acusan? Entregué a mi hija como sacrificio y me ha sido devuelta."
+      },
+      "intro3": {
+        "title": "La última tarde",
+        "body": "La Dra. Marquez da un grito ahogado audible cuando os adelantáis y postráis a los pies de la madre Rachel. La matrona os mira con calidez. –Son más que bienvenidos a unirse a nosotros en torno a la mesa. Pueden sentarse a mi derecha para que vean el milagro que nos espera en este día.\n\nOs coge de las manos firmemente y os lleva a la fiesta. La seguís obedientemente."
+      },
+      "intro4": {
+        "title": "La última tarde",
+        "body": "Le hacéis una seña a la Dra. Marquez antes de adelantaros y postraros a los pies de la madre Rachel. La matrona os mira con calidez.\n\n–Son más que bienvenidos a unirse a nosotros en torno a la mesa. Pueden sentarse a mi derecha para que vean el milagro que nos espera en este día.\n\nOs coge de las manos firmemente y os lleva a la fiesta. La seguís con recelo."
+      },
+      "intro5": {
+        "title": "La última tarde",
+        "body": "La profesora avanza y grita para hacerse oír por encima del jolgorio.\n\n–¡Aquí la comida es veneno! Están todos en grave peligro: sea lo que sea, está cambiando todo lo que hay en la zona. ¿Lo ven? La Dra. Marquez empieza a arrancar una máscara tras otra de los festejantes y deja al descubierto sus rostros enajenados y sonrientes. La muchedumbre queda en silencio. Luego empiezan a aplaudir a la vez que se ríen. La madre Rachel levanta los brazos para que se callen. –¡Echad a estos calumniadores! Pero que no nos impidan seguir nuestra celebración. ¡Los cielos nos llaman! ¡Festejemos! Lo último que veis mientras os alejan a empujones del clamor es la sonrisa triunfante de la matrona."
+      },
+      "rachelBelieved": {
+        "title": "Códice 1: Madre Rachel",
+        "body": "La madre Rachel se pone de pie cuando te acercas. El suculento banquete de carnes asadas y verduras a la parrilla te hace la boca agua. Todo es precioso. La matrona se dirige a ti: –Anoche tuve un sueño. Una visión. En este sueño, no era yo misma. Era un reflejo. Otra Rachel. Una Rachel que no ha conocido ni el dolor ni los remordimientos. Era yo misma como debería ser: una transfiguración de este yo terrenal cansado. Rehecha en el paraíso. Pues el paraíso es la creación como siempre debió haber sido.\n\nLa matrona saca un largo cuchillo ceremonial.\n\n–Pero hay algunos que todavía no creen. Hay que enseñarles su sitio. Necesito que se les ayude a entenderlo."
+      },
+      "rachelLied": {
+        "title": "Códice 1: Madre Rachel",
+        "body": "La madre Rachel se pone de pie cuando te acercas. Las moscas revolotean en torno al banquete: un macabro despliegue de criaturas de dos cabezas y lo que parecen pollos asados con órganos hinchados de forma descomunal. La matrona se dirige a la multitud: –Anoche tuve un sueño. En él, no era yo misma, sino un reflejo. Otra Rachel. Una Rachel que no ha conocido ni el dolor ni los remordimientos. Era yo misma como debería ser. Rehecha en el paraíso...\n\nInterrumpes su ensoñación con un golpe perfectamente asestado. La madre Rachel se tambalea hacia atrás, pero después se recompone con una fuerza casi sobrenatural. Tras perder su compostura, saca un largo cuchillo ceremonial y te fulmina con una mirada siniestra.\n\n–Te arrepentirás de eso, corderito."
+      },
+      "rachel": {
+        "title": "Códice 1: Madre Rachel",
+        "body": "La madre se pone de pie en su puesto de la mesa. Las moscas revolotean en torno al banquete mientras la matrona saca un largo cuchillo ceremonial y lo hunde en el pecho de uno de sus seguidores. El resto apenas se apercibe mientras se meten la comida en sus ávidas bocas.\n\n–No puede haber ningún milagro sin un sacrificio en la misma medida –dice antes de mirarte con los ojos llenos de piedad–. Y su sitio es asistir a la fiesta."
+      },
+      "leah1": {
+        "title": "Códice 2: Leah Atwood",
+        "body": "Leah está sentada en un banco de la parte de atrás de la capilla.\n\n–Yo contribuí a construir esta capilla con mi hermana –dice con los ojos vidriosos. Parece que la extraña dicha que invade el Valle no la afecta."
+      },
+      "leah2": {
+        "title": "Códice 2: Leah Atwood",
+        "body": "Leah sacude la cabeza mientras se coloca un mechón suelto tras la oreja.\n\n–Yo... no lo sé. Había algo que se parecía a Simeon. Pero no era él. O tal vez lo era en parte –Su expresión se endurece–. Por supuesto, ustedes han venido para registrar los hechos en su estudio. No quiero que publiquen esto en su “investigación”. No vuelvan a hablarme nunca."
+      },
+      "leah3": {
+        "title": "Códice 2: Leah Atwood",
+        "body": "En lugar de presionar a la cocinera del Valle para que dé más detalles, te sientas en silencio en un banco cercano. En el bosque resuenan los aleteos de los insectos, que ahora parecen siniestros. Leah hunde la cabeza entre las manos. El sonido de un grupo de festejantes que canta ahoga el de sus tenues sollozos."
+      },
+      "leah": {
+        "title": "Códice 2: Leah Atwood",
+        "body": "–Contribuí a construir esta capilla con mi hermana –dice Leah con una cálida sonrisa. Tiene los ojos vidriosos mientras dirige la mirada hacia la puesta de sol–. Es todo tan bello. ¿No lo nota? Estamos al borde del infinito. Esperando para cruzar al otro lado. Tal vez Rachel tuviera razón..."
+      },
+      "simeonFireworks": {
+        "title": "Códice 3: Simeon Atwood",
+        "body": "–Da inicio la reunión más importante de la orden secreta minera de la diablura –dice Simeon mientras te arrastra bajo los aleros de la escuela–. Ahora que todos los fuegos artificiales están colocados, sólo tenemos que esperar el momento adecuado para lanzarlos. ¡La tía Rachel se va a poner echa una fiera! –Sonríe con picardía–. Lo ha hecho bien para ser un currito prescindible. Siga así y le daré un ascenso."
+      },
+      "simeon": {
+        "title": "Códice 3: Simeon Atwood",
+        "body": "–¡Prepárese! ¡Llegó la hora de las diabluras!\n\nSimeon sale de un salto de entre los arbustos con lo que parece un cartucho de dinamita encendido. Reaccionas con rapidez y te lanzas a cubierto mientras la “dinamita” explota en una lluvia de chispas. Simeon se carcajea de ti mientras te levantas."
+      },
+      "codex4": {
+        "title": "Códice 4: William Cicuta",
+        "body": "Mantienes a River a raya mientras William reúne los documentos. Tiene las mejillas arreboladas cuando por fin sostiene los documentos en las manos, y luego empieza a llorar.\n\n–¿Qué he hecho? La isla se ha echado a perder. Y es todo culpa de esa maldita Rachel.\n\n–No es demasiado tarde –dice River con agresividad mientras se pone en pie–. Todavía puedes darme lo que es mío."
+      },
+      "codex5": {
+        "title": "Códice 5: River Hawthorne",
+        "body": "Mantienes a William a raya mientras River coge los últimos documentos.\n\n–No ha salido exactamente como tenía planeado –dice–, pero sigue siendo jaque mate. Los llevaré a un notario de Nueva York y tenga por seguro que lo primero que haré cuando vuelva será drenar la ciénaga – afirma con una sonrisa de satisfacción.\n\n–¡Y una mierda vas a hacer eso! –ruge William levantando los puños."
+      },
+      "gideonTreasure": {
+        "title": "Códice 6: Gideon Mizrah",
+        "body": "Mientras la celebración se desarrolla en el exterior, entras en el salón comunitario y encuentras a Gideon sentado en una mesa, enfrente de la Dra. Marquez.\n\n–Nunca debimos haber cogido nada de ese naufragio. Ni haberlo traído de vuelta. Mis compañeros enfermaron y murieron uno a uno –Parpadea por el efecto de las lágrimas y saca un pequeño fragmento de roca vítrea–. Todos excepto los que teníamos trozos de la roca. La culpa persiguió al capitán Cicuta hasta el final de sus días. Un día, el capitán tiró su roca maldita por el pozo del centro del pueblo. Eso fue antes de todos los sucesos extraños.\n\nLa profesora escucha con interés y sin decir nada. Gideon se mete la mano en el viejo abrigo y le entrega un brillante fragmento arcoíris.\n\n–Sigo siendo algo supersticioso –dice tímidamente–, así que escondí la mía en la costa. Preferiría que la usara usted.\n\nLa Dra. Marquez y tú dais las gracias al viejo marinero y luego salís al exterior. Levanta el fragmento hacia la luz para refractar extrañas bandas de color.\n\n–Sólo los tripulantes con fragmentos estaban protegidos de la... de la enfermedad. Me pregunto si hay un vínculo entre los cristales y estos extraños fenómenos."
+      },
+      "gideon": {
+        "title": "Códice 6: Gideon Mizrah",
+        "body": "Gideon está sentado en una mesa larga, con un plato de comida sin tocar frente a él. Se sobresalta cuando te sientas a su lado.\n\n–Ay, perdón –dice–. Estaba a kilómetros de aquí. Todo lo que está pasando en la isla me hace pensar en nuestros marineros tras el naufragio del Annabelle Lee...\n\nSe interrumpe, perdido en sus pensamientos."
+      },
+      "judithBacked": {
+        "title": "Códice 7: Judith Park",
+        "body": "Una pequeña sombra de extremidades múltiples salta hacia ti cuando te acercas a Judith. Antes de que puedas reaccionar, se escucha un disparo y ves lo que parece un puercoespín cruzado con un carcayú desplomarse en un charco de sangre. Judith avanza y mira el cadáver con el fusil humeante en la mano.\n\n–El viejo Jomo ha vuelto a salvarle el pellejo –dice mientras se echa el fusil al hombro–. Mi contrato se acaba después de hoy. En cuanto finalice, me largo de este sitio –Te mira de arriba a abajo y añade–. Espero que ustedes también."
+      },
+      "judith": {
+        "title": "Códice 7: Judith Park",
+        "body": "Al acercarte, un roedor recubierto de espinas surge de entre la maleza, se lanza hacia ti y se aferra a tu pierna. Judith aparece como si tal cosa desde un lateral del molino. Cuando por fin te libras de la criatura de una patada, se escucha un disparo cuando Judith desenfunda su arma del .45 y mata a la criatura antes de que puedas parpadear siquiera.\n\n–Esta fiesta se está volviendo una locura –dice–. Me largo de aquí en cuanto acabe."
+      },
+      "theoBoth": {
+        "title": "Códice 8: Theo Peters",
+        "body": "Encuentras a Theo doblando su capa blanca y dorada junto al almacén general.\n\n–Tengo que volver a Akwan. Si me doy prisa, la calzada estará abierta. La madre Rachel ha... –Se lleva una mano a la mejilla amoratada–. Tengo que ayudar a Helen. Debo encontrar mi camioneta. Creo que la usaron para transportar las mesas."
+      },
+      "theoDoubts": {
+        "title": "Códice 8: Theo Peters",
+        "body": "Encuentras a Theo doblando su capa blanca y dorada junto al almacén general mientras se acaricia un moratón en su mejilla derecha. Cuando le preguntas qué ha pasado, hace una mueca de dolor.\n\n–Sólo le hice unas preguntas a la madre Rachel. Y ella... ella... –Se calla durante un instante–. Tengo que encontrar mi camioneta. Puede que la marea aún siga baja."
+      },
+      "theo": {
+        "title": "Códice 8: Theo Peters",
+        "body": "Encuentras a Theo detrás del almacén general, con su capa blanca y dorada puesta y sonriendo de oreja a oreja.\n\n–Nunca pensé que las cosas pudieran mejorar más aún, pero ¡me equivocaba! –exclama. Luego saca un ejemplar nuevo de El mundo perdido de Doyle y añade–. ¡Vi a uno de los visitantes leyendo esto y me lo dio! ¡Gratis!\n\nEl joven no deja de reír mientras se rasca un trozo de piel roja en el cuello."
+      },
+      "boardingHouse": {
+        "title": "Códice 9: Pensión",
+        "body": "La larga mesa de la pensión está cubierta de huesos grasientos y mondas de fruta. En el centro de la mesa hay un cráneo astado, no exactamente de un ciervo, adornado con vivas flores silvestres."
+      },
+      "chapel": {
+        "title": "Códice 11: Capilla Cicuta",
+        "body": "Una pareja con vivas prendas nupciales se abraza delante de la capilla mientras varios festejantes bailan en círculo en torno a ellos. Cuando te acercas, ves que están unidos por la cintura con un ceñido lazo rojo y que no dejan de soltar risitas de forma incesante."
+      },
+      "oldMill": {
+        "title": "Códice 12: El viejo molino",
+        "body": "Las aspas del molino están completamente invadidas de enredaderas y coloridas flores. Algo se agita entre la maleza."
+      },
+      "atwoodTruce": {
+        "title": "Códice 13: La Casa Atwood",
+        "body": "Los dos herederos están sentados en la hierba, sin aliento.\n\n–¿Qué pensaría madre de nosotros? –suspira William.\n\nRiver mira fijamente el montón de papeles que hay entre ellos.\n\n–Creo que ya no piensa mucho, querido William –dice River, que continúa antes de que William pueda replicar–. Pero tienes razón. No tiene sentido pelearnos.\n\nRiver parece como si se fuera a ahogar al disculparse de forma forzada. William acepta la disculpa con magnanimidad."
+      },
+      "atwoodHouse": {
+        "title": "Códice 13: La Casa Atwood",
+        "body": "Encuentras a William y River enzarzados en una pelea delante de la vieja Casa Atwood. River sujeta un extremo de un fajo de viejos documentos, y William el otro. –Éste es nuestro legado. ¡Debemos conservarlo! –dice William apretando los dientes. –Y una mierda de legado –dice River–. ¡Podría hacer que esta isla fuera el mejor destino de Nueva Inglaterra! El fajo de documentos se parte con un fuerte desgarro y los papeles se diseminan por la hierba. Los dos se ponen de rodillas inmediatamente para intentar recoger el desastre."
+      },
+      "tads": {
+        "title": "Códice 14: Almacén general de Tad",
+        "body": "Llegas al almacén general y descubres que está cerrado. Un trío de turistas que se encontraban fuera se une a una conga de festejantes que se dirige al cruce de caminos. Uno de ellos ríe ebrio mientras te mira antes de tropezarse y caerse. Se sigue riendo incluso mientras lo ayudas a levantarse."
+      },
+      "schoolhouse": {
+        "title": "Códice 15: Escuela del Valle",
+        "body": "La escuela está sumida en un silencio sepulcral. Un círculo de hogueras destellea desde el lejano cruce de caminos, y una bonita música llena el aire nocturno. Varios niños con máscaras de animales te miran en silencio desde las sombras."
+      },
+      "commons": {
+        "title": "Códice 16: El salón comunitario",
+        "body": "–No sé por qué querría mandar nada a ninguna parte –dice Martha Jean, apoyada en el mostrador. Tiene los ojos muy abiertos y un hilillo de baba le baja por la barbilla. Aprieta la cara contra el mostrador de madera y luego sube la mirada hacia ti. –Lo siento, pero estoy a punto de irme a la fiesta. ¿Ha visto al cartero? Llevo días sin verlo... La joven se ríe mientras se rasca un trozo de piel gris y descamado en el antebrazo."
+      },
+      "codexOmega": {
+        "title": "Códice Ω: Bertie Musgrave",
+        "body": "–¿Por qué no cree a la madre Rachel? –resopla Bertie. Los bailes y el jolgorio continúan a vuestro alrededor sin cesar. Todo el mundo parece perdido en una celebración aparte, ajenos al dolor del joven. Sientes una punzada de remordimientos mientras lo sujetas. Bertie extiende los brazos hacia la efigie que resplandece con muchas luces. –Puedo ver cómo viene. ¿Lo siente? Cómo surge desde el suelo bajo nuestros pies... Los ojos de Bertie se ponen en blanco mientras una amplia sonrisa le recorre la cara."
+      },
+      "codexTheta": {
+        "title": "Códice Θ: Dra. Rosa Marquez",
+        "body": "–¿Se ha vuelto loco todo el mundo? –pregunta la Dra. Marquez mientras contempla los grupos de bailarines que giran en círculos o le hablan al aire. Una nube de esporas brillantes sale de los árboles y bosques circundantes. La profesora se lleva un pañuelo a la boca para reprimir un estornudo. –No sé qué es eso, pero no lo respire –te señala."
+      },
+      "noResolution": {
+        "title": "Sin resolución",
+        "body": "Os despertáis delante de una multitud de rostros sonrientes y máscaras de animales silenciosas que os miran fijamente y que se mecen en el aire nocturno. Estáis atados a la efigie con alambre de espino. La madre Rachel limpia la sangre de un largo y afilado cuchillo y se coloca frente a vosotros con una cálida sonrisa:\n\n–Cuánto me alegra que hayan despertado."
+      },
+      "resolution1": {
+        "title": "Resolución 1",
+        "body": "La madre Rachel se tambalea hacia atrás, aferrándose el costado.\n\n–¿No ven nuestro verdadero propósito? Somos luz enroscada en carne. Y la carne ansía unirse a una luz aún mayor: un brillo infinito y eterno.\n\nLa matrona se retira la capa manchada de sangre para dejar el hombro al descubierto. Tiene la piel nudosa como la corteza de un árbol, con nodos brillantes y diseños alienígenas. De pronto, la luna se oscurece con un eclipse de luna total y lo baña todo de un color carmesí.\n\n–Hijos míos, ha llegado la hora –dice la madre Rachel, extasiada. Levanta los brazos para imitar a la efigie de muchas caras. Se hace el silencio entre la multitud mientras cada uno de los asistentes a la fiesta se pone también a imitar su pose."
+      },
+      "resolution2": {
+        "title": "Resolución 2",
+        "body": "Tartamudeáis una disculpa, pero la madre Rachel levanta una mano para haceros callar y, sin mostrar ninguna emoción dice:\n\n–Me han fallado, pero supongo que me equivoqué al pedirles tanto. Todas las cosas avanzan hacia su final. Fueron llamados para asistir al milagro final. A la ascensión celestial. Y eso es lo que harán."
+      },
+      "resolution3": {
+        "title": "Resolución 3",
+        "body": "La madre Rachel está de pie ante la efigie del cruce de caminos, con los brazos extendidos como ramas hacia el cielo. A su alrededor, el suelo está cubierto con los huesos y cadáveres de sus seguidores. La multitud suspira al unísono cuando una oleada de euforia recorre el lugar.\n\n–¡Ya viene! –grita la matrona. La luna se oscurece con un eclipse de luna total y lo baña todo de un color carmesí.\n\nLa tierra que rodea la efigie se resquebraja y se convierte en un socavón. Vuestra dicha se troca en náuseas y un agudo dolor mientras se os empieza a desprender la piel. Os precipitáis en caída libre por un abismo cristalino, acompañados por la voz de la madre Rachel que canta un himno reverencial, y sentís una oleada de júbilo, ira y vacío, pesar, curiosidad, nostalgia, desesperación.\n\nSe os para la respiración cuando os sentís transfigurados en un centenar de versiones de vosotros mismos: humanas e inhumanas, vivas y muertas, jóvenes y viejas. Mientras miráis fijamente una agitada nube miasmática, veis a la madre Rachel transfigurada en una forma vítrea y refulgente envuelta en niebla. Éste es vuestro sitio. Vuestro propósito. Mientras la carne se os endurece para convertirse en roca gris, y luego en cristal vítreo, levantáis las manos para tratar de tocar su forma divina.\n\nDespués, un vacío frío y silencioso."
+      },
+      "resolution4": {
+        "title": "Resolución 4",
+        "body": "–Ya basta –dice la Dra. Marquez mientras avanza entre los sonrientes festejantes y golpea a la madre Rachel con su bastón. Se gira para exhortar a la multitud–. ¡No es demasiado tarde! ¡Todavía podemos marcharnos!\n\nApoyáis sus palabras a gritos. La madre Rachel se pone en pie a duras penas, sujetando el cuchillo ceremonial como ebria, y trata de golpear débilmente a la profesora. Marquez la aparta con una oportuna patada.\n\nLa tierra que rodea la efigie se resquebraja con luz prismática y luego se vuelve cegadoramente brillante cuando el pilar se hace pedazos cristalinos. Una cegadora columna de luz brota del pozo cercano. Lo único que oís mientras el cruce de caminos se colapsa es la risa vacua de la madre Rachel."
+      },
+      "setup": {
+        "title": "Preparación del preludio",
+        "body": "No hay mazo de Encuentros y los Lugares solo se conectan por sus símbolos. En torno a la mesa es a la vez el acto y el plan en curso.\n\nCada habitante empieza por su lado de Apoyo o, si su nivel de relación es demasiado bajo, por su lado de Enemigo. Hay Festejantes enajenados sueltos por el Valle.\n\nSi interrumpisteis la fiesta, empezáis en la Pensión con la Dra. Marquez. Si no, empezáis en El cruce de caminos, junto a la madre Rachel."
+      }
+    },
+    "fate": {
+      "intro": {
+        "title": "El destino del Valle",
+        "body": "Os ponéis de pie en una caverna iridiscente, con la cabeza dándoos vueltas. Las lisas paredes pulidas titilan con una fría luz azul que reflejan imágenes de pesadilla. Unas retorcidas estalagmitas se enrollan y desenrollan en espirales, subiendo hacia el techo como tallos de una flora antediluviana. Se escuchan gritos: el suelo de la caverna está cubierto de festejantes que se aferran la cabeza o las extremidades. Unas grietas de luz resplandeciente se les forman en la piel y crecen de intensidad. Todo lo que hay en la fulgurante estancia se encuentra distorsionado por una gélida fosforescencia. Os sentís como si estuvierais respirando un denso humo en el cargado aire cálido.\n\nUnas formas efímeras giran en torno a un brillo empíreo en el centro de la cámara. Frente al núcleo de pura luz blanca se recorta la silueta de la madre Rachel, con el pelo suelto y flotando como si estuviera en aguas profundas. La cabeza os martillea cuando miráis el resplandor, así que bajáis la vista hacia el suelo de la caverna. Los festejantes heridos han dejado de moverse y se han vuelto grises y pulverulentos. Unos pocos son transparentes como el cristal y refractan la clara luz del abismo en abanicos prismáticos. Otros están de pie, petrificados, y extienden los brazos hacia el resplandor, con los rostros congela-\n\nEl sonido de la risa de la madre Rachel resuena por la cámara mientras la matrona contempla el abismo, levantando los brazos sobre su cabeza. En torno a ella se congrega humo mientras su cuerpo se disuelve en forma de gas. No sabéis bien lo que está pasando, pero corréis por una colina de formas humanas petrificadas hacia la madre Rachel y el abismo. Vuestras pisadas hacen crujir huesos y cadáveres resecos mientras trepáis hacia la parte superior. La madre Rachel os mira, exultante, antes de que su cuerpo se sublime en un fuego pálido.\n\nUna euforia que ya os resulta familiar inunda vuestros sentidos mientras la luz alienígena palpita y curva la cámara a su alrededor. Sentís una mano invisible en el hombro; la apartáis. Algo parece distinto. Os miráis la mano y veis que en la palma se forma una pequeña y delgada grieta. La fisura se va alargando por la muñeca y luego por el brazo. El dolor que la acompaña hace que perdáis el sentido.\n\nDespertáis y os veis a voso tros m is mosgt yr eu niiidosss geo fab abismos queos rOdean veIs a vo soTr rnc el cuerp onegr odejh quE NAada EnlA ca ÓtiCa osc uriDaadreP taNte cóMo estáisyYPORquéEstáis aQUí?"
+      },
+      "fate1": {
+        "title": "El destino del Valle",
+        "body": "La Dra. Marquez mira fijamente las delicadas filigranas que se forman y desaparecen en la cámara vítrea.\n\n–Nos está devorando. Si no hacemos algo, destruirá esta isla y todo lo que hay en ella. Pero tengo una idea –dice mientras levanta un fragmento iridiscente y sonríe con orgullo–. ¿Se fían de mí?"
+      },
+      "fate2": {
+        "title": "El destino del Valle",
+        "body": "Con ayuda de la Dra. Marquez, salís del socavón y descubrís que el Valle de la Cicuta está envuelto en una niebla de color rojo sangre. Tras registrar el pueblo en busca de supervivientes, encontráis a varios amigos.\n\n–Tenemos que salvar a tantas personas como podamos –dice la Dra. Marquez. Cuando empezáis la búsqueda, la brillante entidad surge del socavón, refractada como un cristal roto."
+      },
+      "fate3": {
+        "title": "El destino del Valle",
+        "body": "Con ayuda de la Dra. Marquez, salís del socavón y descubrís que el Valle de la Cicuta está envuelto en una niebla de color rojo sangre. Si esta presencia alienígena se está alimentando de la gente, flora y fauna de la isla, tal vez aún podáis dejarla sin comida. El pueblo está lleno de fuegos artificiales. Puede que basten para prenderle fuego a la isla..."
+      },
+      "fate4": {
+        "title": "El destino del Valle",
+        "body": "Con ayuda de la Dra. Marquez, salís del socavón y descubrís que el Valle de la Cicuta está envuelto en una niebla de color rojo sangre. La profesora se lleva las manos a las sienes mientras reflexiona sobre la situación.\n\n–Debemos encontrar mis notas. Y a Bertie, si es que sigue vivo. No... no me gusta, pero tenemos que escapar. El faro de la Punta Sur podría estar lo bastante lejos. Quizás estemos a salvo allí."
+      },
+      "fate5": {
+        "title": "El destino del Valle",
+        "body": "Una luz plateada brilla entre la niebla y proyecta extrañas sombras. Algunas son siluetas de aldeanos enajenados."
+      },
+      "codex2act2": {
+        "title": "Códice 2: Leah Atwood",
+        "body": "–¿Qué demonios? –Leah da un grito ahogado y levanta una mano hacia la luz, como si la presionara contra un panel de cristal–. Es increíble."
+      },
+      "codex2": {
+        "title": "Códice 2: Leah Atwood",
+        "body": "–Esto era nuestro hogar –llora Leah–. Rachel, ¿en qué estabas pensando? Esto es todo culpa mía. Me quedé al margen y dejé que sucediera."
+      },
+      "codex3act2": {
+        "title": "Códice 3: Simeon Atwood",
+        "body": "Simeon mira la deslumbrante luz con los ojos como platos. –Esto es más bonito que los fuegos artificiales –dice, cautivado."
+      },
+      "codex3burn": {
+        "title": "Códice 3: Simeon Atwood",
+        "body": "Simeon salta sobre un fardo de heno ardiente mientras se ríe a carcajadas. –¡Esto es alucinante! ¡Toma eso, tita Rachel! –grita mientras lanza un petardo."
+      },
+      "codex3": {
+        "title": "Códice 3: Simeon Atwood",
+        "body": "–¿Ha visto a Digby? –pregunta Simeon mientras mira a su alrededor, aparentemente perdido."
+      },
+      "codex4act2": {
+        "title": "Códice 4: William Cicuta",
+        "body": "–Nunca imaginé que pudiera existir algo tan trascendente y terrible – dice el heredero de los Cicuta mientras mira absorto la turbulenta luz."
+      },
+      "codex4rescue": {
+        "title": "Códice 4: William Cicuta",
+        "body": "–¡Pónganlos a todos a salvo! –grita William, blandiendo la pata de una mesa."
+      },
+      "codex4": {
+        "title": "Códice 4: William Cicuta",
+        "body": "William anota otro verso morado en su libreta.\n\n–El legado de mi familia es como la copa de Sócrates. En su interior aguarda la muerte, pero también la libertad y la liberación... Ah, y liberación rima con celebración..."
+      },
+      "codex5act2": {
+        "title": "Códice 5: River Hawthorne",
+        "body": "–Por todos... –River se queda mirando el destelleante horror que hay en el centro de la cámara. Por una vez, se ha quedado sin palabras."
+      },
+      "codex5rescue": {
+        "title": "Códice 5: River Hawthorne",
+        "body": "–Dese prisa. Va al mismo ritmo que se me pasan a mí las veladas con mi familia –River trae un lugareño hacia ti–. ¡Aquí tiene!"
+      },
+      "codex5": {
+        "title": "Códice 5: River Hawthorne",
+        "body": "–Vaya, todo esto ha sido un fiasco –dice River mientras te mira con tristeza–, pero supongo que esta miserable roca siempre fue una causa perdida –Su expresión se torna pícara–. Al menos la fortuna de los Cicuta está donde pertenece."
+      },
+      "codex6act2": {
+        "title": "Códice 6: Gideon Mizrah",
+        "body": "El abismo multicolor se refleja en los ojos del marinero. –No es la primera vez que veo esto –dice con sobriedad, pero no añade nada más."
+      },
+      "codex6end": {
+        "title": "Códice 6: Gideon Mizrah",
+        "body": "Gideon sostiene un fragmento vítreo. –Era de la roca. La que el capitán tiró por el pozo. Pero no nos libramos de ella. Nunca lo hicimos."
+      },
+      "codex6": {
+        "title": "Códice 6: Gideon Mizrah",
+        "body": "–Si no logro salir de aquí con vida, encuentre a mi sobrina y dele esto. Ella es todo lo que me queda –dice Gideon mientras te entrega un diario manchado de sal."
+      },
+      "codex7act2": {
+        "title": "Códice 7: Judith Park",
+        "body": "Judith dispara contra el brillante vacío, luego baja el fusil y se queda mirando las espirales de luz y color. –¿Qué demonios es esta cosa?"
+      },
+      "codex7": {
+        "title": "Códice 7: Judith Park",
+        "body": "–Si salimos de ésta con vida, me va a invitar a una copa. Conozco un garito en Boston en el que preparan el mejor alcohol –Clava su mirada en la tuya y añade–. Y no voy a aceptar un “no” por respuesta."
+      },
+      "codex8act2": {
+        "title": "Códice 8: Theo Peters",
+        "body": "–Qué preciosidad –dice Theo mientras levanta la vista hacia la refulgente luz y extiende una mano como si fuera a tocarla–. Es tan bonito como cinco atardeceres, por lo menos. Ojalá Lizzie pudiera ver esto –Se calla un momento y añade–. Bueno, la verdad es que me alegro de que no esté aquí."
+      },
+      "codex8": {
+        "title": "Códice 8: Theo Peters",
+        "body": "–Mi hermana tenía razón –dice Theo con seriedad–. Tenía razón en todo. Sólo espero poder volver a verla."
+      },
+      "codexTheta1": {
+        "title": "Códice Θ: Dra. Rosa Marquez",
+        "body": "–¿Marika?\n\nLa mujer de cabello oscuro te mira, aturdida. No logras recordar su nombre, pero Marika parece apropiado..., ¿no?\n\n–Olvidé algo, Marika. Pero te recordé a ti."
+      },
+      "codexThetaEnd": {
+        "title": "Códice Θ: Dra. Rosa Marquez",
+        "body": "–Entiendo lo que es –dice la Dra. Marquez–. Es un ser vivo. Algún tipo de especie primordial, o algo que no es de este mundo. Fue traído aquí, tal vez por el capitán Cicuta, y enterrado a gran profundidad bajo tierra, donde se infiltró en el agua, la tierra y los cultivos. En todo. Es inherentemente venenoso a cuanto lo rodea. Como una especie de miasma viviente. Una enfermedad entumecedora y apenas sensible. Salió de la Cresta Perla hace 20 años, pero no estaba listo para... para marcharse.\n\nLa profesora saca un fragmento fosforescente.\n\n–Creo que vino de esto. Uno de los fragmentos originales que lo trajo a la isla. El ser va drenando a su huésped como un parásito y deja un cascarón cristalizado. Lo congela en el tiempo. Y luego el cascarón eclosiona y de él sale el parásito, como un gas y se une a... eso.\n\nSuspira y añade: –El comité de la beca jamás se creerá todo esto."
+      },
+      "codexTheta": {
+        "title": "Códice Θ: Dra. Rosa Marquez",
+        "body": "–Nunca tendríamos que haber venido aquí. Es todo culpa mía –dice la Dra. Marquez, sin ánimos."
+      },
+      "codexOmega": {
+        "title": "Códice Ω: Bertie Musgrave",
+        "body": "–Era más bien como una trampa, ¿verdad? –dice el joven con cara adusta al ver la devastación que tiene lugar en el pueblo–. La dicha contagiosa era un modo para que este depredador invisible mantuviera dóciles a sus víctimas. Se ríe con una risa vacua. –Soy científico. Supongo que debería estar tomando notas y muestras. Pero lo único que quiero es irme a algún sitio cálido y seguro."
+      },
+      "noResolution": {
+        "title": "Sin resolución",
+        "body": "Todo lo que os rodea queda engullido por un brillo indecible. Una euforia familiar os atenaza mientras la propia realidad se resquebraja y veis un atisbo pasajero de otros rostros: humanos, alienígenas, animales. La dicha se convierte en un dolor insoportable mientras vuestros cuerpos se subliman en un gas rojo. Mientras gritáis, los miles de otros rostros gritan con vosotros en vuestras mentes: os dais cuenta de que cada uno de ellos es otro yo vuestro en otros tiempos, en otras realidades. Los otros rostros se refractan, se dividen en dos y se fracturan de nuevo como un espejo roto, mientras cada versión vuestra es rehecha en algo nuevo. Y entonces, la calidez. La sensación de estar completos. Ya no hay un vosotros. Sólo color y luz.\n\nPor fin habéis encontrado vuestro sitio."
+      },
+      "resolution1": {
+        "title": "Resolución 1",
+        "body": "–No se olviden de mí –dice la Dra. Marquez mientras trepa a la cúspide del brillante vacío y baja la mirada hacia vosotros con determinación antes de lanzarse a la aureola de luz. La humeante forma humana que hay dentro del brillante aro fluctúa y luego se funde en un arcoíris unidimensionado que sale disparado hacia arriba desde la fluorescencia moribunda. Una pequeña onda de choque os derriba.\n\nEn la oscuridad, la enorme cámara subterránea parece una tumba. Trepáis a lo alto del montículo y miráis por el socavón hacia un cielo lleno de estrellas. La luz plateada se mueve débilmente en espiral a lo lejos. Sentís un peso en el corazón al mirar la mochila de la Dra. Marquez: por lo que sabéis, es todo lo que queda de la profesora.\n\n–¿Hay alguien ahí abajo? –pregunta una voz temblorosa. Levantáis la vista y veis la silueta de uno de los habitantes del Valle, que lleva una harapienta capa blanca y dorada. Por su aspecto, es como si hubiera despertado de un mal sueño. Dudáis, pero respondéis a su llamada. Poco después, os echan una gruesa cuerda y os izan hasta llegar a los restos ruinosos del Valle de la Cicuta. Los supervivientes se reúnen a vuestro alrededor.\n\n–Por favor, ¿creen que podrán perdonarnos? –dice uno.\n\nOtro se quita la máscara y la raída capa. Más allá de la gente, creéis ver una máscara de conejo familiar que se asoma desde las sombras, pero cuando giráis la cabeza para mirar, ya ha desaparecido."
+      },
+      "resolution2": {
+        "title": "Resolución 2",
+        "body": "Al daros cuenta de las intenciones de la profesora, le devolvéis su mochila y empezáis a trepar por el montón de cuerpos petrificados para colocaros ante el cegador abismo. Aferráis el fragmento prismático y echáis la vista atrás por última vez. La profesora os mira con total incredulidad. Grita vuestros nombres mientras os giráis para afrontar las brillantes fauces en espiral. Os lleváis el fragmento prismático al pecho y os lanzáis al vacío infinito.\n\nOs recibe una sensación de euforia intensa. Dentro de la luz espiral hay rostros: humanos, animales y alienígenas. Sonreís y un millar de bocas sonríen con vosotros: cada uno es un reflejo vuestro en otro tiempo, otro lugar, otra realidad. Sentís una cálida afinidad con estos otros yoes mientras os hundís más en el vacío. La dicha da paso a la calma, y luego a un adormecimiento. Los otros rostros se refractan, se dividen en dos y vuelven a refractarse, mientras vuestro mismo ser se destruye.\n\nUn grito sin palabras se produce en vuestra mente fragmentada, acompañado de un dolor insoportable. Sentís cómo os disolvéis junto con el abismo.\n\nY luego, el olvido."
+      },
+      "resolution3": {
+        "title": "Resolución 3",
+        "body": "Estáis a punto de desplomaros de agotamiento en cuanto entráis en el desvencijado faro. Vuestro variopinto grupo de supervivientes está compuesto por muchos aturdidos lugareños, marineros de Akwan y confusos turistas. Mientras tratáis sus heridas, os miran con impotencia. En el exterior, el sol tiñe el cielo de vivos colores.\n\nSalís bajo la limpia luz de la mañana y respiráis tranquilos por primera vez en días. Toda la Isla de la Cicuta está sepultada bajo una ceniza blanca que se asemeja a la nieve, haciendo que parezca que ha empezado a llegar el invierno. Todo lo que queda de los fecundos bosques orientales es el gran y nudoso tronco hueco de un antiguo árbol, con sus enredadas ramas tratando de arañar el cielo.\n\n–Tenemos mucho que contarle a la junta de la Universidad Miskatonic –dice la Dra. Marquez tras acercarse a vosotros. Luego suspira y añade–. Pero dudo que entiendan lo que ha ocurrido aquí realmente.\n\nAsentís pese a que no estáis prestando demasiado atención. Al otro lado de la bahía, la luz del sol incide sobre un pequeño jirón de nube. Cuando parpadeáis, ha desaparecido."
+      },
+      "resolution4": {
+        "title": "Resolución 4",
+        "body": "El faro está envuelto en un turbio humo gris. Los supervivientes restantes y vosotros tratáis de dormir lo que queda de noche, pero os asaltan las pesadillas. Un árbol ardiendo. Una estrella que cae. La silueta fantasmal de la madre Rachel que os señala acusatoriamente con un largo cuchillo ceremonial.\n\nPor la mañana, salís al exterior y miráis el paisaje gris y uniforme. Nada ha escapado a las llamas. La isla está cubierta de una fina ceniza gris, interrumpida únicamente por algunos árboles inclinados.\n\n–Tenemos mucho que contarle a la junta de la Universidad Miskatonic –dice la Dra. Marquez tras acercarse a vosotros. Luego suspira y añade–. Pero dudo que entiendan lo que ha ocurrido aquí realmente.\n\nAsentís pese a que no estáis prestando demasiado atención. Al otro lado de la bahía, la luz del sol incide sobre un pequeño jirón de nube. Cuando parpadeáis, ha desaparecido."
+      },
+      "resolution5": {
+        "title": "Resolución 5",
+        "body": "La Dra. Marquez os sacude para despertaros.\n\n–Estaban hablando en sueños, aunque no parecían ustedes. No era ningún idioma que haya oído nunca.\n\nTenéis la mente inundada de recuerdos que no os resultan familiares. En un tugurio lleno de humo, hablando con la voz de otra persona. Corriendo entre las sombras de la esquina de una calle como un gato atigrado. Bebiendo la luz del sol como una flor de lila. Llorando con el rostro hundido en las manos dentro de una capilla.\n\nEn lugar de compartir con ella lo que os pasa, seguís a la profesora al exterior, bajo el doloroso sol de media mañana. La luz os recuerda al abismo en espiral de las profundidades del Valle y os revuelve el estómago. Toda la Isla de la Cicuta está sepultada bajo una ceniza blanca que se asemeja a la nieve, haciendo que parezca que ha empezado a llegar el invierno.\n\n–Tenemos mucho que contarle a la junta de la Universidad Miskatonic –dice la Dra. Marquez tras acercarse a vosotros. Luego suspira y añade–. Pero dudo que entiendan lo que ha ocurrido aquí realmente.\n\nAsentís, pero la vista os da vueltas. Seguís viendo el brillo imposible incluso cuando cerráis los ojos.\n\n–¿Se encuentran bien?\n\nLa Dra. Marquez repite vuestros nombres. Cuanto más los oís, más absurdos os parecen. Se los repetís entre risitas. El mundo que os rodea resplandece con una incandescencia horrible.\n\nPor mucho que lo intentéis, no lográis dejar de reír."
+      },
+      "epilogue1": {
+        "title": "Epílogo: junio de 1926",
+        "body": "Para el despacho del Dr. Henry Armitage:\n\nEl estudio de la Isla de la Cicuta ha concluido sin la Dra. Marquez. Lo que encontramos en esa isla desolada desafía a la razón. Una presencia alienígena dominaba el ecosistema local, deformando el bienestar físico y mental de todos los seres vivos que había en sus proximidades. Vimos especies que nunca antes se habían documentado, y que probablemente nunca vuelvan a serlo. Los lugareños coexistieron durante décadas con esta presencia, aparente o intencionadamente ignorantes de sus efectos degenerativos. Algunos incluso la veneraban. Podemos considerarnos afortunados por haber sobrevivido.\n\nPor desgracia, la Dra. Marquez no tuvo tanta suerte. Adjunto a esta carta encontrará un exhaustivo relato de sus observaciones en este ecosistema único. Lo que no contiene es la historia de cómo, y de qué manera tan valiente, dio su vida. Esa historia la compartiremos con usted en persona. Por respeto a su memoria, le pedimos que no tache estos datos como meras fantasías.\n\nAtentamente,\n\nEl estudio de Miskatonic"
+      },
+      "epilogue2": {
+        "title": "Epílogo: junio de 1926",
+        "body": "Para el despacho del Dr. Henry Armitage:\n\nEl estudio de la Isla de la Cicuta ha concluido tras pagar un gran precio. A lo largo de nuestra excursión de tres días, vimos horrores y maravillas que desafían la razón. Una forma de vida parasitaria distinta a nada que conozca se alimentaba del ecosistema local, deformando la biología de todos los seres vivos que la rodeaban. He adjuntado un exhaustivo relato de los fenómenos encontrados, junto con muestras, notas y bocetos.\n\nAunque inicialmente recelé de los contactos que me proporcionó, prestaron un apoyo muy valioso durante el estudio. Al final, la extraña entidad gaseosa que descubrimos les arrebató la vida. Sin su sacrificio, yo habría perecido junto con la mayor parte de la Isla de la Cicuta.\n\nLe explicaré todo con mayor detalle a mi regreso.\n\nDra. Rosa Marquez"
+      },
+      "epilogue3": {
+        "title": "Epílogo: junio de 1926",
+        "body": "Para el despacho del Dr. Henry Armitage:\n\nEl estudio de la Isla de la Cicuta ha concluido. A lo largo de nuestra excursión de tres días, vimos horrores y maravillas que desafían la razón. Una forma de vida parasitaria distinta a nada que conozca se alimentaba del ecosistema local, deformando la biología de todos los seres vivos que la rodeaban. He adjuntado un exhaustivo relato de los fenómenos encontrados, junto con muestras, notas y bocetos.\n\nAunque inicialmente recelé de los contactos que me proporcionó, prestaron un apoyo muy valioso durante el estudio. Sin su ayuda, no tengo la menor duda de que habría perecido junto con muchos otros. Incluso me estoy planteando invitarlos a acompañarme en mi siguiente estudio.\n\nLe explicaré todo con mayor detalle a mi regreso. Hasta entonces, el equipo del estudio y yo tenemos previsto tomarnos un merecido descanso.\n\nDra. Rosa Marquez"
+      },
+      "epilogueAtwoods": {
+        "title": "Los Atwood",
+        "body": "Simeon y Leah están inclinados y absortos en una tensa partida de canicas. –Deja de hacer trampas –dice Leah mientras le da un manotazo en la mano a su hijo. Simeon protesta y los dos levantan la mirada. –Gracias por toda su ayuda –dice la antigua cocinera del Valle–. Nos vamos a Kingsport. Tengo entendido que está bien en invierno. Simeon lanza una canica dentro del círculo y te mira. –He cambiado el nombre del club. ¡Ahora somos la orden secreta botánica de la diablura!"
+      },
+      "epilogueHemlocks": {
+        "title": "Los Cicuta",
+        "body": "Los dos primos están sentados en la orilla mirando hacia el continente, más allá de la calzada. Las gaviotas vuelan bajo sobre las agitadas olas grises. –La Isla de la Cicuta habría sido un lugar de vacaciones horrible. Mis amigos de Nueva York ya están susurrando sobre mi caída en desgracia –dice River con amargura. William mira a su prima. –Creo que es hora de que vuelva a estar en sociedad. Seguro que puedo poner firmes a tus amigos. River se queda en silencio un instante y luego sonríe burlona cuando le viene una idea. –Ay, William, a mis amigos les vas a encantar. Lo único que tienes que hacer es compartir uno de tus poemas con ellos. Seguro que les va a parecer absolutamente cautivador."
+      },
+      "epilogueJudith": {
+        "title": "Judith Park",
+        "body": "Judith tiene la chaqueta de caza llena de salpicaduras de sangre y el pelo hecho un desastre cuando se acerca con el fusil echado al hombro. Cuando te ve la cara, se mira la chaqueta. –Ah, no pasa nada. Tendría que ver cómo ha quedado el otro –dice con un guiño. Le preguntas que si sigue teniendo pensado ir a Boston y se encoge de hombros–. Tal vez sí y tal vez no. Yo le iba a preguntar cuál es su siguiente destino. Le dices que te diriges a Arkham y apenas contiene un bufido de incredulidad. –¿Conque Arkham, eh? ¿La ciudad que sale constantemente en las noticias por historias raras? ¿De verdad va a volver allí? Se queda callada un momento como si se estuviera pensando algo. –Va a necesitar a alguien que le cubra las espaldas –te dice. Le dices que tenéis pensado tomaros un largo descanso y ella sonríe–. Tengo un colega que lleva un garito en el Barrio Este. Después de todo por lo que hemos pasado, diría que le debo una copa."
+      },
+      "epilogueTheo": {
+        "title": "Theo Peters",
+        "body": "Theo sonríe tímidamente cuando te acercas y luego te da un abrazo de oso. Al apartarse, ves que está llorando. Cuando le preguntas que por qué, baja la mirada. –En realidad no sé por qué –Se calla para pensar y luego prosigue–. Siempre he querido encontrar un sitio que... me hiciera sentir de nuevo como en un hogar. Después de que mis padres murieran, Helen se... se volvió dura. Y luego yo empecé a ayudar en el Valle y a ellos no les importaba si era duro o no. Me sentía como en un hogar. Y ahora también he perdido eso. Parpadea por las lágrimas que le anegan los ojos y luego sigue diciendo: –Supongo que el hogar está donde tú lo creas. Debería venir a visitarnos a Portland algún día. Sé que le gustará el sitio –Sonríe."
+      },
+      "setup": {
+        "title": "El destino del Valle: preparación",
+        "body": "Cada investigador se sustituye por un Yo fragmentado: 7 de salud, 7 de cordura, un máximo de cartas en la mano reducido en 3 y habilidades iguales al número de cartas que tengas en la mano (hasta 5).\n\nNo hay mazo de Encuentros. El abismo contiene las cartas de Encuentro, las 5 primeras cartas del mazo de cada investigador y cada carta de Investigador «verdadera». Las cartas de Encuentro se roban de la parte inferior y las descartadas vuelven a la parte superior.\n\nLas cuatro partes del Emisario cósmico custodian los cuatro Nidos de espejos, cada uno conectado al siguiente en ambos sentidos. Cada investigador empieza en un nido distinto de su elección.\n\nSupera pruebas de habilidad en los nidos durante tu turno para revelar cartas de la parte inferior de El abismo y recuperar tu verdadero yo."
+      }
     }
   },
   "choice": {
@@ -1026,7 +1612,79 @@
       "omega": "Hay una mujer con ropa de caza en un extremo de la sala (códice Ω)",
       "theta": "La Dra. Marquez te mira desde el otro lado de la sala (códice Θ)"
     },
-    "followMarquez": "Seguir la pista de la Dra. Marquez en la Granja Atwood (La noche más larga)"
+    "followMarquez": "Seguir la pista de la Dra. Marquez en la Granja Atwood (La noche más larga)",
+    "confrontMotherRachel": "Enfrentarse a la madre Rachel",
+    "keepHidden": "Seguir escondidos",
+    "placeDefense": {
+      "barrier": "Colocar 1 barrera",
+      "decoy": "Colocar 1 señuelo",
+      "trap": "Colocar 1 trampa"
+    },
+    "removeDefense": {
+      "barrier": "Retirar 1 barrera",
+      "decoy": "Retirar 1 señuelo",
+      "trap": "Retirar 1 trampa"
+    },
+    "moveDefense": {
+      "barrier": "Mover 1 barrera",
+      "decoy": "Mover 1 señuelo",
+      "trap": "Mover 1 trampa"
+    },
+    "removeAgendaDoom": "Retirar 1 perdición del plan",
+    "damageCaptives": "Infligir {n} daños a Los cautivos",
+    "directDamageAndHorror": "Recibir {n} daños directos y {n} horrores directos",
+    "moveTwice": "Moverte dos veces",
+    "eachMentalTrauma": "Cada investigador no derrotado sufre 1 trauma mental",
+    "sacrificeResident": "{card} se sacrifica por los investigadores",
+    "addToDeckOf": "{name} añade {card} a su mazo",
+    "scoutKeep": "{card}: devolverla la siguiente encima",
+    "scoutDiscard": "{card}: descartarla",
+    "thanksForPrayers": "–Gracias por sus plegarias.",
+    "iSeeYou": "–Sé cómo es realmente.",
+    "findResident": "Buscar a {card}",
+    "spendActionOf": "{name} gasta 1 acción",
+    "tadsItemFive": "Gasta 5 recursos: busca una carta Objeto en tu mazo y juégala, ignorando su coste",
+    "nothingWrong": "–No ha hecho nada malo.",
+    "nothingWrongLie": "–No ha hecho nada malo (mientes).",
+    "sentencedToDeath": "–Ha sentenciado esta aldea a muerte.",
+    "residentAt": "{card}: {location}",
+    "gainResources": "Obtén {n} recursos",
+    "askAboutTheMine": "–¿Qué vio en las minas de la Punta Norte?",
+    "sayNothing": "No decir nada",
+    "sideRiver": "Ponerte de parte de River",
+    "sideWilliam": "Ponerte de parte de William",
+    "letThemFight": "Dejar que se peleen",
+    "replayPrelude": "Volver a jugar La última tarde",
+    "loseCampaign": "Perder la campaña",
+    "assetToAbyss": "Coloca {card} sobre El abismo",
+    "controlOf": "{name} toma el control de {card}",
+    "doItOurselves": "Hacerlo nosotros mismos",
+    "marquezPlan": "Dejar que la Dra. Marquez lleve a cabo su plan",
+    "doomForModifier": "Coloca 1 ficha de Perdición en tu investigador: el modificador es {n}",
+    "keepModifier": "Mantener el modificador ({n})",
+    "enemyAttacks": "{card} te ataca",
+    "enterReady": "{card} entra en juego preparado",
+    "spendForExhausted": "Gasta {n} pista(s): {card} entra en juego agotado",
+    "failTest": "Fallas automáticamente esta prueba",
+    "handToAbyss": "Coloca {n} carta(s) de tu mano sobre El abismo",
+    "healDamageOf": "Cura 1 punto de daño a {name}",
+    "healHorrorOf": "Cura 1 punto de horror a {name}",
+    "investigatorDraws": "La roba {name}",
+    "kindleItem": "Descarta {card}: +1 de yesca",
+    "kindleResources": "Gasta 5 recursos: +1 de yesca",
+    "nearestEmissary": "El Emisario cósmico más cercano te ataca",
+    "nestOf": "Nido de espejos custodiado por {card}",
+    "placeResidentAt": "{card}: {location}",
+    "removeRevealed": "Cancelarla y retirarla de la partida",
+    "spendCluesToSucceed": "Gasta {n} pista(s) para tener éxito",
+    "spendToAdvance": "Gastad {n} pista(s) y avanzad",
+    "topCardToAbyss": "Baraja la primera carta de tu mazo en El abismo",
+    "fate": {
+      "letsEndThis": "Acabemos con esto.",
+      "saveTheVale": "¡Salvemos el Valle!",
+      "burnItAll": "Quemémoslo todo.",
+      "escape": "Escapemos con vida."
+    }
   },
   "prompt": {
     "drawOrGain": "Roba 1 carta u obtén 1 recurso",
@@ -1072,7 +1730,32 @@
     "sendGift": "Puedes enviar un Apoyo de historia Objeto como regalo",
     "chooseResident": "Elige un habitante con nivel de relación 2 o menos",
     "chooseDance": "Elige con quién quieres bailar",
-    "diaryDeck": "Elige quién añade El diario Perla a su mazo"
+    "diaryDeck": "Elige quién añade El diario Perla a su mazo",
+    "barrierBetween": "Elige el Lugar adyacente al otro lado de la barrera",
+    "chooseDefense": "Elige una barrera, un señuelo o una trampa",
+    "prepareDefense": {
+      "barrier": "Preparad las defensas: elige dónde colocar una barrera",
+      "decoy": "Preparad las defensas: elige dónde colocar el señuelo",
+      "trap": "Preparad las defensas: elige dónde colocar la trampa"
+    },
+    "finalSacrifice": "Un último sacrificio",
+    "addToDeck": "Elige quién añade este Apoyo de historia a su mazo",
+    "scoutEnemies": "Primeras cartas del mazo de Enemigos: descarta las que quieras y devuelve el resto en orden",
+    "boardingMore": "Un investigador que esté en la Pensión puede gastar una acción para elegir otra opción",
+    "residentLocation": "Elige un Lugar vacío para el habitante puesto aparte",
+    "takeMarquez": "Elegid quién toma el control de la Dra. Rosa Marquez",
+    "takeCousin": "Elige quién se une a ti",
+    "adNihilum": "Ad nihilum",
+    "drawFromAbyss": "Elige una carta de El abismo para robarla",
+    "enterExhausted": "Elige cómo entra en juego el habitante",
+    "fateOfTheVale": "Debéis decidir el destino del Valle",
+    "handToAbyss": "Elige una carta de tu mano para colocarla sobre El abismo",
+    "kindleExtra": "Puedes colocar 1 de yesca adicional",
+    "oldMemory": "Viejo recuerdo: puedes gastar pistas y retirarlo de la partida para quedarte una carta revelada",
+    "oldMemoryCard": "Elige quién roba esa carta",
+    "placeResident": "Elige un Lugar vacío para este Enemigo",
+    "chooseResidentAlly": "Puedes tomar el control de un habitante puesto aparte con nivel de relación 4 o más",
+    "chooseTrauma": "Elige el trauma que sufres"
   },
   "ability": {
     "codex": "Códice {n}",
@@ -1125,7 +1808,45 @@
     "findTheWay": "Mira un Lugar conectado; puedes moverte a él",
     "lookAtLocation": "Gasta 1 pista: mira el lado revelado de un Lugar conectado",
     "crookedPath": "Mira un Lugar conectado; puedes moverte a él",
-    "bertieParley": "Recibe 1 daño u horror y agota a Bertie: Negociar, roba 1 carta"
+    "bertieParley": "Recibe 1 daño u horror y agota a Bertie: Negociar, roba 1 carta",
+    "takeAjax": "Tomar el control de Ajax",
+    "rideAjax": "Agota a Ajax: moverte dos veces o a cualquier Lugar Campo",
+    "farmhouseMove": "Gasta 1 recurso [per_investigator]: moverte a un Lugar conectado",
+    "farmhouseClue": "Obtén 1 pista (límite de grupo: una vez por ronda)",
+    "pastureMove": "Pastizal tiene una trampa: moverte a un Lugar conectado",
+    "drawFire": "Roba 1 ¡Fuego! apartada y baraja otra en el mazo de Encuentros",
+    "vineyardEngage": "Enfréntate a un Enemigo de Viñedo",
+    "driveEnemy": "Mueve un Enemigo de aquí a un Lugar conectado (límite de grupo: una vez por partida)",
+    "scoutEnemies": "Mira la primera carta [per_investigator] del mazo de Enemigos (límite de grupo: una vez por partida)",
+    "moveDefense": {
+      "barrier": "Mueve una barrera de cualquier Lugar a otro",
+      "decoy": "Mueve un señuelo de cualquier Lugar a otro",
+      "trap": "Mueve una trampa de cualquier Lugar a otro"
+    },
+    "placeDefense": "Gasta 1 pista: coloca 1 barrera, señuelo o trampa en tu Lugar",
+    "lastClueDefense": {
+      "barrier": "Coloca aquí 1 barrera",
+      "decoy": "Coloca aquí 1 señuelo",
+      "trap": "Coloca aquí 1 trampa"
+    },
+    "healCaptives": "Cura 2 daños a Los cautivos",
+    "oldMillDiscover": "Descubre 1 pista en El viejo molino",
+    "exhortLocals": "Exhorta a los lugareños: [willpower] (3) para mover 1 daño a un Enemigo Habitante",
+    "lambsVictory": "Añade a {enemy} a la zona de victoria",
+    "clueForSkill": "Gasta 1 pista: +2 al valor de habilidad en esta prueba",
+    "doubleIcons": "Yo fragmentado: duplica los iconos de {card}",
+    "nightBoardingHouse": "[willpower] (3), luego [agility] (2) y luego [combat] (1): roba 3 cartas",
+    "nightChapel": "Cúrate 1 punto de horror y devuelve un Hechizo de tus descartes a tu mano",
+    "nightCommons": "[intellect] (3), luego [combat] (2) y luego [agility] (1): obtén 5 recursos",
+    "nightSchoolhouse": "Haz una prueba de [willpower] (3) o [agility] (3) para curar aquí 1 punto de daño u horror",
+    "nightOldMill": "[agility] (8): cúrate 2 puntos de daño",
+    "nightAtwoodHouse": "[willpower] (8): cúrate 2 puntos de horror",
+    "placeKindling": "Gasta {clues} pista(s): coloca {n} de yesca aquí",
+    "rescueResident": "Descarta 1 carta y haz una prueba de [willpower] (3) o [intellect] (3): roba un habitante de debajo de tu Lugar ({n})",
+    "revealAbyss": "Revela las {n} carta(s) inferiores de El abismo",
+    "roadIsClear": "Recuerda que la carretera está despejada",
+    "searchAbyss": "En grupo, gastad {n} pistas: busca una carta en El abismo y róbala",
+    "drawFireHere": "Retira toda la yesca de aquí: roba 1 ¡Fuego! puesta aparte"
   },
   "keywords": {
     "dayNight": {
@@ -1139,6 +1860,14 @@
     "grid": {
       "title": "Cuadrícula de Lugares",
       "body": "Los Lugares forman una cuadrícula. Cada Lugar está conectado a los que comparten un lado con él, además de por sus iconos de conexión. En el acto 2 de Escrito en la roca, sólo se conectan los Lugares adyacentes con los iconos de raíl alineados."
+    },
+    "abyss": {
+      "title": "El abismo",
+      "body": "El abismo sustituye al mazo de Encuentros. Para robar una carta de Encuentro, revela cartas desde la parte inferior hasta revelar una con dorso de Encuentro; róbala, baraja las demás y ponlas en la parte superior. Las cartas de jugador van a la mano de su propietario, los habitantes con el lado de Enemigo te atacan y vuelven a la parte superior, y las Cuevas entran en juego junto al Nido de espejos más cercano. Las cartas de Encuentro que se descartarían van a la parte superior de El abismo."
+    },
+    "shatteredSelf": {
+      "title": "Yo fragmentado",
+      "body": "Mientras seas un Yo fragmentado, tus habilidades son iguales al número de cartas de tu mano (hasta 5) y tu máximo de cartas en la mano se reduce en 3. Cuando robes tu carta de Investigador «verdadera», cúrate todo el daño y el horror, vuelve a ser tú y pon en juego Viejo recuerdo. Si tu Yo fragmentado es derrotado, te vuelves loco."
     }
   },
   "log": {
@@ -1146,6 +1875,74 @@
     "predationToken": "Prueba de depredación: {token}.",
     "elderThingToPredation": "Una ficha de Primigenio pasa de la bolsa de caos a la de depredación.",
     "queenTokens": "Comprobación de la Reina de progenie: {tokens}.",
-    "weedChokedToken": "Playa ahogada en algas: {token}."
+    "weedChokedToken": "Playa ahogada en algas: {token}.",
+    "gas": "Recordad: los investigadores encontraron gasolina",
+    "theosTruck": "Recordad: los investigadores encontraron la camioneta de Theo",
+    "roadIsClear": "Recordad: la carretera está despejada",
+    "surveyNotes": "Recordad: las notas del estudio se recuperaron",
+    "bertieIsFleeing": "Recordad: Bertie está huyendo",
+    "samples": "Recordad: las muestras se encontraron"
+  },
+  "note": {
+    "hemlockValePetersFamilyReunited": "La familia Peters se reunió.",
+    "hemlockValeHelenJoinedTheSurvey": "Helen se unió al estudio.",
+    "hemlockValeBertieWasRescued": "Bertie fue rescatado.",
+    "hemlockValeBertieWasLost": "Bertie se perdió.",
+    "hemlockValeMotherRachelShowedTheWay": "La madre Rachel mostró el camino.",
+    "hemlockValeInvestigatorsLostThePath": "Los investigadores perdieron el camino.",
+    "hemlockValeMadamePearlsDiaryRecovered": "Se recuperó el diario de madame Perla.",
+    "hemlockValeThingInTheDepthsWasDefeated": "La cosa de las profundidades fue derrotada.",
+    "hemlockValeTheBearWasWounded": "El oso resultó herido.",
+    "hemlockValeSurvivedTheHorrorsInTheRock": "Los investigadores sobrevivieron a los horrores en la roca.",
+    "hemlockValeRemainsPartiallyRecovered": "Los restos de la familia Perla se recuperaron parcialmente.",
+    "hemlockValeMarquezSupplies": "La Dra. Marquez reunió suministros.",
+    "hemlockValeLaidThePearlFamilyToRest": "Los investigadores dieron descanso a la familia Perla.",
+    "hemlockValeHelenSharedADance": "Helen compartió un baile.",
+    "hemlockValeElizabethPetersSaved": "Elizabeth Peters se salvó.",
+    "hemlockValeChelydranHybridWasDevoured": "El Híbrido de quelydra fue devorado.",
+    "hemlockValeChelydranHybridPerished": "El Híbrido de quelydra pereció.",
+    "hemlockValeChelydranHybridLived": "El Híbrido de quelydra vivió.",
+    "hemlockValeBertieHadAnEpiphany": "Bertie tuvo una epifanía.",
+    "hemlockValeInvestigatorsBelieved": "Los investigadores creyeron.",
+    "hemlockValeInvestigatorsLied": "Los investigadores mintieron.",
+    "hemlockValeInvestigatorsInterruptedTheFeast": "Los investigadores interrumpieron la fiesta.",
+    "hemlockValeBertiePerished": "Bertie pereció.",
+    "hemlockValeGideonFinishedTheTale": "Gideon terminó el relato.",
+    "hemlockValeTheHemlocksMadeATruce": "Los Cicuta acordaron una tregua.",
+    "hemlockValeInvestigatorsFoundTheirPlace": "Los investigadores encontraron su sitio.",
+    "hemlockValeDrMarquezHasAHunch": "La Dra. Marquez tiene una corazonada.",
+    "hemlockValeDrMarquezHasAPlan": "La Dra. Marquez tiene un plan.",
+    "hemlockValeTheValeIsFullOfFireworks": "El Valle está lleno de fuegos artificiales.",
+    "hemlockValeFacedTheLongestNightAlone": "Los investigadores afrontaron solos la noche más larga.",
+    "hemlockValeCaptivesWereSaved": "Los cautivos se salvaron.",
+    "hemlockValeManyCaptivesDied": "Murieron muchos cautivos.",
+    "hemlockValeAllCaptivesDied": "Murieron todos los cautivos.",
+    "hemlockValeInvestigatorsBecameTheTrueFeast": "Los investigadores se convirtieron en la verdadera fiesta del Valle de la Cicuta.",
+    "hemlockValeMarquezSacrificedHerself": "La Dra. Marquez se sacrificó por el Valle.",
+    "hemlockValeInvestigatorsSacrificedThemselves": "Los investigadores se sacrificaron por el Valle.",
+    "hemlockValeTheValeWasSaved": "El Valle se salvó.",
+    "hemlockValeTheValeBurned": "El Valle ardió.",
+    "hemlockValeBarelySurvived": "Los investigadores sobrevivieron a duras penas.",
+    "hemlockValeFinishedTheirMeal": "{name} se terminó la comida."
+  },
+  "record": {
+    "hemlockVale_gas": "Los investigadores encontraron gasolina.",
+    "hemlockVale_theosTruck": "Los investigadores encontraron la camioneta de Theo.",
+    "hemlockVale_roadIsClear": "La carretera está despejada.",
+    "hemlockVale_surveyNotes": "Las notas del estudio se recuperaron.",
+    "hemlockVale_bertieIsFleeing": "Bertie está huyendo.",
+    "hemlockVale_samples": "Las muestras se encontraron."
+  },
+  "table": {
+    "residents": "Habitantes del Valle",
+    "level": "Nivel de relación: {n}",
+    "crossedOut": "tachado",
+    "abyss": "El abismo",
+    "barrier": "Barrera hacia {name}: {n}",
+    "decoy": "Señuelo",
+    "trap": "Trampa",
+    "sink": "Socavones: {n}",
+    "kindling": "Yesca: {n}",
+    "beneath": "Habitantes debajo: {n}"
   }
 }

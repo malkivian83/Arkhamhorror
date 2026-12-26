@@ -5,7 +5,7 @@ Hemlock Vale_ (FFG, 2024): 8 escenarios, de los que cada partida juega 6, y
 preludios jugables. Se incorpora con el mismo procedimiento que
 [Los confines de la Tierra](106-confines-de-la-tierra.md).
 
-**Estado:** entregas 0–5 completadas; son jugables el preludio de bienvenida y los cinco escenarios de exploración del Día 1.
+**Estado:** entregas 0–9 completadas; la campaña es jugable de principio a fin, con sus preludios, El destino del Valle y el epílogo. Faltan las locuciones nuevas y la revisión visual.
 
 ## Estado y continuación
 
@@ -55,7 +55,12 @@ preludios jugables. Se incorpora con el mismo procedimiento que
 - Lote 7b hecho (24/11/2026): La segunda tarde (ver [La segunda tarde](#la-segunda-tarde)).
   Verificado: sus 5 pruebas y 1.230 en total; tipos de cards y web; Prettier y ESLint. Sus 30
   narraciones también quedan pendientes (62 en total con las del Alba).
-- Siguiente: lote 7c (La noche más larga), ya elegible en la ruta pero sin `build`.
+- Lotes 7c, 8 y 9 hechos (26/12/2026): [La noche más larga](#la-noche-más-larga),
+  [Alba del último día](#alba-del-último-día), [La última tarde](#la-última-tarde) y
+  [El destino del Valle](#el-destino-del-valle) con el epílogo. Lo invalidan cambios en esos
+  módulos, en `rock-encounters.ts`, `vale-encounters.ts` o en los ganchos nuevos del motor
+  (`testOptions` de escenario e `insteadOfExhausting` de Enemigo).
+- Siguiente: entrega 10 (locuciones pendientes) y, si se pide, la 11.
 - Bloqueos: ninguno. Hay que aplicar las [erratas oficiales](#erratas-oficiales).
 
 ## Hoja de ruta
@@ -67,9 +72,9 @@ preludios jugables. Se incorpora con el mismo procedimiento que
 - [x] 4 · La Casa Cicuta.
 - [x] 5 · El páramo silencioso, La hermana perdida y La cosa de las profundidades.
 - [x] 6 · La primera tarde y La hondonada retorcida.
-- [ ] 7 · Alba del segundo día, La segunda tarde y La noche más larga.
-- [ ] 8 · Alba del último día, La última tarde, El destino del Valle y epílogo.
-- [ ] 9 · Selector, guardados y recorridos completos de campaña.
+- [x] 7 · Alba del segundo día, La segunda tarde y La noche más larga.
+- [x] 8 · Alba del último día, La última tarde, El destino del Valle y epílogo.
+- [x] 9 · Selector, guardados y recorridos completos de campaña.
 - [ ] 10 · Locuciones con la voz de la campaña.
 - [ ] 11 · Modo independiente de cada escenario (opcional).
 - [ ] Revisión visual manual (persona usuaria).
@@ -616,6 +621,42 @@ se juega como La primera tarde: una partida que solo contiene la historia.
   larga u otro escenario sin tachar (tablilla, calavera y Primigenio permanentes).
 
 Pendiente: las habilidades de El diario Perla, sus narraciones y la revisión visual.
+
+### La noche más larga
+
+Lote 7c, en `longest-night.ts`. Barreras, señuelos y trampas son contadores de
+`scenarioMeta` y el mapa los muestra en su Lugar. Los mazos de Enemigos solo los conoce el motor.
+
+- La granja: el «no puede tener vinculadas» no se impide; solo se impiden defensas en ella.
+- «Ha llegado ayuda» (p. 51): quien sustituye a un muerto de este escenario empieza con la mitad,
+  hacia arriba, de la experiencia que ganó su predecesor (`inheritExperienceAfter`).
+
+### Alba del último día
+
+Entrega 8, en `dawn-final-day.ts` (y `feast-residents.ts`, `prelude-tokens.ts`). Aplica la errata
+del códice 7. El códice 10 solo llega a su primer texto con el plan de la Dra. Marquez en marcha.
+
+### La última tarde
+
+Entrega 8, en `final-evening.ts`. Volver a jugarla restaura el registro tal como estaba al
+empezar el preludio. El códice 10 no se puede alcanzar y el reverso de La dicha, tampoco.
+
+### El destino del Valle
+
+Entrega 8, en `fate-of-the-vale.ts` (abismo, actos, códice y resoluciones) y `fate-cards.ts`
+(Emisario, Nidos, Traiciones y Lugares de Noche).
+
+- **El abismo** es una lista ordenada en `scenarioMeta.abyss`. En línea solo se publica cuántas
+  cartas tiene, igual que los habitantes ocultos bajo los Lugares.
+- **Yo fragmentado:** sustituye el perfil sin cambiar el nombre ni el mazo; la carta verdadera
+  devuelve los valores originales. Derrotado en ese estado, el investigador se vuelve loco.
+- **Emisario cósmico:** por su lado Color no tiene salud y combatirlo o evitarlo con éxito solo le
+  impide atacar esa ronda. Al avanzar al acto 3 muestra su lado Destrozado.
+- **Destinos:** solo se ofrecen los que permite el registro; escapar está siempre disponible.
+- **Epílogo:** las entradas de los amigos supervivientes se leen antes del epílogo que corresponde.
+
+Simplificaciones: la yesca adicional del Almacén de Tad se coloca siempre que se puede; buscar en El
+abismo lo baraja después; el Emisario desplazado no arrastra enfrentamientos.
 
 ## Entregas y criterios de aceptación
 

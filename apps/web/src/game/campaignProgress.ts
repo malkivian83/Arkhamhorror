@@ -1,7 +1,44 @@
 import { campaignDefinition, type Campaign } from '@lcg/cards'
+import type { CampaignLog, ValleyResident } from '@lcg/engine'
 import { i18n } from '../i18n'
 import { fallbackCards } from './fallbackCards'
 import { localizedCards } from './localized'
+
+const cardTitle = (code: string) =>
+  localizedCards.value.get(code)?.name ??
+  fallbackCards(i18n.global.locale).find((c) => c.code === code)?.name ??
+  code
+
+/** Texto de una nota de campaña; «nota:investigador» lleva el nombre de quien la ganó. */
+export function campaignNoteText(note: string): string {
+  const [key, investigator] = note.split(':')
+  return investigator && key!.startsWith('hemlockVale')
+    ? i18n.global.t(`story.note.${key}`, { name: cardTitle(investigator) })
+    : i18n.global.t(`story.note.${note}`)
+}
+
+/** Habitantes del Valle de la Cicuta, en el orden de sus entradas del códice. */
+const VALLEY_RESIDENTS: [ValleyResident, string][] = [
+  ['motherRachel', '10693'],
+  ['leahAtwood', '10694'],
+  ['simeonAtwood', '10695'],
+  ['williamHemlock', '10696'],
+  ['riverHawthorne', '10697'],
+  ['gideonMizrah', '10698'],
+  ['judithPark', '10699'],
+  ['theoPeters', '10700'],
+]
+export function valleyResidents(log: CampaignLog | undefined) {
+  const valley = log?.valley
+  return valley
+    ? VALLEY_RESIDENTS.map(([id, code]) => ({
+        id,
+        name: cardTitle(code),
+        level: valley.residents[id].level,
+        crossedOut: !!valley.residents[id].crossedOut,
+      }))
+    : []
+}
 
 export function campaignNoteValue(note: string, value: string): string {
   if (note !== 'edgeOfTheEarthSurvivors') return value

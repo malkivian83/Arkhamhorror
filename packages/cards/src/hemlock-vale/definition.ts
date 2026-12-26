@@ -1,10 +1,14 @@
 import { registerCampaign, type CampaignScenario } from '../campaign-definition'
 import { hemlockValeChaosBags } from './chaos-bag'
+import { DAWN_FINAL_DAY, dawnFinalDay } from './dawn-final-day'
 import { DAWN_SECOND_DAY, dawnSecondDay } from './dawn-second-day'
+import { FATE_OF_THE_VALE, fateOfTheVale } from './fate-of-the-vale'
+import { FINAL_EVENING, finalEvening } from './final-evening'
 import { FIRST_EVENING, firstEvening, TWISTED_HOLLOW } from './first-evening'
 import { twistedHollow } from './twisted-hollow'
 import { HEMLOCK_HOUSE, hemlockHouse } from './hemlock-house'
 import { LONGEST_NIGHT, SECOND_EVENING, secondEvening } from './second-evening'
+import { longestNight } from './longest-night'
 import { LOST_SISTER, lostSister } from './lost-sister'
 import { SILENT_HEATH, silentHeath } from './silent-heath'
 import { THING_IN_THE_DEPTHS, thingInTheDepthsScenario } from './thing-in-the-depths'
@@ -27,6 +31,8 @@ const PRELUDES: Record<string, CampaignScenario['build']> = {
   [FIRST_EVENING]: firstEvening,
   [DAWN_SECOND_DAY]: dawnSecondDay,
   [SECOND_EVENING]: secondEvening,
+  [DAWN_FINAL_DAY]: dawnFinalDay,
+  [FINAL_EVENING]: finalEvening,
 }
 
 const steps: CampaignScenario[] = [
@@ -52,7 +58,8 @@ const steps: CampaignScenario[] = [
       ? {
           id,
           build,
-          allowDeckChangesAfter: false,
+          // En la resolución 4 de La última tarde ya se puede gastar la experiencia (p. 60).
+          ...(id === FINAL_EVENING ? {} : { allowDeckChangesAfter: false }),
           allowSideStoryBefore: false,
           keywords: ['codex', 'prelude'],
         }
@@ -65,7 +72,19 @@ const steps: CampaignScenario[] = [
     allowSideStoryBefore: false,
     keywords: ['codex', 'dayNight', 'grid'],
   },
-  { id: LONGEST_NIGHT, allowSideStoryBefore: false },
+  {
+    id: LONGEST_NIGHT,
+    build: (context) => longestNight(context),
+    allowSideStoryBefore: false,
+    keywords: ['codex', 'dayNight', 'grid'],
+  },
+  // Escenario final y epílogo (entrega 9).
+  {
+    id: FATE_OF_THE_VALE,
+    build: fateOfTheVale,
+    allowSideStoryBefore: false,
+    keywords: ['codex', 'dayNight', 'abyss', 'shatteredSelf'],
+  },
 ]
 
 const byId = new Map(steps.map((step) => [step.id, step]))
@@ -76,6 +95,7 @@ registerCampaign({
   release: 10,
   chaosBags: hemlockValeChaosBags,
   scenarios: steps,
+  inheritExperienceAfter: [LONGEST_NIGHT],
   route: (log) => [
     steps[0]!,
     ...(log.valley?.route ?? []).flatMap((id) => {

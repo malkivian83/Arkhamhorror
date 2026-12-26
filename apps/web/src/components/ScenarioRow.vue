@@ -88,6 +88,13 @@ const sortedBag = computed(() =>
     typeof a === 'number' && typeof b === 'number' ? b - a : typeof a === 'number' ? -1 : 1,
   ),
 )
+/** El destino del Valle no tiene mazo de Encuentros: se roba de El abismo. */
+const abyss = computed(() => props.state.scenarioMeta?.abyss)
+const encounterCount = computed(() =>
+  abyss.value === undefined
+    ? props.state.encounterDeck.length
+    : String(abyss.value).split(';').filter(Boolean).length,
+)
 </script>
 
 <template>
@@ -241,8 +248,10 @@ const sortedBag = computed(() =>
       />
       <img src="/local-assets/home/icon-decks.webp" alt="" width="28" height="28" />
       <span class="stat-copy"
-        ><span class="stat-label">{{ t('table.deck') }}</span
-        ><strong class="stat-number">{{ state.encounterDeck.length }}</strong></span
+        ><span class="stat-label">{{
+          abyss === undefined ? t('table.deck') : t('table.hemlockVale.abyss')
+        }}</span
+        ><strong class="stat-number">{{ encounterCount }}</strong></span
       >
     </div>
     <button

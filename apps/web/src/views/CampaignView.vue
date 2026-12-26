@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { campaignCover, campaignNoteValue } from '../game/campaignProgress'
+import { campaignCover, campaignNoteText, campaignNoteValue } from '../game/campaignProgress'
+import ValleyResidents from '../components/ValleyResidents.vue'
 import {
   activeMembers,
   campaignDefinition,
@@ -294,13 +295,18 @@ function abandon() {
             :key="note"
             :class="{ crossed: campaign.log.crossedOut.includes(note) }"
           >
-            {{ t(`story.note.${note}`) }}
+            {{ campaignNoteText(note) }}
             <template v-if="campaign.log.values[note]"
               >: {{ campaignNoteValue(note, campaign.log.values[note]) }}</template
             >
           </li>
         </ul>
         <p v-else class="empty">{{ t('campaign.noNotes') }}</p>
+
+        <template v-if="campaign.log.valley">
+          <h2>{{ t('table.hemlockVale.residents') }}</h2>
+          <ValleyResidents :log="campaign.log" />
+        </template>
 
         <h2>{{ t('table.chaosBag') }}</h2>
         <p v-if="!campaign.log.chaosTokens.length" class="empty">

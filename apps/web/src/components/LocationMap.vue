@@ -122,6 +122,34 @@ const treacheriesAt = (id: string) =>
   Object.values(props.state.treacheries).filter(
     (tr) => tr.placement.type === 'location' && tr.placement.location === id,
   )
+/** Marcas del Valle de la Cicuta: barreras, señuelos, trampas, socavones, yesca y habitantes. */
+const valeMarks = (id: string): string[] => {
+  if (!props.state.scenarioId.startsWith('hemlock-vale-')) return []
+  const meta = props.state.scenarioMeta ?? {}
+  const count = (kind: string) => Number(meta[`${kind}:${id}`] ?? 0)
+  const mark = (kind: string, params: Record<string, string | number> = {}) =>
+    t(`table.hemlockVale.${kind}`, params)
+  const kindling = props.state.locations[id]?.resources ?? 0
+  const beneath = String(meta[`beneath:${id}`] ?? '')
+    .split(';')
+    .filter(Boolean).length
+  return [
+    ...Object.entries(meta).flatMap(([key, n]) => {
+      if (!key.startsWith('barrier:') || !Number(n)) return []
+      const ends = key.slice('barrier:'.length).split('|')
+      const other = ends.includes(id) ? ends.find((l) => l !== id) : undefined
+      const name = other && props.state.locations[other]?.name
+      return name ? [mark('barrier', { name, n: Number(n) })] : []
+    }),
+    ...(count('decoy') ? [mark('decoy')] : []),
+    ...(count('trap') ? [mark('trap')] : []),
+    ...(count('sink') ? [mark('sink', { n: count('sink') })] : []),
+    ...(kindling && props.state.scenarioId === 'hemlock-vale-fate-of-the-vale'
+      ? [mark('kindling', { n: kindling })]
+      : []),
+    ...(beneath ? [mark('beneath', { n: beneath })] : []),
+  ]
+}
 </script>
 
 <template>
@@ -272,6 +300,9 @@ const treacheriesAt = (id: string) =>
             :size="28"
             :title="t('table.damage')"
           />
+          <span v-if="valeMarks(l.id).length" class="vale-marks">
+            <span v-for="mark in valeMarks(l.id)" :key="mark">{{ mark }}</span>
+          </span>
           <!-- Velo cambiado hasta el final de la ronda (p. ej. Hand-Crank Flashlight). -->
           <span
             v-if="l.shroudModifier"
@@ -602,6 +633,20 @@ const treacheriesAt = (id: string) =>
   color: #fff;
   top: -6px;
   right: -6px;
+}
+.vale-marks {
+  position: absolute;
+  inset: auto 4px 4px;
+  z-index: 2;
+  display: grid;
+  gap: 2px;
+  padding: 2px 4px;
+  border-radius: 3px;
+  background: rgb(20 16 12 / 82%);
+  color: #f2e6c8;
+  font-size: 0.68rem;
+  line-height: 1.15;
+  text-align: center;
 }
 .shroud-mod {
   position: absolute;

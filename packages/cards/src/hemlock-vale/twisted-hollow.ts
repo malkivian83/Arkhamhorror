@@ -1202,7 +1202,9 @@ registerScenario({
 registerPlayerCard({
   code: HOLLOW.bertieMusgrave,
   abilities: (state, self, investigator) =>
-    self.owner === investigator && !self.exhausted && state.scenarioId === TWISTED_HOLLOW
+    self.owner === investigator &&
+    !self.exhausted &&
+    [TWISTED_HOLLOW, 'hemlock-vale-fate-of-the-vale'].includes(state.scenarioId)
       ? [
           {
             key: `${self.id}:parley`,

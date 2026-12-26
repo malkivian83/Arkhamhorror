@@ -2740,6 +2740,7 @@ type MessageBody =
   | { type: 'ChooseValleyRoute'; scenario: string }
   /** Anota lo que conserva el investigador (antes de que termine el preludio). */
   | { type: 'RecordPreludeCarry'; investigator: InvestigatorId; asset?: AssetId; resources: number }
+  | { type: 'RecordPreludeDoom'; investigator: InvestigatorId }
   /** Descarta de la mano hasta quedarse con `size` cartas, a su elección. */
   | { type: 'DiscardDownTo'; investigator: InvestigatorId; size: number }
   | {
@@ -3726,6 +3727,8 @@ export interface ValleyState {
   route?: string[]
   /** Lo que cada investigador conserva del preludio para el escenario siguiente (p. 6). */
   carry?: Record<InvestigatorId, ValleyCarry>
+  /** Alba del último día sin resolución: 1 perdición en la carta de este investigador (p. 54). */
+  leadDoom?: InvestigatorId
 }
 
 /** Preludio y escenario son la misma partida: mano, recursos, un apoyo y pistas. */
@@ -3734,6 +3737,9 @@ export interface ValleyCarry {
   resources: number
   clues: number
   asset?: CardCode
+  /** Daño y horror que ya tenía (solo Alba del último día permite recibirlos). */
+  damage?: number
+  horror?: number
 }
 
 export interface CampaignLog {

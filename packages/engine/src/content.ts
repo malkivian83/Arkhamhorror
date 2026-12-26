@@ -20,6 +20,7 @@ import type {
   ChaosToken,
   DamageSource,
   DeckOption,
+  EncounterCard,
   Enemy,
   EnemyCard,
   EnemyKeyword,
@@ -77,6 +78,16 @@ export interface ScenarioBehavior {
   ) => Message[] | null
   /** A ready guard may prevent enemies from leaving its location. */
   cannotMoveEnemy?: (state: GameState, enemy: Enemy) => boolean
+  /**
+   * Movimiento por palabra clave (Cazador o Errante) a un Lugar, con `sequentialEnemyMovement`:
+   * si devuelve mensajes, sustituyen al movimiento (barreras de La noche más larga).
+   */
+  keywordMove?: (state: GameState, enemy: Enemy, to: LocationId) => Message[] | null
+  /**
+   * Una carta de Encuentro va a la pila de descartes: el escenario puede llevarla a otra
+   * zona (mazo de Enemigos, El abismo). `null`: descarte normal.
+   */
+  discardEncounterCard?: (state: GameState, card: EncounterCard) => GameState | null
   /** Reglas nuevas de asignación conjunta; opt-in para conservar grabaciones anteriores. */
   simultaneousAssetAssignment?: boolean
   /** Sustituye el robo superior antes de tocar el mazo (acto ¡Remad!). */
@@ -243,6 +254,8 @@ export interface ScenarioBehavior {
   /** El investigador no roba carta en la fase de Mantenimiento (Ashleigh Clarke). */
   skipsUpkeepDraw?: (state: GameState, investigator: InvestigatorId) => boolean
   forced?: (state: GameState, trigger: Trigger) => Message[]
+  /** Capacidades rápidas del acto o el plan durante la prueba de un investigador. */
+  testOptions?: (state: GameState, test: SkillTest) => ReactionOption[]
   /** Reacciones de las cartas del escenario (localizaciones, plan, acto) para los investigadores. */
   reactions?: (state: GameState, trigger: Trigger) => ReactionOption[]
   /** RR Keys: the investigator cannot take control of or spend keys (Terror of the Stars). */
@@ -408,6 +421,8 @@ export interface EnemyBehavior {
   /** This investigator cannot parley with it (Zamacona). */
   cannotParley?: (state: GameState, self: Enemy, investigator: InvestigatorId) => boolean
   attacksDealDirect?: boolean
+  /** Al evitarlo no se agota: se resuelven estos mensajes en su lugar (Emisario cósmico). */
+  insteadOfExhausting?: (state: GameState, self: Enemy) => Message[] | null
   /** An engaged investigator can only discover clues through investigation results. */
   cluesOnlyByInvestigating?: boolean
   /** RR Cannot: cards cannot leave the discard of an investigator engaged with this enemy. */

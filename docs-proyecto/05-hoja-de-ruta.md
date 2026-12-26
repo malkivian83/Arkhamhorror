@@ -117,7 +117,7 @@ Para cerrar un perfil, jugar su preparación, habilidad, signo arcano y debilida
 
 ## 4 · Campañas y juego online
 
-1. **Cerrar el siguiente tramo del Valle de la Cicuta.** La [definición actual](../packages/cards/src/hemlock-vale/definition.ts) ya incluye La segunda tarde. La noche más larga figura en la ruta sin constructor jugable. Empezar por la [entrega 7c](165-la-fiesta-del-valle-de-la-cicuta.md), probar la ruta alternativa de esa noche y continuar con el tercer día y las resoluciones.
+1. **Rematar el Valle de la Cicuta.** La campaña ya se puede jugar de principio a fin, con El destino del Valle y su epílogo ([documento 165](165-la-fiesta-del-valle-de-la-cicuta.md)). Quedan sus locuciones pendientes, la revisión visual y, opcionalmente, el modo independiente de cada escenario.
 2. **Revisar las campañas por recorrido.** Para cada una, distinguir escenarios jugables, transiciones, interludios, finales y revisión manual. Conservar como regresión las siete victorias de [La Gala](18-auditoria-cierre-la-gala.md). Mantener separadas la aceptación visual, la escucha de [Confines](106-confines-de-la-tierra.md) y la revisión en teléfono físico.
 3. **Historias secundarias.** Extraer el coste y la disponibilidad de Carnevale a un cálculo compartido por selector, validación y cobro. Probar que cada investigador activo paga los tres puntos una sola vez y que una ruta que prohíbe historias secundarias no las ofrece.
 4. **Continuidad online.** Sobre la [mesa compartida existente](74-campanas-online-y-mejoras.md), simular una desconexión durante una reacción y otra durante una compra. Tras reconectar, ambos jugadores deben ver el mismo resultado público, mantener sus manos privadas y recuperar una sola decisión válida.

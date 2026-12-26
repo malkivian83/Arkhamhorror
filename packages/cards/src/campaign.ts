@@ -548,8 +548,12 @@ export function startScenario(campaign: Campaign, seed: number, interactive = tr
     campaignLog: {
       ...campaign.log,
       // Lo arrastrado del preludio se aplica una sola vez, al preparar este escenario.
-      ...(campaign.log.valley?.carry
-        ? { valley: (({ carry: _carry, ...valley }) => valley)(campaign.log.valley) }
+      ...(campaign.log.valley?.carry || campaign.log.valley?.leadDoom
+        ? {
+            valley: (({ carry: _carry, leadDoom: _doom, ...valley }) => valley)(
+              campaign.log.valley,
+            ),
+          }
         : {}),
       values: Object.fromEntries(
         Object.entries(campaign.log.values).filter(
@@ -587,6 +591,7 @@ export function startScenario(campaign: Campaign, seed: number, interactive = tr
         ]),
         physicalTrauma: record?.physicalTrauma ?? 0,
         ...(carry?.[i.id] ? { carried: carry[i.id] } : {}),
+        ...(campaign.log.valley?.leadDoom === i.id ? { startingDoom: 1 } : {}),
         ...(i.customizations ? { customizations: i.customizations } : {}),
         ...(i.taboo ? { taboo: i.taboo } : {}),
         mentalTrauma: record?.mentalTrauma ?? 0,
@@ -751,6 +756,15 @@ export function replaceInvestigator(
       activeMembers(campaign).some((i) => i.deck.includes(GREAT_WORK)))
   )
     throw new Error('deck.problem.greatWorkGroup')
+  const last = campaign.results.at(-1)?.scenario
+  if (
+    last &&
+    campaign.log.investigators[leaving]?.killed &&
+    campaignDefinition(campaign.id).inheritExperienceAfter?.includes(last)
+  ) {
+    const earned = campaign.results.reduce((n, r) => n + (r.xp[leaving] ?? 0), 0)
+    fresh.log.investigators[joining.id]!.xp += Math.ceil(Math.max(0, earned) / 2)
+  }
   const next: Campaign = {
     ...campaign,
     investigators: [...campaign.investigators, joining],

@@ -80,6 +80,7 @@ export const messages = {
       ...dunwich.notes,
       ...edgeOfTheEarth.note,
       ...plaguebearer.note,
+      ...hemlockVale.note,
     },
   },
   ability: {
@@ -111,6 +112,8 @@ export const messages = {
     hemlockVale: hemlockVale.prompt,
   },
   log: { ...base.log, hemlockVale: hemlockVale.log },
+  record: { ...base.record, ...hemlockVale.record },
+  table: { ...base.table, hemlockVale: hemlockVale.table },
   keywords: { ...base.keywords, ...hemlockVale.keywords },
 } as const
 

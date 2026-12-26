@@ -39,6 +39,31 @@ describe('campaign: replacing investigators who left', () => {
     expect(canPlayNext(out)).toBe(false)
   })
 
+  it('La noche más larga: el sustituto hereda la mitad de la experiencia del caído', () => {
+    const vale = newCampaign('the-feast-of-hemlock-vale', ['joe', 'trish'], 'standard')
+    const after = (scenario: string) => ({
+      ...vale,
+      results: [
+        {
+          scenario: 'x',
+          outcome: { type: 'resolution', resolution: 1 } as const,
+          xp: { [JOE]: 4 },
+        },
+        { scenario, outcome: { type: 'resolution', resolution: 1 } as const, xp: { [JOE]: 3 } },
+      ],
+      log: {
+        ...vale.log,
+        investigators: {
+          ...vale.log.investigators,
+          [JOE]: { ...vale.log.investigators[JOE]!, killed: true },
+        },
+      },
+    })
+    const xp = (scenario: string) =>
+      replaceInvestigator(after(scenario), JOE, 'daniela').log.investigators[DANIELA]!.xp
+    expect(xp('hemlock-vale-longest-night') - xp('hemlock-vale-silent-heath')).toBe(4)
+  })
+
   it('allows the replacement to opt in independently', () => {
     const next = replaceInvestigator(insane(start, [JOE], true), JOE, 'daniela', 1, true)
     expect(next.investigators.find((i) => i.id === DANIELA)?.taboo).toBe('1.2')

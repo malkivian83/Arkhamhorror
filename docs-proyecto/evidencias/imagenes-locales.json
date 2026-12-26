@@ -67921,14 +67921,6 @@
       "source": "https://assets.arkhamhorror.app/img/arkham/es/cards/60404.avif",
       "bytes": 75923,
       "sha256": "d2cac721bbe60eba9c735cf10614653961cfff54bae5d9d2b056a8f05adca9e7"
-    },
-    {
-      "art": "06003",
-      "language": "portrait",
-      "path": "/local-assets/setup/06003.jpg",
-      "source": "https://assets.arkhamhorror.app/img/arkham/portraits/06003.jpg",
-      "bytes": 142197,
-      "sha256": "5bf8c098709bcb5ae9d845f0e49a4e17d515fe7e99f8e7ff8fc4c67e56e9ba0c"
     }
   ],
   "missing": [

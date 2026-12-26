@@ -2,7 +2,8 @@
 import type { GameState } from '@lcg/engine'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { campaignNoteValue } from '../game/campaignProgress'
+import { campaignNoteText, campaignNoteValue } from '../game/campaignProgress'
+import ValleyResidents from './ValleyResidents.vue'
 
 /**
  * Registro de campaña durante la partida: lo que el escenario pide recordar
@@ -47,13 +48,17 @@ const total = computed(() => remembered.value.length + (log.value?.notes.length 
             :key="note"
             :class="{ crossed: log.crossedOut.includes(note) }"
           >
-            {{ t(`story.note.${note}`) }}
+            {{ campaignNoteText(note) }}
             <template v-if="log.values[note]"
               >: {{ campaignNoteValue(note, log.values[note]) }}</template
             >
           </li>
         </ul>
         <p v-else class="empty">{{ t('campaign.noNotes') }}</p>
+      </section>
+      <section v-if="log?.valley">
+        <h5>{{ t('table.hemlockVale.residents') }}</h5>
+        <ValleyResidents :log="log" />
       </section>
     </div>
   </details>

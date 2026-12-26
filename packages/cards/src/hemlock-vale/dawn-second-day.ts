@@ -131,7 +131,7 @@ const draw = (investigator: InvestigatorId, amount = 1): Message => ({
 const skip: Choice = { label: 'choice.skip', then: [] }
 
 /** Coloca un habitante (sin tachar y aún apartado) en un Lugar del Valle. */
-function place(state: GameState, resident: ValleyResident, location: string): Message[] {
+export function place(state: GameState, resident: ValleyResident, location: string): Message[] {
   const code = RESIDENTS[resident].code
   const inPlay =
     Object.values(state.placedAssets ?? {}).some((a) => a.code === code) ||
@@ -415,7 +415,11 @@ function dawnCodex(state: GameState, n: number, investigator: InvestigatorId): M
 }
 
 /** Retira del mazo, de forma permanente, un Apoyo de historia (códice 16). */
-function removeStoryAsset(state: GameState, investigator: InvestigatorId, code: string): GameState {
+export function removeStoryAsset(
+  state: GameState,
+  investigator: InvestigatorId,
+  code: string,
+): GameState {
   const log = state.campaignLog
   const record = log?.investigators[investigator]
   if (!log || !record) return state
@@ -437,7 +441,7 @@ function removeStoryAsset(state: GameState, investigator: InvestigatorId, code: 
 }
 
 /** Escenarios de exploración sin tachar para el Día 2. */
-function unexplored(state: GameState): string[] {
+export function unexplored(state: GameState): string[] {
   const surveyed = state.campaignLog?.valley?.areasSurveyed ?? []
   return DAY_ONE_SCENARIOS.filter((id) => !surveyed.includes(AREA[id] as never))
 }

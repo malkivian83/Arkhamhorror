@@ -430,3 +430,24 @@ it('shows everyone the bounties, evidence and tarot card on the table', () => {
   expect(shown.enemies[enemy.id]).toMatchObject({ bounties: 2, evidence: 1 })
   expect(shown.assets.tarot?.abilityState).toEqual({ tarot: 'death', reversed: true })
 })
+
+it('El Valle de la Cicuta: publica las marcas y cuántas cartas hay, no cuáles', () => {
+  const base = startScenario(newCampaign('night-of-the-zealot', ['joe'], 'standard'), 8)
+  const g = {
+    ...base,
+    scenarioId: 'hemlock-vale-fate-of-the-vale',
+    scenarioMeta: {
+      abyss: 'e:10671;p:x:01088;i:x',
+      'beneath:10706b': '10694b;10716',
+      'trap:10627': 1,
+      hemlockVale_gas: 1,
+      'self:x': 'secreto',
+    },
+  }
+  expect(tableView(g, undefined).scenarioMeta).toEqual({
+    abyss: '?;?;?',
+    'beneath:10706b': '?;?',
+    'trap:10627': 1,
+    hemlockVale_gas: 1,
+  })
+})

@@ -128,6 +128,19 @@ function testView(test: SkillTest | null): SkillTest | null {
 /** Presentation snapshot, never a resumable engine save. All hidden piles/messages are synthetic.
  * Explicit allowlists mean new engine fields cannot silently become public.
  */
+/** El Valle de la Cicuta: las marcas a la vista; de las pilas ocultas, solo cuántas cartas hay. */
+function valleyMeta(g: GameState): [string, string | number][] {
+  if (!g.scenarioId.startsWith('hemlock-vale-')) return []
+  return Object.entries(g.scenarioMeta ?? {}).flatMap(
+    ([key, value]): [string, string | number][] =>
+      /^(barrier|decoy|trap|sink|sunk|codex):|^hemlockVale_/.test(key)
+        ? [[key, value]]
+        : key === 'abyss' || key.startsWith('beneath:')
+          ? [[key, String(value).replace(/[^;]+/g, '?')]]
+          : [],
+  )
+}
+
 export function tableView(g: GameState, mine: string | undefined): OnlineTable {
   const q = g.pending?.question
   const ownsQuestion = g.pending?.investigator === mine
@@ -325,6 +338,10 @@ export function tableView(g: GameState, mine: string | undefined): OnlineTable {
       ? {
           campaignLog: {
             ...pick(g.campaignLog, ['notes', 'crossedOut', 'values', 'chaosTokens']),
+            // `carry` guarda las manos de los demás: no se publica.
+            ...(g.campaignLog.valley
+              ? { valley: (({ carry: _carry, ...valley }) => valley)(g.campaignLog.valley) }
+              : {}),
             investigators: {},
           },
         }
@@ -348,14 +365,15 @@ export function tableView(g: GameState, mine: string | undefined): OnlineTable {
         'fofVentOpen',
       ]
         .filter((key) => g.scenarioMeta?.[key] === 1)
-        .map((key): [string, number] => [key, 1])
+        .map((key): [string, string | number] => [key, 1])
         // Fortuna e insensatez: el nivel de alarma de cada investigador es público.
         .concat(
           Object.entries(g.scenarioMeta ?? {}).filter(
             (entry): entry is [string, number] =>
               entry[0].startsWith('fof:alarm:') && typeof entry[1] === 'number',
           ),
-        ),
+        )
+        .concat(valleyMeta(g)),
     ),
     agendas: g.agendas
       .slice(0, g.agendaIndex + 1)
