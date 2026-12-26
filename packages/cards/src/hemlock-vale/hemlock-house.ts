@@ -897,7 +897,7 @@ export const houseEncounterDeck: EncounterCard[] = copies(grapplingSpawn, 2)
 function agendaFlipAbility(state: GameState, investigator: InvestigatorId) {
   const here = getInvestigator(state, investigator).location
   if (here === null || !LIVING[printedCode(here)] || !state.locations[here]) return []
-  const players = activeInvestigators(state).length
+  const players = state.startingInvestigatorCount
   const costs: Choice[] = [
     ...(getInvestigator(state, investigator).clues >= players
       ? [
@@ -992,7 +992,7 @@ for (const code of [HOUSE.houseStirsV1, HOUSE.houseStirsV2, HOUSE.livingWalls])
 function sealAbility(state: GameState, investigator: InvestigatorId) {
   const here = getInvestigator(state, investigator).location
   if (here === null || !unsealedDormant(state, here)) return []
-  const players = activeInvestigators(state).length
+  const players = state.startingInvestigatorCount
   const group = activeInvestigators(state).filter((i) => i.location === here)
   if (group.reduce((n, i) => n + i.clues, 0) < players) return []
   return [
@@ -1097,7 +1097,7 @@ function tokenEffect(state: GameState, token: string, investigator: Investigator
     case 'cultist':
       return hard ? { modifier: -2, onSuccess: exhaust } : { modifier: -1, immediate: exhaust }
     case 'tablet': {
-      const amount = hard ? activeInvestigators(state).length : 1
+      const amount = hard ? state.startingInvestigatorCount : 1
       return {
         modifier: hard ? -4 : -3,
         onFail: [{ type: 'ScenarioSpecific', key: 'healNearest', data: { investigator, amount } }],
@@ -1504,7 +1504,7 @@ registerScenario({
   enemyHealthModifier: (state, e) => {
     if (e.code === HOUSE.grapplingSpawn) return Math.max(1, floorOf(state, e.location))
     const side = Object.values(LIVING).find((l) => l.card.code === e.code)
-    return side ? side.bonus * activeInvestigators(state).length : 0
+    return side ? side.bonus * state.startingInvestigatorCount : 0
   },
   // Engendro aferrado: (Noche) Represalia.
   enemyKeyword: (state, e, keyword) =>

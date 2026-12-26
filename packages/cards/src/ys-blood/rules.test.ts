@@ -85,7 +85,10 @@ it('charges one resource and draws once per point, only once per attack', () => 
   expect(playerCardBehavior(blood)!.canPlay!(base(), 'a')).toBe(false)
 })
 it('blocks play if an Ally took a point, including a defeated Ally', () => {
-  const s = choose(attack(withAsset(base(), '01033')), 'choice.assignToAsset')
+  const s = choose(
+    choose(attack(withAsset(base(), '01033')), 'choice.assignToAsset'),
+    'choice.assignToInvestigator',
+  )
   expect(me(s).horror).toBe(1)
   expect(s.pending).toBeNull()
   expect(me(s).hand).toEqual([blood, blood])

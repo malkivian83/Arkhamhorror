@@ -121,6 +121,19 @@ describe('Noche en la ciudad', () => {
     expect(s.victoryDisplay.filter((code) => code === npc.code)).toHaveLength(1)
     expect(Object.values(s.placedAssets ?? {}).some((a) => a.code === npc.code)).toBe(false)
   })
+  it.each([1, 3])('Defender a Hibb exige 4 de habilidad por investigador (%i)', (players) => {
+    let s = nightGame(players)
+    s = emit(at(s, HIBBS), { type: 'RevealLocation', location: HIBBS })
+    const ability = availableAbilities(s, 'a').find((a) =>
+      a.label.startsWith('ability.plaguebearer.night.defend'),
+    )!
+    s = dispatch(
+      { ...s, pending: null, queue: [] },
+      { type: 'UseAbility', investigator: 'a', ...ability },
+    )
+    while (s.pending?.question.prompt === 'prompt.reaction') s = choose(s, 'choice.skip')
+    expect(s.skillTest?.difficulty).toBe(4 * players)
+  })
   it('Defender usa los recursos actuales, impide asignar y no aumenta con apoyos o bonificaciones', () => {
     let s = nightGame()
     s = emit(

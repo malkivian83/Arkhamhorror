@@ -27,21 +27,24 @@ const open = (s: ReturnType<typeof game>) =>
 
 // Guía ES pp. 3–4; cartas Trasnochadores 1–18 y conjuntos compartidos.
 describe('Trasnochadores: preparación y reglas', () => {
-  it.each([1, 2, 3, 4])('prepara %i investigadores con una sola barricada inicial', (players) => {
-    const s = game(players)
-    expect(s.pending?.question.prompt).toBe('prompt.chooseAction')
-    expect(Object.keys(s.locations).sort()).toEqual([L.morgue, L.omega].sort())
-    expect(s.locations[L.omega]?.resources).toBe(1)
-    expect(Object.keys(s.setAsideLocations)).toHaveLength(6)
-    expect(s.setAside.filter((c) => c.code === C.troubleshooter)).toHaveLength(2)
-    expect(s.setAside.filter((c) => c.code === C.supplicant)).toHaveLength(2)
-    expect(
-      s.encounterDeck.some((c) =>
-        [C.troubleshooter, C.supplicant].includes(c.code as typeof C.supplicant),
-      ),
-    ).toBe(false)
-    expect(s.investigators.every((i) => i.location === L.morgue)).toBe(true)
-  })
+  it.each([1, 2, 3, 4])(
+    'prepara %i investigadores con una barricada inicial por investigador',
+    (players) => {
+      const s = game(players)
+      expect(s.pending?.question.prompt).toBe('prompt.chooseAction')
+      expect(Object.keys(s.locations).sort()).toEqual([L.morgue, L.omega].sort())
+      expect(s.locations[L.omega]?.resources).toBe(players)
+      expect(Object.keys(s.setAsideLocations)).toHaveLength(6)
+      expect(s.setAside.filter((c) => c.code === C.troubleshooter)).toHaveLength(2)
+      expect(s.setAside.filter((c) => c.code === C.supplicant)).toHaveLength(2)
+      expect(
+        s.encounterDeck.some((c) =>
+          [C.troubleshooter, C.supplicant].includes(c.code as typeof C.supplicant),
+        ),
+      ).toBe(false)
+      expect(s.investigators.every((i) => i.location === L.morgue)).toBe(true)
+    },
+  )
   it('bloquea entrar hasta quitar barricadas pagando pistas de los investigadores del Lugar', () => {
     let s = patch(game(), { clues: 2 })
     expect(canEnter(s, 'a', L.omega)).toBe(false)

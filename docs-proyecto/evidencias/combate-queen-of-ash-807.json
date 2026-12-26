@@ -142,23 +142,11 @@
     },
     {
       "investigator": "12004",
-      "choice": 4
+      "choice": 7
     },
     {
       "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
+      "choice": 2
     },
     {
       "investigator": "12004",
@@ -166,11 +154,27 @@
     },
     {
       "investigator": "12004",
-      "choice": 2
+      "choice": 1
     },
     {
       "investigator": "12004",
-      "choice": 2
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
     },
     {
       "investigator": "12004",
@@ -186,7 +190,11 @@
     },
     {
       "investigator": "12004",
-      "choice": 0
+      "choice": 5
+    },
+    {
+      "investigator": "12004",
+      "choice": 1
     },
     {
       "investigator": "12004",
@@ -198,19 +206,7 @@
     },
     {
       "investigator": "12004",
-      "choice": 12
-    },
-    {
-      "investigator": "12004",
-      "choice": 2
-    },
-    {
-      "investigator": "12004",
       "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 8
     },
     {
       "investigator": "12004",
@@ -222,19 +218,15 @@
     },
     {
       "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 4
+    },
+    {
+      "investigator": "12004",
       "choice": 2
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
     },
     {
       "investigator": "12004",
@@ -258,7 +250,23 @@
     },
     {
       "investigator": "12004",
-      "choice": 5
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 4
     },
     {
       "investigator": "12004",
@@ -270,10 +278,6 @@
     },
     {
       "investigator": "12004",
-      "choice": 1
-    },
-    {
-      "investigator": "12004",
       "choice": 0
     },
     {
@@ -282,11 +286,7 @@
     },
     {
       "investigator": "12004",
-      "choice": 1
-    },
-    {
-      "investigator": "12004",
-      "choice": 5
+      "choice": 4
     },
     {
       "investigator": "12004",
@@ -294,7 +294,27 @@
     },
     {
       "investigator": "12004",
-      "choice": 1
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 8
+    },
+    {
+      "investigator": "12004",
+      "choice": 4
+    },
+    {
+      "investigator": "12004",
+      "choice": 3
     },
     {
       "investigator": "12004",
@@ -315,30 +335,6 @@
     {
       "investigator": "12004",
       "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 10
-    },
-    {
-      "investigator": "12004",
-      "choice": 10
     },
     {
       "investigator": "12004",
@@ -347,14 +343,6 @@
     {
       "investigator": "12004",
       "choice": 1
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 10
     },
     {
       "investigator": "12004",
@@ -370,7 +358,7 @@
     },
     {
       "investigator": "12004",
-      "choice": 9
+      "choice": 12
     },
     {
       "investigator": "12004",
@@ -398,7 +386,47 @@
     },
     {
       "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
       "choice": 12
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 1
+    },
+    {
+      "investigator": "12004",
+      "choice": 15
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 14
     },
     {
       "investigator": "12004",
@@ -451,11 +479,42 @@
       }
     },
     {
+      "prompt": "prompt.chooseAction",
+      "label": "action.investigate",
+      "params": {
+        "location": "Sewer Tunnels"
+      }
+    },
+    {
       "prompt": "prompt.commitCards",
       "label": "choice.commit",
       "params": {
         "card": "Unexpected Courage",
         "icons": 2
+      }
+    },
+    {
+      "prompt": "prompt.commitCards",
+      "label": "choice.revealToken",
+      "params": null
+    },
+    {
+      "prompt": "prompt.reaction",
+      "label": "ability.drawCards",
+      "params": {
+        "n": 1
+      }
+    },
+    {
+      "prompt": "prompt.skillTestSucceeded",
+      "label": "choice.applyResults",
+      "params": null
+    },
+    {
+      "prompt": "prompt.chooseCardToDiscard",
+      "label": "choice.discard",
+      "params": {
+        "card": "12030"
       }
     },
     {
@@ -484,33 +543,23 @@
     },
     {
       "prompt": "prompt.chooseAction",
-      "label": "action.investigate",
+      "label": "action.move",
       "params": {
-        "location": "Sewer Tunnels"
+        "location": "Sewer Culvert"
       }
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.revealToken",
-      "params": null
-    },
-    {
-      "prompt": "prompt.reaction",
-      "label": "ability.drawCards",
-      "params": {
-        "n": 1
-      }
-    },
-    {
-      "prompt": "prompt.skillTestSucceeded",
-      "label": "choice.applyResults",
-      "params": null
     },
     {
       "prompt": "prompt.chooseAction",
       "label": "action.move",
       "params": {
-        "location": "Sewer Culvert"
+        "location": "Sewer Tunnels"
+      }
+    },
+    {
+      "prompt": "prompt.assignHorror",
+      "label": "choice.assignToAsset",
+      "params": {
+        "card": "Bodyguard"
       }
     },
     {
@@ -557,16 +606,17 @@
     },
     {
       "prompt": "prompt.chooseAction",
-      "label": "action.move",
+      "label": "action.investigate",
       "params": {
         "location": "Sewer Tunnels"
       }
     },
     {
-      "prompt": "prompt.chooseAction",
-      "label": "action.investigate",
+      "prompt": "prompt.commitCards",
+      "label": "choice.commit",
       "params": {
-        "location": "Sewer Tunnels"
+        "card": "Lesson Learned",
+        "icons": 1
       }
     },
     {
@@ -587,10 +637,10 @@
       "params": null
     },
     {
-      "prompt": "prompt.chooseCardToDiscard",
-      "label": "choice.discard",
+      "prompt": "prompt.chooseAction",
+      "label": "action.move",
       "params": {
-        "card": "12030"
+        "location": "Sewer Culvert"
       }
     },
     {
@@ -622,8 +672,64 @@
       "prompt": "prompt.chooseAction",
       "label": "action.move",
       "params": {
+        "location": "Sewer Tunnels"
+      }
+    },
+    {
+      "prompt": "prompt.chooseAction",
+      "label": "action.investigate",
+      "params": {
+        "location": "Sewer Tunnels"
+      }
+    },
+    {
+      "prompt": "prompt.commitCards",
+      "label": "choice.revealToken",
+      "params": null
+    },
+    {
+      "prompt": "prompt.reaction",
+      "label": "ability.drawCards",
+      "params": {
+        "n": 1
+      }
+    },
+    {
+      "prompt": "prompt.skillTestSucceeded",
+      "label": "choice.applyResults",
+      "params": null
+    },
+    {
+      "prompt": "prompt.chooseAction",
+      "label": "ability.discardTreachery",
+      "params": {
+        "card": "Mark of Elokoss"
+      }
+    },
+    {
+      "prompt": "prompt.chooseAction",
+      "label": "action.move",
+      "params": {
         "location": "Sewer Culvert"
       }
+    },
+    {
+      "prompt": "prompt.commitCards",
+      "label": "choice.commit",
+      "params": {
+        "card": "Guts",
+        "icons": 2
+      }
+    },
+    {
+      "prompt": "prompt.commitCards",
+      "label": "choice.revealToken",
+      "params": null
+    },
+    {
+      "prompt": "prompt.skillTestFailed",
+      "label": "choice.applyResults",
+      "params": null
     },
     {
       "prompt": "prompt.chooseAction",
@@ -634,9 +740,16 @@
     },
     {
       "prompt": "prompt.chooseAction",
+      "label": "action.move",
+      "params": {
+        "location": "Underground Cistern"
+      }
+    },
+    {
+      "prompt": "prompt.chooseAction",
       "label": "action.investigate",
       "params": {
-        "location": "Sewer Tunnels"
+        "location": "Underground Cistern"
       }
     },
     {
@@ -665,28 +778,35 @@
       "params": null
     },
     {
-      "prompt": "prompt.assignHorror",
+      "prompt": "prompt.chooseAction",
+      "label": "ability.extinguish",
+      "params": {
+        "clues": 1
+      }
+    },
+    {
+      "prompt": "prompt.assignDamage",
       "label": "choice.assignToAsset",
       "params": {
         "card": "Bodyguard"
       }
     },
     {
-      "prompt": "prompt.chooseAction",
-      "label": "ability.discardTreachery",
+      "prompt": "prompt.assignDamage",
+      "label": "choice.assignToAsset",
       "params": {
-        "card": "Mark of Elokoss"
-      }
-    },
-    {
-      "prompt": "prompt.chooseAction",
-      "label": "action.move",
-      "params": {
-        "location": "Underground Cistern"
+        "card": "Bodyguard"
       }
     },
     {
       "prompt": "prompt.assignDamage",
+      "label": "choice.assignToAsset",
+      "params": {
+        "card": "Bodyguard"
+      }
+    },
+    {
+      "prompt": "prompt.assignHorror",
       "label": "choice.assignToAsset",
       "params": {
         "card": "Bodyguard"
@@ -700,64 +820,6 @@
       }
     },
     {
-      "prompt": "prompt.reaction",
-      "label": "ability.playCard",
-      "params": {
-        "card": "Lesson Learned"
-      }
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.commit",
-      "params": {
-        "card": "Guts",
-        "icons": 2
-      }
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.commit",
-      "params": {
-        "card": "Bodyguard",
-        "icons": 1
-      }
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.commit",
-      "params": {
-        "card": "Detective's Intuition",
-        "icons": 2
-      }
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.revealToken",
-      "params": null
-    },
-    {
-      "prompt": "prompt.skillTestSucceeded",
-      "label": "choice.applyResults",
-      "params": null
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.revealToken",
-      "params": null
-    },
-    {
-      "prompt": "prompt.skillTestSucceeded",
-      "label": "choice.applyResults",
-      "params": null
-    },
-    {
-      "prompt": "prompt.chooseAction",
-      "label": "ability.extinguish",
-      "params": {
-        "clues": 1
-      }
-    },
-    {
       "prompt": "prompt.chooseAction",
       "label": "ability.fightWith",
       "params": {
@@ -819,14 +881,6 @@
     },
     {
       "prompt": "prompt.commitCards",
-      "label": "choice.commit",
-      "params": {
-        "card": "Machete",
-        "icons": 1
-      }
-    },
-    {
-      "prompt": "prompt.commitCards",
       "label": "choice.revealToken",
       "params": null
     },
@@ -837,10 +891,30 @@
     },
     {
       "prompt": "prompt.chooseAction",
+      "label": "action.playFast",
+      "params": {
+        "card": "Working a Hunch"
+      }
+    },
+    {
+      "prompt": "prompt.chooseAction",
+      "label": "action.endTurn",
+      "params": null
+    },
+    {
+      "prompt": "prompt.chooseAction",
       "label": "ability.fightWith",
       "params": {
         "card": "Machete",
         "enemy": "Elokoss"
+      }
+    },
+    {
+      "prompt": "prompt.commitCards",
+      "label": "choice.commit",
+      "params": {
+        "card": "Machete",
+        "icons": 1
       }
     },
     {

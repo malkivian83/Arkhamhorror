@@ -213,6 +213,10 @@
     },
     {
       "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
       "choice": 5
     },
     {
@@ -1017,6 +1021,13 @@
       "label": "choice.assignToAsset",
       "params": {
         "card": "Laboratory Assistant"
+      }
+    },
+    {
+      "prompt": "prompt.assignHorror",
+      "label": "choice.assignToInvestigator",
+      "params": {
+        "name": "Joe Diamond"
       }
     },
     {

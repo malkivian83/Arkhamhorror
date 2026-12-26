@@ -11,7 +11,7 @@ import {
 } from './content'
 import { resolvingCopy } from './event-copy-source'
 import { eventDiscardIndex, eventMovementBlocked } from './resolving-events'
-import { newId, getInvestigator, push, updateInvestigator } from './state'
+import { getInvestigator, losesNextTurnActions, newId, push, updateInvestigator } from './state'
 import type {
   Asset,
   Choice,
@@ -66,7 +66,11 @@ function loss(
     case 'LoseResources':
       return lose(i.id, 'resources', Math.min(i.resources, m.amount))
     case 'LoseActions':
-      return lose(i.id, 'actions', Math.min(i.actionsRemaining, m.amount))
+      return lose(
+        i.id,
+        'actions',
+        losesNextTurnActions(s, i.id) ? m.amount : Math.min(i.actionsRemaining, m.amount),
+      )
     case 'LoseNextTurnActions':
       return lose(i.id, 'actions', m.amount)
     case 'ChooseDiscardFromHand':
@@ -312,7 +316,6 @@ export function interrupt(s: GameState, m: Message): GameState | undefined {
 
 type Shielded = Of<'TakeDamage'> | Of<'AssignDamage'> | Of<'DamageAsset'>
 const shields = (s: GameState) => Object.values(s.assets).filter((a) => a.shieldOf)
-export const shieldsInPlay = (s: GameState): boolean => shields(s).length > 0
 
 /** Damage and horror this effect would leave on the shielded card. */
 function pointsOn(m: Shielded, host: NonNullable<Asset['shieldOf']>) {

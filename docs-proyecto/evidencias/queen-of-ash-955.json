@@ -302,6 +302,14 @@
     },
     {
       "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
       "choice": 9
     },
     {
@@ -474,7 +482,7 @@
     },
     {
       "investigator": "12004",
-      "choice": 15
+      "choice": 1
     },
     {
       "investigator": "12004",
@@ -745,6 +753,20 @@
       "label": "choice.assignToAsset",
       "params": {
         "card": "Laboratory Assistant"
+      }
+    },
+    {
+      "prompt": "prompt.assignHorror",
+      "label": "choice.assignToInvestigator",
+      "params": {
+        "name": "Joe Diamond"
+      }
+    },
+    {
+      "prompt": "prompt.assignHorror",
+      "label": "choice.assignToInvestigator",
+      "params": {
+        "name": "Joe Diamond"
       }
     },
     {

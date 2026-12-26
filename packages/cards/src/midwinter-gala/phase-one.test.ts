@@ -329,12 +329,14 @@ describe('G12: asignación prioritaria a Invitados', () => {
       'Nova Malone',
     ])
     s = choose(s, 'choice.assignToAsset', { card: 'Special Agent Callahan' })
-    // The sole remaining mandatory target is assigned automatically.
-    expect(Object.values(s.assets).some((a) => ['71018', '71031'].includes(a.code))).toBe(false)
+    // The sole remaining mandatory target is assigned automatically; nobody is defeated until
+    // the whole attack has been assigned.
+    expect(Object.values(s.assets).map((a) => a.horror)).toEqual([1, 1, 0])
     expect(s.pending?.question.choices.some((c) => c.label === 'choice.assignToInvestigator')).toBe(
       true,
     )
     s = choose(s, 'choice.assignToAsset', { card: 'Bodyguard' })
+    expect(Object.values(s.assets)).toHaveLength(0)
     expect(Object.values(s.placedAssets ?? {}).filter((a) => a.faceDown)).toHaveLength(2)
     expect(me(s).discard).toContain('12016')
     expect(me(s).horror).toBe(0)

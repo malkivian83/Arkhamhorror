@@ -929,6 +929,14 @@
     },
     {
       "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
       "choice": 10
     },
     {
@@ -1014,6 +1022,14 @@
     {
       "investigator": "12001",
       "choice": 1
+    },
+    {
+      "investigator": "12001",
+      "choice": 0
+    },
+    {
+      "investigator": "12001",
+      "choice": 0
     },
     {
       "investigator": "12001",
@@ -2386,6 +2402,20 @@
       }
     },
     {
+      "prompt": "prompt.assignHorror",
+      "label": "choice.assignToInvestigator",
+      "params": {
+        "name": "Joe Diamond"
+      }
+    },
+    {
+      "prompt": "prompt.assignHorror",
+      "label": "choice.assignToInvestigator",
+      "params": {
+        "name": "Joe Diamond"
+      }
+    },
+    {
       "prompt": "prompt.chooseEffect",
       "label": "choice.placeDoom",
       "params": null
@@ -2535,6 +2565,20 @@
       "label": "choice.assignToAsset",
       "params": {
         "card": "Aleksey Saburov"
+      }
+    },
+    {
+      "prompt": "prompt.assignHorror",
+      "label": "choice.assignToInvestigator",
+      "params": {
+        "name": "Daniela Reyes"
+      }
+    },
+    {
+      "prompt": "prompt.assignHorror",
+      "label": "choice.assignToInvestigator",
+      "params": {
+        "name": "Daniela Reyes"
       }
     },
     {

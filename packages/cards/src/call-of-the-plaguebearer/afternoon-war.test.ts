@@ -11,7 +11,13 @@ import {
 } from '@lcg/engine'
 import { choose, testInvestigator, throughSetup } from '@lcg/engine/testing'
 import { describe, expect, it } from 'vitest'
-import { AFTERNOON_WAR, afternoonWar, locationDamage, unbindingLocations } from './afternoon-war'
+import {
+  AFTERNOON_WAR,
+  afternoonWar,
+  locationDamage,
+  locationHorror,
+  unbindingLocations,
+} from './afternoon-war'
 import { plaguebearerChaosBag } from './campaign'
 import { D } from './dawn-data'
 import { E } from './chorus-data'
@@ -170,6 +176,35 @@ describe('Guerra al atardecer · preparación', () => {
     s = choose(s, 'choice.investigator', { name: s.investigators[0]!.name })
     expect(s.campaignLog!.investigators.a!.storyAssets).toContain(D.west)
     expect(s.investigators[0]!.deck).toContain(D.west)
+  })
+})
+
+describe('Guerra al atardecer · cantidades por investigador', () => {
+  it.each([1, 2, 4])('reparte la preparación y las fichas del Portal entre %i', (players) => {
+    const infected = [town('78023', 'Infected'), ...ALL_DEFENDED.slice(1)]
+    const base = warGame(infected, players)
+    const total = (s: GameState, kind: 'damage' | 'horror') =>
+      Object.keys(s.locations).reduce(
+        (sum, id) => sum + (kind === 'damage' ? locationDamage : locationHorror)(s, id),
+        0,
+      )
+    const before = { damage: total(base, 'damage'), horror: total(base, 'horror') }
+    const first = (s: GameState) => {
+      while (s.pending) s = applyInput(s, { investigator: s.pending.investigator, choice: 0 })
+      return s
+    }
+    const after = first(
+      run(
+        base,
+        specific('war.spread', { group: 'stable', kind: 'damage' }),
+        specific('war.spread', { group: 'stable', kind: 'horror' }),
+      ),
+    )
+    expect(total(after, 'damage') - before.damage).toBe(players)
+    expect(total(after, 'horror') - before.horror).toBe(players)
+    const split = first(run(base, specific('war.split')))
+    const portal = [W.flame, W.king].find((id) => split.locations[id]!.revealed)!
+    expect(locationDamage(split, portal) + locationHorror(split, portal)).toBe(players)
   })
 })
 

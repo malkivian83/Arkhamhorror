@@ -631,6 +631,10 @@
     },
     {
       "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
       "choice": 1
     },
     {
@@ -1501,6 +1505,13 @@
       "label": "choice.assignToAsset",
       "params": {
         "card": "Dr. Henry Armitage"
+      }
+    },
+    {
+      "prompt": "prompt.assignHorror",
+      "label": "choice.assignToInvestigator",
+      "params": {
+        "name": "Joe Diamond"
       }
     },
     {

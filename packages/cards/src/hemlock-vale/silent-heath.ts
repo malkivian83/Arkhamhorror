@@ -241,7 +241,7 @@ const groupClues = (state: GameState, location: LocationId) =>
 
 /** Gastad 1 pista por investigador en grupo, entre los investigadores de `location`. */
 function groupCost(state: GameState, location: LocationId): Message[] | null {
-  const players = activeInvestigators(state).length
+  const players = state.startingInvestigatorCount
   const group = groupClues(state, location)
   if (group.reduce((n, i) => n + i.clues, 0) < players) return null
   return [{ type: 'PayGroupClues', amount: players, from: group.map((i) => i.id) }]
@@ -547,7 +547,7 @@ registerEnemy({
 // Reina de progenie: +1 combate por cada otro Insecto; +X salud por investigador (día X).
 registerEnemy({
   code: HEATH.broodQueen,
-  healthModifier: (state) => dayOf(state) * activeInvestigators(state).length,
+  healthModifier: (state) => dayOf(state) * state.startingInvestigatorCount,
 })
 
 // Resonancia imperiosa: [willpower] (3); por cada punto por el que falles, una opción distinta.

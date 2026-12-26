@@ -118,7 +118,7 @@ describe('aceptación ampliada: objetivos completos, combate y equipos en normal
     const r = read('duo-normal-spreading-flames-286')
     let state = startScenario(r.campaign, r.seed)
     // Up to the decision where the old recording reached its resolution right away.
-    for (const input of r.inputs.slice(0, 182)) state = applyInput(state, input)
+    for (const input of r.inputs.slice(0, 183)) state = applyInput(state, input)
     expect(state.outcome).toBeNull()
     expect(state.acts[state.actIndex]?.name).toBe('Blaze of Glory')
     expect(Object.values(state.enemies).map((e) => e.code)).toContain('12114')
