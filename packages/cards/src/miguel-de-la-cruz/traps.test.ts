@@ -3,7 +3,7 @@
 import { playableCards, playerCardDef, type GameState } from '@lcg/engine'
 import { choose, during, ghoul, labels, spawnAt, withBag } from '@lcg/engine/testing'
 import { describe, expect, it } from 'vitest'
-import { game, me, patch } from '../dunwich-pilot/testing'
+import { game, me, patch, run } from '../dunwich-pilot/testing'
 import {
   DECOY_TRAP,
   FELINE_HYBRID,
@@ -41,6 +41,12 @@ describe('Trap events: attach to your location', () => {
       expect(me(s).resources).toBe(10 - playerCardDef(code)!.cost!)
     },
   )
+
+  it.each([DECOY_TRAP, GLASSING, LIE_IN_WAIT])('%s ("Fast.") is offered in any window', (code) => {
+    const hand = patch({ hand: [code], resources: 10 })(game())
+    const s = run({ ...hand, phase: 'enemy', activeTurn: null }, { type: 'InvestigatorFastWindow' })
+    expect(labels(s)).toContain('ability.playFastFor')
+  })
 
   it('allows only one Trap per location (not playable without a ready Knapsack)', () => {
     const s = during(game(), (s) =>

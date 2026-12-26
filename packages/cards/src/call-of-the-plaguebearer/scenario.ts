@@ -9,7 +9,7 @@ import {
 import { ENCOUNTER_SETS } from '../the-path-to-carcosa/encounter-sets'
 import { endScenario, recordNote } from '../scenario-helpers'
 import { PLAGUEBEARER_CHAOS_BAGS } from './campaign'
-import { C, damage, run, specific } from './helpers'
+import { C, run, specific } from './helpers'
 import { first, greyson, sharedDeck, supplicant, troubleshooter } from './data'
 import { guarded } from './enemies'
 import { L, lateRisersLocations } from './locations'
@@ -119,17 +119,4 @@ registerScenario({
       ? -Math.min(1, Math.max(0, e[stat] - 1))
       : 0,
   reactions: (s, t) => [...locationReactions(s, t), ...encounterReactions(s, t)],
-  forced: (s, t) => {
-    if (
-      t.type === 'afterSkillTest' &&
-      !t.succeeded &&
-      t.margin <= -2 &&
-      s.skillTest?.kind.type === 'effect'
-    ) {
-      const code = s.skillTest.kind.source
-      if (code === C.suppression || code === C.urge)
-        return [damage(t.investigator, code === C.suppression ? 2 : 0, code === C.urge ? 2 : 0)]
-    }
-    return []
-  },
 })

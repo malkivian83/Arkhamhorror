@@ -42,7 +42,30 @@ export const on = (key: string, handler: Handler) => {
 }
 export const run = (s: GameState, key: string, data: Record<string, string | number | boolean>) =>
   handlers.get(key)?.(s, data) ?? s
-export const miasma = (id: string | null) => id === L.omega || /^782(7[5-9]|8[0-2])$/.test(id ?? '')
+/** Lugares con el rasgo impreso Miasma / Estable en ambas caras (escenarios I, III a VII). */
+const MIASMA = new Set([
+  ...[L.omega, '78121', '78130', '78131', '78132', '78133', '78159'],
+  ...['78275', '78276', '78277', '78278', '78279', '78280', '78281', '78282'],
+])
+const STABLE = new Set([
+  ...[L.tunnel, '78064', '78119', '78197'],
+  ...['78088', '78089', '78090', '78091', '78092', '78093', '78094', '78095'],
+])
+interface Zones {
+  miasma: (s: GameState, id: string) => boolean
+  stable: (s: GameState, id: string) => boolean
+}
+const zones = new Map<string, Zones>()
+/** Escenarios cuyos Lugares cambian de rasgo al darles la vuelta. */
+export const registerZones = (scenario: string, rules: Zones) => {
+  zones.set(scenario, rules)
+}
+export const miasma = (s: GameState, id: string | null) =>
+  !!id && (zones.get(s.scenarioId)?.miasma(s, id) ?? MIASMA.has(id))
+export const stable = (s: GameState, id: string | null) =>
+  !!id && (zones.get(s.scenarioId)?.stable(s, id) ?? STABLE.has(id))
+export const miasmaLocations = (s: GameState) =>
+  Object.keys(s.locations).filter((id) => miasma(s, id))
 export const terrorCount = (s: GameState, by: string) =>
   Object.values(s.treacheries).filter(
     (t) =>
@@ -102,7 +125,7 @@ on('plaguebearer.moveRelative', (s, d) =>
   moveRelative(
     s,
     String(d.investigator),
-    d.safe ? [L.tunnel].filter((id) => !!s.locations[id]) : Object.keys(s.locations).filter(miasma),
+    d.safe ? Object.keys(s.locations).filter((id) => stable(s, id)) : miasmaLocations(s),
     !!d.safe,
   ),
 )

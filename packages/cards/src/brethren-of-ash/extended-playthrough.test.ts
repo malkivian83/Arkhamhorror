@@ -7,7 +7,7 @@ import duoSmoke from '../../../../docs-proyecto/evidencias/duo-normal-smoke-and-
 import duoQueen from '../../../../docs-proyecto/evidencias/duo-normal-queen-of-ash-23.json'
 import teamSpreading from '../../../../docs-proyecto/evidencias/equipo-normal-spreading-flames-278.json'
 import teamSmoke from '../../../../docs-proyecto/evidencias/equipo-normal-smoke-and-mirrors-1.json'
-import teamQueen from '../../../../docs-proyecto/evidencias/equipo-normal-queen-of-ash-20.json'
+import teamQueen from '../../../../docs-proyecto/evidencias/equipo-normal-queen-of-ash-21.json'
 import { applyInput, type GameState, type PlayerInput, type ScenarioOutcome } from '@lcg/engine'
 import { describe, expect, it } from 'vitest'
 import { finishScenario, newCampaign, purchase, startScenario, type Campaign } from '../campaign'
@@ -37,7 +37,7 @@ const files: Record<string, unknown> = {
   'duo-normal-queen-of-ash-23': duoQueen,
   'equipo-normal-spreading-flames-278': teamSpreading,
   'equipo-normal-smoke-and-mirrors-1': teamSmoke,
-  'equipo-normal-queen-of-ash-20': teamQueen,
+  'equipo-normal-queen-of-ash-21': teamQueen,
 }
 const read = (name: string): Recording => files[name] as Recording
 function play(r: Recording): GameState {
@@ -63,7 +63,7 @@ const normal = [
   [
     'equipo-normal-spreading-flames-278',
     'equipo-normal-smoke-and-mirrors-1',
-    'equipo-normal-queen-of-ash-20',
+    'equipo-normal-queen-of-ash-21',
   ],
 ].map((files) => files.map(read))
 

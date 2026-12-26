@@ -59,7 +59,7 @@
     },
     "results": []
   },
-  "seed": 3,
+  "seed": 11,
   "inputs": [
     {
       "investigator": "12004",
@@ -79,7 +79,7 @@
     },
     {
       "investigator": "12004",
-      "choice": 2
+      "choice": 1
     },
     {
       "investigator": "12004",
@@ -87,15 +87,23 @@
     },
     {
       "investigator": "12004",
-      "choice": 2
-    },
-    {
-      "investigator": "12004",
-      "choice": 1
+      "choice": 3
     },
     {
       "investigator": "12004",
       "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 3
     },
     {
       "investigator": "12004",
@@ -103,46 +111,6 @@
     },
     {
       "investigator": "12004",
-      "choice": 3
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 6
-    },
-    {
-      "investigator": "12004",
-      "choice": 3
-    },
-    {
-      "investigator": "12004",
-      "choice": 1
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 7
-    },
-    {
-      "investigator": "12004",
-      "choice": 7
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
       "choice": 0
     },
     {
@@ -155,19 +123,11 @@
     },
     {
       "investigator": "12004",
-      "choice": 3
-    },
-    {
-      "investigator": "12004",
-      "choice": 1
-    },
-    {
-      "investigator": "12004",
       "choice": 0
     },
     {
       "investigator": "12004",
-      "choice": 7
+      "choice": 1
     },
     {
       "investigator": "12004",
@@ -175,7 +135,7 @@
     },
     {
       "investigator": "12004",
-      "choice": 1
+      "choice": 4
     },
     {
       "investigator": "12004",
@@ -188,46 +148,6 @@
     {
       "investigator": "12004",
       "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 1
-    },
-    {
-      "investigator": "12004",
-      "choice": 7
-    },
-    {
-      "investigator": "12004",
-      "choice": 8
-    },
-    {
-      "investigator": "12004",
-      "choice": 6
-    },
-    {
-      "investigator": "12004",
-      "choice": 2
-    },
-    {
-      "investigator": "12004",
-      "choice": 1
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 1
     },
     {
       "investigator": "12004",
@@ -235,7 +155,59 @@
     },
     {
       "investigator": "12004",
+      "choice": 3
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 4
+    },
+    {
+      "investigator": "12004",
+      "choice": 4
+    },
+    {
+      "investigator": "12004",
+      "choice": 1
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
       "choice": 5
+    },
+    {
+      "investigator": "12004",
+      "choice": 3
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 4
+    },
+    {
+      "investigator": "12004",
+      "choice": 1
+    },
+    {
+      "investigator": "12004",
+      "choice": 6
+    },
+    {
+      "investigator": "12004",
+      "choice": 3
     },
     {
       "investigator": "12004",
@@ -247,7 +219,7 @@
     },
     {
       "investigator": "12004",
-      "choice": 8
+      "choice": 3
     },
     {
       "investigator": "12004",
@@ -259,7 +231,11 @@
     },
     {
       "investigator": "12004",
-      "choice": 12
+      "choice": 6
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
     },
     {
       "investigator": "12004",
@@ -267,7 +243,7 @@
     },
     {
       "investigator": "12004",
-      "choice": 4
+      "choice": 0
     },
     {
       "investigator": "12004",
@@ -275,7 +251,7 @@
     },
     {
       "investigator": "12004",
-      "choice": 12
+      "choice": 10
     },
     {
       "investigator": "12004",
@@ -283,7 +259,75 @@
     },
     {
       "investigator": "12004",
-      "choice": 3
+      "choice": 7
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 14
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 2
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 13
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 1
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 11
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 1
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 10
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 1
     },
     {
       "investigator": "12004",
@@ -325,7 +369,7 @@
       "prompt": "prompt.chooseAction",
       "label": "action.play",
       "params": {
-        "card": "Machete"
+        "card": "Dorothy Simmons"
       }
     },
     {
@@ -342,8 +386,17 @@
     },
     {
       "prompt": "prompt.reaction",
-      "label": "choice.skip",
-      "params": null
+      "label": "ability.drawCards",
+      "params": {
+        "n": 1
+      }
+    },
+    {
+      "prompt": "prompt.reaction",
+      "label": "ability.gainResource",
+      "params": {
+        "card": "Dorothy Simmons"
+      }
     },
     {
       "prompt": "prompt.skillTestSucceeded",
@@ -360,28 +413,6 @@
     {
       "prompt": "prompt.commitCards",
       "label": "choice.revealToken",
-      "params": null
-    },
-    {
-      "prompt": "prompt.skillTestFailed",
-      "label": "choice.applyResults",
-      "params": null
-    },
-    {
-      "prompt": "prompt.chooseAction",
-      "label": "action.investigate",
-      "params": {
-        "location": "Study"
-      }
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.revealToken",
-      "params": null
-    },
-    {
-      "prompt": "prompt.reaction",
-      "label": "choice.skip",
       "params": null
     },
     {
@@ -405,110 +436,24 @@
       }
     },
     {
-      "prompt": "prompt.commitCards",
-      "label": "choice.revealToken",
-      "params": null
-    },
-    {
-      "prompt": "prompt.skillTestFailed",
-      "label": "choice.applyResults",
-      "params": null
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.revealToken",
-      "params": null
-    },
-    {
-      "prompt": "prompt.skillTestFailed",
-      "label": "choice.applyResults",
-      "params": null
-    },
-    {
-      "prompt": "prompt.chooseAction",
-      "label": "action.investigate",
+      "prompt": "prompt.assignHorror",
+      "label": "choice.assignToInvestigator",
       "params": {
-        "location": "Attic"
+        "name": "Joe Diamond"
       }
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.revealToken",
-      "params": null
-    },
-    {
-      "prompt": "prompt.reaction",
-      "label": "choice.skip",
-      "params": null
-    },
-    {
-      "prompt": "prompt.skillTestSucceeded",
-      "label": "choice.applyResults",
-      "params": null
-    },
-    {
-      "prompt": "prompt.chooseAction",
-      "label": "action.investigate",
-      "params": {
-        "location": "Attic"
-      }
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.revealToken",
-      "params": null
-    },
-    {
-      "prompt": "prompt.reaction",
-      "label": "choice.skip",
-      "params": null
-    },
-    {
-      "prompt": "prompt.skillTestSucceeded",
-      "label": "choice.applyResults",
-      "params": null
     },
     {
       "prompt": "prompt.chooseAction",
       "label": "action.play",
       "params": {
-        "card": "Right Tool for the Job"
-      }
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.revealToken",
-      "params": null
-    },
-    {
-      "prompt": "prompt.skillTestSucceeded",
-      "label": "choice.applyResults",
-      "params": null
-    },
-    {
-      "prompt": "prompt.chooseEffect",
-      "label": "choice.zealot.leadHorror",
-      "params": null
-    },
-    {
-      "prompt": "prompt.chooseAction",
-      "label": "action.move",
-      "params": {
-        "location": "Hallway"
-      }
-    },
-    {
-      "prompt": "prompt.chooseAction",
-      "label": "action.move",
-      "params": {
-        "location": "Cellar"
+        "card": "M1911"
       }
     },
     {
       "prompt": "prompt.chooseAction",
       "label": "action.investigate",
       "params": {
-        "location": "Cellar"
+        "location": "Attic"
       }
     },
     {
@@ -518,32 +463,29 @@
     },
     {
       "prompt": "prompt.reaction",
-      "label": "choice.skip",
-      "params": null
-    },
-    {
-      "prompt": "prompt.skillTestSucceeded",
-      "label": "choice.applyResults",
-      "params": null
-    },
-    {
-      "prompt": "prompt.discardDownToHandSize",
-      "label": "choice.discard",
+      "label": "ability.drawCards",
       "params": {
-        "card": "12033"
+        "n": 1
       }
     },
     {
       "prompt": "prompt.reaction",
-      "label": "choice.skip",
+      "label": "ability.gainResource",
+      "params": {
+        "card": "Dorothy Simmons"
+      }
+    },
+    {
+      "prompt": "prompt.skillTestSucceeded",
+      "label": "choice.applyResults",
       "params": null
     },
     {
       "prompt": "prompt.chooseAction",
       "label": "ability.fightWith",
       "params": {
-        "card": "Machete",
-        "enemy": "Swarm of Rats"
+        "card": "M1911",
+        "enemy": "Ghoul Minion"
       }
     },
     {
@@ -558,21 +500,162 @@
     },
     {
       "prompt": "prompt.chooseAction",
+      "label": "action.investigate",
+      "params": {
+        "location": "Attic"
+      }
+    },
+    {
+      "prompt": "prompt.commitCards",
+      "label": "choice.revealToken",
+      "params": null
+    },
+    {
+      "prompt": "prompt.reaction",
+      "label": "ability.gainResource",
+      "params": {
+        "card": "Dorothy Simmons"
+      }
+    },
+    {
+      "prompt": "prompt.reaction",
+      "label": "ability.drawCards",
+      "params": {
+        "n": 1
+      }
+    },
+    {
+      "prompt": "prompt.skillTestSucceeded",
+      "label": "choice.applyResults",
+      "params": null
+    },
+    {
+      "prompt": "prompt.chooseAction",
       "label": "action.move",
       "params": {
         "location": "Hallway"
       }
     },
     {
+      "prompt": "prompt.discardDownToHandSize",
+      "label": "choice.discard",
+      "params": {
+        "card": "12024"
+      }
+    },
+    {
+      "prompt": "prompt.chooseEffect",
+      "label": "choice.zealot.discardRandomEach",
+      "params": null
+    },
+    {
       "prompt": "prompt.chooseAction",
-      "label": "action.endTurn",
+      "label": "action.move",
+      "params": {
+        "location": "Cellar"
+      }
+    },
+    {
+      "prompt": "prompt.assignDamage",
+      "label": "choice.assignToAsset",
+      "params": {
+        "card": "Dorothy Simmons"
+      }
+    },
+    {
+      "prompt": "prompt.chooseAction",
+      "label": "ability.fightWith",
+      "params": {
+        "card": "M1911",
+        "enemy": "Icy Ghoul"
+      }
+    },
+    {
+      "prompt": "prompt.commitCards",
+      "label": "choice.revealToken",
+      "params": null
+    },
+    {
+      "prompt": "prompt.skillTestSucceeded",
+      "label": "choice.applyResults",
+      "params": null
+    },
+    {
+      "prompt": "prompt.chooseAction",
+      "label": "ability.fightWith",
+      "params": {
+        "card": "M1911",
+        "enemy": "Icy Ghoul"
+      }
+    },
+    {
+      "prompt": "prompt.commitCards",
+      "label": "choice.revealToken",
+      "params": null
+    },
+    {
+      "prompt": "prompt.skillTestSucceeded",
+      "label": "choice.applyResults",
       "params": null
     },
     {
       "prompt": "prompt.discardDownToHandSize",
       "label": "choice.discard",
       "params": {
-        "card": "12036"
+        "card": "12022"
+      }
+    },
+    {
+      "prompt": "prompt.chooseAction",
+      "label": "action.investigate",
+      "params": {
+        "location": "Cellar"
+      }
+    },
+    {
+      "prompt": "prompt.commitCards",
+      "label": "choice.commit",
+      "params": {
+        "card": "Perception",
+        "icons": 2
+      }
+    },
+    {
+      "prompt": "prompt.commitCards",
+      "label": "choice.revealToken",
+      "params": null
+    },
+    {
+      "prompt": "prompt.reaction",
+      "label": "ability.drawCards",
+      "params": {
+        "n": 1
+      }
+    },
+    {
+      "prompt": "prompt.skillTestSucceeded",
+      "label": "choice.applyResults",
+      "params": null
+    },
+    {
+      "prompt": "prompt.chooseAction",
+      "label": "action.playFast",
+      "params": {
+        "card": "Working a Hunch"
+      }
+    },
+    {
+      "prompt": "prompt.chooseAction",
+      "label": "action.play",
+      "params": {
+        "card": "Endurance"
+      }
+    },
+    {
+      "prompt": "prompt.chooseAction",
+      "label": "action.move",
+      "params": {
+        "location": "Hallway"
       }
     },
     {
@@ -587,7 +670,7 @@
       "prompt": "prompt.chooseAction",
       "label": "ability.fightWith",
       "params": {
-        "card": "Machete",
+        "card": "M1911",
         "enemy": "Ghoul Priest"
       }
     },
@@ -611,9 +694,65 @@
     },
     {
       "prompt": "prompt.chooseAction",
-      "label": "ability.fightWith",
+      "label": "action.evade",
       "params": {
-        "card": "Machete",
+        "enemy": "Ghoul Priest"
+      }
+    },
+    {
+      "prompt": "prompt.commitCards",
+      "label": "choice.commit",
+      "params": {
+        "card": "Local Map",
+        "icons": 1
+      }
+    },
+    {
+      "prompt": "prompt.commitCards",
+      "label": "choice.revealToken",
+      "params": null
+    },
+    {
+      "prompt": "prompt.skillTestFailed",
+      "label": "choice.applyResults",
+      "params": null
+    },
+    {
+      "prompt": "prompt.chooseAction",
+      "label": "action.fight",
+      "params": {
+        "enemy": "Ghoul Priest"
+      }
+    },
+    {
+      "prompt": "prompt.commitCards",
+      "label": "choice.commit",
+      "params": {
+        "card": "Bodyguard",
+        "icons": 1
+      }
+    },
+    {
+      "prompt": "prompt.commitCards",
+      "label": "choice.revealToken",
+      "params": null
+    },
+    {
+      "prompt": "prompt.skillTestSucceeded",
+      "label": "choice.applyResults",
+      "params": null
+    },
+    {
+      "prompt": "prompt.chooseAction",
+      "label": "action.playFast",
+      "params": {
+        "card": "Magnifying Glass"
+      }
+    },
+    {
+      "prompt": "prompt.chooseAction",
+      "label": "action.fight",
+      "params": {
         "enemy": "Ghoul Priest"
       }
     },

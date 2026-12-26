@@ -113,6 +113,8 @@ describe('La hora bruja · Lugares enemigo', () => {
     // Derrota: se da la vuelta, sin fichas que no sean horror.
     s = run(s, { type: 'PlaceLocationTokens', location: ADV.normal, horror: 0, doom: 1 })
     s = run(s, { type: 'DefeatEnemy', enemy: e.id })
+    // Herbert West, en ese Lugar, puede impedirlo.
+    s = settle(choose(s, 'choice.skip'))
     expect(sideOf(s, ADV.normal)).toBe('stable')
     expect(enemyAt(s, ADV.normal)).toBeUndefined()
     expect(s.locations[ADV.normal]!.clues).toBe(0)

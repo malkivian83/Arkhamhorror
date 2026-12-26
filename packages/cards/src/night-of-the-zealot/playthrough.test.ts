@@ -1,6 +1,6 @@
 import { applyInput, type GameState, type PlayerInput } from '@lcg/engine'
 import { expect, it } from 'vitest'
-import recording from '../../../../docs-proyecto/evidencias/el-encuentro-3.json'
+import recording from '../../../../docs-proyecto/evidencias/el-encuentro-11.json'
 import { finishScenario, startScenario, type Campaign } from '../campaign'
 
 const campaign = recording.campaign as Campaign
@@ -22,7 +22,7 @@ function replay(until = inputs.length): GameState {
 }
 
 // RR: "Campaign Play", "Victory Display". Guía revisada ES pp. 2–3.
-// Entradas normales con Joe, mazo inicial, fácil y semilla 3; no se altera el estado.
+// Entradas normales con Joe, mazo inicial, fácil y semilla 11; no se altera el estado.
 it('plays The Gathering from setup to R1, including save/load, victory XP, Lita and trauma', () => {
   const state = replay()
   expect(state.outcome).toEqual(recording.outcome)

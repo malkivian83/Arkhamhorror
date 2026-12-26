@@ -3,6 +3,7 @@ import {
   getInvestigator,
   push,
   registerTreachery,
+  testMargin,
   type Message,
   type ScenarioBehavior,
 } from '@lcg/engine'
@@ -65,7 +66,7 @@ on('plaguebearer.another', (s, d) => {
   const by = String(d.investigator),
     id = String(d.treachery)
   const test = effectTest(by, C.another, 'willpower', 3, { onSuccess: [discard(id)] })
-  return miasma(getInvestigator(s, by).location)
+  return miasma(s, getInvestigator(s, by).location)
     ? ask(
         s,
         by,
@@ -85,10 +86,19 @@ for (const [code, skill, safe] of [
     code,
     revelation: (_s, by) => [
       effectTest(by, code, skill, 4, {
-        onFail: [specific('plaguebearer.moveRelative', { investigator: by, safe })],
+        onFail: [
+          specific('plaguebearer.moveRelative', { investigator: by, safe }),
+          specific('plaguebearer.failBy', { investigator: by, code }),
+        ],
       }),
     ],
   })
+// Fuego de supresión y Ansia viva: si fallas por 2 o más, 2 de daño o de horror.
+on('plaguebearer.failBy', (s, d) => {
+  if (!s.skillTest || testMargin(s.skillTest) > -2) return s
+  const by = String(d.investigator)
+  return push(s, d.code === C.suppression ? damage(by, 2) : damage(by, 0, 2))
+})
 registerTreachery({
   code: C.evidence,
   revelation: (s, by, self) => {

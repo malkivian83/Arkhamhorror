@@ -261,7 +261,7 @@ export const alliedForced = (
   covered(s, t.investigator)
     ? [{ type: 'DrawCards', investigator: t.investigator, amount: 1 }]
     : []
-// Trato hecho: el primer Apoyo de cada ronda cuesta 1 menos; [free] retirarlo para poner un Apoyo.
+// Trato hecho: el primer Apoyo de cada ronda cuesta 1 menos; [action] retirarlo para poner un Apoyo.
 registerPlayerCard({
   code: R.handshake,
   playedCardCostModifier: (s, a, code) =>
@@ -276,7 +276,7 @@ registerPlayerCard({
     t.code !== R.handshake
       ? [{ type: 'SetScenarioMeta', key: `allied:handshake:${a.id}`, value: s.round }]
       : [],
-  fastOptions: (s, a) => {
+  abilities: (s, a) => {
     const i = getInvestigator(s, a.owner)
     const options = [...new Set([...i.hand, ...i.discard])].filter(
       (c) => playerCardDef(c)?.type === 'asset',
@@ -285,12 +285,11 @@ registerPlayerCard({
       ? [
           {
             key: `${a.id}:deal`,
-            investigator: a.owner,
             label: 'ability.plaguebearer.allied.handshake',
-            then: [
-              { type: 'RemoveAssetFromGame', asset: a.id },
-              specific('allied.deal', { investigator: a.owner }),
-            ],
+            actions: 1,
+            provokes: true,
+            costs: [{ type: 'RemoveAssetFromGame', asset: a.id }],
+            then: [specific('allied.deal', { investigator: a.owner })],
           },
         ]
       : []
@@ -313,32 +312,28 @@ on('allied.deal', (s, d) => {
           type: 'PutAssetIntoPlay' as const,
           investigator: by,
           code,
-          ...(i.hand.includes(code) ? {} : { fromDiscard: by }),
+          ...(i.hand.includes(code) ? { fromHand: true } : { fromDiscard: by }),
         },
-        ...(i.hand.includes(code)
-          ? [{ type: 'DiscardFromHand' as const, investigator: by, card: code }]
-          : []),
       ],
     })) as never,
     'prompt.plaguebearer.allied.deal',
   )
 })
-// Tomo sagrado: +4 al tamaño de mano; [free] agótalo para robar 2 cartas.
+// Tomo sagrado: +4 al tamaño de mano; [action] agótalo para robar 2 cartas.
 registerPlayerCard({
   code: R.tome,
   handSize: 4,
-  fastOptions: (_s, a) =>
+  abilities: (_s, a) =>
     a.exhausted
       ? []
       : [
           {
             key: `${a.id}:draw`,
-            investigator: a.owner,
             label: 'ability.plaguebearer.allied.tome',
-            then: [
-              { type: 'ExhaustAsset', asset: a.id },
-              { type: 'DrawCards', investigator: a.owner, amount: 2 },
-            ],
+            actions: 1,
+            provokes: true,
+            costs: [{ type: 'ExhaustAsset', asset: a.id }],
+            then: [{ type: 'DrawCards', investigator: a.owner, amount: 2 }],
           },
         ],
 })

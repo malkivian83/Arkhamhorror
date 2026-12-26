@@ -1,8 +1,10 @@
 import {
   healableBy,
   getInvestigator,
+  getLocation,
   playerCardDef,
   registerPlayerCard,
+  type GameState,
   type Message,
 } from '@lcg/engine'
 import { reaction } from '../core-2026/cards'
@@ -85,12 +87,18 @@ for (const [code, skill] of [
             ],
   })
 
+/** Clues left to discover at the investigator's location. */
+const cluesHere = (state: GameState, by: string) => {
+  const here = getInvestigator(state, by).location
+  return here !== null && getLocation(state, here).clues > 0
+}
+
 // Field Agent (2): +1 intellect; fast, exhaust it and deal 1 horror to it: discover 1 clue.
 registerPlayerCard({
   code: '09033',
   skillModifier: skillBonus('intellect'),
-  abilities: (_state, self, investigator) =>
-    self.exhausted
+  abilities: (state, self, investigator) =>
+    self.exhausted || !cluesHere(state, investigator)
       ? []
       : [
           fast(
@@ -131,7 +139,7 @@ for (const code of ['01076', '01576'])
 registerPlayerCard({
   code: '60509',
   abilities: (state, self, investigator) =>
-    getInvestigator(state, investigator).location === null
+    !cluesHere(state, investigator)
       ? []
       : [
           fast(

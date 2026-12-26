@@ -624,7 +624,7 @@
     "midnight": {
       "rally": "Gastar {amount} pistas: dar la vuelta a este Lugar y resolver su texto de historia",
       "baalParley": "Negociar. Investigar: infligir 1 punto de daño a Baalshandor",
-      "body": "Negociar: gastar 1 recurso y moverte al Alma de Baalshandor",
+      "body": "Negociar: perder 1 recurso y moverte al Alma de Baalshandor",
       "mind": "Negociar: descartar una carta y moverte al Cuerpo de Baalshandor",
       "soul": "Negociar: moverte a la Mente de Baalshandor",
       "loyalistsMove": "Mover los Leales de Greyson a {location}",

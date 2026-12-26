@@ -31,7 +31,7 @@ import {
 import { basicWeaknessesFor } from '../decks'
 import { copies, effectTest, endScenario, recordNote } from '../scenario-helpers'
 import { plaguebearerChaosBag } from './campaign'
-import { C, ask, bloodInVeins, damage, lead, on, run, specific } from './helpers'
+import { C, ask, bloodInVeins, damage, lead, on, registerZones, run, specific } from './helpers'
 import { devoted, supplicant, thrall, treacheries } from './data'
 import { TOWN } from './night-data'
 import { D } from './dawn-data'
@@ -52,6 +52,7 @@ import {
   townLocation,
   type EnemySide,
 } from './midnight-data'
+import { westInstead } from './west'
 
 export const MIDNIGHT_HOUR = 'the-midnight-hour'
 const hard = (s: GameState) => s.difficulty === 'hard' || s.difficulty === 'expert'
@@ -112,6 +113,7 @@ export const isMiasma = (s: GameState, id: string) => {
 }
 const isStable = (s: GameState, id: string) =>
   sideOf(s, id) === 'stable' && (!!townOf(id) || id === M.crater)
+registerZones(MIDNIGHT_HOUR, { miasma: isMiasma, stable: isStable })
 const nearest = (s: GameState, from: string, ids: string[]) => {
   const d = distancesFrom(s, from)
   const reach = ids.filter((id) => d.has(id))
@@ -728,17 +730,16 @@ function scenarioAbilities(s: GameState, by: string): AbilityOption[] {
         then: [specific('midnight.flip', { location: here, by })],
       })
   }
-  // Acto 1: el Lugar de Baalshandor gana «[fast]: Negociar. Investigar. Si tienes éxito,
+  // Acto 1: el Lugar de Baalshandor gana «[action]: Negociar. Investigar. Si tienes éxito,
   // inflige 1 daño a Baalshandor».
   const b = enemyOf(s, M.baalshandor)
   if (act(s) === M.acts.death && b && b.location === here)
     out.push({
       key: 'midnight:baalParley',
       label: 'ability.plaguebearer.midnight.baalParley',
-      actions: 0,
+      actions: 1,
       provokes: false,
       parley: true,
-      limit: { per: 'turn' },
       then: [
         effectTest(by, M.acts.death, 'intellect', s.locations[here]?.shroud ?? 0, {
           onSuccess: [
@@ -747,34 +748,44 @@ function scenarioAbilities(s: GameState, by: string): AbilityOption[] {
         }),
       ],
     })
-  // Cuerpo, Mente y Alma: [fast] Negociar y moverse.
+  // Cuerpo, Mente y Alma: Negociar y moverse; Alma cuesta dos acciones. Perder el recurso o
+  // la carta es efecto, no coste: se puede sin tenerlos.
   const e = locationEnemy(s, here)
   if (e && BAAL_SIDES[here]) {
     const move = (to: string): Message => ({ type: 'MoveTo', investigator: by, location: to })
-    if (here === M.body && getInvestigator(s, by).resources >= 1 && s.locations[M.soul])
+    if (here === M.body && s.locations[M.soul])
       out.push({
         key: 'midnight:body',
         label: 'ability.plaguebearer.midnight.body',
-        actions: 0,
+        actions: 1,
         provokes: false,
         parley: true,
-        costs: [{ type: 'SpendResources', investigator: by, amount: 1 }],
-        then: [move(M.soul)],
+        then: [
+          ...(getInvestigator(s, by).resources >= 1
+            ? [{ type: 'LoseResources' as const, investigator: by, amount: 1 }]
+            : []),
+          move(M.soul),
+        ],
       })
-    if (here === M.mind && getInvestigator(s, by).hand.length && s.locations[M.body])
+    if (here === M.mind && s.locations[M.body])
       out.push({
         key: 'midnight:mind',
         label: 'ability.plaguebearer.midnight.mind',
-        actions: 0,
+        actions: 1,
         provokes: false,
         parley: true,
-        then: [{ type: 'ChooseDiscardFromHand', investigator: by, amount: 1 }, move(M.body)],
+        then: [
+          ...(getInvestigator(s, by).hand.length
+            ? [{ type: 'ChooseDiscardFromHand' as const, investigator: by, amount: 1 }]
+            : []),
+          move(M.body),
+        ],
       })
     if (here === M.soul && s.locations[M.mind])
       out.push({
         key: 'midnight:soul',
         label: 'ability.plaguebearer.midnight.soul',
-        actions: 0,
+        actions: 2,
         provokes: false,
         parley: true,
         then: [move(M.mind)],
@@ -1085,8 +1096,8 @@ registerPlayerCard({
       key: `${self.id}:move:${to}`,
       label: 'ability.plaguebearer.midnight.loyalistsMove',
       params: { location: s.locations[to]?.name ?? '' },
-      actions: 0,
-      provokes: false,
+      actions: 1,
+      provokes: true,
       then: [
         {
           type: 'MovePlacedAsset',
@@ -1113,7 +1124,7 @@ for (const [code, flame] of [
           key: `${self.id}:bargain`,
           label: `ability.plaguebearer.midnight.${flame ? 'flame' : 'king'}`,
           params: { amount: cost },
-          actions: 0,
+          actions: 1,
           provokes: false,
           parley: true,
           costs: [{ type: 'PayGroupClues', amount: cost, from: group.map((i) => i.id) }],
@@ -1717,6 +1728,8 @@ registerScenario({
       : null,
   canEnemyEngage: (s, e) => !(e.code === M.baalshandor && act(s) === M.acts.life),
   enemyWouldBeDefeated: (s, e) => {
+    const west = westInstead(s, e)
+    if (west) return west
     if (isLocationEnemy(e)) return locationDefeated(s, e)
     // Acto 1: Baalshandor «abandona el juego» y el plan 1 avanza.
     if (e.code === M.baalshandor && act(s) === M.acts.death)

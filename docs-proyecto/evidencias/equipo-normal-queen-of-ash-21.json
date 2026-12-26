@@ -178,7 +178,7 @@
       }
     ]
   },
-  "seed": 20,
+  "seed": 21,
   "purchases": [],
   "inputs": [
     {
@@ -211,7 +211,7 @@
     },
     {
       "investigator": "12004",
-      "choice": 0
+      "choice": 1
     },
     {
       "investigator": "12004",
@@ -223,11 +223,63 @@
     },
     {
       "investigator": "12001",
-      "choice": 0
+      "choice": 1
     },
     {
       "investigator": "12001",
       "choice": 4
+    },
+    {
+      "investigator": "12001",
+      "choice": 5
+    },
+    {
+      "investigator": "12001",
+      "choice": 2
+    },
+    {
+      "investigator": "12001",
+      "choice": 0
+    },
+    {
+      "investigator": "12001",
+      "choice": 0
+    },
+    {
+      "investigator": "12001",
+      "choice": 2
+    },
+    {
+      "investigator": "12001",
+      "choice": 0
+    },
+    {
+      "investigator": "12001",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 1
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12001",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
     },
     {
       "investigator": "12004",
@@ -251,7 +303,91 @@
     },
     {
       "investigator": "12004",
+      "choice": 1
+    },
+    {
+      "investigator": "12001",
+      "choice": 0
+    },
+    {
+      "investigator": "12001",
+      "choice": 0
+    },
+    {
+      "investigator": "12001",
       "choice": 2
+    },
+    {
+      "investigator": "12001",
+      "choice": 0
+    },
+    {
+      "investigator": "12001",
+      "choice": 4
+    },
+    {
+      "investigator": "12001",
+      "choice": 1
+    },
+    {
+      "investigator": "12001",
+      "choice": 0
+    },
+    {
+      "investigator": "12001",
+      "choice": 0
+    },
+    {
+      "investigator": "12001",
+      "choice": 3
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12001",
+      "choice": 2
+    },
+    {
+      "investigator": "12001",
+      "choice": 0
+    },
+    {
+      "investigator": "12001",
+      "choice": 1
+    },
+    {
+      "investigator": "12001",
+      "choice": 0
+    },
+    {
+      "investigator": "12001",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 4
+    },
+    {
+      "investigator": "12004",
+      "choice": 8
+    },
+    {
+      "investigator": "12004",
+      "choice": 3
     },
     {
       "investigator": "12004",
@@ -259,6 +395,202 @@
     },
     {
       "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12001",
+      "choice": 0
+    },
+    {
+      "investigator": "12001",
+      "choice": 6
+    },
+    {
+      "investigator": "12001",
+      "choice": 3
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12001",
+      "choice": 0
+    },
+    {
+      "investigator": "12001",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12001",
+      "choice": 0
+    },
+    {
+      "investigator": "12001",
+      "choice": 0
+    },
+    {
+      "investigator": "12001",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 4
+    },
+    {
+      "investigator": "12004",
+      "choice": 2
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 5
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 4
+    },
+    {
+      "investigator": "12001",
+      "choice": 7
+    },
+    {
+      "investigator": "12001",
+      "choice": 4
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12001",
+      "choice": 0
+    },
+    {
+      "investigator": "12001",
+      "choice": 1
+    },
+    {
+      "investigator": "12001",
+      "choice": 1
+    },
+    {
+      "investigator": "12001",
+      "choice": 3
+    },
+    {
+      "investigator": "12001",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 6
+    },
+    {
+      "investigator": "12004",
+      "choice": 3
+    },
+    {
+      "investigator": "12004",
+      "choice": 4
+    },
+    {
+      "investigator": "12001",
+      "choice": 12
+    },
+    {
+      "investigator": "12001",
+      "choice": 1
+    },
+    {
+      "investigator": "12001",
+      "choice": 0
+    },
+    {
+      "investigator": "12001",
+      "choice": 5
+    },
+    {
+      "investigator": "12001",
+      "choice": 2
+    },
+    {
+      "investigator": "12001",
+      "choice": 0
+    },
+    {
+      "investigator": "12001",
+      "choice": 0
+    },
+    {
+      "investigator": "12001",
+      "choice": 1
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12001",
+      "choice": 0
+    },
+    {
+      "investigator": "12001",
+      "choice": 0
+    },
+    {
+      "investigator": "12001",
       "choice": 0
     },
     {
@@ -270,11 +602,75 @@
       "choice": 3
     },
     {
+      "investigator": "12004",
+      "choice": 5
+    },
+    {
+      "investigator": "12004",
+      "choice": 5
+    },
+    {
+      "investigator": "12004",
+      "choice": 5
+    },
+    {
+      "investigator": "12004",
+      "choice": 2
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 1
+    },
+    {
       "investigator": "12001",
+      "choice": 3
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
+      "choice": 0
+    },
+    {
+      "investigator": "12004",
       "choice": 0
     },
     {
       "investigator": "12001",
+      "choice": 3
+    },
+    {
+      "investigator": "12001",
+      "choice": 1
+    },
+    {
+      "investigator": "12001",
       "choice": 1
     },
     {
@@ -283,11 +679,7 @@
     },
     {
       "investigator": "12001",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 1
+      "choice": 3
     },
     {
       "investigator": "12001",
@@ -307,162 +699,6 @@
     },
     {
       "investigator": "12001",
-      "choice": 3
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 11
-    },
-    {
-      "investigator": "12004",
-      "choice": 7
-    },
-    {
-      "investigator": "12004",
-      "choice": 2
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 1
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 12
-    },
-    {
-      "investigator": "12001",
-      "choice": 2
-    },
-    {
-      "investigator": "12001",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 12
-    },
-    {
-      "investigator": "12001",
-      "choice": 2
-    },
-    {
-      "investigator": "12001",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 12
-    },
-    {
-      "investigator": "12001",
-      "choice": 2
-    },
-    {
-      "investigator": "12001",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 1
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 3
-    },
-    {
-      "investigator": "12004",
-      "choice": 5
-    },
-    {
-      "investigator": "12004",
-      "choice": 2
-    },
-    {
-      "investigator": "12004",
-      "choice": 1
-    },
-    {
-      "investigator": "12004",
-      "choice": 1
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
       "choice": 1
     },
     {
@@ -470,335 +706,7 @@
       "choice": 0
     },
     {
-      "investigator": "12001",
-      "choice": 3
-    },
-    {
-      "investigator": "12001",
-      "choice": 7
-    },
-    {
-      "investigator": "12001",
-      "choice": 2
-    },
-    {
-      "investigator": "12001",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 1
-    },
-    {
-      "investigator": "12001",
-      "choice": 1
-    },
-    {
-      "investigator": "12001",
-      "choice": 2
-    },
-    {
-      "investigator": "12001",
-      "choice": 0
-    },
-    {
       "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 4
-    },
-    {
-      "investigator": "12004",
-      "choice": 3
-    },
-    {
-      "investigator": "12001",
-      "choice": 9
-    },
-    {
-      "investigator": "12001",
-      "choice": 4
-    },
-    {
-      "investigator": "12001",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 9
-    },
-    {
-      "investigator": "12001",
-      "choice": 4
-    },
-    {
-      "investigator": "12001",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 2
-    },
-    {
-      "investigator": "12001",
-      "choice": 1
-    },
-    {
-      "investigator": "12001",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 1
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 1
-    },
-    {
-      "investigator": "12004",
-      "choice": 1
-    },
-    {
-      "investigator": "12004",
-      "choice": 1
-    },
-    {
-      "investigator": "12004",
-      "choice": 1
-    },
-    {
-      "investigator": "12001",
-      "choice": 1
-    },
-    {
-      "investigator": "12001",
-      "choice": 4
-    },
-    {
-      "investigator": "12001",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 1
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 1
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 9
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 1
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 9
-    },
-    {
-      "investigator": "12004",
-      "choice": 1
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 9
-    },
-    {
-      "investigator": "12004",
-      "choice": 1
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 2
-    },
-    {
-      "investigator": "12001",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 3
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 3
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 5
-    },
-    {
-      "investigator": "12001",
-      "choice": 1
-    },
-    {
-      "investigator": "12001",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
-      "choice": 2
-    },
-    {
-      "investigator": "12001",
-      "choice": 0
-    },
-    {
-      "investigator": "12001",
       "choice": 0
     }
   ],
@@ -850,7 +758,7 @@
       "prompt": "prompt.chooseAction",
       "label": "action.play",
       "params": {
-        "card": "M1911"
+        "card": "Machete"
       }
     },
     {
@@ -871,7 +779,7 @@
       "prompt": "prompt.chooseAction",
       "label": "action.play",
       "params": {
-        "card": "Logan Hastings"
+        "card": "Hand-Crank Flashlight"
       }
     },
     {
@@ -882,10 +790,27 @@
       }
     },
     {
-      "prompt": "prompt.chooseSkill",
-      "label": "choice.test.willpower",
+      "prompt": "prompt.chooseAction",
+      "label": "action.fight",
       "params": {
-        "difficulty": 3
+        "enemy": "Cantor of Flame"
+      }
+    },
+    {
+      "prompt": "prompt.commitCards",
+      "label": "choice.revealToken",
+      "params": null
+    },
+    {
+      "prompt": "prompt.skillTestSucceeded",
+      "label": "choice.applyResults",
+      "params": null
+    },
+    {
+      "prompt": "prompt.reaction",
+      "label": "ability.danielaFight",
+      "params": {
+        "enemy": "Cantor of Flame"
       }
     },
     {
@@ -896,6 +821,43 @@
     {
       "prompt": "prompt.skillTestFailed",
       "label": "choice.applyResults",
+      "params": null
+    },
+    {
+      "prompt": "prompt.reaction",
+      "label": "ability.playCard",
+      "params": {
+        "card": "Lesson Learned"
+      }
+    },
+    {
+      "prompt": "prompt.chooseSkill",
+      "label": "choice.test.intellect",
+      "params": {
+        "difficulty": 4
+      }
+    },
+    {
+      "prompt": "prompt.commitCards",
+      "label": "choice.commit",
+      "params": {
+        "card": "Perception",
+        "icons": 2
+      }
+    },
+    {
+      "prompt": "prompt.commitCards",
+      "label": "choice.revealToken",
+      "params": null
+    },
+    {
+      "prompt": "prompt.skillTestSucceeded",
+      "label": "choice.applyResults",
+      "params": null
+    },
+    {
+      "prompt": "prompt.chooseEffect",
+      "label": "choice.placeDoom",
       "params": null
     },
     {
@@ -938,37 +900,23 @@
     },
     {
       "prompt": "prompt.chooseAction",
-      "label": "action.move",
+      "label": "action.play",
       "params": {
-        "location": "Sewer Culvert"
+        "card": "Dorothy Simmons"
       }
     },
     {
       "prompt": "prompt.chooseAction",
       "label": "action.play",
       "params": {
-        "card": "Daniela's Wrench"
-      }
-    },
-    {
-      "prompt": "prompt.assignDamage",
-      "label": "choice.assignToAsset",
-      "params": {
-        "card": "Logan Hastings"
-      }
-    },
-    {
-      "prompt": "prompt.assignHorror",
-      "label": "choice.assignToAsset",
-      "params": {
-        "card": "Logan Hastings"
+        "card": "Resilience"
       }
     },
     {
       "prompt": "prompt.reaction",
       "label": "ability.danielaFight",
       "params": {
-        "enemy": "Hellhound"
+        "enemy": "Cantor of Flame"
       }
     },
     {
@@ -983,10 +931,10 @@
     },
     {
       "prompt": "prompt.chooseAction",
-      "label": "ability.fightWith",
+      "label": "ability.investigateWith",
       "params": {
-        "card": "Daniela's Wrench",
-        "enemy": "Hellhound"
+        "card": "Hand-Crank Flashlight",
+        "skill": "intellect"
       }
     },
     {
@@ -998,12 +946,70 @@
       "prompt": "prompt.skillTestSucceeded",
       "label": "choice.applyResults",
       "params": null
+    },
+    {
+      "prompt": "prompt.optional",
+      "label": "choice.discardForShroud",
+      "params": {
+        "card": "Hand-Crank Flashlight"
+      }
     },
     {
       "prompt": "prompt.chooseAction",
       "label": "action.move",
       "params": {
         "location": "Sewer Culvert"
+      }
+    },
+    {
+      "prompt": "prompt.commitCards",
+      "label": "choice.commit",
+      "params": {
+        "card": "Guts",
+        "icons": 2
+      }
+    },
+    {
+      "prompt": "prompt.commitCards",
+      "label": "choice.revealToken",
+      "params": null
+    },
+    {
+      "prompt": "prompt.skillTestSucceeded",
+      "label": "choice.applyResults",
+      "params": null
+    },
+    {
+      "prompt": "prompt.commitCards",
+      "label": "choice.commit",
+      "params": {
+        "card": "Guts",
+        "icons": 2
+      }
+    },
+    {
+      "prompt": "prompt.commitCards",
+      "label": "choice.commit",
+      "params": {
+        "card": "Resilience",
+        "icons": 1
+      }
+    },
+    {
+      "prompt": "prompt.commitCards",
+      "label": "choice.revealToken",
+      "params": null
+    },
+    {
+      "prompt": "prompt.skillTestFailed",
+      "label": "choice.applyResults",
+      "params": null
+    },
+    {
+      "prompt": "prompt.chooseEffect",
+      "label": "choice.doomOnAsset",
+      "params": {
+        "card": "Resilience"
       }
     },
     {
@@ -1015,9 +1021,9 @@
     },
     {
       "prompt": "prompt.chooseAction",
-      "label": "action.playFast",
+      "label": "action.move",
       "params": {
-        "card": "Magnifying Glass"
+        "location": "Sewer Culvert"
       }
     },
     {
@@ -1032,22 +1038,6 @@
       "label": "action.investigate",
       "params": {
         "location": "Sewer Tunnels"
-      }
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.commit",
-      "params": {
-        "card": "Perception",
-        "icons": 2
-      }
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.commit",
-      "params": {
-        "card": "Deduction",
-        "icons": 1
       }
     },
     {
@@ -1063,30 +1053,223 @@
       }
     },
     {
-      "prompt": "prompt.reaction",
-      "label": "ability.revealToDraw",
-      "params": {
-        "card": "Detective's Intuition",
-        "n": 2
-      }
-    },
-    {
       "prompt": "prompt.skillTestSucceeded",
       "label": "choice.applyResults",
       "params": null
-    },
-    {
-      "prompt": "prompt.chooseAction",
-      "label": "action.play",
-      "params": {
-        "card": "Dorothy Simmons"
-      }
     },
     {
       "prompt": "prompt.chooseCardToDiscard",
       "label": "choice.discard",
       "params": {
-        "card": "12092"
+        "card": "12016"
+      }
+    },
+    {
+      "prompt": "prompt.chooseAction",
+      "label": "action.play",
+      "params": {
+        "card": "Daniela's Wrench"
+      }
+    },
+    {
+      "prompt": "prompt.chooseAction",
+      "label": "action.move",
+      "params": {
+        "location": "Sewer Tunnels"
+      }
+    },
+    {
+      "prompt": "prompt.chooseAction",
+      "label": "action.move",
+      "params": {
+        "location": "Sewer Culvert"
+      }
+    },
+    {
+      "prompt": "prompt.commitCards",
+      "label": "choice.revealToken",
+      "params": null
+    },
+    {
+      "prompt": "prompt.skillTestFailed",
+      "label": "choice.applyResults",
+      "params": null
+    },
+    {
+      "prompt": "prompt.commitCards",
+      "label": "choice.revealToken",
+      "params": null
+    },
+    {
+      "prompt": "prompt.skillTestFailed",
+      "label": "choice.applyResults",
+      "params": null
+    },
+    {
+      "prompt": "prompt.commitCards",
+      "label": "choice.revealToken",
+      "params": null
+    },
+    {
+      "prompt": "prompt.skillTestFailed",
+      "label": "choice.applyResults",
+      "params": null
+    },
+    {
+      "prompt": "prompt.commitCards",
+      "label": "choice.revealToken",
+      "params": null
+    },
+    {
+      "prompt": "prompt.skillTestFailed",
+      "label": "choice.applyResults",
+      "params": null
+    },
+    {
+      "prompt": "prompt.chooseCardType",
+      "label": "choice.cardType.asset",
+      "params": null
+    },
+    {
+      "prompt": "prompt.chooseNextInvestigator",
+      "label": "choice.investigator",
+      "params": {
+        "name": "Joe Diamond"
+      }
+    },
+    {
+      "prompt": "prompt.chooseAction",
+      "label": "action.play",
+      "params": {
+        "card": "Fingerprint Kit"
+      }
+    },
+    {
+      "prompt": "prompt.chooseAction",
+      "label": "ability.investigateWith",
+      "params": {
+        "card": "Fingerprint Kit",
+        "skill": "intellect"
+      }
+    },
+    {
+      "prompt": "prompt.commitCards",
+      "label": "choice.revealToken",
+      "params": null
+    },
+    {
+      "prompt": "prompt.reaction",
+      "label": "ability.drawCards",
+      "params": {
+        "n": 1
+      }
+    },
+    {
+      "prompt": "prompt.skillTestSucceeded",
+      "label": "choice.applyResults",
+      "params": null
+    },
+    {
+      "prompt": "prompt.chooseAction",
+      "label": "action.playFast",
+      "params": {
+        "card": "Magnifying Glass"
+      }
+    },
+    {
+      "prompt": "prompt.freeSlot",
+      "label": "choice.discard",
+      "params": {
+        "card": "Machete"
+      }
+    },
+    {
+      "prompt": "prompt.chooseAction",
+      "label": "action.move",
+      "params": {
+        "location": "Sewer Culvert"
+      }
+    },
+    {
+      "prompt": "prompt.chooseAction",
+      "label": "action.move",
+      "params": {
+        "location": "Sewer Tunnels"
+      }
+    },
+    {
+      "prompt": "prompt.chooseAction",
+      "label": "action.move",
+      "params": {
+        "location": "Sewer Culvert"
+      }
+    },
+    {
+      "prompt": "prompt.chooseHunterPath",
+      "label": "choice.moveEnemyTo",
+      "params": {
+        "enemy": "Servant of Flame",
+        "location": "Sewer Tunnels"
+      }
+    },
+    {
+      "prompt": "prompt.investigatorFast",
+      "label": "ability.wrenchProvoke",
+      "params": {
+        "enemy": "Zealot"
+      }
+    },
+    {
+      "prompt": "prompt.assignDamage",
+      "label": "choice.assignToAsset",
+      "params": {
+        "card": "Resilience"
+      }
+    },
+    {
+      "prompt": "prompt.reaction",
+      "label": "ability.fightWith",
+      "params": {
+        "card": "Daniela's Wrench",
+        "enemy": "Zealot"
+      }
+    },
+    {
+      "prompt": "prompt.commitCards",
+      "label": "choice.revealToken",
+      "params": null
+    },
+    {
+      "prompt": "prompt.skillTestFailed",
+      "label": "choice.applyResults",
+      "params": null
+    },
+    {
+      "prompt": "prompt.chooseNextInvestigator",
+      "label": "choice.investigator",
+      "params": {
+        "name": "Joe Diamond"
+      }
+    },
+    {
+      "prompt": "prompt.chooseAction",
+      "label": "action.move",
+      "params": {
+        "location": "Sewer Tunnels"
+      }
+    },
+    {
+      "prompt": "prompt.chooseAction",
+      "label": "action.move",
+      "params": {
+        "location": "Sewer Culvert"
+      }
+    },
+    {
+      "prompt": "prompt.chooseAction",
+      "label": "action.move",
+      "params": {
+        "location": "Sewer Tunnels"
       }
     },
     {
@@ -1094,7 +1277,7 @@
       "label": "ability.fightWith",
       "params": {
         "card": "Daniela's Wrench",
-        "enemy": "Hellhound"
+        "enemy": "Zealot"
       }
     },
     {
@@ -1109,10 +1292,41 @@
     },
     {
       "prompt": "prompt.chooseAction",
-      "label": "ability.fightWith",
+      "label": "action.move",
       "params": {
-        "card": "Daniela's Wrench",
-        "enemy": "Hellhound"
+        "location": "Sewer Tunnels"
+      }
+    },
+    {
+      "prompt": "prompt.chooseAction",
+      "label": "action.investigate",
+      "params": {
+        "location": "Sewer Tunnels"
+      }
+    },
+    {
+      "prompt": "prompt.commitCards",
+      "label": "choice.revealToken",
+      "params": null
+    },
+    {
+      "prompt": "prompt.skillTestFailed",
+      "label": "choice.applyResults",
+      "params": null
+    },
+    {
+      "prompt": "prompt.assignHorror",
+      "label": "choice.assignToAsset",
+      "params": {
+        "card": "Resilience"
+      }
+    },
+    {
+      "prompt": "prompt.chooseHunterPath",
+      "label": "choice.moveEnemyTo",
+      "params": {
+        "enemy": "Servant of Flame",
+        "location": "Underground Cistern"
       }
     },
     {
@@ -1123,63 +1337,14 @@
     {
       "prompt": "prompt.skillTestSucceeded",
       "label": "choice.applyResults",
-      "params": null
-    },
-    {
-      "prompt": "prompt.chooseAction",
-      "label": "ability.fightWith",
-      "params": {
-        "card": "Daniela's Wrench",
-        "enemy": "Hellhound"
-      }
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.revealToken",
-      "params": null
-    },
-    {
-      "prompt": "prompt.skillTestSucceeded",
-      "label": "choice.applyResults",
-      "params": null
-    },
-    {
-      "prompt": "prompt.chooseAction",
-      "label": "action.endTurn",
       "params": null
     },
     {
       "prompt": "prompt.commitCards",
       "label": "choice.commit",
       "params": {
-        "card": "Detective's Intuition",
+        "card": "Unexpected Courage",
         "icons": 2
-      }
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.revealToken",
-      "params": null
-    },
-    {
-      "prompt": "prompt.skillTestSucceeded",
-      "label": "choice.applyResults",
-      "params": null
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.commit",
-      "params": {
-        "card": "Aleksey Saburov",
-        "icons": 1
-      }
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.commit",
-      "params": {
-        "card": "Meat Cleaver",
-        "icons": 1
       }
     },
     {
@@ -1215,17 +1380,17 @@
     },
     {
       "prompt": "prompt.chooseAction",
-      "label": "action.investigate",
+      "label": "action.playFast",
       "params": {
-        "location": "Sewer Tunnels"
+        "card": "Working a Hunch"
       }
     },
     {
-      "prompt": "prompt.commitCards",
-      "label": "choice.commit",
+      "prompt": "prompt.chooseAction",
+      "label": "ability.investigateWith",
       "params": {
-        "card": "Deduction",
-        "icons": 1
+        "card": "Fingerprint Kit",
+        "skill": "intellect"
       }
     },
     {
@@ -1261,412 +1426,9 @@
     },
     {
       "prompt": "prompt.chooseAction",
-      "label": "action.play",
-      "params": {
-        "card": "Endurance"
-      }
-    },
-    {
-      "prompt": "prompt.chooseAction",
-      "label": "action.move",
-      "params": {
-        "location": "Sewer Tunnels"
-      }
-    },
-    {
-      "prompt": "prompt.chooseAction",
-      "label": "ability.fightWith",
-      "params": {
-        "card": "Daniela's Wrench",
-        "enemy": "Cantor of Flame"
-      }
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.revealToken",
-      "params": null
-    },
-    {
-      "prompt": "prompt.skillTestSucceeded",
-      "label": "choice.applyResults",
-      "params": null
-    },
-    {
-      "prompt": "prompt.chooseAction",
-      "label": "action.endTurn",
-      "params": null
-    },
-    {
-      "prompt": "prompt.reaction",
-      "label": "ability.fightWith",
-      "params": {
-        "card": "Daniela's Wrench",
-        "enemy": "Cantor of Flame"
-      }
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.revealToken",
-      "params": null
-    },
-    {
-      "prompt": "prompt.skillTestSucceeded",
-      "label": "choice.applyResults",
-      "params": null
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.revealToken",
-      "params": null
-    },
-    {
-      "prompt": "prompt.skillTestFailed",
-      "label": "choice.applyResults",
-      "params": null
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.commit",
-      "params": {
-        "card": "Meat Cleaver",
-        "icons": 1
-      }
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.revealToken",
-      "params": null
-    },
-    {
-      "prompt": "prompt.skillTestFailed",
-      "label": "choice.applyResults",
-      "params": null
-    },
-    {
-      "prompt": "prompt.chooseEffect",
-      "label": "choice.placeDoom",
-      "params": null
-    },
-    {
-      "prompt": "prompt.chooseNextInvestigator",
-      "label": "choice.investigator",
-      "params": {
-        "name": "Joe Diamond"
-      }
-    },
-    {
-      "prompt": "prompt.chooseAction",
-      "label": "action.play",
-      "params": {
-        "card": "Dr. Henry Armitage"
-      }
-    },
-    {
-      "prompt": "prompt.chooseAction",
-      "label": "action.move",
-      "params": {
-        "location": "Sewer Culvert"
-      }
-    },
-    {
-      "prompt": "prompt.chooseAction",
-      "label": "action.move",
-      "params": {
-        "location": "Sewer Tunnels"
-      }
-    },
-    {
-      "prompt": "prompt.chooseAction",
-      "label": "ability.fightWith",
-      "params": {
-        "card": "Daniela's Wrench",
-        "enemy": "Cantor of Flame"
-      }
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.revealToken",
-      "params": null
-    },
-    {
-      "prompt": "prompt.skillTestSucceeded",
-      "label": "choice.applyResults",
-      "params": null
-    },
-    {
-      "prompt": "prompt.chooseAction",
-      "label": "ability.fightWith",
-      "params": {
-        "card": "Daniela's Wrench",
-        "enemy": "Cantor of Flame"
-      }
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.revealToken",
-      "params": null
-    },
-    {
-      "prompt": "prompt.skillTestSucceeded",
-      "label": "choice.applyResults",
-      "params": null
-    },
-    {
-      "prompt": "prompt.chooseAction",
-      "label": "action.investigate",
-      "params": {
-        "location": "Sewer Tunnels"
-      }
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.revealToken",
-      "params": null
-    },
-    {
-      "prompt": "prompt.skillTestFailed",
-      "label": "choice.applyResults",
-      "params": null
-    },
-    {
-      "prompt": "prompt.chooseAction",
-      "label": "action.endTurn",
-      "params": null
-    },
-    {
-      "prompt": "prompt.chooseEngaged",
-      "label": "choice.investigator",
-      "params": {
-        "name": "Joe Diamond"
-      }
-    },
-    {
-      "prompt": "prompt.chooseAttackOrder",
-      "label": "choice.attackFirst",
-      "params": {
-        "enemy": "Servant of Flame"
-      }
-    },
-    {
-      "prompt": "prompt.assignDamage",
-      "label": "choice.assignToAsset",
-      "params": {
-        "card": "Dr. Henry Armitage"
-      }
-    },
-    {
-      "prompt": "prompt.assignDamage",
-      "label": "choice.assignToAsset",
-      "params": {
-        "card": "Dr. Henry Armitage"
-      }
-    },
-    {
-      "prompt": "prompt.assignHorror",
-      "label": "choice.assignToAsset",
-      "params": {
-        "card": "Dr. Henry Armitage"
-      }
-    },
-    {
-      "prompt": "prompt.assignHorror",
-      "label": "choice.assignToAsset",
-      "params": {
-        "card": "Dr. Henry Armitage"
-      }
-    },
-    {
-      "prompt": "prompt.reaction",
-      "label": "ability.fightWith",
-      "params": {
-        "card": "Daniela's Wrench",
-        "enemy": "Servant of Flame"
-      }
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.revealToken",
-      "params": null
-    },
-    {
-      "prompt": "prompt.skillTestSucceeded",
-      "label": "choice.applyResults",
-      "params": null
-    },
-    {
-      "prompt": "prompt.reaction",
-      "label": "ability.playCard",
-      "params": {
-        "card": "Lesson Learned"
-      }
-    },
-    {
-      "prompt": "prompt.assignDamage",
-      "label": "choice.assignToAsset",
-      "params": {
-        "card": "Dr. Henry Armitage"
-      }
-    },
-    {
-      "prompt": "prompt.assignHorror",
-      "label": "choice.assignToInvestigator",
-      "params": {
-        "name": "Joe Diamond"
-      }
-    },
-    {
-      "prompt": "prompt.chooseEnemy",
-      "label": "choice.enemy",
-      "params": {
-        "enemy": "Servant of Flame"
-      }
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.revealToken",
-      "params": null
-    },
-    {
-      "prompt": "prompt.skillTestFailed",
-      "label": "choice.applyResults",
-      "params": null
-    },
-    {
-      "prompt": "prompt.chooseEffect",
-      "label": "choice.doomOnAsset",
-      "params": {
-        "card": "M1911"
-      }
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.commit",
-      "params": {
-        "card": "Guts",
-        "icons": 2
-      }
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.revealToken",
-      "params": null
-    },
-    {
-      "prompt": "prompt.skillTestFailed",
-      "label": "choice.applyResults",
-      "params": null
-    },
-    {
-      "prompt": "prompt.chooseCardType",
-      "label": "choice.cardType.asset",
-      "params": null
-    },
-    {
-      "prompt": "prompt.chooseCardToDiscard",
-      "label": "choice.discard",
-      "params": {
-        "card": "M1911"
-      }
-    },
-    {
-      "prompt": "prompt.chooseNextInvestigator",
-      "label": "choice.investigator",
-      "params": {
-        "name": "Joe Diamond"
-      }
-    },
-    {
-      "prompt": "prompt.chooseAction",
-      "label": "ability.fightWith",
-      "params": {
-        "card": "M1911",
-        "enemy": "Servant of Flame"
-      }
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.commit",
-      "params": {
-        "card": "Machete",
-        "icons": 1
-      }
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.revealToken",
-      "params": null
-    },
-    {
-      "prompt": "prompt.skillTestSucceeded",
-      "label": "choice.applyResults",
-      "params": null
-    },
-    {
-      "prompt": "prompt.chooseAction",
-      "label": "ability.fightWith",
-      "params": {
-        "card": "M1911",
-        "enemy": "Servant of Flame"
-      }
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.revealToken",
-      "params": null
-    },
-    {
-      "prompt": "prompt.skillTestFailed",
-      "label": "choice.applyResults",
-      "params": null
-    },
-    {
-      "prompt": "prompt.chooseAction",
-      "label": "ability.fightWith",
-      "params": {
-        "card": "M1911",
-        "enemy": "Servant of Flame"
-      }
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.revealToken",
-      "params": null
-    },
-    {
-      "prompt": "prompt.skillTestSucceeded",
-      "label": "choice.applyResults",
-      "params": null
-    },
-    {
-      "prompt": "prompt.chooseAction",
-      "label": "action.investigate",
-      "params": {
-        "location": "Sewer Tunnels"
-      }
-    },
-    {
-      "prompt": "prompt.commitCards",
-      "label": "choice.revealToken",
-      "params": null
-    },
-    {
-      "prompt": "prompt.skillTestSucceeded",
-      "label": "choice.applyResults",
-      "params": null
-    },
-    {
-      "prompt": "prompt.chooseAction",
       "label": "action.move",
       "params": {
         "location": "Underground Cistern"
-      }
-    },
-    {
-      "prompt": "prompt.whoPaysClue",
-      "label": "choice.investigatorPaysClue",
-      "params": {
-        "name": "Joe Diamond",
-        "clues": 7
       }
     },
     {
@@ -1710,6 +1472,14 @@
       }
     },
     {
+      "prompt": "prompt.whoPaysClue",
+      "label": "choice.investigatorPaysClue",
+      "params": {
+        "name": "Joe Diamond",
+        "clues": 1
+      }
+    },
+    {
       "prompt": "prompt.chooseAction",
       "label": "action.move",
       "params": {
@@ -1717,22 +1487,25 @@
       }
     },
     {
-      "prompt": "prompt.chooseAttackOrder",
-      "label": "choice.attackFirst",
+      "prompt": "prompt.assignDamage",
+      "label": "choice.assignToAsset",
       "params": {
-        "enemy": "Servant of Flame"
+        "card": "Resilience"
       }
     },
     {
-      "prompt": "prompt.chooseTrauma",
-      "label": "choice.physicalTrauma",
-      "params": null
+      "prompt": "prompt.assignHorror",
+      "label": "choice.assignToAsset",
+      "params": {
+        "card": "Resilience"
+      }
     },
     {
-      "prompt": "prompt.chooseHunterPath",
-      "label": "choice.location",
+      "prompt": "prompt.reaction",
+      "label": "ability.fightWith",
       "params": {
-        "location": "Sewer Tunnels"
+        "card": "Daniela's Wrench",
+        "enemy": "Servant of Flame"
       }
     },
     {
@@ -1741,16 +1514,9 @@
       "params": null
     },
     {
-      "prompt": "prompt.skillTestFailed",
+      "prompt": "prompt.skillTestSucceeded",
       "label": "choice.applyResults",
       "params": null
-    },
-    {
-      "prompt": "prompt.chooseEffect",
-      "label": "choice.doomOnAsset",
-      "params": {
-        "card": "Daniela's Wrench"
-      }
     },
     {
       "prompt": "prompt.chooseAction",
@@ -1820,8 +1586,8 @@
         "killed": true
       },
       "12004": {
-        "xp": 5,
-        "physicalTrauma": 2,
+        "xp": 7,
+        "physicalTrauma": 1,
         "mentalTrauma": 1,
         "storyAssets": [
           "12115"

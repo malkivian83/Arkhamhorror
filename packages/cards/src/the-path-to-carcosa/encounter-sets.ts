@@ -18,6 +18,7 @@ import {
   getLocation,
   playerCardDef,
   registerEnemy,
+  registerSharedSpecific,
   registerTreachery,
   shroudOf,
   spendableClues,
@@ -1205,6 +1206,8 @@ export function encounterSpecific(
   }
   return null
 }
+
+registerSharedSpecific(encounterSpecific)
 
 /** Lunático con más salud restante (empates incluidos). */
 export function mostRemainingHealth(state: GameState, enemies: Enemy[]): Enemy[] {

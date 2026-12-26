@@ -88,8 +88,8 @@ escaneos está en `evidencias/imagenes-encuentro.json`.
 
 ## Evidencia jugable
 
-`evidencias/el-encuentro-3.json` conserva una partida completa con Joe Diamond,
-mazo inicial, dificultad fácil, semilla 3 y **59 decisiones normales**. No se
+`evidencias/el-encuentro-11.json` conserva una partida completa con Joe Diamond,
+mazo inicial, dificultad fácil, semilla 11 y **70 decisiones normales**. No se
 modifican estados, mazo, bolsa ni resultados al reproducirla.
 
 - R1: 5 de experiencia, 1 trauma mental y Lita Chantler.

@@ -693,7 +693,7 @@
     "name": "Handshake Deal",
     "typeCode": "asset",
     "traits": "Boon",
-    "text": "The first asset you play each round costs 1 fewer resource.\n[free] Remove Handshake Deal from the game: Play an asset from your hand or discard pile, ignoring its resource cost."
+    "text": "The first asset you play each round costs 1 fewer resource.\n[action] Remove Handshake Deal from the game: Play an asset from your hand or discard pile, ignoring its resource cost."
   },
   "78100": {
     "name": "Hard Day’s Work",
@@ -712,7 +712,7 @@
     "name": "Reliquary Tome",
     "typeCode": "asset",
     "traits": "Item. Tome. Boon",
-    "text": "Your maximum hand size is increased by 4.\n[free] Exhaust Reliquary Tome: Draw 2 cards.",
+    "text": "Your maximum hand size is increased by 4.\n[action] Exhaust Reliquary Tome: Draw 2 cards.",
     "flavor": "“Now, I am lending you this on a purely provisional basis, you understand.”"
   },
   "78103": {
@@ -1010,7 +1010,7 @@
     "name": "Stabilization Chamber",
     "typeCode": "location",
     "traits": "Sub-Level. Alpha",
-    "text": "[free] Investigators at this location spend 1 [per_investigator] clues as a group for each Sub-Level location with clues on it: Place 1 resource, as faith, on Lab Alpha.",
+    "text": "[action] Investigators at this location spend 1 [per_investigator] clues as a group for each Sub-Level location with clues on it: Place 1 resource, as faith, on Lab Alpha.",
     "flavor": "You don't have time to consider the wondrous machines, or how they could even exist.",
     "backName": "Alpha Sub-Lab",
     "backText": "Sub-Level. Alpha",
@@ -1020,7 +1020,7 @@
     "name": "Summoning Circle",
     "typeCode": "location",
     "traits": "Sub-Level. Alpha",
-    "text": "[free] Choose a non-Elite enemy in the victory display and draw it: Discover all clues at Summoning Circle and move to Lab Alpha.",
+    "text": "[action] Choose a non-Elite enemy in the victory display and draw it: Discover all clues at Summoning Circle and move to Lab Alpha.",
     "flavor": "The machine thrums, and you feel the strangest urge to say \"Ia!\"",
     "backName": "Alpha Sub-Lab",
     "backText": "Sub-Level. Alpha",
@@ -1047,20 +1047,20 @@
     "name": "The Left Crest",
     "typeCode": "asset",
     "traits": "Item",
-    "text": "The Left Crest's location gains: \"[free]: Test [willpower] or [intellect] (X). X is 3 times the number of clues on this location. If you succeed, move The Left Crest 1 location towards The Right Ventricle. If The Left Crest enters a revealed location with no clues, you may resolve this ability again.\""
+    "text": "The Left Crest's location gains: \"[action]: Test [willpower] or [intellect] (X). X is 3 times the number of clues on this location. If you succeed, move The Left Crest 1 location towards The Right Ventricle. If The Left Crest enters a revealed location with no clues, you may resolve this ability again.\""
   },
   "78142": {
     "name": "The Right Crest",
     "typeCode": "asset",
     "traits": "Item",
-    "text": "The Right Crest's location gains: \"[free]: Test [combat] or [agility] (X). X is 3 times the number of clues on this location. If you succeed, move The Right Crest 1 location towards The Left Ventricle. If The Right Crest enters a revealed location with no clues, you may resolve this ability again.\""
+    "text": "The Right Crest's location gains: \"[action]: Test [combat] or [agility] (X). X is 3 times the number of clues on this location. If you succeed, move The Right Crest 1 location towards The Left Ventricle. If The Right Crest enters a revealed location with no clues, you may resolve this ability again.\""
   },
   "78143": {
     "name": "Agent Crispin",
     "subname": "With Extreme Prejudice",
     "typeCode": "enemy",
     "traits": "Agency. Humanoid. Elite",
-    "text": "Prey – Lowest [combat].\nRetaliate. Alert.\n[free]: Parley. Agent Crispin attacks you. Disengage from Agent Crispin. Until the end of the round, Agent Crispin cannot engage you.\nVictory 1.",
+    "text": "Prey – Lowest [combat].\nRetaliate. Alert.\n[action]: Parley. Agent Crispin attacks you. Disengage from Agent Crispin. Until the end of the round, Agent Crispin cannot engage you.\nVictory 1.",
     "flavor": "He looks at you like a dog eyeing up a roast. You feel like you need a shower."
   },
   "78144": {
@@ -1107,7 +1107,7 @@
     "name": "Taphephobia",
     "typeCode": "treachery",
     "traits": "Terror",
-    "text": "Revelation – Test [willpower] (3). If you fail, put Taphephobia into play in your threat area.\nForced – When you enter a Sub-Level location for the first time this round: Take 1 horror.\n[free] If you are at The Saferoom: Discard Taphephobia.",
+    "text": "Revelation – Test [willpower] (3). If you fail, put Taphephobia into play in your threat area.\nForced – When you enter a Sub-Level location for the first time this round: Take 1 horror.\n[action] If you are at The Saferoom: Discard Taphephobia.",
     "flavor": "We have to go deeper?"
   },
   "78151": {
@@ -1624,7 +1624,7 @@
   "78217": {
     "name": "Death of the Plaguebearer",
     "typeCode": "act",
-    "text": "Baalshandor’s location gains the Miasma trait and: “[fast]: Parley. Investigate. If you succeed, deal 1 damage to Baalshandor.”\nObjective – Defeat Baalshandor.",
+    "text": "Baalshandor’s location gains the Miasma trait and: “[action]: Parley. Investigate. If you succeed, deal 1 damage to Baalshandor.”\nObjective – Defeat Baalshandor.",
     "flavor": "It all comes down to this. Destroy Baalshandor and end his rein of pestilence.",
     "backName": "A Sliver of Hope",
     "backText": "Check Campaign Log. If an investigator controls Suspicious Briefcase and the investigators “received a cryptic riddle”:\nYou cannot kill Baalshandor. Death and life are the same to the Plaguebearer.\nBut with strange aeons, even death may die.\nProceed to Act 2a: The Reagent.\nOtherwise, if an investigator controls Herbert West:\n“I have a theory. If death is a necessary form of this creature’s life cycle… what if we could trap it in an undying state?”\nProceed to Act 2a: The Doctor.\nOtherwise:\nYou have nothing. The Plaguebearer is everywhere and only growing. But if you can give him no quarter, nowhere to spread…\nProceed to Act 3a: Stunt the Growth."
@@ -1820,7 +1820,7 @@
     "subname": "Thrashing",
     "typeCode": "location",
     "traits": "Miasma. Elite.",
-    "text": "[fast]: Parley. Lose 1 resource. Move to the Soul of Baalshandor.",
+    "text": "[action]: Parley. Lose 1 resource. Move to the Soul of Baalshandor.",
     "backName": "Body of Baalshandor",
     "backText": "Miasma.\nForced – After you start your turn at this location: If you do not control a copy of Strength of Flesh, flip Body of Baalshandor.",
     "backFlavor": "No living flesh may betray my might.\nHeed the call, puppet."
@@ -1830,7 +1830,7 @@
     "subname": "Scheming",
     "typeCode": "location",
     "traits": "Miasma. Elite.",
-    "text": "[fast]: Parley. Choose and discard a card from your hand. Move to the Body of Baalshandor.",
+    "text": "[action]: Parley. Choose and discard a card from your hand. Move to the Body of Baalshandor.",
     "backName": "Mind of Baalshandor",
     "backText": "Miasma.\nForced – After you start your turn at this location: If you do not control a copy of Unbreakable Will, flip Mind of Baalshandor.",
     "backFlavor": "My mind is endless.\nWhat mortal will can stand against me?"
@@ -1840,7 +1840,7 @@
     "subname": "Hating",
     "typeCode": "location",
     "traits": "Miasma. Unbinding. Elite.",
-    "text": "Retaliate. Alert.\n[fast][fast]: Parley. Move to the Mind of Baalshandor.",
+    "text": "Retaliate. Alert.\n[action][action]: Parley. Move to the Mind of Baalshandor.",
     "backName": "Soul of Baalshandor",
     "backText": "Miasma. Unbinding.\nForced – After you start your turn at this location, if there is another investigator at this location: Flip this location.",
     "backFlavor": "I am the darkness in each heart,\nthe stain upon each soul.\nNone dare fight the Plaguebearer."
@@ -1857,7 +1857,7 @@
     "name": "Greyson’s Loyalists",
     "typeCode": "asset",
     "traits": "Human. Agency.",
-    "text": "[fast] If you control Agent Greyson: Move Greyson’s Loyalists to an adjacent location.\n[reaction] At the end of the round, if it is not act 1, exile Agent Greyson: Flip this card and resolve its story text.\nForced – At the end of the round: Greyson’s Loyalists deals 2 damage to each enemy at their location.",
+    "text": "[action] If you control Agent Greyson: Move Greyson’s Loyalists to an adjacent location.\n[reaction] At the end of the round, if it is not act 1, exile Agent Greyson: Flip this card and resolve its story text.\nForced – At the end of the round: Greyson’s Loyalists deals 2 damage to each enemy at their location.",
     "backName": "Their Finest Hour",
     "backText": "Remember that “you know of the binding”. You may defeat any Miasma enemy. You may place 1 horror on any location. Remove this card from the game.",
     "backFlavor": "Greyson motions you aside, and shoves a binder full of papers into your hands. “Contingency plan, sent from on high. I can’t make heads or tails of it - but you can. You got one shot at this. Understood?”\nBefore you can respond, Greyson turns to her assembled agents with grim-faced determination.\n“It’s the end of the world. You’re gonna die tonight. Same as everybody else. But there’s two differences between you and the rest of the world.\n“One - they didn’t sign up for this.\nTwo - You got a chance to stop it. To save everyone you ever gave a damn about.\nSo what do you say, ladies? Who else feels like spitting in the face of death tonight?”"
@@ -1866,7 +1866,7 @@
     "name": "Messenger of the Flame",
     "typeCode": "asset",
     "traits": "Monster. Servitor.",
-    "text": "Forced – At the start of the enemy phase, if Feed the Flame is at a Miasma location without horror: Defeat that location. Otherwise, move Feed the Flame once towards the nearest Miasma location without horror.\n[fast] If it is not act 1, the investigators spend 3 [per_investigator] clues, as a group: Parley. Out of desperation, you seek a bargain with Cthugha. Flip this card and resolve its story text.",
+    "text": "Forced – At the start of the enemy phase, if Feed the Flame is at a Miasma location without horror: Defeat that location. Otherwise, move Feed the Flame once towards the nearest Miasma location without horror.\n[action] If it is not act 1, the investigators spend 3 [per_investigator] clues, as a group: Parley. Out of desperation, you seek a bargain with Cthugha. Flip this card and resolve its story text.",
     "backName": "Feed the Flame",
     "backText": "Remember that “you know of the binding”. Remember that “your body belongs to Cthugha”. Exile each copy of Strength of Flesh. Choose up to 2 locations. Flip any Miasma locations chosen this way. Place a horror on the chosen locations. Flip this card back over and place a horror on it.",
     "backFlavor": "The terrifying messenger offers a massive palm. Nervously, you place your hand on his own. Immediately, you are wracked with pain, as fire burns up the sides of your arm and around your neck. It burns away, leaving a deep black charring snaking down your limb. Your arm trails smoke that leads back to the Messenger. The knowledge burns in your mind - sigils and incantations to renew the bindings.\nThe deal is struck. You are kindling, waiting to be used."
@@ -1875,7 +1875,7 @@
     "name": "Messenger of the King",
     "typeCode": "asset",
     "traits": "Monster. Servitor.",
-    "text": "Forced – At the start of the enemy phase, if Messenger of the King is at a Miasma location without horror: Defeat that location. Otherwise, move Messenger of the King once towards the nearest Miasma location without horror.\n[fast] If it is not act 1, the investigators spend 3 [per_investigator] clues, as a group: Parley. Out of desperation, you seek a bargain with the King. Flip this card and resolve its story text.",
+    "text": "Forced – At the start of the enemy phase, if Messenger of the King is at a Miasma location without horror: Defeat that location. Otherwise, move Messenger of the King once towards the nearest Miasma location without horror.\n[action] If it is not act 1, the investigators spend 3 [per_investigator] clues, as a group: Parley. Out of desperation, you seek a bargain with the King. Flip this card and resolve its story text.",
     "backName": "Beseech the King",
     "backText": "Remember that “you know of the binding”. Remember that “you owe Hastur your life”. Exile each copy of Unbreakable Will. Choose up to 2 locations. Flip any Miasma locations chosen this way. Place a horror on the chosen locations. Remove this card from the game.",
     "backFlavor": "You kneel before the enigmatic yellow Messenger. It lowers its towering mask to meet your gaze, then unfurls a lengthy scroll. With a wrinkled grey talon, it draws a ragged line across the bottom of the scroll, then beckons you to sign. Though the scroll is in a language you have never seen, you comprehend that your very existence is the price that is demanded. You sign without hesitation. The knowledge floods your mind - sigils and incantations to renew the bindings.\nYou must complete your task, then await the King’s mercy."

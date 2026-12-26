@@ -44,6 +44,8 @@ export {
   investigatorBehavior,
   registerLocation,
   registerPlayerCard,
+  offerFastAnywhere,
+  registerSharedSpecific,
   registerPlayerCards,
   playerCardBehavior,
   registerStory,

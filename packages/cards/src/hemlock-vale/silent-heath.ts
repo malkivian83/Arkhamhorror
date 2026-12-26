@@ -50,6 +50,8 @@ import {
   crystalParasite,
   crystalParasiteFight,
   daySetDeck,
+  empyreanNight,
+  empyreanTest,
   horrorsInTheRockDeck,
   refractionsDeck,
 } from './rock-encounters'
@@ -979,6 +981,10 @@ registerScenario({
   specific: (state, key, data) => {
     if (key === 'resolution') return push(state, ...resolutionMessages(state, Number(data.r ?? 0)))
     if (key === 'codex') return push(state, ...heathCodex(state, Number(data.n)))
+    if (key === 'empyreanNight')
+      return push(state, ...empyreanNight(state, String(data.investigator)))
+    if (key === 'empyreanTest')
+      return push(state, ...empyreanTest(state, String(data.investigator)))
     return valeSpecific(state, key, data) ?? heathSpecific(state, key, data)
   },
 })

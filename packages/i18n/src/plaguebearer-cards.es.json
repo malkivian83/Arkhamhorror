@@ -693,7 +693,7 @@
     "name": "Trato hecho",
     "typeCode": "asset",
     "traits": "Don",
-    "text": "El primer Apoyo que juegues cada ronda cuesta 1 recurso menos.\n[free] Retira Trato hecho de la partida: Pon en juego un Apoyo de tu mano o de tu pila de descartes."
+    "text": "El primer Apoyo que juegues cada ronda cuesta 1 recurso menos.\n[action] Retira Trato hecho de la partida: Pon en juego un Apoyo de tu mano o de tu pila de descartes."
   },
   "78100": {
     "name": "Día duro de trabajo",
@@ -712,7 +712,7 @@
     "name": "Tomo sagrado",
     "typeCode": "asset",
     "traits": "Objeto. Tomo. Don",
-    "text": "Tu tamaño de mano máximo aumenta en 4.\n[free] Agota el Tomo sagrado: Roba 2 cartas.",
+    "text": "Tu tamaño de mano máximo aumenta en 4.\n[action] Agota el Tomo sagrado: Roba 2 cartas.",
     "flavor": "Veamos, le estoy prestando esto de una forma totalmente provisional, ¿lo entiende?"
   },
   "78103": {
@@ -1010,7 +1010,7 @@
     "name": "Cámara de estabilización",
     "typeCode": "location",
     "traits": "Subnivel. Alfa",
-    "text": "[free] Los investigadores en este Lugar pueden gastar como grupo 1 pista [per_investigator] por cada Lugar Subnivel con pistas: Coloca 1 recurso, como Fe, en el Laboratorio Alfa.",
+    "text": "[action] Los investigadores en este Lugar pueden gastar como grupo 1 pista [per_investigator] por cada Lugar Subnivel con pistas: Coloca 1 recurso, como Fe, en el Laboratorio Alfa.",
     "flavor": "No tienes tiempo de valorar estas maravillosas máquinas, ni de como puede ser que existan.",
     "backName": "Sub-laboratorio Alfa",
     "backText": "Subnivel. Alfa",
@@ -1020,7 +1020,7 @@
     "name": "Círculo de invocación",
     "typeCode": "location",
     "traits": "Subnivel. Alfa",
-    "text": "[free] Elige un Enemigo que no sea Élite en la zona de victoria y róbalo: Descubre todas las pistas en el Círculo de invocación y muévete al Laboratorio Alfa.",
+    "text": "[action] Elige un Enemigo que no sea Élite en la zona de victoria y róbalo: Descubre todas las pistas en el Círculo de invocación y muévete al Laboratorio Alfa.",
     "flavor": "La máquina retumba y sientes un extraño impulso de gritar \"¡Ia!\"",
     "backName": "Sub-laboratorio Alfa",
     "backText": "Subnivel. Alfa",
@@ -1047,20 +1047,20 @@
     "name": "Blasón izquierdo",
     "typeCode": "asset",
     "traits": "Objeto",
-    "text": "El Lugar del Blasón izquierdo obtiene: \"[free]: Realiza una prueba de [willpower] o [intellect] (X), X es el número de pistas en este Lugar multiplicado por 3. Si tienes éxito mueve el Blasón izquierdo un Lugar hacia el Ventrículo derecho. Si el Blasón izquierdo entra en un Lugar sin pistas, puedes resolver esta habilidad otra vez.\""
+    "text": "El Lugar del Blasón izquierdo obtiene: \"[action]: Realiza una prueba de [willpower] o [intellect] (X), X es el número de pistas en este Lugar multiplicado por 3. Si tienes éxito mueve el Blasón izquierdo un Lugar hacia el Ventrículo derecho. Si el Blasón izquierdo entra en un Lugar sin pistas, puedes resolver esta habilidad otra vez.\""
   },
   "78142": {
     "name": "Blasón derecho",
     "typeCode": "asset",
     "traits": "Objeto",
-    "text": "El Lugar del Blasón derecho obtiene: \"[free]: Realiza una prueba de [combat] o [agility] (X), X es el número de pistas en este Lugar multiplicado por 3. Si tienes éxito mueve el Blasón derecho un Lugar hacia el Ventrículo izquierdo. Si el Blasón derecho entra en un Lugar sin pistas, puedes resolver esta habilidad otra vez.\""
+    "text": "El Lugar del Blasón derecho obtiene: \"[action]: Realiza una prueba de [combat] o [agility] (X), X es el número de pistas en este Lugar multiplicado por 3. Si tienes éxito mueve el Blasón derecho un Lugar hacia el Ventrículo izquierdo. Si el Blasón derecho entra en un Lugar sin pistas, puedes resolver esta habilidad otra vez.\""
   },
   "78143": {
     "name": "Agente Martínez",
     "subname": "Con prejuicios extremos",
     "typeCode": "enemy",
     "traits": "Humanoide. Agencia. Élite",
-    "text": "Presa – Menor [combat].\nAlerta. Represalia.\n[free]: Negociar. El Agente Martínez te ataca. Deja de estar enfrentado al Agente Martínez. Hasta el final de la ronda el Agente Martínez no puede enfrentarse a ti.\nVictoria 1.",
+    "text": "Presa – Menor [combat].\nAlerta. Represalia.\n[action]: Negociar. El Agente Martínez te ataca. Deja de estar enfrentado al Agente Martínez. Hasta el final de la ronda el Agente Martínez no puede enfrentarse a ti.\nVictoria 1.",
     "flavor": "Te mira con los mismos ojos que un sabueso observa a su presa. Sientes la necesidad imperiosa de darte una ducha."
   },
   "78144": {
@@ -1107,7 +1107,7 @@
     "name": "Tafefobia",
     "typeCode": "treachery",
     "traits": "Terror",
-    "text": "Revelación – Realiza una prueba de [willpower] (3). Si fracasas, pon Tafefobia en juego en tu zona de amenaza.\nObligado – Cuando entres en un Lugar Subnivel por primera vez cada ronda: Recibe 1 punto de horror.\n[free] Si estás en la Guarida: Descarta Tafefobia.",
+    "text": "Revelación – Realiza una prueba de [willpower] (3). Si fracasas, pon Tafefobia en juego en tu zona de amenaza.\nObligado – Cuando entres en un Lugar Subnivel por primera vez cada ronda: Recibe 1 punto de horror.\n[action] Si estás en la Guarida: Descarta Tafefobia.",
     "flavor": "¿Tenemos que seguir bajando?"
   },
   "78151": {
@@ -1624,7 +1624,7 @@
   "78217": {
     "name": "La muerte del Plaguero",
     "typeCode": "act",
-    "text": "El Lugar de Baalshandor obtiene el rasgo Miasma y: “[fast]: Negociar. Investigar. Si tienes éxito inflige 1 punto de daño a Baalshandor.”\nObjetivo – Derrota a Baalshandor.",
+    "text": "El Lugar de Baalshandor obtiene el rasgo Miasma y: “[action]: Negociar. Investigar. Si tienes éxito inflige 1 punto de daño a Baalshandor.”\nObjetivo – Derrota a Baalshandor.",
     "flavor": "Todo nos ha traído hasta aquí. Terminemos con Baalshandor y destruyamos su reino de pestilencia.",
     "backName": "Un rayo de esperanza",
     "backText": "Comprueba el registro de campaña. Si un investigador controla el Maletín sospechoso y los investigadores han “recibido un acertijo críptico”:\nNo puedes matar a Baalshandor. Vida y muerte son lo mismo para el Portador de la Plaga.\nPero con el paso de extraños eones, incluso la muerte puede morir.\nPasa al Acto 2a: El Reactivo.\nSi no, si un investigador controla a Herbert West:\n“Tengo una teoría. Si la muerte es un estado necesario del ciclo de vida de esta criatura...¿Qué pasaría si lo atrapamos en un estado en que no pueda morir?”\nPasa al Acto 2a: El Doctor.\nSi no:\nNo tenéis nada, el Portador de la Plaga está por todas partes y no para de crecer. Pero si no le das cuartel, si no le dejas donde expandirse...\nPasa al Acto 3a: Detener el crecimiento."
@@ -1820,7 +1820,7 @@
     "subname": "Destruyendo",
     "typeCode": "location",
     "traits": "Miasma. Élite",
-    "text": "[fast]: Negociar. Gasta 1 recurso. Muévete al Alma de Baalshandor.",
+    "text": "[action]: Negociar. Pierde 1 recurso. Muévete al Alma de Baalshandor.",
     "backName": "Cuerpo de Baalshandor",
     "backText": "Miasma\nObligado – Después de que comiences tu turno en ese Lugar: Si no controlas una copia de La Fuerza de la Carne, da la vuelta al Cuerpo de Baalshandor.",
     "backFlavor": "Ningún ser vivo puede traicionar mi poder.\nEscucha la llamada, marioneta."
@@ -1830,7 +1830,7 @@
     "subname": "Maquinando",
     "typeCode": "location",
     "traits": "Miasma. Élite",
-    "text": "[fast]: Negociar. Elige y descarta una carta de tu mano. Muévete al Cuerpo de Baalshandor.",
+    "text": "[action]: Negociar. Elige y descarta una carta de tu mano. Muévete al Cuerpo de Baalshandor.",
     "backName": "Mente de Baalshandor",
     "backText": "Miasma\nObligado – Después de que comiences tu turno en ese Lugar: Si no controlas una copia de Voluntad inquebrantable, da la vuelta a la Mente de Baalshandor.",
     "backFlavor": "Mi mente es infinita.\n¿Qué mortal puede enfrentarse a mi?"
@@ -1840,7 +1840,7 @@
     "subname": "Odiando",
     "typeCode": "location",
     "traits": "Miasma. Liberación. Élite",
-    "text": "Represalia. Alerta.\n[fast][fast]: Negociar. Muévete a la Mente de Baalshandor.",
+    "text": "Represalia. Alerta.\n[action][action]: Negociar. Muévete a la Mente de Baalshandor.",
     "backName": "Alma de Baalshandor",
     "backText": "Miasma. Liberación\nObligado – Después de que comiences tu turno en ese Lugar: Si hay otro investigador en este Lugar, da la vuelta al Alma de Baalshandor.",
     "backFlavor": "Soy la oscuridad en cada corazón,\nla mancha en cada alma.\nNadie osa enfrentarse al Portador de la Plaga."
@@ -1857,7 +1857,7 @@
     "name": "Leales de Greyson",
     "typeCode": "asset",
     "traits": "Agencia. Humano",
-    "text": "[fast] Si controlas a la Agente Greyson: Mueve los Leales de Greyson a un Lugar adyacente.\n[reaction] Al final de la ronda, si no es el Acto 1, exilia a la Agente Greyson: Da la vuelta a esta carta y resuelve su texto de historia.\nObligado – Al final de la ronda: Los Leales de Greyson infligen 2 puntos de daño a cada enemigo en su Lugar.",
+    "text": "[action] Si controlas a la Agente Greyson: Mueve los Leales de Greyson a un Lugar adyacente.\n[reaction] Al final de la ronda, si no es el Acto 1, exilia a la Agente Greyson: Da la vuelta a esta carta y resuelve su texto de historia.\nObligado – Al final de la ronda: Los Leales de Greyson infligen 2 puntos de daño a cada enemigo en su Lugar.",
     "backName": "Su mejor momento",
     "backText": "Recuerda que “conoces la atadura”.\nPuedes derrotar a cualquier enemigo Miasma. Puedes colocar 1 ficha de horror sobre cualquier Lugar en juego. Retira esta carta de la partida.",
     "backFlavor": "Greyson te llama a un lado y te entrega una carpeta llena de papeles en la mano. “Un plan de contingencia enviado desde arriba. Yo no puedo comprenderlo, pero tú puedes. Con esto tienes una oportunidad, ¿me entiendes?”\nAntes de que puedas responder, Greyson se dirige a sus agentes con cara sombría, pero con determinación. “Esto es el fin del mundo. Vais a morir esta noche. Igual que todo el mundo. Pero hay dos diferencias entre vosotros y el resto del mundo. Uno, ellos no se apuntaron a esto.\nDos, vosotros tenéis una oportunidad de detenerlo. Para salvar a todos los que os han importado un carajo hasta ahora.\nAsí que ¿que decís señoritas? ¿Quién quiere escupir en la cara a la muerte esta noche?”"
@@ -1866,7 +1866,7 @@
     "name": "Mensajero de la Llama",
     "typeCode": "asset",
     "traits": "Monstruo. Servidor",
-    "text": "Obligado – Al comienzo de la fase de enemigos, si el Mensajero de la Llama está en un Lugar Miasma sin horror: Derrota ese Lugar. Si no, mueve el Mensajero de la Llama una vez hacia el Lugar Miasma sin horror más cercano.\n[fast] Si no es el Acto 1, los investigadores puede gastar 3 pistas [per_investigator] como grupo: Negociar. Desesperado, buscas un pacto con Cthugha. Da la vuelta a esta carta y resuelve su texto de historia.",
+    "text": "Obligado – Al comienzo de la fase de enemigos, si el Mensajero de la Llama está en un Lugar Miasma sin horror: Derrota ese Lugar. Si no, mueve el Mensajero de la Llama una vez hacia el Lugar Miasma sin horror más cercano.\n[action] Si no es el Acto 1, los investigadores puede gastar 3 pistas [per_investigator] como grupo: Negociar. Desesperado, buscas un pacto con Cthugha. Da la vuelta a esta carta y resuelve su texto de historia.",
     "backName": "Alimentad la Llama",
     "backText": "Recuerda que “conoces la atadura”.\nRecuerda que “tu cuerpo pertenece a Cthugha”. Exilia todas las copias de La Fueza de la carne.\nElige hasta 2 Lugares. Da la vuelta a cualquier Lugar Miasma elegido. Coloca 1 ficha de horror en los Lugares elegidos.\nDa la vuelta a esta carta y coloca 1 ficha de horror sobre ella.",
     "backFlavor": "El aterrador mensajero te tiende una mano gigantesca. Nerviosamente pones tu mano sobre la suya.\nInmediatamente empiezas a retorcerte de dolor mientras el fuego abrasador sube por tu extremidad hasta tu cuello. Te quema dejando un tatuaje carbonizado que serpentea por tu brazo. Tu miembro desprende humo que vuelve hacia el mensajero. El conocimiento quema en tu mente, sigilos y encantamientos para renovar las ataduras.\nEl trato está cerrado. Ahora esperas pacientemente para ser utilizado."
@@ -1875,7 +1875,7 @@
     "name": "Mensajero del Rey",
     "typeCode": "asset",
     "traits": "Monstruo. Servidor",
-    "text": "Obligado – Al comienzo de la fase de enemigos, si el Mensajero del Rey está en un Lugar Miasma sin horror: Derrota ese Lugar. Si no, mueve el Mensajero del Rey una vez hacia el Lugar Miasma sin horror más cercano.\n[fast] Si no es el Acto 1, los investigadores puede gastar 3 pistas [per_investigator] como grupo: Negociar. Desesperado, buscas un pacto con el Rey. Da la vuelta a esta carta y resuelve su texto de historia.",
+    "text": "Obligado – Al comienzo de la fase de enemigos, si el Mensajero del Rey está en un Lugar Miasma sin horror: Derrota ese Lugar. Si no, mueve el Mensajero del Rey una vez hacia el Lugar Miasma sin horror más cercano.\n[action] Si no es el Acto 1, los investigadores puede gastar 3 pistas [per_investigator] como grupo: Negociar. Desesperado, buscas un pacto con el Rey. Da la vuelta a esta carta y resuelve su texto de historia.",
     "backName": "Implorad al Rey",
     "backText": "Recuerda que “conoces la atadura”.\nRecuerda que “le debes a Hastur tu vida”. Exilia todas las copias de Voluntad inquebrantable.\nElige hasta 2 Lugares. Da la vuelta a cualquier Lugar Miasma elegido. Coloca 1 ficha de horror en los Lugares elegidos.\nDa la vuelta a esta carta y coloca 1 ficha de horror sobre ella.",
     "backFlavor": "Te arrodillas ante el misterioso mensajero amarillo. Se retira lentamente la máscara para encontrarse con tu mirada, después desenrolla un largo pergamino. Con una arrugada garra gris, garabatea una andrajosa linea en la parte inferior del pergamino, después te lo ofrece para que lo firmes. Pese a que está escrito en una lengua que nunca has visto, comprendes que tu misma existencia es el precio a pagar. Firmas sin dudar. El conocimiento inunda tu mente, sigilos y encantamientos para renovar las ataduras. Completa tu tarea y espera la clemencia del Rey."

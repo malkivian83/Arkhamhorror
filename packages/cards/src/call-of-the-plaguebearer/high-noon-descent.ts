@@ -57,6 +57,7 @@ import {
   prototype,
   security,
 } from './noon-data'
+import { westInstead } from './west'
 
 export const HIGH_NOON_DESCENT = 'high-noon-descent'
 const hard = (s: GameState) => s.difficulty === 'hard' || s.difficulty === 'expert'
@@ -627,8 +628,8 @@ for (const code of [V.leftCrest, V.rightCrest])
             {
               key: `${p.id}:crest`,
               label: 'ability.plaguebearer.noon.crest',
-              actions: 0,
-              provokes: false,
+              actions: 1,
+              provokes: true,
               target: { type: 'location', id: p.placement.location },
               then: [specific('noon.crestTest', { code, investigator: by })],
             },
@@ -677,12 +678,9 @@ function groupAbility(
       provokes: actions > 0,
       ...(key === 'reason' ? { limit: { per: 'game' as const, group: true } } : {}),
       target: { type: 'location', id: location },
-      then: [
-        ...(amount > 0
-          ? [{ type: 'PayGroupClues' as const, amount, from: here.map((i) => i.id) }]
-          : []),
-        specific('noon.mark', { key: key === 'reason' ? 'noonReason' : 'noonFaith' }),
-      ],
+      costs:
+        amount > 0 ? [{ type: 'PayGroupClues' as const, amount, from: here.map((i) => i.id) }] : [],
+      then: [specific('noon.mark', { key: key === 'reason' ? 'noonReason' : 'noonFaith' })],
     },
   ]
 }
@@ -754,7 +752,7 @@ function scenarioAbilities(s: GameState, by: string): AbilityOption[] {
         here,
         'faith',
         subLevelsInPlay(s).filter((id) => s.locations[id]!.clues > 0).length,
-        0,
+        1,
       ),
     )
   if (here === V.summoning && s.locations[here]?.revealed) {
@@ -770,8 +768,8 @@ function scenarioAbilities(s: GameState, by: string): AbilityOption[] {
         key: `noon:summon:${code}`,
         label: 'ability.plaguebearer.noon.summon',
         params: { enemy: DRAWABLE.find((e) => e.code === code)!.name },
-        actions: 0,
-        provokes: false,
+        actions: 1,
+        provokes: true,
         target: { type: 'location', id: here },
         then: [specific('noon.summon', { investigator: by, code })],
       })
@@ -1204,7 +1202,7 @@ registerEnemy({
           {
             key: `${e.id}:parley`,
             label: 'ability.plaguebearer.noon.parley',
-            actions: 0,
+            actions: 1,
             provokes: false,
             parley: true,
             then: [
@@ -1334,8 +1332,8 @@ registerTreachery({
           {
             key: `${self.id}:discard`,
             label: 'ability.plaguebearer.noon.taphephobia',
-            actions: 0,
-            provokes: false,
+            actions: 1,
+            provokes: true,
             then: [discard(self.id)],
           },
         ]
@@ -1514,6 +1512,7 @@ registerScenario({
   simultaneousAssetAssignment: true,
   sequentialEnemyMovement: true,
   specific: (s, key, data) => run(s, key, data),
+  enemyWouldBeDefeated: westInstead,
   connections: noonConnections,
   canEnter: noonCanEnter,
   shroudModifier: noonShroud,

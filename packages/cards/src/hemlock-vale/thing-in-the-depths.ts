@@ -43,7 +43,15 @@ import { hemlockValeChaosBag } from './chaos-bag'
 import { mutationsDeck } from './lost-sister'
 import { daySetDeck } from './rock-encounters'
 import { HEATH } from './silent-heath'
-import { blightDeck, valeEnemyKeyword, valeSpecific } from './vale-encounters'
+import {
+  blightDeck,
+  overgrowth,
+  valeEnemyDamage,
+  valeEnemyFight,
+  valeEnemyKeyword,
+  valeSkillModifier,
+  valeSpecific,
+} from './vale-encounters'
 import { nightAt, nightForEnemy } from './vale-time'
 import { registerCodexGate, RESIDENTS } from './welcome'
 import { NEXT_PRELUDE } from './written-in-rock'
@@ -500,8 +508,6 @@ export const forestDeck: EncounterCard[] = [
   ...copies(t(DEPTHS.wallOfThorns, 'Wall of Thorns', ['Hazard', 'Flora']), 2),
   ...copies(t(DEPTHS.callOfTheWild, 'Call of the Wild', ['Terror']), 2),
 ]
-
-const overgrowth = (state: GameState, e: Enemy) => meta(state, `overgrowth:${e.id}`)
 
 // Flor venenosa: al final de la ronda, 1 de maleza. (Día) +1 salud y +1 daño por maleza;
 // (Noche) +1 combate y +1 daño por maleza.
@@ -1019,16 +1025,11 @@ registerScenario({
       ? sinkholes(state, location.id)
       : 0,
   // Flor venenosa: +1 daño por maleza; de noche, también +1 combate.
-  enemyStat: (state, e, stat) =>
-    e.code === DEPTHS.poisonblossom && stat === 'fight' && nightForEnemy(state, e)
-      ? overgrowth(state, e)
-      : 0,
-  enemyDamageModifier: (state, e) => (e.code === DEPTHS.poisonblossom ? overgrowth(state, e) : 0),
+  enemyStat: (state, e, stat) => (stat === 'fight' ? valeEnemyFight(state, e) : 0),
+  enemyDamageModifier: valeEnemyDamage,
   enemyKeyword: (state, e, keyword) => {
     const night = nightForEnemy(state, e)
     if (e.code === DEPTHS.graspingTendril && keyword === 'aloof') return night
-    if (e.code === DEPTHS.forestWatcher && keyword === 'elusive') return night
-    if (e.code === DEPTHS.cochlealStag && keyword === 'hunter') return night
     return valeEnemyKeyword(state, e, keyword)
   },
   // La Cosa, al moverse, está conectada a cada Lugar Hundido.
@@ -1048,17 +1049,7 @@ registerScenario({
     printedCode(location) === DEPTHS.tangledThicket && isBog(state, location) ? 1 : 0,
   // Ciervo coclear: −2 a las habilidades de los investigadores de su Lugar y de los conectados
   // durante la fase de Mitos.
-  skillModifier: (state, test) => {
-    if (state.phase !== 'mythos') return 0
-    const here = getInvestigator(state, test.investigator).location
-    return Object.values(state.enemies).some(
-      (e) =>
-        e.code === DEPTHS.cochlealStag &&
-        (e.location === here || !!state.locations[e.location]?.connections.includes(here ?? '')),
-    )
-      ? -2
-      : 0
-  },
+  skillModifier: (state, test) => valeSkillModifier(state, test.investigator),
   abilities: (state, _self, investigator) =>
     // Plan 1: [acción] Desistir. Huyes de la ciénaga.
     state.agendas[state.agendaIndex]?.code === DEPTHS.sinkingGround
@@ -1119,13 +1110,59 @@ registerScenario({
     if (key === 'resolution') return push(state, ...resolutionMessages(state, Number(data.r ?? 0)))
     if (key === 'codex')
       return push(state, ...depthsCodex(state, Number(data.n), String(data.investigator)))
-    return valeSpecific(state, key, data) ?? depthsSpecific(state, key, data)
+    return (
+      valeSpecific(state, key, data) ??
+      forestSpecific(state, key, data) ??
+      depthsSpecific(state, key, data)
+    )
   },
 })
 
 // ---------------------------------------------------------------------------
 // Mensajes propios del escenario
 // ---------------------------------------------------------------------------
+
+/** Mensajes de las cartas de El bosque, comunes a los escenarios que lo usan. */
+export function forestSpecific(
+  state: GameState,
+  key: string,
+  data: Record<string, string | number | boolean>,
+): GameState | null {
+  const investigator = String(data.investigator ?? '')
+  switch (key) {
+    case 'bloomDraw': {
+      const index = state.encounterDeck.findIndex((c) => !!c.traits?.includes('Flora'))
+      const discarded = state.encounterDeck.slice(0, index < 0 ? undefined : index)
+      const card = index < 0 ? undefined : state.encounterDeck[index]
+      return push(
+        {
+          ...state,
+          encounterDeck: index < 0 ? [] : state.encounterDeck.slice(index + 1),
+          encounterDiscard: [...state.encounterDiscard, ...discarded],
+        },
+        ...(card ? [{ type: 'ResolveEncounterCard', investigator, card } as Message] : []),
+      )
+    }
+    case 'callOfTheWild': {
+      const enemies = nearestEnemies(state, investigator, () => true)
+      if (!enemies.length)
+        return push(state, { type: 'TakeDamage', investigator, damage: 2, horror: 0 })
+      return push(
+        state,
+        chooseEnemy(investigator, enemies, (e) => [
+          {
+            type: 'EnemyAttack',
+            enemy: e.id,
+            investigator,
+            exhaustAfter: false,
+            evenIfExhausted: true,
+          },
+        ]),
+      )
+    }
+  }
+  return null
+}
 
 export function depthsSpecific(
   state: GameState,
@@ -1289,36 +1326,6 @@ export function depthsSpecific(
     case 'thetaLocation': {
       const l = String(data.location)
       return isSunken(state, l) ? unsink(state, l) : withMeta(state, { [`sink:${l}`]: 0 })
-    }
-    case 'bloomDraw': {
-      const index = state.encounterDeck.findIndex((c) => !!c.traits?.includes('Flora'))
-      const discarded = state.encounterDeck.slice(0, index < 0 ? undefined : index)
-      const card = index < 0 ? undefined : state.encounterDeck[index]
-      return push(
-        {
-          ...state,
-          encounterDeck: index < 0 ? [] : state.encounterDeck.slice(index + 1),
-          encounterDiscard: [...state.encounterDiscard, ...discarded],
-        },
-        ...(card ? [{ type: 'ResolveEncounterCard', investigator, card } as Message] : []),
-      )
-    }
-    case 'callOfTheWild': {
-      const enemies = nearestEnemies(state, investigator, () => true)
-      if (!enemies.length)
-        return push(state, { type: 'TakeDamage', investigator, damage: 2, horror: 0 })
-      return push(
-        state,
-        chooseEnemy(investigator, enemies, (e) => [
-          {
-            type: 'EnemyAttack',
-            enemy: e.id,
-            investigator,
-            exhaustAfter: false,
-            evenIfExhausted: true,
-          },
-        ]),
-      )
     }
   }
   return state
