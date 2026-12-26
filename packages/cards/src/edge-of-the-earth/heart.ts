@@ -53,7 +53,8 @@ import {
 } from './heart-common'
 import { heartPlayers as perInvestigator } from './heart-common'
 import './heart-locations'
-import { resolveMirageEncounter } from './mirage-shared-encounters'
+import { cityEncounterStep } from './city-encounter-rules'
+import { resolveMirageEncounter, tormentPreventsReady } from './mirage-shared-encounters'
 
 const lead = (s: GameState) => leadInvestigator(s)?.id ?? s.investigators[0]!.id
 const one = (s: GameState) => s.scenarioId === EOTE_HEART_ONE
@@ -514,6 +515,8 @@ const common: Omit<ScenarioBehavior, 'id'> = {
   blanksTreachery: iceAndDeathRules.blanksTreachery!,
   cannotDrawCards: iceAndDeathRules.cannotDrawCards!,
   cannotPlay: iceAndDeathRules.cannotPlay!,
+  drawTekeliliInstead: iceAndDeathRules.drawTekeliliInstead!,
+  assetCannotReady: tormentPreventsReady,
   reactions: (s, t) =>
     !one(s) &&
     t.type === 'afterDiscoverClues' &&
@@ -1101,7 +1104,12 @@ function step(s: GameState, key: string, d: Record<string, string | number | boo
       return epilogue(s)
     default:
       if (key.startsWith('mirage')) return resolveMirageEncounter(s, key, d)
-      return supplyStep(s, key, d) ?? iceAndDeathRules.specific?.(s, key, d) ?? s
+      return (
+        cityEncounterStep(s, key, d) ??
+        supplyStep(s, key, d) ??
+        iceAndDeathRules.specific?.(s, key, d) ??
+        s
+      )
   }
 }
 

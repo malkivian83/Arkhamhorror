@@ -50,8 +50,8 @@ import {
   daySetDeck,
   horrorsInTheRockDeck,
 } from './rock-encounters'
-import { blightDeck, valeEnemyKeyword, valeSpecific } from './vale-encounters'
-import { nightAt, nightFor, nightForEnemy, registerDarkLocations } from './vale-time'
+import { blightDeck, valeCannotMove, valeEnemyKeyword, valeSpecific } from './vale-encounters'
+import { nightAt, nightFor, registerDarkLocations } from './vale-time'
 import { RESIDENTS } from './welcome'
 import { CAVES, NEXT_PRELUDE } from './written-in-rock'
 
@@ -1292,18 +1292,9 @@ registerScenario({
   enemyStat: (state, e, stat) =>
     stat === 'fight' ? (luminousAt(state, e.location) ? 1 : 0) + crystalParasiteFight(state, e) : 0,
   enemyDamageModifier: (state, e) => (luminousAt(state, e.location) ? 1 : 0),
-  enemyKeyword: (state, e, keyword) => {
-    const night = nightForEnemy(state, e)
-    if (e.code === SISTER.blackAmanita) {
-      if (keyword === 'aloof') return !night
-      if (keyword === 'massive') return night
-    }
-    if (e.code === SISTER.corpseLichen && (keyword === 'hunter' || keyword === 'alert'))
-      return night
-    return valeEnemyKeyword(state, e, keyword)
-  },
+  enemyKeyword: valeEnemyKeyword,
   // Liquen cadavérico: (Día) no puede moverse.
-  cannotMoveEnemy: (state, e) => e.code === SISTER.corpseLichen && !nightForEnemy(state, e),
+  cannotMoveEnemy: valeCannotMove,
   // Playa ahogada en algas: al ir a salir, revela una ficha; con calavera, tablilla,
   // Primigenio o fallo automático, cancela el movimiento o descarta un Apoyo Objeto.
   beforeMove: (state, move) => {
@@ -1618,45 +1609,6 @@ export function sisterSpecific(
               ]
             : []),
         ]),
-      )
-    }
-    case 'drawMutated': {
-      const isMutated = (c: EncounterCard) => c.kind === 'enemy' && !!c.traits?.includes('Mutated')
-      const inDeck = state.encounterDeck.findIndex(isMutated)
-      const inDiscard = state.encounterDiscard.findIndex(isMutated)
-      const card = inDeck >= 0 ? state.encounterDeck[inDeck] : state.encounterDiscard[inDiscard]
-      if (!card) return state
-      const [deck, rng] = shuffle(
-        inDeck >= 0 ? state.encounterDeck.filter((_, n) => n !== inDeck) : state.encounterDeck,
-        state.rng,
-      )
-      return push(
-        {
-          ...state,
-          rng,
-          encounterDeck: deck,
-          encounterDiscard:
-            inDeck >= 0
-              ? state.encounterDiscard
-              : state.encounterDiscard.filter((_, n) => n !== inDiscard),
-        },
-        { type: 'ResolveEncounterCard', investigator, card },
-      )
-    }
-    case 'mutationSpawn': {
-      const location = String(data.location)
-      const index = state.encounterDeck.findIndex((c) => c.kind === 'enemy')
-      const discarded = state.encounterDeck.slice(0, index < 0 ? undefined : index)
-      const card = index < 0 ? undefined : state.encounterDeck[index]
-      return push(
-        {
-          ...state,
-          encounterDeck: index < 0 ? [] : state.encounterDeck.slice(index + 1),
-          encounterDiscard: [...state.encounterDiscard, ...discarded],
-        },
-        ...(card && card.kind === 'enemy' && state.locations[location]
-          ? [{ type: 'SpawnEnemy', card, location, engageWith: null } as Message]
-          : []),
       )
     }
     case 'weedChoked': {

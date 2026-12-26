@@ -49,6 +49,7 @@ import {
   sundownLocations,
   tendrils,
 } from './sundown-data'
+import { westInstead } from './west'
 
 export const DEATH_AT_SUNDOWN = 'death-at-sundown'
 const RITUAL_DECK = 'sundownRitual'
@@ -1173,13 +1174,13 @@ registerScenario({
   // se cura 1 daño; el Dr. Pickman no puede ser derrotado por daño; el Primero, nunca.
   enemyWouldBeDefeated: (s, e) => {
     if (e.code === Z.first) return []
-    if (meta(s, 'sundownWords') === 1) return null
+    if (meta(s, 'sundownWords') === 1) return westInstead(s, e)
     if (e.location === Z.memory)
       return [
         { type: 'ExhaustEnemy', enemy: e.id },
         { type: 'HealEnemy', enemy: e.id, amount: 1 },
       ]
-    return e.code === Z.pickman ? [] : null
+    return e.code === Z.pickman ? [] : westInstead(s, e)
   },
   forced: (s, t) => sundownForced(s, t),
   tokenEffect: sundownTokens,

@@ -38,7 +38,10 @@ import { cityEncounters } from './city-encounters'
 import { interludeBonuses } from './forbidden-peaks'
 import { sledgeAbilities, supplyStep } from './forbidden-peaks-supplies'
 import { EOTE_CITY } from './ice-and-death-cards'
-import { iceAndDeathRules } from './ice-and-death'
+import { peaksEncounterStep } from './forbidden-peaks-encounters'
+import { millWeaknesses } from './forbidden-peaks'
+import { frostHazard, iceAndDeathRules } from './ice-and-death'
+import { resolveMirageEncounter, tormentPreventsReady } from './mirage-shared-encounters'
 import {
   edgeOfTheEarthChaosBags,
   edgeOfTheEarthStartingBag,
@@ -599,6 +602,8 @@ export const cityRules: ScenarioBehavior = {
   blanksTreachery: iceAndDeathRules.blanksTreachery!,
   cannotDrawCards: iceAndDeathRules.cannotDrawCards!,
   cannotPlay: iceAndDeathRules.cannotPlay!,
+  drawTekeliliInstead: iceAndDeathRules.drawTekeliliInstead!,
+  assetCannotReady: tormentPreventsReady,
   tokenOverride: (state, token, investigator) => {
     if (!matchingKey(state, investigator, token)) return null
     // Labyrinthine Chamber: double the modifier of a token that matches a key.
@@ -612,7 +617,7 @@ export const cityRules: ScenarioBehavior = {
     if (trigger.type !== 'afterRevealChaosToken' || !state.skillTest) return []
     const test = state.skillTest
     const investigator = trigger.investigator
-    const messages: Message[] = []
+    const messages: Message[] = [...frostHazard(state, trigger)]
     // Crumbling Ruins: a token matching a key here (or held here) fails the test automatically.
     if (
       test.kind.type === 'effect' &&
@@ -679,6 +684,11 @@ export const cityRules: ScenarioBehavior = {
   specific: (state, key, data) =>
     cityStep(state, key, data) ??
     cityEncounterStep(state, key, data) ??
+    (key.startsWith('mirage')
+      ? resolveMirageEncounter(state, key, data)
+      : key === 'mill'
+        ? millWeaknesses(state, String(data.investigator), Number(data.amount))
+        : peaksEncounterStep(state, key, data)) ??
     supplyStep(state, key, data) ??
     iceAndDeathRules.specific?.(state, key, data) ??
     state,

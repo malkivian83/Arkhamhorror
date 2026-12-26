@@ -180,14 +180,6 @@ registerScenario({
   skillUnmodified: (_s, test) => fixedDefend(test),
   cannotCommit: (s) => fixedDefend(s.skillTest),
   reactions: (s, t) => [...defendReactions(s, t), ...townReactions(s, t)],
-  forced: (s, t) =>
-    t.type === 'afterSkillTest' &&
-    !t.succeeded &&
-    t.margin <= -2 &&
-    s.skillTest?.kind.type === 'effect' &&
-    s.skillTest.kind.source === C.urge
-      ? [{ type: 'TakeDamage', investigator: t.investigator, damage: 0, horror: 2 }]
-      : [],
   tokenEffect: (s, token, by) => {
     const hard = s.difficulty === 'hard' || s.difficulty === 'expert'
     if (token === 'skull')

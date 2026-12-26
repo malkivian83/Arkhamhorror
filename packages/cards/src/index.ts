@@ -389,6 +389,7 @@ import { SYNERGY_RENDERED_CODES } from './synergy'
 import { TARGETED_EVENT_RENDERED_CODES } from './targeted-events'
 import { EXCLUSIVE_SKILL_RENDERED_CODES } from './exclusive-skills'
 import { SKILL_UTILITY_RENDERED_CODES } from './skill-utilities'
+import './fast-windows'
 export const RENDERED_PLAYER_CARD_CODES = [
   ...CONDITIONAL_ASSET_RENDERED_CODES,
   ...DIVINATION_RENDERED_CODES,

@@ -1516,6 +1516,30 @@ export function registerPlayerCards(defs: PlayerCardDef[]): void {
   }
 }
 
+type SpecificHandler = NonNullable<ScenarioBehavior['specific']>
+/**
+ * Effects of encounter cards printed once and used by many scenarios: they resolve when the
+ * scenario has nothing of its own for that key, so no scenario can forget to connect them.
+ */
+const sharedSpecifics: ((...args: Parameters<SpecificHandler>) => GameState | null)[] = []
+export function registerSharedSpecific(handler: (typeof sharedSpecifics)[number]): void {
+  sharedSpecifics.push(handler)
+}
+export const sharedSpecific: SpecificHandler = (state, key, data) => {
+  for (const handler of sharedSpecifics) {
+    const next = handler(state, key, data)
+    if (next) return next
+  }
+  return state
+}
+
+/** Assets whose printed [fast] abilities carry no "during your turn" restriction. */
+const fastAnywhere = new Set<CardCode>()
+export function offerFastAnywhere(codes: readonly CardCode[]): void {
+  for (const code of codes) fastAnywhere.add(code)
+}
+export const offeredFastAnywhere = (code: CardCode): boolean => fastAnywhere.has(code)
+
 export function registerPlayerCard(behavior: PlayerCardBehavior): void {
   playerBehaviors.set(behavior.code, behavior)
 }

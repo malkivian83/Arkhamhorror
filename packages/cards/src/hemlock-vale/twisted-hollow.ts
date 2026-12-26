@@ -46,8 +46,15 @@ import { TWISTED_HOLLOW } from './first-evening'
 import { myconidsDeck } from './lost-sister'
 import { daySetDeck } from './rock-encounters'
 import { HEATH } from './silent-heath'
-import { forestDeck } from './thing-in-the-depths'
-import { valeEnemyKeyword, valeSpecific } from './vale-encounters'
+import { forestDeck, forestSpecific } from './thing-in-the-depths'
+import {
+  valeCannotMove,
+  valeEnemyDamage,
+  valeEnemyFight,
+  valeEnemyKeyword,
+  valeSkillModifier,
+  valeSpecific,
+} from './vale-encounters'
 import { registerDarkLocations } from './vale-time'
 import { registerCodexGate, RESIDENTS } from './welcome'
 import { NEXT_PRELUDE } from './written-in-rock'
@@ -1112,7 +1119,12 @@ registerScenario({
     const owner = litLantern(state)?.owner
     return owner ? ({ type: 'investigator', investigator: owner } as never) : undefined
   },
-  enemyKeyword: (state, e, keyword) => valeEnemyKeyword(state, e, keyword),
+  // Bosque y Micónidos: modificadores que dependen de la hora y de la maleza.
+  enemyStat: (state, e, stat) => (stat === 'fight' ? valeEnemyFight(state, e) : 0),
+  enemyDamageModifier: valeEnemyDamage,
+  enemyKeyword: valeEnemyKeyword,
+  cannotMoveEnemy: valeCannotMove,
+  skillModifier: (state, test) => valeSkillModifier(state, test.investigator),
   tokenEffect,
   forced: (state, trigger) => {
     // Acto 1: los Enemigos sin instrucciones de aparición robados del mazo van a la persecución.
@@ -1195,7 +1207,11 @@ registerScenario({
       : resolutionMessages(state, 0),
   specific: (state, key, data) => {
     if (key === 'resolution') return push(state, ...resolutionMessages(state, Number(data.r ?? 0)))
-    return valeSpecific(state, key, data) ?? hollowSpecific(state, key, data)
+    return (
+      valeSpecific(state, key, data) ??
+      forestSpecific(state, key, data) ??
+      hollowSpecific(state, key, data)
+    )
   },
 })
 

@@ -12,6 +12,7 @@ import {
   turnStartedAt,
   type Choice,
   type GameState,
+  type Trigger,
   type Message,
   type ScenarioDefinition,
   type ScenarioBehavior,
@@ -238,6 +239,23 @@ registerAgenda({
   ],
 })
 
+/** Ice Shaft and Dark Aurora: 1 damage or 1 horror for each [frost] revealed in their test. */
+export function frostHazard(state: GameState, trigger: Trigger): Message[] {
+  if (trigger.type !== 'afterRevealChaosToken' || trigger.token !== 'frost') return []
+  const kind = state.skillTest?.kind
+  const source = kind?.type === 'effect' ? kind.source : undefined
+  return source === '08698' || source === '08713'
+    ? [
+        {
+          type: 'TakeDamage',
+          investigator: trigger.investigator,
+          damage: source === '08698' ? 1 : 0,
+          horror: source === '08713' ? 1 : 0,
+        },
+      ]
+    : []
+}
+
 export const iceAndDeathRules: ScenarioBehavior = {
   id: ICE_AND_DEATH,
   onAllInvestigatorsEliminated: (state) =>
@@ -288,22 +306,11 @@ export const iceAndDeathRules: ScenarioBehavior = {
     if (trigger.type === 'afterRevealChaosToken' && trigger.token === 'frost') {
       const investigator = trigger.investigator
       const location = getInvestigator(state, investigator).location
-      const kind = state.skillTest?.kind
-      const source = kind?.type === 'effect' ? kind.source : undefined
       return [
         ...(location === '08504' && state.skillTest
           ? [iceMessage('pathFrost', { investigator })]
           : []),
-        ...(source === '08698' || source === '08713'
-          ? [
-              {
-                type: 'TakeDamage' as const,
-                investigator,
-                damage: source === '08698' ? 1 : 0,
-                horror: source === '08713' ? 1 : 0,
-              },
-            ]
-          : []),
+        ...frostHazard(state, trigger),
       ]
     }
     if (trigger.type !== 'whenEnterLocation') return []

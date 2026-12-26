@@ -25,7 +25,18 @@ import {
 import { ENCOUNTER_SETS } from '../the-path-to-carcosa/encounter-sets'
 import { copies, effectTest, endScenario, recordNote } from '../scenario-helpers'
 import { PLAGUEBEARER_CHAOS_BAGS } from './campaign'
-import { C, ask, bloodInVeins, damage, lead, miasma, on, run, specific } from './helpers'
+import {
+  C,
+  ask,
+  bloodInVeins,
+  damage,
+  lead,
+  miasma,
+  miasmaLocations,
+  on,
+  run,
+  specific,
+} from './helpers'
 import { devoted, thrall, treacheries } from './data'
 import { TOWN, grinningVictim } from './night-data'
 import { townReactions } from './night-citizens'
@@ -43,6 +54,7 @@ import {
   minister,
   priest,
 } from './chorus-data'
+import { westInstead } from './west'
 
 export const MOURNING_CHORUS = 'mourning-chorus'
 const PROCESSION = 'chorusProcession'
@@ -206,7 +218,7 @@ on('chorus.setup', (s, d) => {
     ],
     rng1,
   )
-  const infected = Object.keys(s.locations).filter(miasma)
+  const infected = miasmaLocations(s)
   const [at, rng] = nextInt(rng2, Math.max(1, infected.length))
   const start = infected[at] ?? Object.keys(s.locations)[0]!
   const next = ringLocation(s, ringIndex(s, start) + 1)
@@ -376,7 +388,7 @@ on('chorus.priestMoved', (s) => {
   const last = procession(s).at(-1)
   return push(
     { ...s, locations: { ...s.locations, [l.id]: { ...l, clues: l.clues + 1 } } },
-    ...(miasma(p.location)
+    ...(miasma(s, p.location)
       ? last
         ? [{ type: 'PlaceDoomOnEnemy' as const, enemy: last, amount: 2 }]
         : []
@@ -1005,6 +1017,7 @@ registerScenario({
   simultaneousAssetAssignment: true,
   sequentialEnemyMovement: true,
   specific: (s, key, data) => run(s, key, data),
+  enemyWouldBeDefeated: westInstead,
   reactions: (s, t) => [
     ...townReactions(s, t),
     // Acto 1a: tras evitar a un enemigo, retira 1 perdición (límite una vez por ronda).
@@ -1038,7 +1051,7 @@ registerScenario({
     if (token === 'cultist' && bloodInVeins(s)) return { modifier: 0, autoFail: true }
     if (token === 'cultist') {
       const at = getInvestigator(s, by).location
-      const m = !!at && miasma(at)
+      const m = miasma(s, at)
       return {
         modifier: hard(s) ? (m ? -6 : -4) : m ? -5 : -3,
         onSuccess: at ? [specific('chorus.barricade', { location: at, amount: 1 })] : [],

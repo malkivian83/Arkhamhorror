@@ -111,6 +111,8 @@ import {
   stuckInPlay,
   locationBehavior,
   assetBehavior,
+  offeredFastAnywhere,
+  sharedSpecific,
   playerCardBehavior,
   playerSourceMessages,
   playerCardDef,
@@ -3573,7 +3575,8 @@ export function handle(state: GameState, message: Message): GameState {
       const behavior = scenarioBehavior(state.scenarioId)
       if (behavior?.specific) {
         // Tests it queues come from the scenario: they are tests on a scenario card.
-        const next = behavior.specific(state, message.key, message.data ?? {})
+        const own = behavior.specific(state, message.key, message.data ?? {})
+        const next = own === state ? sharedSpecific(state, message.key, message.data ?? {}) : own
         const added = next.queue.length - state.queue.length
         const kept = added > 0 && next.queue.slice(added).every((m, n) => m === state.queue[n])
         return kept
@@ -16852,6 +16855,44 @@ export function barredByPeril(
   )
 }
 
+/**
+ * RR "Fast": without a printed restriction, a [fast] ability can be used in any player window,
+ * not only between the actions of its controller's turn. `turnOf` already sees its own there.
+ */
+function fastAnywhereOptions(state: GameState, turnOf?: InvestigatorId): ReactionOption[] {
+  const sources = [
+    ...Object.values(state.assets),
+    ...Object.values(state.placedAssets ?? {}).filter((p) => !p.faceDown),
+  ].filter(
+    (a) =>
+      offeredFastAnywhere(a.code) &&
+      // Offered by the test itself already.
+      !(state.skillTest && playerCardBehavior(a.code)?.testOptions),
+  )
+  if (!sources.length) return []
+  return activeInvestigators(state)
+    .filter((i) => i.id !== turnOf)
+    .flatMap((i) =>
+      availableAbilities(state, i.id)
+        .filter(
+          (a) =>
+            a.actions === 0 &&
+            sources.some((s) => a.key === s.id || a.key.startsWith(`${s.id}:`)) &&
+            // RR "Skill Tests": a test cannot begin while another one is being resolved.
+            !(state.skillTest && JSON.stringify(a.then).includes('"BeginSkillTest"')),
+        )
+        .map((a): ReactionOption => ({
+          key: a.key,
+          investigator: i.id,
+          label: a.label,
+          ...(a.params ? { params: a.params } : {}),
+          ...(a.limit ? { limit: a.limit } : {}),
+          ...(a.target ? { target: a.target } : {}),
+          then: [...asPayments(a.costs), ...a.then],
+        })),
+    )
+}
+
 /** Abilities and permitted fast events in supported player windows; skip duplicate own-hand plays. */
 function fastInvestigatorOptions(state: GameState, skipHandOf?: InvestigatorId): ReactionOption[] {
   const { nextTokenReplacement: _plan, ...preview } = state
@@ -16954,6 +16995,7 @@ function fastInvestigatorOptions(state: GameState, skipHandOf?: InvestigatorId):
       ...Object.values(state.treacheries).flatMap(
         (t) => activeTreacheryBehavior(state, t)?.fastOptions?.(state, t) ?? [],
       ),
+      ...fastAnywhereOptions(state, skipHandOf),
     ].filter((o) => !fastAbilitiesBlocked(state, o.investigator)),
   ].filter(
     (o) =>

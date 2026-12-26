@@ -67,6 +67,7 @@ import {
   warDeck,
   warPosition,
 } from './war-data'
+import { westInstead } from './west'
 
 export const AFTERNOON_WAR = 'the-afternoon-war'
 const HIBBS_ROW = '78026'
@@ -1354,6 +1355,7 @@ registerScenario({
   simultaneousAssetAssignment: true,
   sequentialEnemyMovement: true,
   specific: (s, key, data) => encounterSpecific(s, key, data) ?? run(s, key, data),
+  enemyWouldBeDefeated: westInstead,
   connections: warConnections,
   canEnter: warCanEnter,
   shroudModifier: warShroud,

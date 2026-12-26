@@ -12,8 +12,10 @@ import {
   push,
   registerEnemy,
   registerTreachery,
+  shuffle,
   type Choice,
   type Enemy,
+  type EncounterCard,
   type EnemyCard,
   type EnemyKeyword,
   type GameState,
@@ -34,6 +36,11 @@ export const VALE_CODES = {
   enervation: '10728',
   desiccation: '10729',
   fire: '10743',
+  poisonblossom: '10732',
+  forestWatcher: '10733',
+  cochlealStag: '10734',
+  blackAmanita: '10738',
+  corpseLichen: '10739',
 } as const
 
 const t = (
@@ -83,11 +90,49 @@ export const blightDeck = [
   ...copies(t(VALE_CODES.desiccation, 'Desiccation', ['Blight']), 2),
 ]
 
-/** (Noche) Escurridizo de la Sombra miasmática. */
-export function valeEnemyKeyword(state: GameState, e: Enemy, keyword: EnemyKeyword) {
-  return e.code === VALE_CODES.miasmaticShadow && keyword === 'elusive' && nightForEnemy(state, e)
-    ? true
-    : null
+/** Palabras clave de los Enemigos compartidos que dependen de la hora; `null`: la impresa. */
+export function valeEnemyKeyword(
+  state: GameState,
+  e: Enemy,
+  keyword: EnemyKeyword,
+): boolean | null {
+  const night = nightForEnemy(state, e)
+  switch (e.code) {
+    case VALE_CODES.miasmaticShadow:
+    case VALE_CODES.forestWatcher:
+      return keyword === 'elusive' && night ? true : null
+    case VALE_CODES.cochlealStag:
+      return keyword === 'hunter' && night ? true : null
+    case VALE_CODES.blackAmanita:
+      return keyword === 'aloof' ? !night : keyword === 'massive' ? night : null
+    case VALE_CODES.corpseLichen:
+      return keyword === 'hunter' || keyword === 'alert' ? night : null
+    default:
+      return null
+  }
+}
+
+/** Maleza de la Flor venenosa. */
+export const overgrowth = (state: GameState, e: Enemy) =>
+  Number(state.scenarioMeta?.[`overgrowth:${e.id}`] ?? 0)
+/** Flor venenosa: +1 daño por maleza; de noche, también +1 combate. */
+export const valeEnemyDamage = (state: GameState, e: Enemy): number =>
+  e.code === VALE_CODES.poisonblossom ? overgrowth(state, e) : 0
+export const valeEnemyFight = (state: GameState, e: Enemy): number =>
+  e.code === VALE_CODES.poisonblossom && nightForEnemy(state, e) ? overgrowth(state, e) : 0
+/** Liquen de cadáver: (Día) no puede moverse. */
+export const valeCannotMove = (state: GameState, e: Enemy): boolean =>
+  e.code === VALE_CODES.corpseLichen && !nightForEnemy(state, e)
+/** Venado coclear: −2 a las habilidades en su Lugar y los conectados durante los Mitos. */
+export function valeSkillModifier(state: GameState, investigator: InvestigatorId): number {
+  if (state.phase !== 'mythos') return 0
+  const here = getInvestigator(state, investigator).location ?? ''
+  const stags = Object.values(state.enemies).filter(
+    (e) =>
+      e.code === VALE_CODES.cochlealStag &&
+      (e.location === here || state.locations[e.location]?.connections.includes(here)),
+  )
+  return -2 * stags.length
 }
 
 // ---------------------------------------------------------------------------
@@ -443,6 +488,45 @@ export function valeSpecific(
   data: Record<string, string | number | boolean>,
 ): GameState | null {
   switch (key) {
+    case 'drawMutated': {
+      const isMutated = (c: EncounterCard) => c.kind === 'enemy' && !!c.traits?.includes('Mutated')
+      const inDeck = state.encounterDeck.findIndex(isMutated)
+      const inDiscard = state.encounterDiscard.findIndex(isMutated)
+      const card = inDeck >= 0 ? state.encounterDeck[inDeck] : state.encounterDiscard[inDiscard]
+      if (!card) return state
+      const [deck, rng] = shuffle(
+        inDeck >= 0 ? state.encounterDeck.filter((_, n) => n !== inDeck) : state.encounterDeck,
+        state.rng,
+      )
+      return push(
+        {
+          ...state,
+          rng,
+          encounterDeck: deck,
+          encounterDiscard:
+            inDeck >= 0
+              ? state.encounterDiscard
+              : state.encounterDiscard.filter((_, n) => n !== inDiscard),
+        },
+        { type: 'ResolveEncounterCard', investigator: String(data.investigator), card },
+      )
+    }
+    case 'mutationSpawn': {
+      const location = String(data.location)
+      const index = state.encounterDeck.findIndex((c) => c.kind === 'enemy')
+      const discarded = state.encounterDeck.slice(0, index < 0 ? undefined : index)
+      const card = index < 0 ? undefined : state.encounterDeck[index]
+      return push(
+        {
+          ...state,
+          encounterDeck: index < 0 ? [] : state.encounterDeck.slice(index + 1),
+          encounterDiscard: [...state.encounterDiscard, ...discarded],
+        },
+        ...(card && card.kind === 'enemy' && state.locations[location]
+          ? [{ type: 'SpawnEnemy', card, location, engageWith: null } as Message]
+          : []),
+      )
+    }
     case 'vale:alienWhispers':
       return push(state, ...alienWhispers(state, String(data.investigator)))
     case 'vale:enervation':

@@ -82,8 +82,12 @@ const legalHere = (s: GameState, by: InvestigatorId, event: string) => {
 }
 
 /** "Attach to your location." Played normally; the event leaves the discard pile when attached. */
-function attachBehavior(code: string): Pick<PlayerCardBehavior, 'canPlay' | 'play'> {
+function attachBehavior(
+  code: string,
+): Pick<PlayerCardBehavior, 'canPlay' | 'play' | 'playInAnyFastWindow'> {
   return {
+    // "Fast.", with no printed timing.
+    playInAnyFastWindow: [DECOY_TRAP, GLASSING, LIE_IN_WAIT].includes(code),
     canPlay: (s, by) => {
       const here = getInvestigator(s, by).location
       return here !== null && canAttach(s, code, here)

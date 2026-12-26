@@ -1,7 +1,6 @@
 import { activeInvestigators, getInvestigator, registerEnemy, type GameState } from '@lcg/engine'
 import { effectTest } from '../scenario-helpers'
-import { C, damage, miasma, specific, terrorCount } from './helpers'
-import { L } from './locations'
+import { C, damage, miasma, miasmaLocations, specific, terrorCount } from './helpers'
 
 export const guarded = (s: GameState, location: string | null) =>
   Object.values(s.enemies).some(
@@ -29,7 +28,7 @@ registerEnemy({
   forced: (s, t, self) =>
     t.type === 'afterDealDamage' &&
     t.enemy === self.id &&
-    miasma(getInvestigator(s, t.investigator).location)
+    miasma(s, getInvestigator(s, t.investigator).location)
       ? [damage(t.investigator, 0, 1)]
       : [],
 })
@@ -66,17 +65,17 @@ registerEnemy({
 })
 registerEnemy({
   code: C.thrall,
-  patrol: (s) => (s.locations[L.omega] ? [L.omega] : []),
-  forced: (_s, t, self) =>
-    t.type === 'enemyPhaseEnds' && miasma(self.location)
+  patrol: miasmaLocations,
+  forced: (s, t, self) =>
+    t.type === 'enemyPhaseEnds' && miasma(s, self.location)
       ? [{ type: 'PlaceDoomOnEnemy', enemy: self.id, amount: 1 }]
       : [],
 })
 registerEnemy({
   code: C.devoted,
-  patrol: (s) => (s.locations[L.omega] ? [L.omega] : []),
-  forced: (_s, t, self) =>
-    t.type === 'huntersMoveEnds' && miasma(self.location)
+  patrol: miasmaLocations,
+  forced: (s, t, self) =>
+    t.type === 'huntersMoveEnds' && miasma(s, self.location)
       ? [specific('plaguebearer.find', { code: C.thrall, location: self.location })]
       : [],
 })
