@@ -5,7 +5,7 @@ Hemlock Vale_ (FFG, 2024): 8 escenarios, de los que cada partida juega 6, y
 preludios jugables. Se incorpora con el mismo procedimiento que
 [Los confines de la Tierra](106-confines-de-la-tierra.md).
 
-**Estado:** entregas 0–9 completadas; la campaña es jugable de principio a fin, con sus preludios, El destino del Valle y el epílogo. Faltan las locuciones nuevas y la revisión visual.
+**Estado:** entregas 0–9 completadas; la campaña es jugable de principio a fin, con sus preludios, El destino del Valle y el epílogo. Las locuciones están completas. Falta la revisión visual.
 
 ## Estado y continuación
 
@@ -60,7 +60,7 @@ preludios jugables. Se incorpora con el mismo procedimiento que
   [El destino del Valle](#el-destino-del-valle) con el epílogo. Lo invalidan cambios en esos
   módulos, en `rock-encounters.ts`, `vale-encounters.ts` o en los ganchos nuevos del motor
   (`testOptions` de escenario e `insteadOfExhausting` de Enemigo).
-- Siguiente: entrega 10 (locuciones pendientes) y, si se pide, la 11.
+- Entrega 10 hecha (26/12/2026): los 345 relatos están grabados. Siguiente, si se pide: la 11.
 - Bloqueos: ninguno. Hay que aplicar las [erratas oficiales](#erratas-oficiales).
 
 ## Hoja de ruta
@@ -75,7 +75,7 @@ preludios jugables. Se incorpora con el mismo procedimiento que
 - [x] 7 · Alba del segundo día, La segunda tarde y La noche más larga.
 - [x] 8 · Alba del último día, La última tarde, El destino del Valle y epílogo.
 - [x] 9 · Selector, guardados y recorridos completos de campaña.
-- [ ] 10 · Locuciones con la voz de la campaña.
+- [x] 10 · Locuciones con la voz de la campaña.
 - [ ] 11 · Modo independiente de cada escenario (opcional).
 - [ ] Revisión visual manual (persona usuaria).
 
@@ -749,6 +749,12 @@ Generador: `scripts/generate-hemlock-vale-audio.mjs`.
   grabación distinta.
 - Registra el coste, las huellas y la voz en `evidencias/hemlock-vale-narracion.json`.
 - El manifiesto de la web es `hemlockValeNarrationManifest.json`.
+- Antes de cada texto compara los créditos estimados con los disponibles, según lo que costaron las
+  grabaciones anteriores (unos 0,4 créditos por carácter). Se detiene sin perder lo grabado y se
+  puede relanzar.
+- La introducción de El destino del Valle se corta donde el texto se desintegra.
+
+El 26/12/2026 se completaron los 345 relatos; no queda ninguno pendiente.
 
 El 21/11/2026 se grabaron los 60 relatos de las entregas 0–4: 41.071 caracteres y
 16.426 créditos del plan Starter. La cuenta gratuita no permite voces de la

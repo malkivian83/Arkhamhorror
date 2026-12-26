@@ -11,6 +11,11 @@
       "use_speaker_boost": true
     }
   },
+  "postprocess": {
+    "tool": "ffmpeg 9.1",
+    "filter": "silenceremove=stop_periods=-1:stop_duration=0.45:stop_threshold=-40dB:stop_silence=0.45:detection=rms,atempo=1.15",
+    "date": "2026-12-26"
+  },
   "files": [
     {
       "code": "78002",
@@ -18,8 +23,8 @@
       "text": "Tras tu peculiar despertar, te encuentras en lo que parece ser una morgue. Una neblina verduzca se cuela por debajo de una puerta cerrada a cal y canto.",
       "file": "78002-front.mp3",
       "inputHash": "13fb20385b459ee561e4a8c4d2f212a4534a2d0bf8b8cab2b7c720289ece775a",
-      "bytes": 191886,
-      "sha256": "a2eb333575a6262bea572bb15f2e796d5ce35237dc676c4db49a6256756fed13"
+      "bytes": 166809,
+      "sha256": "2289670f6addcaa646aa75b7087b03bb09777a5d2f45c26702a1e6516f2b0995"
     },
     {
       "code": "78002",
@@ -27,8 +32,8 @@
       "text": "Una nube de gas verde brota súbitamente de la ventilación del techo, provocándote un violento ataque de tos. Te cuesta mantener la consciencia, y algo en tu cabeza no quiere que te muevas de la Morgue.",
       "file": "78002-back.mp3",
       "inputHash": "9faf2f755fe97154ad19f55a91d4a4058da9a4519007b303040ad24bc3accfda",
-      "bytes": 197319,
-      "sha256": "f64f6be49815acb01251ba4044a4d38b00cae1589fc8c1c49fdf6b7f7c5cc2b6"
+      "bytes": 171825,
+      "sha256": "bf90ad034958c5e71e3d7011e3e7e88b6f6456db9fb24a4c7f3dc268ef4a0a8e"
     },
     {
       "code": "78003",
@@ -36,8 +41,8 @@
       "text": "Tus indagaciones te muestran que estás en algún tipo de instalación científica secreta. Donde tal vez… ¿hayan experimentado contigo? Tal vez investigando este lugar puedas obtener respuestas.",
       "file": "78003-front.mp3",
       "inputHash": "beb36a5cfadbe018bf4be3d2cedeea9eef8659c5b9efc5ccd3a1488deb56bfb5",
-      "bytes": 310168,
-      "sha256": "aff30e42a01c6e9906b0965441c27b3aac6ba380a13e632157d428bc6fb64fd7"
+      "bytes": 251655,
+      "sha256": "e4ff3810ca8a05a062f371a8a5485923be3c8842913bd90cef116fc972f3c8f1"
     },
     {
       "code": "78003",
@@ -45,8 +50,8 @@
       "text": "Buenas noticias: No estás solo en este horrible lugar. Malas noticias: Cada ser vivo en este lugar quiere verte muerto. Peores noticias: Un extraño impulso te impele a acercarte a los malditos vapores.",
       "file": "78003-back.mp3",
       "inputHash": "89395ea9fbefd4a27fd20a49aa7979f458403d953b0d1e3c1af8771373c8d814",
-      "bytes": 353218,
-      "sha256": "1aaba216c3fd53ce0d417000e32d87daf5d3e8521990d726d58694ca4c36d9e7"
+      "bytes": 300556,
+      "sha256": "f5476629d37b1c6fc85d596510cfab1ee29345e4c0edac4b5b9a7d25e38ab960"
     },
     {
       "code": "78004",
@@ -54,8 +59,8 @@
       "text": "Los disparos atraviesan la instalación y nubes del extraño miasma verde brotan de la ventilación de cada cuarto.\n\nTe estás quedando sin tiempo.",
       "file": "78004-front.mp3",
       "inputHash": "a07cfa3396141ff27a0b223913c26c26b8f47e9d7562d9a233f27fb57f0fbb45",
-      "bytes": 193558,
-      "sha256": "a492b5c1fc0342905e5cf03ddce4409e37d5b2f0d8375ff39dddc95601c0c60c"
+      "bytes": 165137,
+      "sha256": "504b5655cf6491214fd2d93dc1f4f655aadab99d264fabeb02a33c01cc335ced"
     },
     {
       "code": "78004",
@@ -63,8 +68,8 @@
       "text": "La maldita niebla está por todas partes. Los agentes y los extraños seres se ahogan y desfallecen por igual. Te agarras el pecho y tratas desesperadamente de seguir moviéndote, aunque sea un solo paso. Entonces tus piernas fallan y todo se vuelve negro.",
       "file": "78004-back.mp3",
       "inputHash": "8e7d59a3b5587d85809bbef56f3c0b5a76ed07db958277543b53ba9d9c60e096",
-      "bytes": 348203,
-      "sha256": "418206df6b17080e714ae3082806df6b9d80dd7e9953ab831e2d1cead1856e06"
+      "bytes": 303064,
+      "sha256": "548e55fc3cd5102eda73998dd9347af876607af0ab23cd629b79238bb1a81c24"
     },
     {
       "code": "78005",
@@ -72,8 +77,8 @@
       "text": "Estés donde estés, debe de haber una manera de salir. A falta de una idea mejor y con la extraña neblina emponzoñando por momentos, empiezas a romper barricadas buscando una salida.",
       "file": "78005-front.mp3",
       "inputHash": "bbe27fc10b8ad12fa5fbbb58d1805d9b97ccc54fc61da0cb1220b4dfb9ad2467",
-      "bytes": 261685,
-      "sha256": "1e7c1638b9e44eb32755b29c0bdf682a11d876055eabfe52151f7649cf6020ac"
+      "bytes": 228249,
+      "sha256": "4eb7d7f8e35b86ea558f584ede805c9af7839fddbd44d9a53aaaa176ca85c497"
     },
     {
       "code": "78005",
@@ -81,8 +86,8 @@
       "text": "Retiras las últimas sillas apiladas y con sumo cuidado te adentras en la habitación. Todo el suelo hasta tus rodillas está cubierto por un miasma verde, y el cuarto rezuma un olor agrio. Por el extraño equipamiento y los diagramas que ves, debes encontrarte en el laboratorio de los horrores. Y los extraños maniquíes no te ayudan a aliviar esa imagen. Pero… eso… eso no son maniquíes. Varias personas permanecen arrodilladas entre la neblina, completamente catatónicas. Debes escapar de aquí.",
       "file": "78005-back.mp3",
       "inputHash": "6087e3e4189c0c20b8612765ac731b2bdfd032a935870c5b133a7729c37664a6",
-      "bytes": 679644,
-      "sha256": "8647aedc6092bdcf7074fc530ccd33bd099ed2d19561e105905b9ba59aad3ce2"
+      "bytes": 591038,
+      "sha256": "7bba366c4558a82d12c48663fe16d4762fc250789a7849985ce78c3d1e60623a"
     },
     {
       "code": "78006",
@@ -90,8 +95,8 @@
       "text": "Estás en alguna especie de instalación científica, en mitad de un enorme desastre. Las barricadas improvisadas entorpecen tu exploración, y una auténtica montaña de obstáculos impide tu salida por el vestíbulo.",
       "file": "78006-front.mp3",
       "inputHash": "b4128bbeadf3e35e72043569e3f2c9d12f87a370dc9e5b29792db8c93b306f9c",
-      "bytes": 290942,
-      "sha256": "a46a99125dfcd2bcf62216f268b0b8902f4db9a0dfbe5a7470db3da2f4523b8f"
+      "bytes": 253327,
+      "sha256": "83b263c3c71c9a93b34809d2d8efa7e2e76acbfec22fec15e9439777526c624a"
     },
     {
       "code": "78006",
@@ -99,8 +104,8 @@
       "text": "Si entraste a El Túnel desde el Pasillo destartalado:\nConsigues evitar las intensas defensas a través de un pasillo lateral. Te internas en un túnel atestado de agentes, asustados y armados hasta los dientes. Antes de que se den cuenta de tu presencia, un aullido resuena por toda la instalación y su líder comienza a gritar órdenes.\n\nSi entraste a El Túnel desde el Vestíbulo:\nFinalmente consigues deshacerte de la última de las barricadas y empujas la puerta del vestíbulo para pasar. Una estridente alarma se activa justo al lado de tu oído. Mientras te repones una afilada voz grita: “¡Acribilladles!”. Antes de que el pequeño grupo de agentes pueda comenzar a disparar, un terrible aullido resuena por toda la instalación.",
       "file": "78006-back.mp3",
       "inputHash": "0c2de735675396bff91b4de31cf2a0a3a10b1ebca0085524f0026f633788e282",
-      "bytes": 932092,
-      "sha256": "876293935046de30946912b02a827077d8d0bb9d27f11f0965864f84feee4b28"
+      "bytes": 810466,
+      "sha256": "7111b15e13d1d5d88c71dc3149830bf070f7623b91ba927218ac30b495cd5f99"
     },
     {
       "code": "78007",
@@ -108,8 +113,8 @@
       "text": "Una asesina en tu camino y un monstruo pisándote los talones. ¿Con cuál te la jugarás?",
       "file": "78007-front.mp3",
       "inputHash": "b733e3b166bf1064448a0fa4780fc6379e0a2622eb779ee3d24c7a7acd171617",
-      "bytes": 104950,
-      "sha256": "f8708d6b6ac1e859b67818ff53acaf0a2cc6b91ab07d9fb40a240edea9d20c05"
+      "bytes": 91577,
+      "sha256": "6f5a88d8d1e212e38395c07b0b6a4c89b1cab31ef12682750548cc6fe0d03051"
     },
     {
       "code": "78007",
@@ -117,8 +122,8 @@
       "text": "Si la Agente Greyson está en la zona de victoria:\nLa líder de los agentes se tambalea y cae al suelo mientras grita una última orden: “¡Dispersaos!”. Los desmoralizados agentes asienten y abandonan la lucha. Con esos horrores aún acercándose, decides seguir su ejemplo. Subes por una destartalada escalera en espiral para acabar saliendo por una trampilla…\n\nDe lo contrario:\nTan pronto como la asquerosa criatura exhala su último aliento, la agente de la chaqueta se gira hacia ti: “Creo que le debo una copa, y tal vez también una disculpa. No parece ser uno de los terribles engendros contra los que hemos estado peleando. Al menos todavía no. Me llamo Greyson. Déjeme acompañarle hasta la superficie mientras mis hombres arreglan este desaguisado.”",
       "file": "78007-back.mp3",
       "inputHash": "e521f1aeae86264f5503c7714f9d747ee28a66b77604916252fb0bf7c48dbe3e",
-      "bytes": 913701,
-      "sha256": "2a549a66cbd05a8407ea56b0e373106e83e513be0f9aa616ed80cbc95044a275"
+      "bytes": 784135,
+      "sha256": "c4827aa0d51ba3e9f61cf97c1d35c0f67ef7c408d3cc7077737093e2332c6786"
     },
     {
       "code": "78020",
@@ -126,8 +131,8 @@
       "text": "Una extraña miasma se cierne sobre Arkham, y con ella, un miedo irrefrenable. La gente corre por las calles presa del pánico, y gritos sin dueño atraviesan la niebla.",
       "file": "78020-front.mp3",
       "inputHash": "4e410bd8c0f4e0613e369208484e95fb6e2a274764d3240f5956262656ffb8eb",
-      "bytes": 283419,
-      "sha256": "1f452cdc8bf72949d5d07ccda66a2f3f0d0d1a342f2382880b72c1c461aa1265"
+      "bytes": 237444,
+      "sha256": "238a689d7def1429ad11e3e6409496c2bac0510bfd6f50186f9fc6c005ebe4c7"
     },
     {
       "code": "78020",
@@ -135,8 +140,8 @@
       "text": "Surgen gritos de cada boca putrefacta, pero sólo el miasma escapa de sus pulmones hinchados.",
       "file": "78020-back.mp3",
       "inputHash": "860f458b8d24bc07fdce9481ab6e4a66c3d8c35c4b7fa7687edaf8ef6f296676",
-      "bytes": 134207,
-      "sha256": "5f58e89aa775b28eca0f43c2f51d532fd8e882fffecee2735eb601ce7c3d0088"
+      "bytes": 116654,
+      "sha256": "942308337ae14e03e14a33c6cbd19f1abb3524c2e9ef5b3a26c4960efda7d792"
     },
     {
       "code": "78021",
@@ -144,8 +149,8 @@
       "text": "Mientras estás dando el máximo para proteger la ciudad, un horrible ser surge de entre la extraña niebla, para extender más y más corrupción con cada protuberancia palpitante.",
       "file": "78021-front.mp3",
       "inputHash": "ce267b303e27c3226de5fb2a545d984876a4b5e555b7d87429c653cf651886da",
-      "bytes": 224069,
-      "sha256": "fb27e5ccac0affc585daa2fe2f33c51912841388b055c3d1854c6c959d6719a0"
+      "bytes": 195231,
+      "sha256": "c2c78f8800dca1005037c293faaf399cc602ba80fdd6a8df03f57ac67661a1d1"
     },
     {
       "code": "78021",
@@ -153,8 +158,8 @@
       "text": "Según el miasma se esparce, se va volviendo cada vez más densa. Acabas por encontrar auténticas dificultades para respirar. A medida que el vapor venenoso te abrasa los pulmones, buscas el refugio más cercano para reposar y planificar tus próximos movimientos.",
       "file": "78021-back.mp3",
       "inputHash": "4700545e10c0c55cd17a57f089f2d39a73acb928154daecf75e2a29f3dfe7d19",
-      "bytes": 379967,
-      "sha256": "1d921109c1e543ff9eeeae5da751aff175ce424026e3921276ffca3c2b7b9e7f"
+      "bytes": 323126,
+      "sha256": "55952915bbea13ad1f7b622fedd1a338bf2192bfa4c9e0ae0c55f7ac5bdfb3e1"
     },
     {
       "code": "78022",
@@ -162,8 +167,8 @@
       "text": "La ciudad es un hervidero. Azuzado por Hibb, decides ayudar a tantas instituciones —y ciudadanos— como puedas.",
       "file": "78022-front.mp3",
       "inputHash": "659451cf3dd82def3e79ac6a26eb5902e8a1eeb2c9556dacc2ea8ed6abfb602c",
-      "bytes": 163883,
-      "sha256": "68ce862f452f1447d8eb3642267c07a4e4682f4cf20279e44f96ebe531fa42a0"
+      "bytes": 142568,
+      "sha256": "6601c9f8e2ff2904e2de98de44e9ff95c5afaf3f227007cb709008c574485cd0"
     },
     {
       "code": "78022",
@@ -171,8 +176,8 @@
       "text": "Lo has hecho lo mejor que has podido. Has salvado a todos los que has podido. No hay nada más que puedas hacer por esta gente para ayudarles a pasar la noche. Te refugias en una casa cercana y planificas cuáles serán tus próximos movimientos…",
       "file": "78022-back.mp3",
       "inputHash": "8a0bc3e1c72bfa038584a4bff43f5aaf49cb8a67f73443fa127bbcc11d586a02",
-      "bytes": 379967,
-      "sha256": "02a6796ad39b3f83a3f3ac727322cf63acad47aed76e1ed5ea2aea8de5ebc8b1"
+      "bytes": 324380,
+      "sha256": "2213d7a09e58aefb8acab8cd60428f28f90639b39e3fa15196d494d4328a0940"
     },
     {
       "code": "78048",
@@ -180,8 +185,8 @@
       "text": "La vetusta mansión de ladrillo se encuentra en un estado lamentable, aunque parece claro que alguien ha estado viviendo allí por mucho tiempo. Más preocupante es la cantidad de lo que parecen ser cadáveres que se encuentran esparcidos por toda la casa...",
       "file": "78048-front.mp3",
       "inputHash": "e080fc5aa22f4bac5460edac31974b6dd68634b67756727b10a35f5c23f51b42",
-      "bytes": 301809,
-      "sha256": "930285911a848c5a1ed64ab8d2dbabc68373248f6eb86458e8f13314d99446c3"
+      "bytes": 260850,
+      "sha256": "ae96be6a93c9b3657349ad42fc6f6a567a14a6a3b0ff103d377a25c0952b882e"
     },
     {
       "code": "78048",
@@ -189,8 +194,8 @@
       "text": "Oyes el sonido de un interruptor, y algunas máquinas empiezan a funcionar. Desde algún lugar de la mansión, un brillante, luminoso y verde líquido fluye por unas tuberías hasta un cuerpo inerte en una mesa. Un cuerpo que convulsiona, pero que después se levanta con algo similar a “vida”.",
       "file": "78048-back.mp3",
       "inputHash": "ae6cd4b2388a4998cf34c76553cb6f6acab3d83f02642a5e363c52db113dad47",
-      "bytes": 379967,
-      "sha256": "d79041d8a67c3b88ea6307be575fc96d70ca4689804e347647d2baa606d37319"
+      "bytes": 330649,
+      "sha256": "f59a4fd0548167a5c234eef99830194cd30ff2dd8349435172f41d2cf5bb121d"
     },
     {
       "code": "78049",
@@ -198,8 +203,8 @@
       "text": "El operativo Delta-Dos parece haber estado experimentando con una manera de levantar a los muertos. Cualesquiera que sean sus motivaciones, los resultados son violentos, están desbocados y en tu camino.",
       "file": "78049-front.mp3",
       "inputHash": "b2fe24fc7d5a7a14cfa4195fe0d4eff4c8a194d66f14ad99ebde0a85c4e3b4fb",
-      "bytes": 282583,
-      "sha256": "66d1dc5e7698a07b02511fafbdd62d04f9ebf75715d047b57fda243eb226f5b9"
+      "bytes": 246222,
+      "sha256": "3fa7aabd669ecaeb4f3c49defee489178468dad377b8e47fb873db69adf99a0a"
     },
     {
       "code": "78049",
@@ -207,8 +212,8 @@
       "text": "“¡Tengo un montón más de cadáveres en el lugar del que vino ese! ¡No me pongáis a prueba, mequetrefes!”\nWest activa otro interruptor, y otra de sus horribles criaturas cobra vida con estertores y gritos.\nLos Sastres responden con una lluvia de balas, y un terrible pensamiento te asedia. Los agentes, West o tú... Alguien va a morir esta noche.",
       "file": "78049-back.mp3",
       "inputHash": "34c86aaf3a41627d05843e8ea4bfeee1d5dc694ce49de4c21bfd56f02be88a4d",
-      "bytes": 468575,
-      "sha256": "57ef241febbdc575ffdca948b4c7a974e9ec61bdaa7f952b4c0129017e4fa8af"
+      "bytes": 400866,
+      "sha256": "6d83e83e29d51d5759e0beef6323b4533c67d983483a30f64cbf5ba7987a95c4"
     },
     {
       "code": "78050",
@@ -216,8 +221,8 @@
       "text": "Los cadáveres andantes asedian el edificio. No importa cuántas veces los reduzcáis a un amasijo de carne, se levantan y vuelven a la carga.",
       "file": "78050-front.mp3",
       "inputHash": "28865353b89aa403a5f5e6d8cbdc231b8f6472b8d2fe18214ba09aa8e76cbdc0",
-      "bytes": 165972,
-      "sha256": "58a3bc78379ad2771a4fc79e423797fa824aacd219aea181de9e4081e1174bb4"
+      "bytes": 144657,
+      "sha256": "340a9ba1e43ff35c9bd9f44685fe7a11c63fd7bee168765e1351b39283f4008c"
     },
     {
       "code": "78050",
@@ -225,8 +230,8 @@
       "text": "Más líquido verde burbujea sobre vuestras cabezas a través de las tuberías camino de incontables camillas, cuyos ocupantes pronto comienzan a moverse.",
       "file": "78050-back.mp3",
       "inputHash": "0532509e2eb030aa6856101cbdbf63c0ad834e5b5d4c8f132c98fe08467f6271",
-      "bytes": 224905,
-      "sha256": "5525338b1c75c7929394d2d9d92c3d0f36da119e7f173fdbde071e62703b9f9c"
+      "bytes": 195648,
+      "sha256": "1ffc5b4269e21541953c2e193f71eb32342fe19796e9650e77164dc0be890c24"
     },
     {
       "code": "78051",
@@ -234,8 +239,8 @@
       "text": "Mientras investigas tranquilamente la estancia en busca de pistas sobre West, la figura en la camilla en la que activó los pernos se mueve. En unos instantes, está frente a ti, gruñendo y chasqueando la mandíbula. Lo realmente aterrador viene cuando eres consciente de que a este centinela le falta la mayor parte de su cabeza.",
       "file": "78051-front.mp3",
       "inputHash": "3dfd1f7ad4ca557fea34484c9b4cc3110c1b27b1c852698ab79de49a50d86c36",
-      "bytes": 409643,
-      "sha256": "8b14188b7daaf7c4c14794695d4f0f3307d4a79afe45ade2b60d380abbf0873d"
+      "bytes": 356563,
+      "sha256": "53eaed7bcca91d738b9dca7afcb813d9c9e82be8373c99bb01d38ea03b104329"
     },
     {
       "code": "78051",
@@ -243,8 +248,8 @@
       "text": "Según te deshaces del guardián moribundo, oyes a un agente llamando a gritos al Dr. West. Su voz proviene de algún lugar en el interior de la mansión: “¡No volveré! ¿Me oyen? Tú, mindundi de la Agencia, dile a Greyson que se busque a otro genio para arreglar su desaguisado.”\nDe pronto, un sonido macabro se oye a tus espaldas. Te giras para ver que el cuerpo que acabáis de acribillar está en pie frente a vosotros.",
       "file": "78051-back.mp3",
       "inputHash": "c538c567dac85e48112ad8a243ba7499c432e6af58f21226fbd47d22c5b8d6ea",
-      "bytes": 557600,
-      "sha256": "def6c40463d56d67e54a34723f977c5b11d6a77032a3adcd2a0142995f5b07ba"
+      "bytes": 471502,
+      "sha256": "61301c7f253dfc580371b89da038d26902329f4a83543d87e272b517eda655a9"
     },
     {
       "code": "78052",
@@ -252,8 +257,8 @@
       "text": "Antes de que puedas empezar a buscar a West, un grito capta tu atención. Un agente es levantado en vilo por una enorme figura que desciende pesadamente por las escaleras.\nSegún ves cómo el pobre agente es desmembrado, caes en la cuenta de un detalle: el pesado defensor carece de cabeza.",
       "file": "78052-front.mp3",
       "inputHash": "f26c5f92d706552f0afdcda7c179aae11c77bfbc6e774684fe160388f0302bd7",
-      "bytes": 379967,
-      "sha256": "ef419d58cfa2920bc66b9169e09de88485d8eae55c8adfde24fea3e5dfb9a640"
+      "bytes": 330649,
+      "sha256": "6b73d694a4b9499238a1bb02015fbd26fa7ba1d7767e5eb2f5a12f3ae14569b6"
     },
     {
       "code": "78052",
@@ -261,8 +266,8 @@
       "text": "Según te deshaces del guardián moribundo, oyes una voz familiar que proviene de algún lugar en el interior de la mansión: “¡No volveré! ¿Me oyen? Tú, mindundi de la Agencia, dile a Greyson que se busque a otro genio para arreglar su desaguisado. ¡Ichabod, deshazte de esos niñatos!”\nDe pronto, un sonido macabro se oye a tus espaldas. Te giras para ver que el cuerpo que acabáis de acribillar está en pie frente a vosotros.",
       "file": "78052-back.mp3",
       "inputHash": "419527984fa0fa1408aadc64fec7b7bbe4d77058526bb368326ec827bb81bfdf",
-      "bytes": 580588,
-      "sha256": "ff2a2ae80adbee56259e3694a276b5936a8c08f0ded7f217edda73e6b7b8e3bc"
+      "bytes": 497415,
+      "sha256": "cecc519c26ddf9847c6829fbe36aad36c84360c8f4a35ca316479d44291249c2"
     },
     {
       "code": "78053",
@@ -270,8 +275,8 @@
       "text": "El activo Delta-Dos es el Dr. Herbert West, uno de los médicos que te atendió en el Hospital de Santa María. El doctor se ha encerrado tras una serie de complicados mecanismos mientras sus horribles lacayos hacen su trabajo.",
       "file": "78053-front.mp3",
       "inputHash": "ea0b2825eea611628ca6fc38a67bbae1e1d4a999560ace6a6835cde736444568",
-      "bytes": 277567,
-      "sha256": "f9b7b6ddc5e31f54269eee7a884046a86e7d1e645b718df6a91d1e160a08f580"
+      "bytes": 241624,
+      "sha256": "22c28ebae85a5d1b2d88e98b1053fa7873101bf5e304ef22d59ed5c8db7b9321"
     },
     {
       "code": "78053",
@@ -279,8 +284,8 @@
       "text": "Tan pronto como el resto de mecanismos de la puerta fallan, embistes con tu cuerpo la tabla de roble. Se comba y finalmente cede, mandándote de bruces contra el suelo. Taladrándote con la mirada, notas unos intensos ojos azules. Unos ojos que recuerdas de tus últimos instantes en el Hospital de Santa María.",
       "file": "78053-back.mp3",
       "inputHash": "3c0a25db613d47f8846bf53439e696f154cae4d3da5832b70fba6e90cdac5399",
-      "bytes": 379967,
-      "sha256": "4d4ff450cbbb6d28c1bf014cc3298f3a91fa1ae5a429e641bb6705e6cc07b1a8"
+      "bytes": 328977,
+      "sha256": "d6dd449c5c2d8f20cad0b5778813350f654781e4200e0c1a73a0d8ef062d1121"
     },
     {
       "code": "78054",
@@ -288,8 +293,8 @@
       "text": "Te encuentras cara a cara con la última persona que viste antes de despertar en aquella morgue. Si alguien tiene respuestas, ha de ser él.",
       "file": "78054-front.mp3",
       "inputHash": "178fa39b3db6ca3f0a73aac6aecafb09c5eff1013b8baff3b3a018fb5316501b",
-      "bytes": 161375,
-      "sha256": "6c961efd2dbd9a31c05e0f8b99731a562a56fb7af6480a9180f5cf3bd633d16d"
+      "bytes": 140896,
+      "sha256": "63daab80769dc6696592fa1fcea936afa0c488b473396d1e01a58b7ee572e31b"
     },
     {
       "code": "78084",
@@ -297,8 +302,8 @@
       "text": "Una procesión de infectados va detrás de una bizarra abominación a través de la aterrorizada ciudad.",
       "file": "78084-front.mp3",
       "inputHash": "25265ce2588168da062ba3a723a7d41f53fab5e656b3973cc7a43351b41259ce",
-      "bytes": 131700,
-      "sha256": "f5fe9a89635306e37a5f0531f6ad6099d60957a72923f00c7861162af0fbae1f"
+      "bytes": 114982,
+      "sha256": "f708e9efd731aff90b8ad700a54d4ce4a6cded78d0a37d45c428d08d5c61b046"
     },
     {
       "code": "78084",
@@ -306,8 +311,8 @@
       "text": "Uno de los integrantes de la procesión se detiene entre terribles convulsiones. La procesión se detiene un instante rodeando al pobre ser. Observas con terror abyecto como la carne se le desprende de los huesos, mientras su voz no pasa de cantar la letanía.\nAntes de que la horripilante visión pueda afectar a la muchedumbre infectada y apagar su celebración, otra figura ocupa su lugar.",
       "file": "78084-back.mp3",
       "inputHash": "45e960f5b3cb42e42c197d75797086878835518c1919376e8cad62b4866cb659",
-      "bytes": 515804,
-      "sha256": "6f59632342dd724408e6dc8ed24fa63fd20fcf6987b54b73e5e6f4f140dcefed"
+      "bytes": 447678,
+      "sha256": "5aab2e05a1f19d50cf0276ef518b50794f8d29ea62b5db59b126e71ae64c811b"
     },
     {
       "code": "78085",
@@ -315,8 +320,8 @@
       "text": "El horrible coro está alcanzando una cadencia febril. Tu tiempo se agota.",
       "file": "78085-front.mp3",
       "inputHash": "079a5806f8e03aaad0c68d698138c76a0b3edcaaf22211d16c0ab95e37377edf",
-      "bytes": 116235,
-      "sha256": "79f4e5ce2fffae6255a4e75fcc6c763bb9aa079bb81a4bea5aefcb39bd545756"
+      "bytes": 101190,
+      "sha256": "2c91ad2e0f377869d58d92ba853fee27368f497392628e2e2952059900498aba"
     },
     {
       "code": "78085",
@@ -324,8 +329,8 @@
       "text": "Los cánticos resuenan ensordecedores. Caes de rodillas, incapaz siquiera de moverte. En ese momento, por encima del éxtasis coral, oyes una voz que grita “¡Fuego!”\nUna gigantesca explosión sacude la ciudad. Después otra. Y otra. La procesión al completo, al igual que varios edificios de las inmediaciones del sacerdote, son destruidos por una intensa lluvia de fuego de mortero.",
       "file": "78085-back.mp3",
       "inputHash": "dd9f7a7373dd0b63a2aa1bb18c0c85c70cbfffa099cc4c80a3d63a85b0fd0015",
-      "bytes": 472336,
-      "sha256": "ca6f1964c0e05f828b28f328888c6328ebdf5678563b9d9c100b200decac9a34"
+      "bytes": 401702,
+      "sha256": "e7551a0a2d2b580ffd08dcbdcf0bfe190e19fb943feddfdf7750a000e344f72d"
     },
     {
       "code": "78086",
@@ -333,8 +338,8 @@
       "text": "Observas a una agente mientras dispara al horrible sacerdote. El fuego del arma parece no tener ningún efecto sobre él, y con un chasquido de su brillante cola, la agente se une al siniestro coro. Debe de haber alguna otra forma de derrotarlo...",
       "file": "78086-front.mp3",
       "inputHash": "00e3951551353529aeab5dc1468b3a20a30fc9e44fb776aba19d8ba1c475e465",
-      "bytes": 316856,
-      "sha256": "81919bf460449cde00bceea97f104b22f1e973d6121196913fd55c6ad27866f1"
+      "bytes": 273389,
+      "sha256": "e0f02731dce7299789d07650e951ab8df4915c8afc189d2e50742ec798a5e609"
     },
     {
       "code": "78086",
@@ -342,8 +347,8 @@
       "text": "Justo cuando empiezas a perder la esperanza en que alguna de tus habilidades sirva de alguna utilidad, observas como un ciudadano iracundo conduce un camión directamente contra el Sacerdote. Mientras que el impacto inicial y la explosión no parecen dañar lo más mínimo a la bestia, la criatura no cambia su trayectoria para evitar el accidente. Con horribles gritos desgarradores, el grotesco monstruo se arrastra directamente hacia las llamas del accidente. Según aparece por el otro lado, ves que ha comenzado a sangrar.",
       "file": "78086-back.mp3",
       "inputHash": "125825fe00b0da5fe24ae2a95e7b3e97878950015ef3b498b35c8506e19339e7",
-      "bytes": 633251,
-      "sha256": "a09c7830448a6ee811623f45e6263911b08b6eb8a23ae838eb7487e14fb18912"
+      "bytes": 547570,
+      "sha256": "76576cb649ebcaae9c92de67ea6c02aed1f078d8a9ba837770fda8e3208a508c"
     },
     {
       "code": "78087",
@@ -351,8 +356,8 @@
       "text": "Por fin das con la solución. ¡Si puedes construir grandes barricadas en el camino del Sacerdote, se hará polvo tratando de atravesarlas!",
       "file": "78087-front.mp3",
       "inputHash": "65d81b6257d7618049f9ae1496eb13852cf0eaba885906325981472372d5b8de",
-      "bytes": 192722,
-      "sha256": "043e05e42d934fd48ad12ef82fb7807263960a2925a67b6360fbfad5c3af9cc8"
+      "bytes": 168063,
+      "sha256": "525bd62d5d41d34ab351957d04586fd6b04e549986b5cfa08f6ac6c040688c95"
     },
     {
       "code": "78087",
@@ -360,8 +365,8 @@
       "text": "Con un grito terrorífico, la cabeza del sacerdote es arrancada de su retorcido cuerpo. Un cuerpo que comienza a expulsar humo para acabar explotando en un sangriento desastre. Las visceras comienzan a ascender hacia el cielo...\nLos fieles entonan una última estrofa para después caer al suelo entre convulsiones.",
       "file": "78087-back.mp3",
       "inputHash": "e812ff5ee848037219b3b171f028877225c9d43366ad8fca85121b0c8e73a66e",
-      "bytes": 405881,
-      "sha256": "9e247b9875b5969420994a97e0cdedb2f98f538463eff0604004fa2d8cac32fd"
+      "bytes": 353637,
+      "sha256": "b35783ada75aca5e27d88a75718be5bb5d70b0c5699e69b38c1127b05818c206"
     },
     {
       "code": "78112",
@@ -369,8 +374,8 @@
       "text": "La Instalación Brook. Donde comenzó tu día y donde los Sastres llevan a cabo extraños experimentos. Si West dice la verdad, las respuestas que buscas deben estar tras las puertas del complejo, en el Laboratorio Alfa...",
       "file": "78112-front.mp3",
       "inputHash": "d34c0bc9542ad93bc1cdb24dab5220e2d246bf2fd6ce546be799864394e172c0",
-      "bytes": 264193,
-      "sha256": "69babc4f8fcf443728c0cca757d1e46a077998a7a0283e75f39c67d28206a17e",
+      "bytes": 229921,
+      "sha256": "f70fb8b8c92c566823fa007dd2ec39b87e59fb06962deeb391af8d1b15529dd8",
       "credits": 87
     },
     {
@@ -379,8 +384,8 @@
       "text": "Tu artimaña se ha venido abajo. Multitud de agentes de los Sastres se internan en la instalación como un enjambre de abejas furiosas. Más vale que te des prisa, no querrás enfrentarte a su reina.",
       "file": "78112-back.mp3",
       "inputHash": "a40dc429f73b776b46cf97ac2801b6d8e1a940a89030d336b58601899d4ae093",
-      "bytes": 272970,
-      "sha256": "99ca6d88761bb5d9f916695615a4154dd6a1b3ad01a48f65eec4f7c03d41429a",
+      "bytes": 231175,
+      "sha256": "4e661a29d1a116ab25e62ca5e92ae300e299ded5675c1813fd73c7ab7ab1335b",
       "credits": 78
     },
     {
@@ -389,8 +394,8 @@
       "text": "En unos instantes, el lugar está lleno de Sastres sedientos de sangre. Lo único que te consuela es que ellos están tan apurados y exhaustos como tú.",
       "file": "78113-front.mp3",
       "inputHash": "c2d1a3d9e9ebd351b2fd797874ce01fa46aeec9024064ab0afbe1854f33ce57a",
-      "bytes": 198573,
-      "sha256": "36d7a3b5cacf7df8db89b57b1b7274d63525aeb7dcfea24a3025115843b60e8f",
+      "bytes": 173079,
+      "sha256": "210e6677cc6453c068a430617f11d64e35c18b3d3c7c869f4d4294ad877c9a4a",
       "credits": 59
     },
     {
@@ -399,8 +404,8 @@
       "text": "Un ensangrentado Agente Martínez aparece tambaleándose por el túnel. \"WEST! Será mejor que tú y tus degenerados compinches os larguéis ahora mismo de aquí, o juro que ni vuestro maldito brebaje será capaz de devolveros la vida cuando haya terminado con vosotros.\"\nLos Sastres acuden rápidamente a ayudarle, pero se endereza solo. \"Estoy bien. Simplemente tenemos que terminar con esto antes de que a esa... cosa... le de por bajar aquí.\"\n\"Y matad a esos traidores que van con West!\"",
       "file": "78113-back.mp3",
       "inputHash": "dbb48f850bd67f4eafe8c0f72bd91241d9e8dba2086e5dd4c222ca2d93b498c3",
-      "bytes": 650387,
-      "sha256": "74bd7f6fe0e94f1edf86346cc309da178c49fcc05ba9261575b3d968192a350f",
+      "bytes": 552586,
+      "sha256": "e5228006dd7fb50f7d2fcd9100f8abbed1ed8e01ca9d112b842d43e9cf3a78c6",
       "credits": 193
     },
     {
@@ -409,8 +414,8 @@
       "text": "El agente al mando ha desmontado vuestra treta y ha bajado con la intención de veros muertos. Pero de momento no es que lo esté haciendo demasiado bien...",
       "file": "78114-front.mp3",
       "inputHash": "f1f4ec2950cb9b96b754eec62db05393b5ee3515f6f8c955c52ac6c0f00ce20e",
-      "bytes": 186870,
-      "sha256": "ff49b8568470cb842ef9f4063b40a0fb6909497a95cad777b79d501d74ba9e49",
+      "bytes": 162630,
+      "sha256": "5a893e74675d7ceb52871608b00c1f863ff618abfdcaf589208756804940b483",
       "credits": 62
     },
     {
@@ -419,8 +424,8 @@
       "text": "Una explosión hace temblar la instalación y comienzas a oír gritos que vienen del túnel.\nUna horrible criatura con un rostro en descomposición asoma por la puerta del vestíbulo, entonces el marco de la puerta salta por los aires incapaz de contenerla.\n¿Cómo puede seguir vivo? ¿Y cómo ha conseguido dar contigo?",
       "file": "78114-back.mp3",
       "inputHash": "33d537717c5d27f9c8d53e7b2645bb2503881cda3c19a14830ff5b7bc864d436",
-      "bytes": 411314,
-      "sha256": "975f899a61790ffb58792075df263ce6b39c37cb206b63d56c915248dff34c3c",
+      "bytes": 356981,
+      "sha256": "9385e0d573ff7abbc7bbaefb4a5cae9cea703009cecac6843bfd87d1ad80ff6b",
       "credits": 124
     },
     {
@@ -429,8 +434,8 @@
       "text": "Ha vuelto. Atravesando la instalación y arrasando con cada forma de vida que encuentra. Necesitas encontrar lo que has venido a buscar cuanto antes.",
       "file": "78115-front.mp3",
       "inputHash": "029d813fae7ccb95f7404d21a35819ef0aa97cb3b272ad74aa481b9eb70c2fd1",
-      "bytes": 182273,
-      "sha256": "c713a82096c057cb1e67977169422d33f18559f111150480a3a8162a49849a5e",
+      "bytes": 158868,
+      "sha256": "ab7d669ee7095171614bcbee66936d2199876de40f003e5b9237fa363fed51ad",
       "credits": 59
     },
     {
@@ -439,340 +444,480 @@
       "text": "La instalación entera se estremece y los techos y muros comienzan a ceder. De pronto, consciente de cuán profundo te encuentras bajo la ciudad, buscas desesperadamente una salida. No tardas mucho en caer en que tu camino se ve bloqueado por la enorme masa creciente del Primero de muchos. ¿Por qué no puede simplemente morir?\nUn escombro del techo te golpea y te deja noqueado en el suelo. Según el cuarto va hundiéndose, llega a tus oídos una extraña voz que entona \"¡Ia! ¡Ia! ¡Yog-...!\"",
       "file": "78115-back.mp3",
       "inputHash": "ab2f657023cc471f64086b5961bca29fb4a2b3a775df15ce64e934107edb1eb5",
-      "bytes": 653313,
-      "sha256": "30e202252d52e4f4c9fcda482240320bc7a5ef394ef6f4b6c2eb80fa527782a3",
+      "bytes": 568468,
+      "sha256": "44f674e26c2b206a7aacd4bcff93f0b56e1e06986e46dee98be0ac52fdb6417c",
       "credits": 195
-    }
-  ],
-  "pending": [
+    },
     {
       "code": "78116",
       "side": "front",
       "text": "Una lejana ala de la instalación Brook es donde West llevaba a cabo su impío trabajo de levantar a los muertos. Su llave para el ala Alfa está dentro, pero tienes que darte prisa.",
       "file": "78116-front.mp3",
-      "inputHash": "575a2bcd30d57b3eb0f09864fbad758be94c3b6e8f77901f7d423673e40cfda7"
+      "inputHash": "575a2bcd30d57b3eb0f09864fbad758be94c3b6e8f77901f7d423673e40cfda7",
+      "bytes": 183946,
+      "sha256": "2029c664f39cc3d5125732d9270abb3f3f585976af91f6e27bda31890c2232a8",
+      "credits": 39
     },
     {
       "code": "78116",
       "side": "back",
       "text": "West te mira con sorpresa. \"¡Oh! Bueno, eso ha sido más rápido de lo que esperaba. La llave está en el mismo cajón de siempre. Desafortunadamente, no es lo único que vamos a necesitar. El Dr. Robison es un tipo excéntrico, pero vamos a necesitar una especie de blasón que hizo. El mío se perdió, pero seguro que el de Pickman estará todavía en el Laboratorio Omega.\"",
       "file": "78116-back.mp3",
-      "inputHash": "02f162ed433ce674357140d44cb67a553f6e3a6ee3573cb8c23101f4b64d4716"
+      "inputHash": "02f162ed433ce674357140d44cb67a553f6e3a6ee3573cb8c23101f4b64d4716",
+      "bytes": 367848,
+      "sha256": "aa886d31a81a6cf38cb2df4be2337601e74195044f70c8f974fdf9838344cb00",
+      "credits": 80
     },
     {
       "code": "78117",
       "side": "front",
       "text": "Pese a tu deseo de evitar el miasma, necesitáis explorar el ala Omega de la instalación Brook buscando la llave para abrir la puerta del ala Alfa.",
       "file": "78117-front.mp3",
-      "inputHash": "4bd95c0d41697ed3cdd860c978deb01e5b032e4857b6c4a5f110d52fc2af1fe7"
+      "inputHash": "4bd95c0d41697ed3cdd860c978deb01e5b032e4857b6c4a5f110d52fc2af1fe7",
+      "bytes": 141732,
+      "sha256": "d7224de124b54d4b08f0155c4d2676dcf94cd7e9b85d41e7682fc7875716dc4a",
+      "credits": 32
     },
     {
       "code": "78117",
       "side": "back",
       "text": "Con el blasón reunido, el hechizo que lo matenía separado se desvanece. Salís disparados hacia el Laboratorio Alfa. Al colocar el blasón en su lugar y girarlo, la boca del león revela una cerradura. Metes la llave de West y oyes un click sordo.\nLentamente la puerta se abre. Tras ella ves lo que parece ser un infinito pasillo lleno de puertas. Según avanzas, las paredes forman extraños ángulos y la gravedad parece cambiar. Al final del largo pasillo encuentras una puerta con una placa en la que apenas se puede leer: Robison Jefe de la Conjetura.",
       "file": "78117-back.mp3",
-      "inputHash": "0c4358360bee85e71dc78424b89d32fa931b3026c1c3f476f62028ee962222d6"
+      "inputHash": "0c4358360bee85e71dc78424b89d32fa931b3026c1c3f476f62028ee962222d6",
+      "bytes": 596471,
+      "sha256": "e334c573b2959586154e3e02db3231638764a88eb921ff353ebe995f0cf82069",
+      "credits": 121
     },
     {
       "code": "78118",
       "side": "front",
       "text": "Has desbloqueado la puerta tras la librería. Ahora todo lo que se interpone entre tú y las respuestas a todo lo que está ocurriendo es una galería sin fin de imposible geometría.",
       "file": "78118-front.mp3",
-      "inputHash": "f72af1836c2e0c46006be352de30e8194fe870c6dad0396817c94671d10680a1"
+      "inputHash": "f72af1836c2e0c46006be352de30e8194fe870c6dad0396817c94671d10680a1",
+      "bytes": 191887,
+      "sha256": "fa1b8926c94d115e1df6c77e04a6a28db51ba2d48a3a77fdbe09ff0c32e8a926",
+      "credits": 39
     },
     {
       "code": "78118",
       "side": "back",
       "text": "Entras en una sala que debería ser el laboratorio de investigación de Robison, pero... mientras que está llena de todo tipo de objetos rituales y demás parafernalia que esperabas encontrar, resulta que no está el doctor, y peor aún, no hay salida. Investigas todo el recinto volcando cajones y estanterías desesperado.\n\"¡Rápido, rápido! ¡Por aquí!\"\nMiras alrededor y te lleva un momento vislumbrar la mano de un hombre haciéndote gestos desde una esquina. El brazo atraviesa la pared a través de un dibujo de tiza de lo que parece ser un puente.\nSin otras opciones te acercas al dibujo de tiza y lo atraviesas mientras la mano tira de ti hacia el interior del muro y hacia algo más extraño todavía...",
       "file": "78118-back.mp3",
-      "inputHash": "074138a981f0ab23ea9683bb688c2707b116b1feccb16d9b6ab33ccce62fcdc3"
+      "inputHash": "074138a981f0ab23ea9683bb688c2707b116b1feccb16d9b6ab33ccce62fcdc3",
+      "bytes": 784553,
+      "sha256": "0028564a7fb542aa150a5d490215f2c94af8c3b56c799e21ebd3709b998aff78",
+      "credits": 154
     },
     {
       "code": "78152",
       "side": "front",
       "text": "Las llamas crepitan a lo largo de todo Arkham. Las fuerzas combinadas de la Llama Viviente y del Rey han venido para borrar todo rastro de Baalshandor de la ciudad. La guerra por Arkham acaba de comenzar.",
       "file": "78152-front.mp3",
-      "inputHash": "c6e76e4573cf3b11eabac9337e7c27b7b52401e50e635302fcac0720d461e29b"
+      "inputHash": "c6e76e4573cf3b11eabac9337e7c27b7b52401e50e635302fcac0720d461e29b",
+      "bytes": 222816,
+      "sha256": "88424139edc8740afebf19a115883791316f697bba32ef6f873d3b87f7af06af",
+      "credits": 45
     },
     {
       "code": "78152",
       "side": "back",
       "text": "Los gritos resuenan a lo largo de la ciudad, y atisbas a ver enromes siluetas entre las llamas. La segunda oleada ya está aquí.",
       "file": "78152-back.mp3",
-      "inputHash": "287f03bd31bd1a5566904cd6b7dcda59bfd78be0a125060eccdfc77b89e43a4a"
+      "inputHash": "287f03bd31bd1a5566904cd6b7dcda59bfd78be0a125060eccdfc77b89e43a4a",
+      "bytes": 140060,
+      "sha256": "f8426a7d34264cabf26ad5ef44991c289c01835e96635972e6672bb45b27a455",
+      "credits": 28
     },
     {
       "code": "78153",
       "side": "front",
       "text": "Extrañas monstruosidades atraviesan enormes portales abiertos. Tu preocupación aumenta al ver que colaboran mano a mano con los cultistas. Ha llegado la caballería.",
       "file": "78153-front.mp3",
-      "inputHash": "af084375333c02a0107ef86621981bae425d6be32c815a8a3117e8ae3237be03"
+      "inputHash": "af084375333c02a0107ef86621981bae425d6be32c815a8a3117e8ae3237be03",
+      "bytes": 189797,
+      "sha256": "1a5fc385cd22feca8473d07d9f1797bb69b04ec637f8ac04e5236bbbc4468b8e",
+      "credits": 36
     },
     {
       "code": "78153",
       "side": "back",
       "text": "Un chillido ensordecedor golpea tus oídos, seguido de una inmensa ola de calor. En ambos lados de la ciudad, las criaturas más temibles que hayas visto han llegado para encontrarte. Haber atraído la atención de las fuerzas invasoras no te alivia lo más mínimo.",
       "file": "78153-back.mp3",
-      "inputHash": "3cf72f21404cacc540b87fb97d3149efab66c9bd53d04499c991d2e4d44c4cf2"
+      "inputHash": "3cf72f21404cacc540b87fb97d3149efab66c9bd53d04499c991d2e4d44c4cf2",
+      "bytes": 315603,
+      "sha256": "2bd00d346fa442049cd309772523e087e3b4d1d40998e26dae50fe35bcd64cf2",
+      "credits": 57
     },
     {
       "code": "78154",
       "side": "front",
       "text": "Estás ante una situación límite. Debes cerrar ambos portales o Arkham sucumbirá a las llamas o a la locura.",
       "file": "78154-front.mp3",
-      "inputHash": "90160d078c886b3254129647808c654c8539f4f21a34b9776f6c8e312e66879f"
+      "inputHash": "90160d078c886b3254129647808c654c8539f4f21a34b9776f6c8e312e66879f",
+      "bytes": 117490,
+      "sha256": "72688fe5cb2e44737ad4bca6431298ab91db5f5aa83d47d50f44b5434a2ee889",
+      "credits": 24
     },
     {
       "code": "78154",
       "side": "back",
       "text": "Observas paralizado por el miedo como una inmensa mano alienígena, mayor que los edificios y que las avenidas de la ciudad, emerge de un enorme agujero en el cielo hacia el sigilo...\n\nObservas paralizado por el miedo como una inmensa extremidad en llamas, mayor que los edificios y que las avenidas de la ciudad, irrumpe desde el suelo bajo el sigilo y asciende hacia el cielo...",
       "file": "78154-back.mp3",
-      "inputHash": "add3de8568017488091e61b1550422e212b66cf369290888c9fc30045b0bf1d2"
+      "inputHash": "add3de8568017488091e61b1550422e212b66cf369290888c9fc30045b0bf1d2",
+      "bytes": 428870,
+      "sha256": "543c198b3ce949f7fda3bb770b39c9dc3747989b92f7347ad7966ec7795cf109",
+      "credits": 83
     },
     {
       "code": "78155",
       "side": "front",
       "text": "El asalto a Arkham aumenta rápidamente. Si esta ciudad tiene alguna oportunidad, necesitas encontrar y cerrar uno de esos horribles portales que no paran de escupir maldad sobre las calles.",
       "file": "78155-front.mp3",
-      "inputHash": "3b1683bfd39bf0e8050134af2af77d5140d3e9a12a1e99889336f38a6614de10"
+      "inputHash": "3b1683bfd39bf0e8050134af2af77d5140d3e9a12a1e99889336f38a6614de10",
+      "bytes": 208187,
+      "sha256": "948514b84e0b9d0a1962aeec40444372dd43c0282e45702521c1b56f192362f7",
+      "credits": 42
     },
     {
       "code": "78155",
       "side": "back",
       "text": "A pesar de las virulentas tormentas de fuego el campus de Miskatonic está relativamente entero. El ojo de la tormenta...\n\nSigues los indicios de la locura através de las calles de la ciudad. En algún lugar de la zona norte debe estar la respuesta...",
       "file": "78155-back.mp3",
-      "inputHash": "862b530829a6216d2ee991ae496ee279b8812596fed5daad67331c4fc4a29f86"
+      "inputHash": "862b530829a6216d2ee991ae496ee279b8812596fed5daad67331c4fc4a29f86",
+      "bytes": 278404,
+      "sha256": "b9152ebb01e7219e33c01c8b4077e6d622be7aefe4145c34a3a4a7cd818d125d",
+      "credits": 55
     },
     {
       "code": "78156",
       "side": "front",
       "text": "Has encontrado el lugar por el que las maléficas huestes inundan la ciudad. Si puedes cerrar la puerta, podrás librarte de la mitad de las fuerzas invasoras.",
       "file": "78156-front.mp3",
-      "inputHash": "b9479f1f19d067377ac4915a4d533b1890af0682854c28609b1a46d0d3027554"
+      "inputHash": "b9479f1f19d067377ac4915a4d533b1890af0682854c28609b1a46d0d3027554",
+      "bytes": 153853,
+      "sha256": "49be869c7ec79798716dd3901fe190b37d4e575b7e28c690bd75bd597dfed214",
+      "credits": 35
     },
     {
       "code": "78156",
       "side": "back",
       "text": "Usando una serie de brebajes químicos que encuentras por el edificio, consigues aplacar las llamas. Además bosquejas unas runas protectoras en la pizarra. El portal a Fomalhaut desaparece de la existencia.\n\nConsigues convencer a los transeuntes enloquecidos de que lo que están viendo es una performance de vanguardia. Mientras, usas pintura del almacén para tapar los símbolos y acabar para siempre con el portal.",
       "file": "78156-back.mp3",
-      "inputHash": "07359bf349bf5d0524e83bf28acaa7a76bc8a0f09bc6724a710692ba307a67f3"
+      "inputHash": "07359bf349bf5d0524e83bf28acaa7a76bc8a0f09bc6724a710692ba307a67f3",
+      "bytes": 501595,
+      "sha256": "94526ae0a74672f829c28ca27f639920ab09597ca1b8382d64578d758c8f706a",
+      "credits": 91
     },
     {
       "code": "78157",
       "side": "front",
       "text": "Con uno de los bandos alejado de Arkham, encontrar el segundo portal debería ser más sencillo. Pero no te puedes relajar, ya que las fuerzas invasoras al ver lo que has hecho se vuelven más feroces.",
       "file": "78157-front.mp3",
-      "inputHash": "66166b37f4230177565fa937f131dcbf348c9bcde7fcc900e3e816d7bbd6086f"
+      "inputHash": "66166b37f4230177565fa937f131dcbf348c9bcde7fcc900e3e816d7bbd6086f",
+      "bytes": 189797,
+      "sha256": "db53717dd400a1c651335968f684b0a765aded8cce16ca7b85307f7838e410f5",
+      "credits": 44
     },
     {
       "code": "78157",
       "side": "back",
       "text": "A pesar de las virulentas tormentas de fuego el campus de Miskatonic está relativamente entero. ¡El ojo de la tormenta! Pero mientras buscas por el campus un coloso llameante atraviesa los muros del Edificio de Ciencias.\n\nSigues los indicios de la locura através de las calles de la ciudad. En algún lugar de la zona norte debe estar la respuesta, ¿pero dónde? Tu pregunta recibe respuesta cuando una gigantesca figura hace volar por los aires el tejado del Teatro Ward.",
       "file": "78157-back.mp3",
-      "inputHash": "69ab1570c94e78e9cc4be8a5c5e0764b00fadd6cdda072de011d2b1c00b98da5"
+      "inputHash": "69ab1570c94e78e9cc4be8a5c5e0764b00fadd6cdda072de011d2b1c00b98da5",
+      "bytes": 509536,
+      "sha256": "c81da87b7500f0ba0801e19bddb3237b22a61980c4e6dc3733e9da4730216bb5",
+      "credits": 103
     },
     {
       "code": "78158",
       "side": "front",
       "text": "¡Has encontrado el último portal! Ahora todo lo que tienes que hacer es superar a un monstruo ciclópeo y cerrar la brecha.",
       "file": "78158-front.mp3",
-      "inputHash": "b8d776f4d03b0e070d9a393a11a6e09f5e128962cb84ea4259522e20a6cf92fa"
+      "inputHash": "b8d776f4d03b0e070d9a393a11a6e09f5e128962cb84ea4259522e20a6cf92fa",
+      "bytes": 124177,
+      "sha256": "7935f0499bedac30dfe822cd844a694683da49bac09c8fff0cc0fa4e523ac34e",
+      "credits": 27
     },
     {
       "code": "78158",
       "side": "back",
       "text": "Usando una serie de brebajes químicos que encuentras por el edificio, consigues aplacar las llamas. Además bosquejas unas runas protectoras en la pizarra. El portal a Fomalhaut desaparece de la existencia.\n\nConsigues convencer a los transeuntes enloquecidos de que lo que están viendo es una performance de vanguardia. Mientras, usas pintura del almacén para tapar los símbolos y acabar para siempre con el portal.",
       "file": "78158-back.mp3",
-      "inputHash": "07359bf349bf5d0524e83bf28acaa7a76bc8a0f09bc6724a710692ba307a67f3"
+      "inputHash": "07359bf349bf5d0524e83bf28acaa7a76bc8a0f09bc6724a710692ba307a67f3",
+      "bytes": 501595,
+      "sha256": "94526ae0a74672f829c28ca27f639920ab09597ca1b8382d64578d758c8f706a",
+      "credits": 0
     },
     {
       "code": "78182",
       "side": "front",
       "text": "El suelo tiembla.\nSe acerca.",
       "file": "78182-front.mp3",
-      "inputHash": "ccb0870f9bec0346d6e6b6f31fb15bfcb72513caf828ee8768ede7f3ca8ec8ff"
+      "inputHash": "ccb0870f9bec0346d6e6b6f31fb15bfcb72513caf828ee8768ede7f3ca8ec8ff",
+      "bytes": 48945,
+      "sha256": "46cb707972fd663a6bea7ff0ba64a39a8cf750cca974a96447bf5a1b5ad63d51",
+      "credits": 6
     },
     {
       "code": "78182",
       "side": "back",
       "text": "Un tremendo crujido proviniente de la calle seguido por una multitud de gritos.\nEl Primero de muchos, se retuerce en la Plaza de la Independencia. Pese a que no queda nada que se asemeje a un humano en él, una cara se hace visible en el amasijo de carne. La retorcida cara mira al edificio sobre él y grita una única palabra.\n“¡WEST!”",
       "file": "78182-back.mp3",
-      "inputHash": "6a7a6c0f95717e692b2a7284aee0b4d7b17132045d6f1e58d9ae68d4a72dca76"
+      "inputHash": "6a7a6c0f95717e692b2a7284aee0b4d7b17132045d6f1e58d9ae68d4a72dca76",
+      "bytes": 372445,
+      "sha256": "48746424884e0d8040436ea031260bf87057125ed9c3487f0668a2cda1b262c9",
+      "credits": 73
     },
     {
       "code": "78183",
       "side": "front",
       "text": "El Primero de muchos comienza a devorar el ayuntamiento de la ciudad planta a planta tras su presa. Será mejor que te asegures de que eso no te incluye.",
       "file": "78183-front.mp3",
-      "inputHash": "c5bd4fbe0d1cac535e5243eacbaffe2c431945d61317cc2bb0c326f72b6a46f1"
+      "inputHash": "c5bd4fbe0d1cac535e5243eacbaffe2c431945d61317cc2bb0c326f72b6a46f1",
+      "bytes": 159286,
+      "sha256": "b543fd382e627d8bd0915e7a9f761edd336641162ec903bd0386cab1100e4524",
+      "credits": 33
     },
     {
       "code": "78183",
       "side": "back",
       "text": "El Primero crece y se expande. En unos instantes la planta está completamente inhabitable.",
       "file": "78183-back.mp3",
-      "inputHash": "17b669826e265b8909d3c30498a47cbd56635ff50056845881a2bdb4fcf0e7f6"
+      "inputHash": "17b669826e265b8909d3c30498a47cbd56635ff50056845881a2bdb4fcf0e7f6",
+      "bytes": 128357,
+      "sha256": "8ffa0b6542fe19fb94285849aecd9e0f7558d9193370328262e4560d573bcf47",
+      "credits": 20
     },
     {
       "code": "78184",
       "side": "front",
       "text": "La torre cruje y se tambalea como si estuviera mecida por el viento. La amalgama de carne ha devorado todo excepto el lugar del ritual. Es ahora o nunca.",
       "file": "78184-front.mp3",
-      "inputHash": "bdc61a184b8fe079ece8c1e12a094d285e55cf6c463a1acbf66473dea0420ba2"
+      "inputHash": "bdc61a184b8fe079ece8c1e12a094d285e55cf6c463a1acbf66473dea0420ba2",
+      "bytes": 231175,
+      "sha256": "d62f181d7a7b4137f2c735f4c2ffb37115844608385a10ecd8ea2c9ff04e1dd7",
+      "credits": 34
     },
     {
       "code": "78184",
       "side": "back",
       "text": "Te apuras para completar el ritual, pero tu enemigo te atrapa desprevenido. En unos instantes te ves arrastrado de espaldas hacia el amasijo de carne.",
       "file": "78184-back.mp3",
-      "inputHash": "fa9235264ff0a63ad26ba6487283c84e51329cee9d162060ec70e1648d2b4074"
+      "inputHash": "fa9235264ff0a63ad26ba6487283c84e51329cee9d162060ec70e1648d2b4074",
+      "bytes": 159286,
+      "sha256": "b8e19bdc841ac811ac9f80265a8fe9bfc6da2d21b6662f407f1a1d4b0df972d9",
+      "credits": 33
     },
     {
       "code": "78185",
       "side": "front",
       "text": "Visto lo visto, cualquier modo de intentar acabar con el Primero está más allá de tus capacidades. Por ahora, todo lo que puedes hacer es mantenerte fuera de su alcance.",
       "file": "78185-front.mp3",
-      "inputHash": "4d2f3ece80a9128a969094ba44c12d281fa1d5f204fda5e9a1a09d063d12ba63"
+      "inputHash": "4d2f3ece80a9128a969094ba44c12d281fa1d5f204fda5e9a1a09d063d12ba63",
+      "bytes": 192305,
+      "sha256": "642cffbf5dc142409c45d5e8159bcd2bdde42af70e674c5042cec11bad3eed98",
+      "credits": 37
     },
     {
       "code": "78185",
       "side": "back",
       "text": "Te encuentras con West subiendo las escaleras. “¡Tú! No tenemos mucho tiempo. Los Sastres se las han ingeniado para conseguir los componentes que les pedí. Pero ya sabes qué tipo de gente son, incapaces de hacer nada a derechas. Han dejado los componentes por toda la torre. He intentado organizarlos y que colaboren, pero con esta atroz criatura... han perdido la poca lógica que pudieran tener. Son poco más que animalillos asustados.\nLo que significa que es cosa nuestra. Hay bastantes componentes, pero sólo tres son indispensables – las runas de atadura, las cuales colocadas correctamente pueden atrapar el alma durante un momento en el tiempo. Una hoja ancestral del sujeto, para obligarle a postrarse. Y un libro, que contiene la frase que necesitamos para acabar con esta criatura. Consigue los componentes y reúnete conmigo en el tejado. ¡Cualquier otra cosa que encuentres puede que sea útil, pero no pierdas el tiempo con fruslerías!”",
       "file": "78185-back.mp3",
-      "inputHash": "774a0edca9525b1707a0e5d42f9dc6e5ab16ca3e1efdfe22b7acdf31b871f2db"
+      "inputHash": "774a0edca9525b1707a0e5d42f9dc6e5ab16ca3e1efdfe22b7acdf31b871f2db",
+      "bytes": 1038672,
+      "sha256": "16bd4b3d42d54627df3f916f94ce114816c816c7af381d3742b00a8c6c02cfbb",
+      "credits": 208
     },
     {
       "code": "78186",
       "side": "front",
       "text": "Los Sastres han intentado terminar los preparativos para el ritual, pero sólo quedan minutos. Tendrás que hacer su trabajo por ellos.",
       "file": "78186-front.mp3",
-      "inputHash": "f228031eb29bac16eeaa1a1f843b1f9fd474bcdf237851be3548d6b358385381"
+      "inputHash": "f228031eb29bac16eeaa1a1f843b1f9fd474bcdf237851be3548d6b358385381",
+      "bytes": 134208,
+      "sha256": "84da5bac5867662733695f4e450eca11fe961037becadb1c33a9d05a265224eb",
+      "credits": 29
     },
     {
       "code": "78187",
       "side": "front",
       "text": "El ritual está listo. Si consigues entrar en un lugar más allá de la existencia y destruir el alma de la criatura allí, podrás acabar con ella, de una vez por todas.",
       "file": "78187-front.mp3",
-      "inputHash": "98da129e360ac2ded33f3af5f5ebf357af18466cb2d37bb0b65130ad9954e097"
+      "inputHash": "98da129e360ac2ded33f3af5f5ebf357af18466cb2d37bb0b65130ad9954e097",
+      "bytes": 203590,
+      "sha256": "e4682267602adf0973201cd7e60fa8085ceee0725fa9f93d982b3ce009e04fed",
+      "credits": 36
     },
     {
       "code": "78187",
       "side": "back",
       "text": "Recitas las palabras. Te rasgan el alma, golpeándote como si fueran un animal salvaje. Pero aguantas estoicamente y surten efecto.\nPickman cae de rodillas. Boquea en busca de aire. Una herida, como el disparo de un rifle se abre en su pecho. Empieza a palparse la herida, como tratando de entender que acaba de ocurrir. Todo termina con un último intento de respirar que produce un ruido que te deja helado, ha muerto.\nLa memoria comienza a dar vueltas.",
       "file": "78187-back.mp3",
-      "inputHash": "9f06062b4d2136893e873867ab089479ea8cc35258238e363b7d5917e149c175"
+      "inputHash": "9f06062b4d2136893e873867ab089479ea8cc35258238e363b7d5917e149c175",
+      "bytes": 504520,
+      "sha256": "11e37ef8355a4829145908c694de17ef8a6aa62be7d55f46ebc08b715e7545cf",
+      "credits": 100
     },
     {
       "code": "78214",
       "side": "front",
       "text": "Lo peor aún está por llegar. Baalshandor recorre las calles de Arkham para matarte.",
       "file": "78214-front.mp3",
-      "inputHash": "6be004324a5c7c7e9aa68eea05b045cdc468ac4063679d6d88675040c4e88916"
-    },
-    {
-      "code": "78214",
-      "side": "back",
-      "text": "¿Muerte?\n¿Crees que puede amenazarme con la muerte?\nDa testimonio de mi muerte.\n\nEl ser que es Baalshandor explota con una lluvia de carne y vísceras.\n\nLa Muerte son mis dominios. En la muerte crezco.\nTus armas, tu magia, no significan nada para mi.\nAhora me toca a mi dar testimonio.\n\nA través de la ciudad, oyes una cacofonía de destrucción cuando edificios enteros repentinamente invadidos por la carne, se liberan...",
-      "file": "78214-back.mp3",
-      "inputHash": "0fbd2b05229e60514c7e400d402e391cdfce993e9b280c230203808927605bd9"
+      "inputHash": "6be004324a5c7c7e9aa68eea05b045cdc468ac4063679d6d88675040c4e88916",
+      "bytes": 124177,
+      "sha256": "d8f9ff549c7b911979546a5cb1ad7260718ab5d5468205c31063c15822a65fb5",
+      "credits": 18
     },
     {
       "code": "78215",
       "side": "front",
       "text": "En la muerte, el Portador de la Plaga sólo crece. La ciudad entera se está convirtiendo en parte de Baalshandor. ¿Qué oportunidad tienes de resistir contra un monstruo del tamaño de Arkham?",
       "file": "78215-front.mp3",
-      "inputHash": "9a22aac02452607f713d1df2188c3b2c3121bf9904119eb7c3941886b25613a5"
+      "inputHash": "9a22aac02452607f713d1df2188c3b2c3121bf9904119eb7c3941886b25613a5",
+      "bytes": 244968,
+      "sha256": "32771c60cf2180a2c7420c7a8839a3019ecd68665908453f80b35001f8a48764",
+      "credits": 42
     },
     {
       "code": "78215",
       "side": "back",
       "text": "Vivo, muero. Y sólo crezco.\nResistir es inútil. Tú y los otros.\nLiberado, mi poder no tiene igual.",
       "file": "78215-back.mp3",
-      "inputHash": "07d6af61b853529a7414e86200145763f98fb1ba8bb01dff822cee6fefc96545"
-    },
-    {
-      "code": "78216",
-      "side": "front",
-      "text": "A cada momento que pasa, aumenta mi poder.\nEscuchad la Llamada.\nMi carne será vuestro final.",
-      "file": "78216-front.mp3",
-      "inputHash": "0738739cf69f0374ebd85d94cb6fa09719c24f92d450bab6a7fb409c4291e6b7"
-    },
-    {
-      "code": "78216",
-      "side": "back",
-      "text": "Trasciendo.\nEvoluciono.\nTraigo mis dones a todas las criaturas de este decrépito mundo.\nEscuchad la Llamada.\n\n¿Atado?\n¿Otra vez?\nEntonces te reclamaré.",
-      "file": "78216-back.mp3",
-      "inputHash": "89086231642c27881492cbb8ac3691f184dae95a271a26198f9df9f4dfa5f78b"
-    },
-    {
-      "code": "78217",
-      "side": "front",
-      "text": "Todo nos ha traído hasta aquí. Terminemos con Baalshandor y destruyamos su reino de pestilencia.",
-      "file": "78217-front.mp3",
-      "inputHash": "f882235edebcfb90a174ef0e6677df61c07d92b8e6dc759b48bc7d6755a0b385"
-    },
-    {
-      "code": "78217",
-      "side": "back",
-      "text": "No puedes matar a Baalshandor. Vida y muerte son lo mismo para el Portador de la Plaga.\nPero con el paso de extraños eones, incluso la muerte puede morir.\n\n“Tengo una teoría. Si la muerte es un estado necesario del ciclo de vida de esta criatura...¿Qué pasaría si lo atrapamos en un estado en que no pueda morir?”\n\nNo tenéis nada, el Portador de la Plaga está por todas partes y no para de crecer. Pero si no le das cuartel, si no le dejas donde expandirse...",
-      "file": "78217-back.mp3",
-      "inputHash": "f6ccae22b1ba264b7593d05c4c3d3f3f5e7b022ebd629813ac8935134cc64636"
-    },
-    {
-      "code": "78218",
-      "side": "front",
-      "text": "Baalshandor puede que tenga control sobre la muerte. Pero si pudieras cortar esa conexión usando el reactivo reanimador...",
-      "file": "78218-front.mp3",
-      "inputHash": "fa1dcfc44330e15a68c7f788593992ee32f1e153c6afd758de352dea146ec15e"
-    },
-    {
-      "code": "78218",
-      "side": "back",
-      "text": "Las criaturas en las que se ha convertido Arkham empiezan a moverse como locas y se quedan inmóbiles de repente. Te acercas cuidadoso y agarras un zarcillo. Puedes sentir el pulso del monstruo, pero ya no se mueve.\nSe te sale el corazón por la garganta. ¿Ha funcionado?\nDas un respingo y te das cuenta de que estás cara a cara con la figura de Baalshandor.\n¿QUÉ HABÉIS HECHO?\n\nUn gigantesco miembro de carne se cierne sobre ti. Te lanzas tratando de esquivarlo, pero el maletín acaba bajo la trayectoria del temible brazo. Es devastador escuchar el sonido del cristal rompiéndose.",
-      "file": "78218-back.mp3",
-      "inputHash": "7476e48bd760e5e67faef2a473dad61aa7e00f0017c70901d127920b759fa002"
+      "inputHash": "07d6af61b853529a7414e86200145763f98fb1ba8bb01dff822cee6fefc96545",
+      "bytes": 210277,
+      "sha256": "f87679284a30f6c877a73e1e31b2065f4a6be52fd9985aa683646bc177069528",
+      "credits": 22
     },
     {
       "code": "78219",
       "side": "front",
       "text": "“Podemos detener esto, tienes que creerme”. Dice Herbert. ¿Qué otra opción te queda?",
       "file": "78219-front.mp3",
-      "inputHash": "3e808c691a808e69d3b4ff2500430c96d8036c473b547d86ae190e0ac59399d5"
+      "inputHash": "3e808c691a808e69d3b4ff2500430c96d8036c473b547d86ae190e0ac59399d5",
+      "bytes": 98264,
+      "sha256": "aa5aaebfe76e6b17a4a971a206ae6ce083247afe85097fcdf72065e886c37540",
+      "credits": 18
+    },
+    {
+      "code": "78214",
+      "side": "back",
+      "text": "¿Muerte?\n¿Crees que puede amenazarme con la muerte?\nDa testimonio de mi muerte.\n\nEl ser que es Baalshandor explota con una lluvia de carne y vísceras.\n\nLa Muerte son mis dominios. En la muerte crezco.\nTus armas, tu magia, no significan nada para mi.\nAhora me toca a mi dar testimonio.\n\nA través de la ciudad, oyes una cacofonía de destrucción cuando edificios enteros repentinamente invadidos por la carne, se liberan...",
+      "file": "78214-back.mp3",
+      "inputHash": "0fbd2b05229e60514c7e400d402e391cdfce993e9b280c230203808927605bd9",
+      "bytes": 444752,
+      "sha256": "18cf9062b6129d1d22f849360863e3251f7798dcad51e4913a66b0957bad476c",
+      "credits": 92
+    },
+    {
+      "code": "78216",
+      "side": "front",
+      "text": "A cada momento que pasa, aumenta mi poder.\nEscuchad la Llamada.\nMi carne será vuestro final.",
+      "file": "78216-front.mp3",
+      "inputHash": "0738739cf69f0374ebd85d94cb6fa09719c24f92d450bab6a7fb409c4291e6b7",
+      "bytes": 144657,
+      "sha256": "fa604c75dd1b4fc2d7116e520a8293946f93bbbbc752eeb0a6ce20d531353c65",
+      "credits": 20
+    },
+    {
+      "code": "78216",
+      "side": "back",
+      "text": "Trasciendo.\nEvoluciono.\nTraigo mis dones a todas las criaturas de este decrépito mundo.\nEscuchad la Llamada.\n\n¿Atado?\n¿Otra vez?\nEntonces te reclamaré.",
+      "file": "78216-back.mp3",
+      "inputHash": "89086231642c27881492cbb8ac3691f184dae95a271a26198f9df9f4dfa5f78b",
+      "bytes": 249147,
+      "sha256": "d00e1c093420e40ca923977a1f3b617e87408591a28aff16a76d25d3c4164767",
+      "credits": 33
+    },
+    {
+      "code": "78217",
+      "side": "front",
+      "text": "Todo nos ha traído hasta aquí. Terminemos con Baalshandor y destruyamos su reino de pestilencia.",
+      "file": "78217-front.mp3",
+      "inputHash": "f882235edebcfb90a174ef0e6677df61c07d92b8e6dc759b48bc7d6755a0b385",
+      "bytes": 121670,
+      "sha256": "3c581ab07fad661e8c7d1decd9ec0c3caa1ed2ee416c0f6c2a4ebb757596004d",
+      "credits": 21
+    },
+    {
+      "code": "78217",
+      "side": "back",
+      "text": "No puedes matar a Baalshandor. Vida y muerte son lo mismo para el Portador de la Plaga.\nPero con el paso de extraños eones, incluso la muerte puede morir.\n\n“Tengo una teoría. Si la muerte es un estado necesario del ciclo de vida de esta criatura...¿Qué pasaría si lo atrapamos en un estado en que no pueda morir?”\n\nNo tenéis nada, el Portador de la Plaga está por todas partes y no para de crecer. Pero si no le das cuartel, si no le dejas donde expandirse...",
+      "file": "78217-back.mp3",
+      "inputHash": "f6ccae22b1ba264b7593d05c4c3d3f3f5e7b022ebd629813ac8935134cc64636",
+      "bytes": 519567,
+      "sha256": "0be2c5f18c9a7809921bdc9df5935bb38b6ca0afff640a4f0cc86159ca3ff918",
+      "credits": 101
+    },
+    {
+      "code": "78218",
+      "side": "front",
+      "text": "Baalshandor puede que tenga control sobre la muerte. Pero si pudieras cortar esa conexión usando el reactivo reanimador...",
+      "file": "78218-front.mp3",
+      "inputHash": "fa1dcfc44330e15a68c7f788593992ee32f1e153c6afd758de352dea146ec15e",
+      "bytes": 133791,
+      "sha256": "ab42eb13e91ff6231346618e2cc60822234323540c8e40c50bacead5923834b4",
+      "credits": 27
+    },
+    {
+      "code": "78218",
+      "side": "back",
+      "text": "Las criaturas en las que se ha convertido Arkham empiezan a moverse como locas y se quedan inmóbiles de repente. Te acercas cuidadoso y agarras un zarcillo. Puedes sentir el pulso del monstruo, pero ya no se mueve.\nSe te sale el corazón por la garganta. ¿Ha funcionado?\nDas un respingo y te das cuenta de que estás cara a cara con la figura de Baalshandor.\n¿QUÉ HABÉIS HECHO?\n\nUn gigantesco miembro de carne se cierne sobre ti. Te lanzas tratando de esquivarlo, pero el maletín acaba bajo la trayectoria del temible brazo. Es devastador escuchar el sonido del cristal rompiéndose.",
+      "file": "78218-back.mp3",
+      "inputHash": "7476e48bd760e5e67faef2a473dad61aa7e00f0017c70901d127920b759fa002",
+      "bytes": 606084,
+      "sha256": "60229617e5d0592e610e8587678cb80ad8fec3f3ad327661760d7f0bd7d9642c",
+      "credits": 127
     },
     {
       "code": "78219",
       "side": "back",
       "text": "Las criaturas en las que se ha convertido Arkham empiezan a moverse como locas y se quedan inmóbiles de repente. “¡La muerte está agonizando! ¡Ha funcionado!” West se ríe satisfecho.\nSe te sale el corazón por la garganta. ¿Ha funcionado?\nDas un respingo y te das cuenta de que estás cara a cara con la figura de Baalshandor. Sostiene a West sobre sus mandíbulas.\n¿QUÉ HABÉIS HECHO?\n“Soy Herbert West. Y he conquistado la muerte.”\nWest es engullido por las fauces del dios mientras sigue sonriendo.\n\nOyes un grito y ves a West luchando contra músculos y tendones que crecen desde el suelo tratando de atrapar sus miembros. Antes de que puedas reaccionar ya ha conquistado al doctor también.",
       "file": "78219-back.mp3",
-      "inputHash": "168af02fdf127dbd1afc45ad2531157ca4a16f079e23740bb85164ff9981a0b2"
+      "inputHash": "168af02fdf127dbd1afc45ad2531157ca4a16f079e23740bb85164ff9981a0b2",
+      "bytes": 723113,
+      "sha256": "96b8e64d93cdb53e507ffa36dcf2a37ad39d655c42290802319f6b12c6b6b61b",
+      "credits": 151
     },
     {
       "code": "78220",
       "side": "front",
       "text": "Combatir contra el Portador de la Plaga no está funcionando. Sigue creciendo. Pero si pudieras purificar lugares clave de Arkham y encontrar una manera de atarlo, tal vez al menos pudieras vincularlo a ese lugar.",
       "file": "78220-front.mp3",
-      "inputHash": "dfe4c552cea09faa06cb0f13c7677adaf8d8e43384dda426c4fa1ef495d34b50"
+      "inputHash": "dfe4c552cea09faa06cb0f13c7677adaf8d8e43384dda426c4fa1ef495d34b50",
+      "bytes": 270881,
+      "sha256": "7b9328ba908a0050e7530f5a9e8ffdfcbcb420c57ed49cffa9f20a513aacdc4e",
+      "credits": 47
     },
     {
       "code": "78220",
       "side": "back",
       "text": "La ciudad está en completo silencio. El mundo parece haberse detenido. Todo lo que queda eres tú y Baalshandor. Aparece ante ti, con la misma forma de antes, pero habiendo triplicado su ya de por sí imposible tamaño.\nSUFICIENTE. MORID.\nEn unos instantes, eres devorado por completo.",
       "file": "78220-back.mp3",
-      "inputHash": "7178f985d9d3f2876dc772f5b61467c40a7dc713259f1cfe3d245fa240892180"
+      "inputHash": "7178f985d9d3f2876dc772f5b61467c40a7dc713259f1cfe3d245fa240892180",
+      "bytes": 330649,
+      "sha256": "9791d600295e1f71bb3a10185bacb7610512494b0d6d9869d3722408500d7246",
+      "credits": 62
     },
     {
       "code": "78221",
       "side": "front",
       "text": "El Portador de la Plaga ha sido derrotado, sus planes frustrados. Es la hora de terminar con esta pesadilla de una vez por todas.",
       "file": "78221-front.mp3",
-      "inputHash": "521e6b59dc9e988bcced968a7fc4cf9029ec35c3338dc904b3f8bbed686e2d91"
+      "inputHash": "521e6b59dc9e988bcced968a7fc4cf9029ec35c3338dc904b3f8bbed686e2d91",
+      "bytes": 165555,
+      "sha256": "58d9f5c4967ed7593247f6c8736c09e06c3a573f1175bdcacf6c38f1b2d2b29d",
+      "credits": 28
     },
     {
       "code": "78221",
       "side": "back",
       "text": "IMPOSIBLE.\n¡NO PODÉIS GANAR!\n¡NO SOIS NADA!\nESTOY... ROTO...",
       "file": "78221-back.mp3",
-      "inputHash": "c04a3a109c47a21dc678290d8a667a64fcb741977c3e42a9a94b370d30fabcb3"
+      "inputHash": "c04a3a109c47a21dc678290d8a667a64fcb741977c3e42a9a94b370d30fabcb3",
+      "bytes": 116236,
+      "sha256": "2da7fdee3817f790fe17757ba74ff3ca6b03136ff156e877ee5d9ad916696a60",
+      "credits": 13
     }
-  ]
+  ],
+  "pending": []
 }

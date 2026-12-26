@@ -14,6 +14,11 @@
       "use_speaker_boost": true
     }
   },
+  "postprocess": {
+    "tool": "ffmpeg 9.1",
+    "filter": "silenceremove=stop_periods=-1:stop_duration=0.45:stop_threshold=-40dB:stop_silence=0.45:detection=rms,atempo=1.15",
+    "date": "2026-12-26"
+  },
   "files": [
     {
       "key": "story.plaguebearer.prologue",
@@ -21,8 +26,8 @@
       "text": "Retener las fuerzas de la oscuridad nunca ha sido tarea fácil ni segura. Tus últimos empeños te dejaron ingresado en el hospital de Santa María. No te arrepientes de tus atrevidas acciones, pero la hemorragia interna seguramente te hace desear haber tenido más cuidado.\n\nA medida que pasan las semanas en cuidados intensivos, tu mente se concentra enormemente en la muerte. A pesar de que el hospital está a la vanguardia de la medicina moderna, muchos pacientes experimentan finales repentinos y trágicos. Agradeces a tu estrella de la suerte que tus heridas se curen, como te dicen tus médicos.\n\nPero hacia el final de tu mes en el Santa María, te encuentras gravemente enfermo. Si bien la Dra. Maheswaran no te dirá exactamente qué va mal, la situación está clara como el agua: tu estado se ha convertido en una cuestión de vida o muerte. La doctora da rodeos cuando habla del tema, pero su enjuto colega de ojos vivos te trata como una causa perdida.\n\nLos momentos restantes son borrosos. Ser llevado a cirugía. Dos figuras con atuendo quirúrgico gritándose la una a la otra. Un dolor agudo y punzante. Un par de inquietantes ojos esmeralda...",
       "characters": 1147,
       "inputHash": "277a17367c673f52dc3e5ec903b4b7be451bd42aa63b657d438851bcc6480047",
-      "sha256": "3d051fb1df938660747d69d947aa4a84b64a196f9b58c19cf58232059a033860",
-      "bytes": 1429881
+      "sha256": "1ec8b9371d5f6e33e6672226ca2018c72af31617e57e9912313c569bc5ed75d4",
+      "bytes": 1241382
     },
     {
       "key": "story.plaguebearer.intro",
@@ -30,8 +35,8 @@
       "text": "3:40 p. m.\n\nEl tictac de un reloj en la pared. Tu mente descansa en el espacio que se extiende entre la consciencia y el letargo. Giras tu cabeza hacia un lado y pruebas a abrir un ojo.\n\nUn cadáver desfigurado reposa en una mesa delante de ti.\n\nTe incorporas de golpe y miras a tu alrededor. Una amplia habitación. Un olor acre. Unas pocas luces que cuelgan del techo. Cadáveres. Varios. Y un ruidoso reloj que no para de avanzar.\n\n3:42 p. m.\n\nTe das cuenta, no sin cierto desazón, de que estás en una morgue.\n\nTe bajas de una fría mesa de piedra y paras un instante para tomar aliento y asegurarte de que no sea una horrible pesadilla. Desgraciadamente, todo es muy real.\n\nColocadas junto a tu mesa están tus pertenencias, dispersas en bandejas etiquetadas con tu nombre y la fecha. Mientras te reconforta el vestirte, no puedes evitar mirar a las otras mesas.\n\nLos cadáveres están en un estado deplorable. El color de sus venas es de un verde esmeralda poco saludable y su carne está... retorcida. Extremidades en ángulos imposibles, rasgos aberrantes. Lo peor es una enorme y grotesca “cosa”, un ser con lo que parecen ser partes humanas y de ciervo mezcladas. Te estremeces al pensar qué podría haber hecho eso a un cuerpo humano.\n\nAntes de que puedas pararte a pensarlo más detenidamente, oyes un disparo en una estancia cercana. Miras alrededor y ves, para tu desgracia, que la puerta de salida tiene varios muebles apilados delante. Peor aún, un extraño gas se cuela lentamente por debajo de la puerta. Un gas del mismo verde insano que tienen las venas de tus “compañeros” de habitación.\n\nHoy va a ser uno de esos días.",
       "characters": 1627,
       "inputHash": "61c557fd58c0235665616593223c10ee0d42217c7e21f9bf633962e90c99161f",
-      "sha256": "a83d6761c9b413df33f17d6b0fe021b0a389670b995dd2830879eb7900b28aff",
-      "bytes": 2001231
+      "sha256": "5f37465ceaaadcc88970abe8b5d9d5d491de48440ea62518d6246c7a4152d7c5",
+      "bytes": 1710751
     },
     {
       "key": "story.plaguebearer.hidden",
@@ -39,8 +44,8 @@
       "text": "¿Puedes oírlo? La llamada es antigua.\n\nUn coro fúnebre, cantado por milenios es todo lo que vive y muere.\n\nEscucha la llamada. Sirve a mi causa.\n\nEs sólo cuestión de tiempo.",
       "characters": 173,
       "inputHash": "12642e2d2373b0680e0002efef2f67b322f0d0be0304ad806256d5bbb5c5093f",
-      "sha256": "121b1d4ad0b5d2e81d834c48f645e359000d31e6e48745a58105c6652e276305",
-      "bytes": 261685
+      "sha256": "01b1d3abc16d0a82ec2463602ac8de79c230e78792e0a35335171a5109b88160",
+      "bytes": 227831
     },
     {
       "key": "story.plaguebearer.reagent",
@@ -48,8 +53,8 @@
       "text": "Mientras rebuscas en el interior tratando de encontrar algo de valor, te pinchas con una aguja suelta que había dentro. Apartas rápidamente la mano, pero ya es tarde y ves cómo un brillante líquido verde empieza a correr por tus venas. Tu cabeza comienza a dar vueltas y tu visión se desvanece por un momento. Cuando vuelves a ver con claridad, todo está teñido con un halo rojizo. Sientes un irrefrenable deseo de romper algo o a alguien. Sólo esperas que estas ansias se apacigüen con el tiempo.",
       "characters": 497,
       "inputHash": "3e1a23aef850cbc6600bf8a731842e19903304aaf01469be0476f65c9f4b23a7",
-      "sha256": "36c5ef65a7fb0fa8b993c3958c6abc71d997f92bc42e43712a1d43e0a2d5a78a",
-      "bytes": 614025
+      "sha256": "ada656162c87feb2f67acf905a8c5a49fee3801cecc2160de40e1df43a8b193d",
+      "bytes": 534195
     },
     {
       "key": "story.plaguebearer.resolution1",
@@ -57,8 +62,8 @@
       "text": "Te saca de la inconsciencia un fuerte tirón del brazo.\n\n“¿Amigo? Amigo, ¿está bien?”.\n\nEl corpulento hombre que ves ante ti tiene una expresión de preocupación en su cara. Al verte despertar sonríe ampliamente. “Gracias a Dios, los clientes muertos no suelen ser buenos para los negocios”.\n\nSe echa un trapo por encima del hombro y te extiende una mano. “Soy Hibb. Parece que ha cometido algunos excesos, amigo”.\n\nTú protestas. La instalación. Los monstruos. Los Agentes. ¡El gas!\n\n“No sé de qué me hablas. Estás en mi local, el Motel Hibb, el mejor bar clandestino que puedas pagar. Probablemente bebiste demasiado. Te encontré desmayado en uno de los cuchitriles. Tan simple como eso”.\n\nInsistes. Si esto es un bar clandestino, ¿dónde están los clientes? “Tiene gracia, ese gas que mencionaste. Es lo único que ha salido de tu boca que tiene sentido. Pero antes de nada, será mejor que comas algo”.",
       "characters": 900,
       "inputHash": "7f5837efd75fe981e1e087fd00e49bfdfa96cc46e6660a4ae5a55d9e0e6b9ab6",
-      "sha256": "c53eefd55e8fbc072c9173290ddb55d146139c2c0beb9888929b3e73401540c4",
-      "bytes": 1158625
+      "sha256": "d719b8ca703a612b85e56cd0ac31c442d2a3536daee549104955629af0a990c4",
+      "bytes": 1003982
     },
     {
       "key": "story.plaguebearer.resolution2",
@@ -66,8 +71,8 @@
       "text": "Abres la trampilla y subes hasta dar con tus huesos en algún tipo de almacén. Te apresuras y abres una puerta que da a... un sucio bar. Sobresaltado miras fijamente el lugar; ¿podría realmente estar este lugar encima de la extraña instalación de la que acabas de salir?\n\nEscuchas a alguien aclarándose la garganta detrás de ti y al girarte acabas cara a cara con un hombre en delantal que te apunta con una escopeta. “No te reconozco, amigo. Y ellos me dijeron que debería despachar a cualquiera que no conociera”.\n\nTras un instante de tensión, el hombre baja el arma. “Cáspita, si ni siquiera está cargada, no soy ningún asesino. Nunca he tenido el valor. Sólo... si alguien de la Agencia pregunta... diles que traté de pararte, ¿ok?”.\n\nTe ofrece una fornida mano, que aceptas con reservas. “Me llamo Hibbert, llámame Hibb. Este es mi Motel”.\n\nPreguntas sobre la instalación que hay bajo tus pies. “Es la instalación Brook, donde los Sastres investigan los sucesos extraños locales. Ellos me pagan para que les proporcione una tapadera y no haga preguntas. Así que no puedo contarte más”.\n\nInsistes. ¡Los monstruos! ¡El gas! “Me parece que tengo malas noticias para ti, amigo. Eso no está ocurriendo sólo ahí abajo. Anda, ven y siéntate. Tienes cara de que te comerías un brazo”.",
       "characters": 1280,
       "inputHash": "9be4da623392659483383408f555a255e07f34446306fd4348c4140cb83206ed",
-      "sha256": "bc10575f38ed862abcfb89d033126e3505387ff84baf2f3e0c0663ea8451fbbf",
-      "bytes": 1548999
+      "sha256": "e1bd3d64dab5bf5829be43dc8475c51bb580d58f0284dbfd163090ca3eedc5c5",
+      "bytes": 1311182
     },
     {
       "key": "story.plaguebearer.resolution3",
@@ -75,8 +80,8 @@
       "text": "Mientras asciendes por la escalera destartalada, Greyson te explica. “Trabajo para una Agencia llamada los Sastres. Nos ocupamos de las cosas que salen por la noche. Esta instalación es Brook, nuestra base de investigación. No sé cómo dio con sus huesos aquí, pero si usted no es uno de esos monstruos, entonces estamos en el mismo bando”.\n\n“Las cosas se están poniendo feas ahí fuera, en Arkham. Sea lo que sea esta niebla, se está diseminando. He estado haciendo limpieza abajo, pero nuestro portero y contacto local podrá contarte más de la situación”.\n\nGreyson abre la trampilla al final de las escaleras, revelando un mugriento bar. “¿Hibb? Tenemos visitantes. Te importaría prepararles algo de comer”. Un hombre corpulento sonríe, te ofrece un apretón de manos y se pone a trabajar.",
       "characters": 788,
       "inputHash": "cf0232f5df9035dab619ea34d33f1a782d2df6f0cf0ea6d3630d7a6cba5074aa",
-      "sha256": "033fa9bd0815cbe34aee3189b62a4669fc92eff0e6669113742a9e8c5de45061",
-      "bytes": 996039
+      "sha256": "7100dbc4dc43a5740cee0aee4ba783b6f907608508efd6286411dc05de5c4fc1",
+      "bytes": 838888
     },
     {
       "key": "story.plaguebearer.night.intro",
@@ -84,8 +89,8 @@
       "text": "7:21 p. m.\n\nHibb te observa mientras devoras un plato de su comida más grasienta. El fornido hombre se toma un momento y después te empieza a contar:\n\n“Comenzó hace unos tres días. Esas extrañas nieblas empezaron a aparecer por la ciudad. Siendo Arkham lo que es, la gente simplemente creyó que algo se había roto en la fábrica que hay río abajo y la gente continuó con su vida. Pero esa misma gente comenzó a enfermar. Les provocaba extraños sarpullidos, algún tipo de enfermedad en la piel. La preocupación aumentó un poco, pero hace falta algo más para asustar a un arkhamita.\n\nEntonces, ayer, el Dr. Pickman irrumpió en la Plaza Providence con una cabeza de ciervo unida a su cara. Ambas cabezas gritaban. Unos tipos del gobierno se presentaron para detenerlo, pero ya se había corrido la voz. Para cuando nos dimos cuenta de que el miasma se extendía a través de las personas gravemente infectadas, los hombres trajeados ya habían dejado a sus tropas acercarse demasiado. Ahora tenemos a un puñado de esas cosas deambulando por la ciudad. Atacando a la población. Y todavía más de esa asquerosa niebla.\n\nLas recomendaciones son refugiarse en algún lugar seguro esta noche. Muchos parroquianos prácticamente viven en mi Motel, así que he decidido mantenerlo abierto para que puedan refugiarse aquí. Aunque, honestamente, estoy preocupado por si seremos capaces de defender la plaza”. Hibb para un instante, pensativo.\n\n“Pareces un tipo duro, amigo. Si realmente estás preocupado por los monstruos, lo mejor que puedes hacer es ayudar a la gente a permanecer a salvo. Arkham está plagada de lugares donde los ciudadanos podrían cobijarse. Si pudieras reunir a la población y apuntalar algunos refugios hasta que sean seguros… sin duda mañana habrá mucha gente agradecida que te ayudará a resolver tu problema de memoria”.",
       "characters": 1824,
       "inputHash": "cd5e386fcb79042820a2435b48b78555e67db76278a2f7a3dbedc37b9bac7b68",
-      "sha256": "a6ffaaba32e87540f85a3241ae5de00aea185da7486e1fe97006a92c9b9b8557",
-      "bytes": 2173848
+      "sha256": "37c0e9313e186b0890bad575e8f3ffb661efb69c6b1f8b2f679c42c85206b78e",
+      "bytes": 1872083
     },
     {
       "key": "story.plaguebearer.night.resolution1",
@@ -93,8 +98,8 @@
       "text": "Las cosas se están poniendo feas ahí fuera. Esperabas que tus vivencias en las instalaciones fueran algo excepcional, pero parece que todo Arkham va camino de terminar de la misma manera. Parece que da igual lo que hagas para mantener a la gente a salvo, no llegará a ser suficiente contra la creciente marea de corrupción que trae el miasma consigo.\n\nA no ser, por supuesto, que cortes de raíz con el origen de todo esto. Encontrar el lugar desde donde se extiende este mal y pararlo. El extraño monstruo lleno de pústulas enfermas que apareció en el colmado te hace pensar, tal vez haya algo por ahí que sirva como fuente de todo…",
       "characters": 632,
       "inputHash": "6557404b5dec7e945cb8f71f80edd8059a1ae1c682f26caba153d1763d3833ac",
-      "sha256": "835d30eab9f95abea468050419834e96566fe24883d151b3176e35770ddfc290",
-      "bytes": 769923
+      "sha256": "7fda9285cee6f0b7f14d392e10406a0b143e4a813ef3ff9cb0979cc5895f36bc",
+      "bytes": 667106
     },
     {
       "key": "story.plaguebearer.night.resolution2",
@@ -102,8 +107,8 @@
       "text": "Lo has conseguido, gracias a ti, incontables ciudadanos de Arkham sobrevivirán a la noche entrante. Esas criaturas, peligrosas como han demostrado ser, no tomarán esta ciudad. No esta noche.\n\nA pesar de tu victoria, no puedes evitar la horrible sensación de que no importa cuánta gente sobreviva, no será suficiente contra la creciente marea de corrupción que trae el miasma consigo.\n\nA no ser, por supuesto, que cortes de raíz con el origen de todo esto. Encontrar el lugar desde donde se extiende este mal y pararlo. El extraño monstruo lleno de pústulas enfermas que apareció en el colmado te hace pensar, tal vez haya algo por ahí que sirva como fuente de todo…",
       "characters": 665,
       "inputHash": "cf0d5bc79f1700038a4e88994ef7f8e6df75395b03411b32e2e743b95061088a",
-      "sha256": "74b284f2d10f139da9d9d2b04033e55c3c981f4df9da58791d6a9fcd1813f90b",
-      "bytes": 850172
+      "sha256": "28df02e97667a3f44109644ebfffea5ed7af3af51f2a1d2ab23b554ec91b1d97",
+      "bytes": 731890
     },
     {
       "key": "story.plaguebearer.friends.section1",
@@ -111,8 +116,8 @@
       "text": "El barrio fluvial está en calma. Con la mayoría de ciudadanos de Arkham a buen recaudo, la única compañía que encuentras en las calles son las titilantes luces de las farolas. Curiosamente, las criaturas también han desaparecido, junto con la mayoría de las nubes verdes.\n\nTras una hora explorando las cercanías del río, una mano te agarra con fuerza del hombro. Te das la vuelta presto para presentar pelea, pero ves a Hibb frente a ti con una sonrisa en la cara.\n\n“¡Tranquilo, amigo! Oí que estabas merodeando por aquí y pensé que te vendría bien que te echara una mano. Es lo mínimo que puedo hacer después de todo lo que has hecho por mí. Lamentablemente sólo puedo quedarme un rato, después…”.",
       "characters": 698,
       "inputHash": "740d02efde1b223f2b97344f37bda15a55d64f5ac7b61f2915248dafc2e25293",
-      "sha256": "715f2ff3a4545f93a3aecb698dfd1dcc93f2f899c20e9c3d71fdac4d831cfb05",
-      "bytes": 868144
+      "sha256": "17f46531cf531b75cba83df9897b259db666a7d8cb5be313dba27bd2fa47c0fd",
+      "bytes": 753624
     },
     {
       "key": "story.plaguebearer.friends.section2",
@@ -120,8 +125,8 @@
       "text": "Hibb se detiene un instante, mirando fijamente al suelo. Cuadra los hombros y clava su mirada en ti. “En realidad no. Has tenido la astucia necesaria para deshacerte de los hombres trajeados y te has preocupado por la ciudad. Se ve que hay alguien al volante ahí arriba. La ciudad no necesita que me dedique a guardar los secretos de la agencia. La ciudad estará mejor si me quedo contigo y te ayudo a detener esta amenaza. Además, no vamos a fingir que no viste nada, ¿no? De ahora en adelante, estoy contigo”.",
       "characters": 511,
       "inputHash": "a2d65afa03a5a61b50f6413858eccfd82dc7425bbaa768e978dab93395881b22",
-      "sha256": "7bab48d9c6b111fcfdf0656e31ceeedffbe5c0a32ac37279e4f1878fda2b65a6",
-      "bytes": 634087
+      "sha256": "be7e83a73cd4d94c4619e82a388a603a9b60da8d2945ba30f8bf628a374a3288",
+      "bytes": 546316
     },
     {
       "key": "story.plaguebearer.friends.section3",
@@ -129,8 +134,8 @@
       "text": "Hibb se detiene un instante, mirando fijamente al suelo. Baja los hombros y te mira fijamente a los ojos. “En cuanto encontremos una pista, me volveré al Motel. Hay mucha gente a salvo en el Motel, pero nunca se sabe qué puede salir mal. Tiene que haber alguien allí para asegurarse de que nadie la lía. Así que démonos prisa que tengo que volver. Eso nos dejará encaminados”.",
       "characters": 376,
       "inputHash": "7d82664cde09696b9f1a920d1eb681ea4ab1996ab0454a17ddbbbd5413f0ec4a",
-      "sha256": "81b8173bfa0b9295fb0701f56c287e31ecbabe4cecaedd4065a0208a357cfc11",
-      "bytes": 519148
+      "sha256": "30490201929a9b2a2cffd57a06ab971d1e468e679da54b11356fc9f5e53b3dd5",
+      "bytes": 443916
     },
     {
       "key": "story.plaguebearer.friends.section4",
@@ -138,8 +143,8 @@
       "text": "El barrio fluvial está en calma. Con la mayoría de ciudadanos de Arkham a buen recaudo, la única compañía que encuentras en las calles son las titilantes luces de las farolas. Curiosamente, las criaturas también han desaparecido, junto con la mayoría de las nubes verdes.\n\nTras una hora explorando las cercanías del río, al girar una esquina te metes de lleno en una de esas nieblas brillantes. Tu visión se vuelve borrosa y por un momento ves por muchos ojos a la vez. Te ves a ti mismo tejiendo túnicas de carne y recitando retorcidos cánticos. Otro aúlla y se arrastra lentamente “brazada a brazada” desde un profundo túnel a un oscuro bosque. Otro observa un cadáver mientras maldice su destino.\n\nEl Portador de la Plaga observa a través de la oscuridad, con su mirada fija en una pequeña esfera azul, que cuelga bajo una palma roja en la que un estigma supura gotas de un icor verdoso.\n\nEl miasma retrocede y vuelves a tu ser.",
       "characters": 931,
       "inputHash": "4d47ae9a3c8cc1796f1d7589b1fbafc7351e455d9c80100d9a278164bb7322de",
-      "sha256": "446cb3035aac9a6725df614579cf314b6ccb7829d0afeba65eedc12c02a0bd0f",
-      "bytes": 1217558
+      "sha256": "4917f076e2c9d3e31251433fc4f892c61695c2084820682aa2931a40f8701d39",
+      "bytes": 1058734
     },
     {
       "key": "story.plaguebearer.friends.hidden",
@@ -147,8 +152,8 @@
       "text": "¿Cómo esperas detenerme si ni siquiera eres capaz de detener tu curiosidad?",
       "characters": 75,
       "inputHash": "5ee2e17fcd118defd5d7aece2a5af81dcc93f3ab44694885956f5d496f2eaf59",
-      "sha256": "625c20e2713b650fb8da46b9707c26a2b4e44815c85cfa0aed2aea13eaa7f7c9",
-      "bytes": 94083
+      "sha256": "524fa21e0bd77d0f3e61a24e7071763b8d889fe3dfe5b1070724917b3bf9b7d4",
+      "bytes": 81964
     },
     {
       "key": "story.plaguebearer.friends.hiddenGift",
@@ -156,8 +161,8 @@
       "text": "Mi regreso está próximo.\n\nTe entrego esto porque no puedes detenerme.\n\n¿Cómo esperas detenerme si ni siquiera eres capaz de detener tu curiosidad?",
       "characters": 146,
       "inputHash": "3bd213981fa12174e1e0aa00d5319f0c3fa37495790907abaa58a9004f93f128",
-      "sha256": "924d3e2ac1542017219706b87e03e1f412b5432dec068bf43b8ac137d769b261",
-      "bytes": 178093
+      "sha256": "f31e10867c6fa8733eeda5ae6a34b7f4f0de9b43e310d72c1fa8c2d45649700c",
+      "bytes": 154688
     },
     {
       "key": "story.plaguebearer.dawn.intro1",
@@ -165,8 +170,8 @@
       "text": "12:54 a. m.\n\nLlega la medianoche y avanza sin que hagas ningún progreso. Las silenciosas calles del barrio fluvial parecen no tener señales del origen de las monstruosidades contra las que has estado luchando. Justo cuando empiezas a considerar buscar un sitio para echar una cabezada, un sonido de ruedas derrapando contra un suelo de piedra sin pavimentar capta tu atención. Miras hacia un callejón cercano y consigues ver a un hombre con una bata de doctor que empuja una destartalada camilla a través de una puerta lateral. Un hombre cuyo rostro ya has visto antes.\n\nSólo te lleva un momento ubicarle, esa figura silenciosa no puede ser más que el Dr. West, uno de los médicos que te atendió en el Santa María. ¿Qué está haciendo aquí? ¿A estas horas de la noche? ¿Y con un cadáver?\n\nAntes de que puedas responder a esas preguntas, varios coches aparecen a toda velocidad bajando por la calle. Para el momento en el que el barullo ha pasado, ya no hay ni rastro del Dr. West.",
       "characters": 979,
       "inputHash": "26db275f1eacf7fcd70f28c2162efc94bafecc5da0c879037a344ca44ea2fa80",
-      "sha256": "07c2be9ef4c20d28dcc9bed7308dda18009b05f2b51c5bd397bc342e13cf6a41",
-      "bytes": 1227171
+      "sha256": "dbdb8a62a93b19fde63572e306fe28381b44039271105da2a558e8daadc067ce",
+      "bytes": 1058734
     },
     {
       "key": "story.plaguebearer.dawn.intro2",
@@ -174,8 +179,8 @@
       "text": "Miras calle abajo y ves un grupo de agentes armados saliendo atropelladamente de los coches. Para tu sorpresa la Agente Greyson sale del primer coche. Antes de que se gire para hablar a los agentes reunidos, te abalanzas sobre ella para avisarla.\n\n“Ciertamente no esperaba verles a todos ustedes aquí. No puede ser una coincidencia, ¿verdad? Estamos buscando al activo Delta-Dos. Es uno de nuestros expertos. Tal vez pueda ayudarnos a detener todo esto. Responde al nombre de Herbert West. Él…”.\n\nLa interrumpes, explicando de qué conoces al hombre y contándole lo que acabas de ver. Greyson te mira con incredulidad.\n\n¿Puede ser que esté usted lleno de sorpresas? Perfecto pues, si ya está al tanto de todo, entraremos a por él. ¿Qué me dice? ¿Quiere unirse a la caballería?",
       "characters": 775,
       "inputHash": "50655c35335bef677c24ec1b1e07babd5d7339575fff964d46b88dc1a84d521d",
-      "sha256": "e0f1a515e4c7e16e56c92e6cd1c71efee414a1044c99e8c1cb76a11a688aad91",
-      "bytes": 963438
+      "sha256": "16977017e7800fbea99eef15d3bdb5eb9d7046631cc40ceda38182227ac0bcc9",
+      "bytes": 825931
     },
     {
       "key": "story.plaguebearer.dawn.intro3",
@@ -183,8 +188,8 @@
       "text": "Miras calle abajo y ves un grupo de agentes armados saliendo atropelladamente de los coches. Un hombre con aspecto cruel y que viste gabardina sale del primer coche, tira un cigarro al suelo y lo pisa con desdén. Después se gira para hablar a los agentes reunidos.\n\n“¡Atención, muchachos! Hemos rastreado al activo Delta-Dos hasta esta localización. ¿Queréis venganza por todos los buenos hombres que estos bichos raros han asesinado? ¿Por Greyson? Perfecto, porque el activo Delta-Dos sabe cómo conseguirlo. No va a venir por las buenas, así que está autorizado el uso de cualquier tipo de fuerza letal. Cualquier otra persona podría estar infectada, así que disparen a matar sin miramientos”. El hombre sonríe como un tiburón.\n\nO el activo Delta-Dos es West, o el doctor se encuentra en verdadero peligro. En cualquier caso, necesitas encontrarlo antes de que lo hagan los agentes, ¡seguro que él sabe cómo has acabado metido en todo esto!",
       "characters": 941,
       "inputHash": "dd1906b5e3a22d7c1c134b8710f431773f40ab3fbfa8290280df6df09848d950",
-      "sha256": "3a9e74910b09e24ad782234d604474cfd46bacacc85f634510e6f2e7f796e7ce",
-      "bytes": 1161133
+      "sha256": "e3794047ef3744ec9f06a51b8f1ca2da62d8b11d695665b13c6cb349125b2e5d",
+      "bytes": 995204
     },
     {
       "key": "story.plaguebearer.dawn.intro4",
@@ -192,8 +197,8 @@
       "text": "Miras calle abajo y ves un grupo de agentes armados saliendo atropelladamente de los coches. Para tu sorpresa la Agente Greyson sale del primer coche. Les observas desde un lugar cercano, mientras se dirige a los agentes reunidos.\n\n“Bueno, Sastres. Hemos rastreado al activo Delta-Dos hasta esta mansión de ladrillo. Creemos que el activo Delta-Dos tiene la clave para poner fin a todo esto. Sin embargo, debemos considerarle extremadamente peligroso por derecho propio y es poco probable que decida venir con nosotros voluntariamente. Hagan lo que deban para conseguirlo. Para terminar, cualquier otra persona que encuentren no está autorizada a conocer los experimentos del activo Delta-Dos. Eliminen cualquier civil que encuentren”.\n\nO el activo Delta-Dos es West, o el doctor se encuentra en verdadero peligro. En cualquier caso, necesitas encontrarlo antes de que lo hagan los agentes, ¡seguro que él sabe cómo has acabado metido en todo esto!",
       "characters": 948,
       "inputHash": "df5189bc25cf4bdd986afb42527d463660334c018964d5d3e33f98514342cc97",
-      "sha256": "623c5a501aa643ca33072f77c4809af6acb949aa7db646c1aca735d5fe8edf5f",
-      "bytes": 1062077
+      "sha256": "abe4b44d039337a3564e5410161318203e68877db3f916e56aa9d105de12364f",
+      "bytes": 923733
     },
     {
       "key": "story.plaguebearer.dawn.resolution1",
@@ -201,8 +206,8 @@
       "text": "Mientras dos agentes sacan a rastras por la puerta a un furioso West, te encuentras de bruces con una mujer que te apunta directamente al pecho con el cañón de su pistola. “No es nada personal. Pero no está autorizado para saber nada de esto”.\n\nTu último momento de vida es el destello del disparo.",
       "characters": 298,
       "inputHash": "945504670b7f33605b12032c06a66041c9b94522aa5226782c4669b0e2f187c8",
-      "sha256": "e1f7bda2595ba6f412f669c363f1e0cec6660083513a5597afb3a07e1b1bbda1",
-      "bytes": 359905
+      "sha256": "e92991c4e66067a9023bb92e3e1159fe19c5695e62011833466b8084889e16ae",
+      "bytes": 297213
     },
     {
       "key": "story.plaguebearer.dawn.resolution2",
@@ -210,8 +215,8 @@
       "text": "Atraviesas la puerta principal de la mansión, llevando al doctor contigo. “¿Qué significa todo esto? ¿Habéis traído esa monstruosidad hasta mí? ¿Ha sido Greyson? ¡Por Dios, cuánta incompetencia!”.\n\nProtestas. Tú no eres un agente. Eres uno de sus pacientes, y él tiene muchas cosas que explicar. West se detiene y te mira de arriba abajo, entrecerrando los ojos con la luz del amanecer. “Ah. Impresionante. ¿Uno de mis pacientes? Supongo que voy a tener que ponerle al día de todo lo que está ocurriendo”.",
       "characters": 505,
       "inputHash": "af1ad5713453b6e382cbfdbd2a5d834c35caf180aa2d38b12228ade562bfadaa",
-      "sha256": "f02fe74a4290193d2e4287a3c3a3efee9b8b4ec527e68ead2bf08e939815bb7e",
-      "bytes": 667523
+      "sha256": "c9dcd408c4849cfc010359ee0ad76c15f57560865d35faf14ec3ae6597914f84",
+      "bytes": 568886
     },
     {
       "key": "story.plaguebearer.dawn.resolution3",
@@ -219,8 +224,8 @@
       "text": "Atraviesas la puerta principal de la mansión, desesperado por escapar de los horrores que la pueblan. Gritos y disparos que provienen del interior proporcionan una extraña banda sonora al amanecer. Observas cómo desde un callejón lateral varios agentes sacan a West de la mansión, atado, ensangrentado e inconsciente. “¿A dónde le llevamos?”.\n\n“De vuelta a la Instalación Brook. Todavía tiene mucho trabajo por delante y muchas preguntas que responder”.\n\nNecesitas respuestas. Ahora. Los agentes tienen a West, pero seguro que también tienen algo que ver con todo esto. Lo que significa que sólo hay un lugar al que puedas ir. De vuelta a la instalación.",
       "characters": 654,
       "inputHash": "5b8d8e356e186328b96a7ad427489129faaf8014ce6b5bb0a1f3b80f2b51c934",
-      "sha256": "2feabd432a98e0430ee8849d0853fd308962508bb90c65cdba112dcd80d317a6",
-      "bytes": 791657
+      "sha256": "14e866898b4a3128c666371e911e9bc86a99f4ada1db643d559ec8e3f60fa1b9",
+      "bytes": 677555
     },
     {
       "key": "story.plaguebearer.dawn.resolution4",
@@ -228,8 +233,8 @@
       "text": "La terrorífica monstruosidad lanza un último aullido, después cae inerte al suelo. Miras alrededor y ves el arma reglamentaria de un agente. Vacías el cargador en las cabezas de la criatura, por si las moscas. West se acerca rápidamente para examinar el cuerpo, y le explicas que tú ya has visto muerta a esta “cosa” en las instalaciones de la Agencia.\n\n“Ah. Entonces es cosa de Pickman. Su trabajo ciertamente ha dado un extraño fruto. Pero estoy totalmente seguro de que los títeres del gobierno como usted ya lo saben todo”.\n\nProtestas. Tú no eres un agente. Eres uno de sus pacientes, y él tiene muchas cosas que explicar. West se detiene y te mira de arriba abajo, entrecerrando los ojos con la luz del amanecer. “Ah. Impresionante. ¿Uno de mis pacientes? Supongo que voy a tener que ponerle al día de todo lo que está ocurriendo”.",
       "characters": 836,
       "inputHash": "3f5b8ebc2f7a1d0b4b3935787f81f5dbc01931fe97d24abe048b16bc4d2c32ad",
-      "sha256": "27f790d35f3266e86caeecffe610b833284008df1bce65279e744a7d9075d259",
-      "bytes": 1076287
+      "sha256": "4f33743dce09319bb8225985b83a93cfec9cda10f537a2b93423c30d1135d6d3",
+      "bytes": 927495
     },
     {
       "key": "story.plaguebearer.dawn.resolution5",
@@ -237,8 +242,8 @@
       "text": "Los primeros rayos del sol de la mañana recorren tu cadáver. Según notas la calidez en tu piel, te levantas con una sacudida. Estás tirado en el suelo de la mansión, rodeado de una carnicería allá donde miras, ¿cómo es posible que estés vivo?\n\nNecesitas respuestas. Ahora. Los agentes tienen a West, pero seguro que también tienen algo que ver con todo esto. Lo que significa que sólo hay un lugar al que puedas ir. De vuelta a la instalación.",
       "characters": 443,
       "inputHash": "1ff969c58a7665ff1f045bbdc1609e12d2f3002d58c704f49eddc150d765735a",
-      "sha256": "4c2be1eb40c54b2cacff1dabdbc7201d6a411391034fb019d1c18230bd3e718b",
-      "bytes": 553838
+      "sha256": "edf43bccf5f4cb5091604d31292764d7704b3f124e1f63e1bd33df908c33454c",
+      "bytes": 475263
     },
     {
       "key": "story.plaguebearer.dawn.resolution5Hidden",
@@ -246,8 +251,8 @@
       "text": "Muerto.\nEso no me sirve.\nMi liberación necesita oposición.\nLa demencia del hechicero será la ruina de los de tu especie.\nHaz lo que te pidan.\nLevanta.\n\nAhora eres mío.\n\n¿Vivo? ¿Muerto? Eso no tiene importancia.\n\nTu alma y tu humanidad persisten por mi voluntad.",
       "characters": 261,
       "inputHash": "8965d3f5052fc760523a9beba3d292775be6d899445080214f2681f9ca8c34c6",
-      "sha256": "22633ff688919cd164efdd3888d2f0c081d03c99bf155b7de766276505ce6498",
-      "bytes": 379967
+      "sha256": "a56f701aedae82c528ffaf75e22e398b99c6137ccd46ab28b35a62893f7725e6",
+      "bytes": 330649
     },
     {
       "key": "story.plaguebearer.alive.section1",
@@ -255,8 +260,8 @@
       "text": "Según estás abandonando la mansión, Greyson te llama con gestos de urgencia. “Nos volvemos a las instalaciones atravesando la ciudad. Vamos, suban, les acercaré”.",
       "characters": 162,
       "inputHash": "465fae6fcc704b3fb01cf2e6b85744765a6daed7d55b2362feb28abdff973b4a",
-      "sha256": "a6b789ba4aca4f48a1103b9d80b3b20732be66c8f41fe3513232668d0f59643d",
-      "bytes": 254580
+      "sha256": "a9cf3a69e9f9ceec542c197f5bb78997dbbdd8a669b4f3fb0f1fbc8759ce31e5",
+      "bytes": 214875
     },
     {
       "key": "story.plaguebearer.alive.section2",
@@ -264,8 +269,8 @@
       "text": "Observas cómo los agentes se meten en sus coches y aceleran a toda velocidad por la ciudad de vuelta a su instalación para lamerse las heridas y planear su siguiente movimiento.",
       "characters": 177,
       "inputHash": "704d2006aba813aabe412d2ed75f2735a3ae154e081eb1d74fd1bf031a184324",
-      "sha256": "f978a7ae1e4029f5d7584e05652b877e6b3ac21dd0e961c0ed92107391b9703f",
-      "bytes": 185198
+      "sha256": "ff0aa47e0cb0851d58ea61d4da1fc999601229df0fadea549cade98f6f4aa5a9",
+      "bytes": 161376
     },
     {
       "key": "story.plaguebearer.alive.section3",
@@ -273,8 +278,8 @@
       "text": "Te colocas en el asiento de atrás, donde está West maniatado, mientras Greyson agarra el volante. Te presentas a West, el cual parece tremendamente falto de interés en nada que puedas decirle hasta que mencionas las circunstancias en las que le conociste…",
       "characters": 255,
       "inputHash": "0c24ee25a467ac8e925b9cdddaf18b05944b6e3305f03e462e1acef0e49203dd",
-      "sha256": "759c0aa206efa19220ca3143fc339e57b0e4ba3afc7084f101f0f1cb2454b6d1",
-      "bytes": 313930
+      "sha256": "b74bc889779eae52b4f3d951a4d716b6fc98a8166a11af0d3731dd94ccd6625c",
+      "bytes": 273389
     },
     {
       "key": "story.plaguebearer.alive.section4",
@@ -282,8 +287,8 @@
       "text": "Te colocas en el asiento de atrás, donde está West, que no para de mirar fijamente a Greyson mientras ella agarra el volante. Se gira hacia ti con una sonrisa de autosuficiencia y comienza a hablarte…",
       "characters": 200,
       "inputHash": "31314d57088fd7694f86979cb62a641f5aa333af005f455c19380b7bdf95ff26",
-      "sha256": "e4ace9ac8839c3bcb3df4d35fe4184385afb726fe117aaafabc79987c55af956",
-      "bytes": 244967
+      "sha256": "6ce90a15471453041af511b9159f4bb6a95509d80340dba4ca163f8ef1376555",
+      "bytes": 213203
     },
     {
       "key": "story.plaguebearer.alive.section5",
@@ -291,8 +296,8 @@
       "text": "“Desgraciadamente, nos dirigimos hacia el mismo lugar. La Instalación Brook, oculta bajo la ciudad. Es alarmante, lo sé”.\n\nExplicas que ya habéis estado allí y West te mira fijamente, perplejo.\n\n“¿Y les dejaron salir sin llenarles antes de agujeros? Bien hecho. Aún tenemos un largo camino mientras atravesamos la ciudad, y supongo que estarán deseando obtener algunas respuestas”.",
       "characters": 381,
       "inputHash": "35c16b9c68dfc242f70fcbc66a38814858b78f75fd761a33b3cc8f19969fb8fe",
-      "sha256": "af5b436013c3819c92a6c0919ccd460f0f9f43a36f6c318405c9ecf4fc8abfc2",
-      "bytes": 443079
+      "sha256": "425cecfa83557782610121b2fd9fe56b65ec6dcb7b97054f5910e128652761a9",
+      "bytes": 379968
     },
     {
       "key": "story.plaguebearer.alive.section6",
@@ -300,8 +305,8 @@
       "text": "“Déjenme comenzar por el principio. Ustedes me conocen como el Dr. West. El mundo me acabará conociendo como el hombre que curó la muerte. He pasado toda mi vida persiguiendo un proceso que revierta la futilidad de la muerte. Hace algún tiempo me contactó un consorcio privado de investigación para que trasladara mi trabajo a su instalación subterránea. De esta manera legitimaría mis estudios y les liberaría de sus exiguos comienzos. Por supuesto, cogí ese tren.\n\nDesafortunadamente, hará como una semana, algunos de mis compañeros con menos escrúpulos se volvieron locos de celos ante mis deslumbrantes avances. El Dr. Pickman en particular habló con los imbéciles del consorcio para que se apropiaran de mi suero y él lo pudiera utilizar para sus… rituales ocultos. Ya han visto de primera mano lo duros que pueden volverse los sujetos revividos con mi reactivo. Él y el Dr. Robison fueron demasiado lejos mezclando su trabajo y el mío, y acabaron creando un monstruo. Logró escapar después de múltiples intentonas y ha conseguido infectar a una buena parte de la población con esa substancia que emana. De ahí vienen las múltiples mutaciones que se extienden por todo Arkham. Yo abandoné la instalación debido a desacuerdos irreconciliables en relación a los usos de mi suero y traté de irme con mis reactivos puros restantes y mis notas. Debo admitir que esos reactivos no llegaron a abandonar la instalación conmigo. Espero que se encuentren en algún lugar a salvo, seguro que nos serían de utilidad”.",
       "characters": 1509,
       "inputHash": "4c497807bbc3218ada31b23e327321f4bc55621d1cba548d889ebd772651ab2f",
-      "sha256": "fde3e873876c590b4d5023c405406f4e6c84fd554bc60d8fee2b10a6ad096678",
-      "bytes": 1769682
+      "sha256": "b6464c836e03ebf2b26569629a5c150b3228d9771dcea789491acd451d2db911",
+      "bytes": 1524341
     },
     {
       "key": "story.plaguebearer.alive.section7",
@@ -309,8 +314,8 @@
       "text": "“Lo que me lleva a dónde encajan ustedes en todo esto. Mi investigación requería de un suministro constante de sujetos cercanos a la muerte. He ‘trabajado’ en cuidados intensivos del Hospital de Santa María para este propósito. Y debo decir que ustedes han demostrado ser unos especímenes idóneos”.\n\nPreguntas furiosamente a West qué está tratando de insinuar.\n\n“Su estado de salud fue empeorando hasta requerir una complicada intervención quirúrgica. Cuando las cosas se pusieron feas no dudé en aplicarles el reactivo. Es curioso que sus cadáveres no reaccionaran al principio, pese a ello, requerí que almacenaran sus cuerpos en la instalación por si sonaba la flauta. No quiero lanzar las campanas al vuelo demasiado rápido, pero ¡puede que ustedes sean mis experimentos más coherentes hasta la fecha!”.\n\nEso es ridículo. Le indicas a West que seguramente estuvierais en coma.\n\n“Entiendo. Además estoy seguro de que no ha experimentado ninguno de los comportamientos habituales en los reanimados. ¿Curiosidad compulsiva? ¿Aguante extraordinario? Digamos… ¿como para sobrevivir a disparos? Y seguro que tampoco una incipiente propensión a la violencia…”.",
       "characters": 1157,
       "inputHash": "1b30ec230569975cbbe41a984fbb3d8af4868944c38d374c7ad891b382b516b4",
-      "sha256": "b56c4b8a31b49d5dc7e1d581bedacd704a4b7dc2f174a9cb68c4ae4cf6baaa88",
-      "bytes": 1475438
+      "sha256": "4fe4e8c6f587d4fd4c2d74d7cd4e47e7973a5ee0b3305c9ffc44861617396ba6",
+      "bytes": 1253921
     },
     {
       "key": "story.plaguebearer.alive.section8",
@@ -318,8 +323,8 @@
       "text": "Tu mente se centra en los eventos de ayer, y en tus recuerdos antes de despertar en la morgue. West fue tu cirujano en el hospital. Recuerdas haber visto un extraño vial verde en la mesa durante la intervención, el mismo líquido que fluía por las creaciones de West.\n\nY de repente despiertas en una morgue. En una bolsa para cadáveres. Sin nada más. ¿Estuviste… estás… muerto?",
       "characters": 376,
       "inputHash": "2cb203c3d2b17ad9824f26d0bfd5ef4e6d022746e111f01805d0a5e913bb3e41",
-      "sha256": "fbf0dea4c970887b21de39c11158e1afc6a6766a16c8d767e533e2589e5e9b48",
-      "bytes": 477352
+      "sha256": "fabbfa3642e5982c6cf99e6f3c1d79db53ee2a247620500f45158e9e03a6bed5",
+      "bytes": 412987
     },
     {
       "key": "story.plaguebearer.alive.perks",
@@ -327,8 +332,8 @@
       "text": "Lo sabes. Lo llevas sabiendo un tiempo. Lo que has visto en la mansión de West no ha hecho sino confirmar tus sospechas. Pero sólo porque hayas muerto no significa que no seas capaz de poner fin a esta locura. De hecho, con todo lo que está ocurriendo, estar muerto puede ser una ventaja.",
       "characters": 288,
       "inputHash": "afe03f56e7f7b4d57f49d4c436b097a59817a97ba105d47b0f289784674b3876",
-      "sha256": "4dc70ad7d4c9f123ba2cb9ba94456eea605e737ec0da52a21a5c259a14e26265",
-      "bytes": 379967
+      "sha256": "b0d9699849a3ac13cf2b5f3dba261df615d90ec4fd1bdb75f132cdc2ad4ea467",
+      "bytes": 324798
     },
     {
       "key": "story.plaguebearer.alive.good",
@@ -336,8 +341,8 @@
       "text": "No importa lo que parezca. Estás vivo. Tal vez tu cuerpo no esté en su mejor momento, pero aún te queda tu mente, que es más de lo que pueden decir los monstruos de la mansión de West. Y es esa mente la que va a llegar hasta el fondo de los horrores que infestan la ciudad.",
       "characters": 273,
       "inputHash": "8a60b5a86d11c91b48ed79bb8a81c928e46d26ff6919814c8efa230c249d8887",
-      "sha256": "e2f74978be1d42270bc3c94462966da813d3f192b9d42759b7d9e3661fd7a345",
-      "bytes": 356980
+      "sha256": "1e6acb38aa839f523bc592f9036114b4d9d15f7accb700889975048aa74f95b3",
+      "bytes": 304736
     },
     {
       "key": "story.plaguebearer.chorus.intro",
@@ -345,8 +350,8 @@
       "text": "6:11 a. m.\n\nRecorres el camino a través de la ciudad tan rápido como puedes. Los primeros rayos del sol de la mañana iluminan una urbe apiñada en una calma tensa. Inquietantemente silenciosa. No hay madrugadores saliendo de sus casas. Ni tan siquiera el piar de los pájaros perturba la quietud. Por primera vez en mucho tiempo miras a tu interior y te relajas un instante.\n\nEntonces la primera nota infernal rompe el aire.\n\nEn algún lugar, por aquí cerca, una voz entona una oscura e irresistible melodía. Una canción de odio y tristeza que resuena por las calles vacías. Una melodía a la que rápidamente acompaña una segunda voz, después una tercera. En algún tipo de macabro orden, la canción se repite a través de todo Arkham.\n\nPero no importa cómo te coloques, siempre eres capaz de escuchar esa primera voz por encima del estruendo, liderando el coro en sus blasfemas invocaciones.\n\nSientes un pinchazo en la base del cráneo y tu mente se turba por un instante.\n\n¡Regocijaos!\n¡Renaced!\n¡Todos nosotros\noiremos la llamada!\n¡De la Liberación Sangrienta!\n¡Libertad!\n¡Justicia!\n¡Aunque muera\nse levantará!\n¡Con la Liberación Sangrienta!\n\n“La Liberación Sangrienta”. No sabes qué significa. Pero debes detenerlo.",
       "characters": 1212,
       "inputHash": "ffec361be4f3f62d8350bb4fce9638e4c8c6692d64b2c85850f12c2d435944b0",
-      "sha256": "139e0c6dc0bd8862bfebf718547d25d18dc49868d8dc79aca6ec51038c51c15a",
-      "bytes": 1514727
+      "sha256": "7df1a9dd17e911b9d49aaab38e864f07bfe9093231b475c9e49fce6939866a78",
+      "bytes": 1291537
     },
     {
       "key": "story.plaguebearer.chorus.introHidden",
@@ -354,8 +359,8 @@
       "text": "Regocijaos\nEnfermad\nSe están reuniendo\nÚnete a ellos\nRomperán el sello\nLibertad\nVenganza\nMe traicionó\nMe falló\nRomperán el sello",
       "characters": 128,
       "inputHash": "7908f6fbc950e5a5d856602f52472a096c53297935f595d574a7afb96f2aa016",
-      "sha256": "6ca8cb5615fd785615e2cf2bd981c2303cbeffe635355ad3f61a0226bbc3c4bf",
-      "bytes": 323543
+      "sha256": "ae72f8b4f82bdd38c2769a1403b9acbeff936673ca184df4de8596dee492f9f3",
+      "bytes": 276733
     },
     {
       "key": "story.plaguebearer.chorus.defeated",
@@ -363,8 +368,8 @@
       "text": "No estás seguro de en qué momento te uniste a la procesión. Tampoco de cómo. Pero has deambulado por las calles de la ciudad aturdido, cantando himnos aprendidos antes de nacer. Ha sido precioso.",
       "characters": 195,
       "inputHash": "d37a14165adbfa7d920814d46c44cda1ff4a726ad2795c67ef73c3c7ea0e8ffe",
-      "sha256": "ae30001c8d1e86624a6c828641291154bfc6817c9329fd851ad673c91fe0edc5",
-      "bytes": 297630
+      "sha256": "43ae110de1d8b2fbb23e316917eaf7c98c538c589d0e91cc36fc8cf5692fa1c2",
+      "bytes": 255835
     },
     {
       "key": "story.plaguebearer.chorus.defeatedHidden",
@@ -372,8 +377,8 @@
       "text": "Regocijaos en el miedo. Estoy vivo de nuevo.\nSólo es cuestión de tiempo.",
       "characters": 72,
       "inputHash": "7725b8be24ec3babc3c04850a846f40df1732f3150dd1f8c4e9cd42660c5e770",
-      "sha256": "55516e7fa753dee0f0bbdf4ac1f17c8af69213fa9679a046eb7a6a7fc2ab089b",
-      "bytes": 142149
+      "sha256": "1ebe0b9f34c8d25acf0965a7a431599c2e3acd1b75458119cf5dd0bf97a7d599",
+      "bytes": 120416
     },
     {
       "key": "story.plaguebearer.chorus.resolution1",
@@ -381,8 +386,8 @@
       "text": "Tan rápido como cesa el fuego de mortero, observas cómo las sangrantes vísceras de los miembros de la procesión se elevan para formar un extraño sigilo en el cielo. Con retorcidas formas rojas y verdes, late como si de las venas de un ser viviente se tratara. Agarras y sacudes al más cercano de los infectados, reclamando una explicación.\n\n“¡Ha sido liberado! ¡Ha renacido! ¡Han oído la Llamada y nos han sacrificado! ¡Nuestro perecer es su renacer! ¡La Liberación Sangrienta!”.\n\nSe ha cometido un terrible error.",
       "characters": 514,
       "inputHash": "3352194244d7e6cae07226ef7201705bf6efab803857df6f157da138f1ed9782",
-      "sha256": "9bb79f2ef025c05f6ac10f201d31009278850d637929e7ee3c6e6a32917fc9b2",
-      "bytes": 636176
+      "sha256": "d69c49065076abbe6f550ae20da5da5ddb24cbd48a52a9074f0963d4716d5069",
+      "bytes": 553004
     },
     {
       "key": "story.plaguebearer.chorus.resolution2",
@@ -390,8 +395,8 @@
       "text": "Según la macabra melodía desaparece de tus oídos, observas cómo las sangrantes vísceras de los miembros de la procesión, se elevan para formar un extraño sigilo en el cielo. Con retorcidas formas rojas y verdes, late como si de las venas de un ser viviente se tratara. Agarras y sacudes al más cercano de los infectados, reclamando una explicación.\n\n“¡Ha sido liberado! ¡Ha renacido! ¡Han oído la Llamada y nos han sacrificado! ¡Nuestro perecer es su renacer! ¡La Liberación Sangrienta!”\n\nHas cometido un terrible error.",
       "characters": 520,
       "inputHash": "b413693bfce3414f010cd4b1337665734a730f8ede1c9482c9f4a403285a16e2",
-      "sha256": "aa250cd0da262203ea60898d983dc7f264b76ddaba37694f43c41f3b1dcbef50",
-      "bytes": 640774
+      "sha256": "67b89f0514c943ee4c7b7809aa07cf5d8d7cb2231a886c78614e21ede58d93fd",
+      "bytes": 556347
     },
     {
       "key": "story.plaguebearer.allied.intro",
@@ -399,8 +404,8 @@
       "text": "Mientras valoras el significado del extraño sello empotrado en el cielo, escuchas a alguien que te llama por tu nombre.",
       "characters": 119,
       "inputHash": "20e515cd2ee95d9158056c62e7b98e937f54c408f94050d16fd95b9e52191e40",
-      "sha256": "248d6163d0d18c1f2f355ae3f35c9b72679291019f03c60d5d3c8960be405eda",
-      "bytes": 131700
+      "sha256": "23a8989988576b8e887cfa5394e31fc361a04e34dc819a1ac388b95edb70b39a",
+      "bytes": 114982
     },
     {
       "key": "story.plaguebearer.allied.hibbs",
@@ -408,8 +413,8 @@
       "text": "Un grupo de parroquianos, que no han debido dejar ni el agua de los floreros, aparecen cantando una canción de borrachos con tu nombre incluido en un fragmento de la misma. No puedes más que sentir algún tipo de camaradería hacia esta variopinta panda de ebrios patanes.",
       "characters": 270,
       "inputHash": "5ffd19a22d3c9686a80dbbcabfd935c7b9fb7601c156b7a6359cbceb9f18033b",
-      "sha256": "63e16bb151f607c18269439f2149704cae61dde298615ace02eefb77f37d1958",
-      "bytes": 351128
+      "sha256": "8264f45c89b7de89b3e0a2464e2e26b89fd12013bad02c58c1507b8c043dc878",
+      "bytes": 296377
     },
     {
       "key": "story.plaguebearer.allied.store",
@@ -417,8 +422,8 @@
       "text": "Davy, el encargado del almacén, te llama amablemente y te da un efusivo apretón de manos. “Por lo que a mí concierne, siempre conseguirá en mi tienda el mejor precio que pueda ofrecerle en cualquier cosa que necesite”. Sus ojos brillan con cierto miedo. “Y estoy seguro de que va a necesitar cosas”.",
       "characters": 299,
       "inputHash": "6d877d15b41cc4ce743bf3d597866f45d671c9cfe231ee76c2d6eb4fd48525d6",
-      "sha256": "a9495e8f813586609ae34978ebfe474cdc851dbff68c24d592a88c5dd5d15380",
-      "bytes": 384565
+      "sha256": "e748094cb5333bf64ad62476867b09615e499820142794d6f8eca7ab28c9cae8",
+      "bytes": 322290
     },
     {
       "key": "story.plaguebearer.allied.bank",
@@ -426,8 +431,8 @@
       "text": "Antes de que puedas reaccionar, el Vicepresidente del banco ha colocado un estuche en tus manos. Lo abres mientras él observa nerviosamente el sigilo del cielo, y encuentras que está lleno de dinero. “Una inversión en el futuro de Arkham”.",
       "characters": 239,
       "inputHash": "e8f72fb5cb7234b18c03c979c87f2cf90f1f107bd2cf22c2cc32d1b7e33bfe71",
-      "sha256": "6277f7bf5b23f13aebbb52cb10c649b42f9d10c0f76c1bab72c3412561b4f783",
-      "bytes": 346531
+      "sha256": "00def5dc89f2f92ac440d47d4351a94f1bcab4cc40a679680a3fe381d782e13b",
+      "bytes": 288017
     },
     {
       "key": "story.plaguebearer.allied.library",
@@ -435,8 +440,8 @@
       "text": "El profesor Armitage saca un ajado tomo de doradas páginas de un bolso. “Esta es una de las piezas más preciadas de la colección prohibida. Sólo espero que le ayude a revertir el aciago destino que esos símbolos parecen presagiar”.",
       "characters": 231,
       "inputHash": "50c020041dec30e67ac3a440a6a4f9df21e87b60021f674d7793f7606e2102a0",
-      "sha256": "78fd3a2cc9633b8a7f1693f6b19ba7664ca8690997b718946fe24bb7a00226b8",
-      "bytes": 297630
+      "sha256": "0dab9817b412c3613b4f2509f421bef2683c900276656b6c6ef09242c7e97259",
+      "bytes": 247475
     },
     {
       "key": "story.plaguebearer.allied.boarding",
@@ -444,8 +449,8 @@
       "text": "La anciana Ma Matheson no dice nada, pero estrecha tu mano y te entrega una lata con galletas caseras. Muchos de los allí presentes te miran con sorpresa.",
       "characters": 154,
       "inputHash": "1d1adac60947e3b5e46e19eb05a2445db11ff1d6026adfb6b6fc7fda9e26e8ae",
-      "sha256": "e15ac800b85ce4eeaed399cc32f21c58aa011eae79a1eeaabea809cd9c20d70a",
-      "bytes": 202335
+      "sha256": "eb4430ff99c8977c25ccff5bae6bf040ccd84fdbe65238168296a093dde6418b",
+      "bytes": 176422
     },
     {
       "key": "story.plaguebearer.allied.shop",
@@ -453,8 +458,8 @@
       "text": "Miriam Beecher tose y te señala el sello en el cielo. “Esto está lejos de acabar. No sé qué vas a necesitar, pero conozco a un ser que tal vez te pueda ser de ayuda…”.",
       "characters": 167,
       "inputHash": "8a4e17151840ed7d968b89f0ffaac7728a70c00fda6b254677947445a41009a6",
-      "sha256": "c44dfe42147087f8019050e10c41953d901faf3c4655d24a4f5574530bf26a0d",
-      "bytes": 278821
+      "sha256": "03ee2d155cce37b5665b589028b12e35e5a3cb5ad4abd9b7329d265a8a485cd2",
+      "bytes": 232847
     },
     {
       "key": "story.plaguebearer.allied.advertiser",
@@ -462,8 +467,8 @@
       "text": "Un flash te deslumbra y de repente te ves rodeado de reporteros. “Tan pronto como termine esto, todo Arkham va a querer darte un apretón de manos”.",
       "characters": 147,
       "inputHash": "1e44af3cf1507091053cec4e9aad37619e41f355e2ef83ae9c0128e0e9459f94",
-      "sha256": "c39eab9e4dd52c94e74bb98fe3ee0ad152e0b8416bb505e5c6bc996b7675413c",
-      "bytes": 223233
+      "sha256": "04cbad3cb303f278577595a40b2ac90160d45afcde0b05a3ad054103464131a3",
+      "bytes": 190633
     },
     {
       "key": "story.plaguebearer.allied.docks",
@@ -471,8 +476,8 @@
       "text": "Tus pies se elevan del suelo levantados por un grupo de trabajadores que están festejando. Después de pedírselo varias veces, te bajan, pero no antes de convertirte en miembro honorario del sindicato.",
       "characters": 200,
       "inputHash": "8c4335c1c93e92eb21a6770fd693c49a4a18931ccef13dc1663775677a9ffc56",
-      "sha256": "550f028f8a07c701297aa9ffef8d9490ac401bf7a92e7c69399f914fef7a5ec2",
-      "bytes": 273806
+      "sha256": "a843900f8c1bf643e088222823435956c828ef9f55995063cfac6c70bf32e51c",
+      "bytes": 236191
     },
     {
       "key": "story.plaguebearer.allied.hidden",
@@ -480,8 +485,8 @@
       "text": "Se te acaba el tiempo. Incluso ahora, mi prisión se resquebraja. Cuando llegue la medianoche, prepárate para tu final.",
       "characters": 118,
       "inputHash": "91c04a8740c625a1711917e5069befdbc73b70ca4246fdaf6c7fc091283eea8f",
-      "sha256": "7d3f0051ef9f33f2d674bfcf4a50a7c872885b0dae5eae00bc75ba2c88b724b9",
-      "bytes": 167644
+      "sha256": "0b2efad96fac5805b8b356b0bc461dfd1ac6129e2db336d99d7c57f33580d7dc",
+      "bytes": 145911
     },
     {
       "key": "story.plaguebearer.night.npc.78037.lost",
@@ -489,8 +494,8 @@
       "text": "Una mujer ríe. Un hombre grita. El colmado estalla en llamas.",
       "characters": 61,
       "inputHash": "c189b9c312754136f2b8f3794e1b1dad99588ba1c0d96e3cbde66559c641420c",
-      "sha256": "6ad0d05718ec7327e2258870edeb115d594811429929c2535267252d0f9120e9",
-      "bytes": 141313,
+      "sha256": "071787efb160d91cc09d0ff4f1ec5a22698c6f296e85e224a48a4459aa5d8235",
+      "bytes": 113311,
       "credits": 24
     },
     {
@@ -499,8 +504,8 @@
       "text": "A una orden de Abner, los trabajadores de los muelles comienzan a apilar cajones formando una barricada improvisada cerca del mayor de los almacenes. Los líderes del sindicato te miran mientras asienten justo antes de juntarse y empezar a establecer un sistema de turnos y guardias.",
       "characters": 282,
       "inputHash": "a4bdf683ae528e231b5bfab78059bbc021f304185260952135ba575c5dbbb9b2",
-      "sha256": "ba154cad823036e50627b5044d6c241a35516d2e9ee9d5592a5c9a49987f9e59",
-      "bytes": 379967,
+      "sha256": "e96c450b9104a1415943b940a86df08d595e029be2d36246e90fdd8b5e79e1c0",
+      "bytes": 329395,
       "credits": 113
     },
     {
@@ -509,8 +514,8 @@
       "text": "Abner hipa y tropieza con una nube de miasma bajo la luz de una farola. Antes de que puedas decir nada, un tentáculo con piel humana surge del río levantando a Abner por los pies y haciéndolo desaparecer en las aguas.",
       "characters": 217,
       "inputHash": "8083e5d6dfe4ed9f59062bc2fed8024274425a770394e8bc9535820f8371c209",
-      "sha256": "17d6d3f4b65ae46adc7463e00a2f073b72dcb3d2b6423e0e115f261ff56adeb6",
-      "bytes": 284255,
+      "sha256": "24eb4e022b4892be8ec7ecad625c17ccba9321aac090f39440b73ee4496803c8",
+      "bytes": 242042,
       "credits": 87
     },
     {
@@ -519,8 +524,8 @@
       "text": "Tan pronto como un hosco conserje quema lo que queda del horrible gas en la habitación, Doyle estampa un mueble con premios contra las puertas principales. Aliviado, el editor jefe se gira hacia ti: “Nunca podremos agradecerte lo suficiente tu ayuda. Mantendremos a la ciudad informada, pase lo que pase.”",
       "characters": 305,
       "inputHash": "9527468cdcc81f832ebd36acc6156de2f5a90db355ca839cab00c570c7dd523f",
-      "sha256": "49bd7d88b3c748f8d3597c06f48fb26d86a08429f3a3aceb73c2295510e37259",
-      "bytes": 379967,
+      "sha256": "2c94e1db75482f5513863bfb6da7bc1c1994a252d7f85b9087ecad9e2d3f7ef2",
+      "bytes": 327724,
       "credits": 122
     },
     {
@@ -529,8 +534,8 @@
       "text": "Jeffries, con su camiseta empapada en sangre y sus ojos con un brillo verde, atraviesa las puertas principales y comienza a gritar horribles blasfemias mientras desaparece en la noche.",
       "characters": 184,
       "inputHash": "b9687eca7fc82fab13c3b3e41d007e5bd14f6637c4e8bc0e0ff1b7f66c6937ba",
-      "sha256": "646a5fb57b569c32ef3ee4288703388437cff40b86bf7e59468308ed71c473ba",
-      "bytes": 245385,
+      "sha256": "0e657ba73d496b76ad5532d283be19a9ffcf21d20741531fcb0270bcd93e9b4f",
+      "bytes": 213621,
       "credits": 74
     },
     {
@@ -539,8 +544,8 @@
       "text": "La Biblioteca Orne está extrañamente preparada para una eventualidad como ésta, con una enorme variedad de mortíferas defensas listas para ser desplegadas. Armitage, el bibliotecario jefe, que felizmente podrá justificar su existencia por algún tiempo más. Por el momento, te agradece el esfuerzo efusivamente.",
       "characters": 310,
       "inputHash": "7817c6c999da86c8996d0d61078c087b65be60b37aa2869a48a78e2815084dfd",
-      "sha256": "5c92b7733a0657c01e0e38571f28bff44dc6322686eb26e6deb81c0731e7e714",
-      "bytes": 409643,
+      "sha256": "c019fd9659aecd256b9ba8b4133dc45eb7303fc082c104f83c7d49f8917296bb",
+      "bytes": 356563,
       "credits": 124
     },
     {
@@ -549,8 +554,8 @@
       "text": "Aunque la Biblioteca Orne debería ser una fortaleza, sólo Henry Armitage no se basta para preparar las defensas. Los muros de la biblioteca se quiebran, después la sección prohibida y finalmente la cavidad torácica de Armitage.",
       "characters": 227,
       "inputHash": "a1f20d0385acdeab5bbb8605a6c7c64eae2d128ac4cd57ebcd1bf873c3d3f699",
-      "sha256": "9b34115a33f03307dfc9f56edd562dce60a3f29fa5b1bae1fc864989b7b8965c",
-      "bytes": 311840,
+      "sha256": "30390ec42009e0f07206cfb0948039efdf20477aa8d896e23fdd02757a4427ed",
+      "bytes": 271299,
       "credits": 91
     },
     {
@@ -559,8 +564,8 @@
       "text": "Los nerviosos parroquianos del “Motel” terminan de armarse con palos y todo lo que tienen a su alcance tal como has hecho tú, mientras Hibb se esmera en apilar las últimas mesas contra las ventanas. “Amigo, te debo una. Trataré de unirme a ti durante la noche, una vez que esta chusma se haya calmado.”",
       "characters": 302,
       "inputHash": "7ae3d5f83fed9ca5c0f43a56e92713f934af75efbd7730df7eb57e68d277c02d",
-      "sha256": "7cadbed8dd383e36932e83f1d2ebd692baebeb4bb27581a7d793a5f37ea98a63",
-      "bytes": 392506,
+      "sha256": "c2154895c19ad35d103a1f6016c417927f45fc69e9ab5bcffefbd5de2c529d5f",
+      "bytes": 340262,
       "credits": 121
     },
     {
@@ -569,8 +574,8 @@
       "text": "Un enorme grupo de ciudadanos de Arkham infectados consiguen arrinconar a Hibb, quien levanta su recortada y les apunta.\n\nPero tú sabes que no está cargada.",
       "characters": 156,
       "inputHash": "078c0b9ee39829e99296d8ccf887ec1eb5728e26eb335f3ac33078c44bf68d15",
-      "sha256": "bf6a42ba6e095997456a761ad3a42dade7372049162e706c4e24a32869c22834",
-      "bytes": 244967,
+      "sha256": "9a7c9bb756ffc34445905f2404d66a2e0db6c4b9a3aa3d2d1c91ab161aef54ac",
+      "bytes": 209859,
       "credits": 62
     },
     {
@@ -579,8 +584,8 @@
       "text": "“Atranque las ventanas de la planta superior si es tan amable, Señor Dean.” La vetusta Ma Matheson se dirige a ti con una sonrisa. “Me alegra mucho que llegaras para ayudar justo en el momento que lo hiciste. ¡Esos adoradores del demonio no pondrán un pie en mi hogar esta noche!”",
       "characters": 280,
       "inputHash": "91ea1aede11b3484e594c254669511de598f1ddba79666383aafc4809ae5938f",
-      "sha256": "b32777476720ce2eb759525cb6d83854ac7eda48747217a6a6380ba52ed1dad7",
-      "bytes": 379967,
+      "sha256": "d35f4a0516f2a078116b2357ace723c24a27b7ecddeca75fd9d97c5d80cb8678",
+      "bytes": 327306,
       "credits": 112
     },
     {
@@ -589,8 +594,8 @@
       "text": "Ma Matheson clava en ti una mirada gélida a través de la ventana de la puerta principal de la pensión mientras varios cerrojos se cierran. Observas en un silencio pavoroso cómo una figura que empuña un cuchillo aparece tras ella.",
       "characters": 229,
       "inputHash": "ac3abeb1f88cfc36d5c2b06101f69a2aa7460818827d2f273ed35ccd0ab7823d",
-      "sha256": "9a17acf3ba36f082c49fe5821dc41d5238803271d23e5290ff66e874ca78421c",
-      "bytes": 351128,
+      "sha256": "8ce1c3800521f963f2eed9c3def7cdd060379cee172b817e8c0a5c80e4949788",
+      "bytes": 304736,
       "credits": 92
     },
     {
@@ -599,8 +604,8 @@
       "text": "Miriam Beecher termina su encantamiento y las runas que ha grabado en el suelo cobran vida. El miasma es inmediatamente expulsado de la tienda, dejando un ambiente fresco y limpio. La mujer se recoge el pelo y asiente en tu dirección. “Bueno. No podría haberlo conseguido sin usted.”",
       "characters": 283,
       "inputHash": "d58b2045a74b8933bd29d99a96ecc607785de0758c76c4c5484770661ecf36d5",
-      "sha256": "c5cb9f7cdf8542e205704147f1a25695610f2835eb007b61bfa1d195e67f47ae",
-      "bytes": 379967,
+      "sha256": "e4667217e2b3775393c26b3bb27388cac4960aa92a01b5e0e4c51e2ebc4e6765",
+      "bytes": 318946,
       "credits": 113
     },
     {
@@ -609,8 +614,8 @@
       "text": "Miriam Beecher trabaja frenéticamente tratando de finalizar un encantamiento dibujando un círculo ritual. Un pútrido brazo vendado surge en la penumbra tras ella y le tapa la boca. La tienda se sume en las tinieblas.",
       "characters": 216,
       "inputHash": "89af60f1cbd25fb736e664b2723f3056eb5c1bce2ab9eb8a5b209f90085e0214",
-      "sha256": "fcfe96a6c3233f57ea9a8866520a98d7a3abf10bf55bf422cf47a04dccabf635",
-      "bytes": 325215,
+      "sha256": "72d17a15e9eb798c48bf382636a205f9b188745e0ef8abb9ae7e6e65d6541e0d",
+      "bytes": 269209,
       "credits": 86
     },
     {
@@ -619,8 +624,8 @@
       "text": "Las estanterías de la tienda, colocadas contra puertas y ventanas, llenas hasta arriba de mercancía deberían ser más que suficientes para detener a cualquier extraña criatura. Aun así, Sara y Davy se afanan en seguir llenando las estanterías con más cosas. “¡Esto les detendrá! ¿Verdad?”",
       "characters": 287,
       "inputHash": "56f8a15ef91261528eaeeeed352f4e2c224921676edc2a74e3b7fa6ea7c3f037",
-      "sha256": "60339d6ca18d1b2fd276f501706bd70762835a7f2b1367c0cca485f7dc05770b",
-      "bytes": 379967,
+      "sha256": "1a658647eba94e6b8c512ecdaa2ddf51e708defa8712fcade2df9e52cc8c4909",
+      "bytes": 323962,
       "credits": 115
     },
     {
@@ -629,8 +634,8 @@
       "text": "Viendo como diriges las defensas, el Vicepresidente te invita a entrar en su opulento despacho. “Aquí en el First National apreciamos enormemente el trabajo que está realizando por Arkham. Estoy en deuda con usted y yo siempre pago mis deudas.”",
       "characters": 244,
       "inputHash": "b2e74e979a9afa958985e25067f17a1a0fa0bb3e214ef8902cd5c9f134f08e5a",
-      "sha256": "45c222f4a5b5d0a909a53c2c6ea9812356419e7b80ba4688e4af116e043e7fab",
-      "bytes": 277567,
+      "sha256": "22b14727703e1f42bcb3fb5451a624b38510e34fa0f72c8cb346010189704a9e",
+      "bytes": 241624,
       "credits": 98
     },
     {
@@ -639,8 +644,8 @@
       "text": "Mientras pierdes el tiempo con minucias, oyes los torturados gritos de aquellos ciudadanos que se sentían a salvo tras los muros de cemento del First National. Sus gritos te remueven hasta la médula.",
       "characters": 199,
       "inputHash": "0e024ae78351cf5ea82206584ca7296d3365305d42790a42c8faa38ccad2bc8a",
-      "sha256": "6dd53126a0a307eb06ac5b68f389273060d88c70bdccaeb337be6f76a0179956",
-      "bytes": 261267,
+      "sha256": "9159c6dc666f533b6e3e08201e04eab74de3efd9d416c205618079a24e0edff6",
+      "bytes": 227413,
       "credits": 80
     },
     {
@@ -649,8 +654,8 @@
       "text": "Robison anda junto a ti por una sinuosa senda y comienza a hablarte. “Déjeme comenzar con una lección de historia. La realidad es bastante más complicada de lo que usted o yo pudiéramos haber creído alguna vez. Hay entidades y especies de tal magnitud y poder que la humanidad palidece en comparación. Pero todos los seres comparten la misma propensión al conflicto. Eones atrás hubo una entidad, un Primigenio, conocido como Baalshandor. Imagínelo como un retorcido dios de la vida. Mientras muchos de los Primigenios crearon seres a su imagen y semejanza, Baalshandor encontró su nicho en el caos de la evolución. Gérmenes, virus, bacterias, todos eran sus pequeños.\n\nLas enfermedades eran tanto sus herramientas como sus hijos. Cualquier ser inferior que se infectara se encontraría sirviendo los designios del Portador de la Plaga. Muchos Primigenios aborrecían estas creaciones. Un ser llamado Cthugha, obsesionado con la pureza, estaba particularmente ofendido, hasta tal punto de comenzar una guerra contra Baalshandor.\n\nEra un empate técnico. Baalshandor podía corromper casi cualquier cosa y el fuego de Cthugha podía incinerar cualquier impureza. Así que el perspicaz Cthugha pidió ayuda. Un antiguo pacto fue sellado con una entidad de la cual no diré su nombre. Llamémosle El Rey. Cthugha vería a su peor enemigo derrotado y el Rey obtendría el control de la peste de Baalshandor. Juntos, Cthugha y el Rey destruyeron a los ejércitos de Baalshandor. Pero Baalshandor no podía ser destruido. Así que fabricaron una prisión más allá de todas las dimensiones. Ataría a Baalshandor más allá de la realidad, de manera que, incluso con todo su poder, sólo migajas de su virulencia pudieran llegar a atravesarla. Para liberar a Baalshandor se necesitaría un gigantesco sacrificio de sus seguidores. Y como sus creaciones serían purgadas antes de que esto llegara a ocurrir, los Primigenios creyeron que la prisión era irrompible.\n\nPero me temo que, por ayudar a mi colega en busca de conocimiento, realicé peligrosos rituales para aprovechar el poder de Baalshandor. Créeme cuando te digo que lo lamento profundamente. No sólo le corrompió, si no que de alguna manera consiguió hacerlo volver de su destierro a manos de Cthugha y compañía. Se convirtió en un avatar de Baalshandor en la Tierra y extendió la bacteria por la ciudad. Que la ciudad vaya a ser quemada hasta los cimientos no me consuela.\n\nA través de la eras, cada vez que la sangre de Baalshandor ha fluido por nuestra realidad, el Rey y la Llama han estado allí para desbaratar todo lo que ha intentado. Incluso ahora, están preparando un ataque para destruir Arkham y prevenir su liberación. La ciudad caería, pero le pararían los pies.\n\nSin embargo ahora, Baalshandor emergerá de las cenizas de Arkham. Sus hijos serán incontables. En cuestión de horas, la Tierra será suya. Y sólo tú puedes detenerle”.\n\nTe pierdes en tus pensamientos por un instante, luego te tambaleas conmocionado, aterrorizado por lo que ves. Te encuentras en un anillo de piedra rodeando una terrorífica masa de esferas y ojos.\n\n“Es una de las muchas formas de mi Maestro. Como un gesto de disculpa por mi parte, puedes realizarle una pregunta. Puede elegir responderte más, pero no olvides que no todos sus ofrecimientos son gratis”.",
       "characters": 3279,
       "inputHash": "dfe4c61e445e19cd244ade4e6638b0dd455a610ed1e4abe235c81c3d8242608a",
-      "sha256": "98bc10b3a524980189dd45f72153ffc25d35aef013f6f8b378bd440ffe0a2677",
-      "bytes": 4098968,
+      "sha256": "76e8a17718634fa8adf338daa67087a22567a18bba85302ef96c2f5d5494f1b6",
+      "bytes": 3543084,
       "credits": 1312
     },
     {
@@ -659,8 +664,8 @@
       "text": "Yog-Sothoth es la llave de la puerta. Él sabe por dónde se abrieron paso los Primigenios en la antigüedad y por dónde lo volverán a hacer ahora.",
       "characters": 144,
       "inputHash": "30cf8f27307a4ed4ac70d6eb24db45d72a15c7c59aa65d5a3dc3dbf6f62bcb0b",
-      "sha256": "e0f44168a72359f02e3c2216f6189d87526e0978ce09d91371e4991cb52a3800",
-      "bytes": 189796,
+      "sha256": "4e8a295d5cc7050da710237a97d0b53a7a001206f06b6bdfd9bf308b16258f16",
+      "bytes": 165137,
       "credits": 58
     },
     {
@@ -669,8 +674,8 @@
       "text": "Hay una fórmula para convocar a esa sombra y otra para derrotarla; y ha sido tan perfeccionada que puede ser enseñada con éxito.",
       "characters": 128,
       "inputHash": "8d9233a77a5e573967d7a9417eaa4068faf9c5fee92dcbda05ab31856c9f1453",
-      "sha256": "410c8b3aaf853133ef47733d781c0a97a11fe7cf7decf389dcd1375bcda90fee",
-      "bytes": 160121,
+      "sha256": "95cc3500477fde45a4b4500c0ac55ab8d358bf729731b10f9964ce66289c7d5a",
+      "bytes": 139224,
       "credits": 51
     },
     {
@@ -679,8 +684,8 @@
       "text": "No está muerto lo que puede yacer eternamente, y con el paso de extraños eones, incluso la muerte puede morir.",
       "characters": 110,
       "inputHash": "98fc4bf6bdfb2f13288c32e0f845fd9ef42d8aaf0d354c5243a982b924a17e22",
-      "sha256": "e60ffdfc44577721d992898ce06daf2fe41dea26a73dac7150e6a7b6a1685183",
-      "bytes": 148000,
+      "sha256": "b6234fe474e2a243364cf752c745d400cf31ec6fef09fb5dcf26d2596363c583",
+      "bytes": 129193,
       "credits": 44
     },
     {
@@ -689,8 +694,8 @@
       "text": "“Espero que hayáis encontrado las respuestas que buscabais. Vuestro tiempo aquí se agota rápido, a no ser que prefiráis abandonar esta locura y quedaros conmigo por la eternidad infinita”.\n\nNiegas con la cabeza. Arkham está más en peligro de lo que nunca ha estado. Y sólo tú tienes el conocimiento necesario para detener lo que está por venir.\n\nRobison musita unas pocas palabras y las estrellas se desvanecen del cielo, seguidas de toda la luz en este reino.",
       "characters": 460,
       "inputHash": "d6797b2d565e07d91ff37c987da59032193f573531d8ec0b47b156e102861224",
-      "sha256": "d7890edb90209d9d8e7fb9cbfb0cf432b29a9bfe96c63d6a3177a945162cc371",
-      "bytes": 550077,
+      "sha256": "c549dda4634d85849afb5988fe539f2d14ecab0b713e1de046de3207eed1f5e5",
+      "bytes": 475681,
       "credits": 184
     },
     {
@@ -699,8 +704,8 @@
       "text": "11:43 a. m.\n\nTe aproximas con cuidado al motel. Algunos agentes están demasiado ocupados intentando controlar la situación como para notar que te aproximas, y no te lleva mucho encontrar un sitio para colarte por la puerta de atrás.",
       "characters": 232,
       "inputHash": "b6fd48894c9c64f45db5022f3d0537474e085cb4e12eb6d72fa4af4e364c77e7",
-      "sha256": "94c8ddc1d0a524ca4527ac82757e800a3238759d2cf7b3e1265ec3f51bc86980",
-      "bytes": 312258,
+      "sha256": "7b2e112a3757beab41b053eabe68d4971bb98dbe06b9a0252715e2e99fb142bd",
+      "bytes": 271299,
       "credits": 93
     },
     {
@@ -709,8 +714,8 @@
       "text": "Buscas por las habitaciones de detrás. En la bodega, detrás de una estantería, encuentras una trampilla que te conduce a un túnel que te resulta familiar. Parece que Hibb te estaba mintiendo.",
       "characters": 191,
       "inputHash": "a2a787d2d5241e7145fcae1fadc6dbfa64c2caece8351436577c0245d06e9e9d",
-      "sha256": "98d2a930c9422a89aaf164378135c2dbe7585e0fa2571bbc89bf5543c6daa7ad",
-      "bytes": 267118,
+      "sha256": "4842e73b62da60bb31aa125cf86bc90beea906ac7f408e945111b0a2fca7dda4",
+      "bytes": 232429,
       "credits": 76
     },
     {
@@ -719,8 +724,8 @@
       "text": "Desciendes rápidamente por el túnel, tan rápido que de pronto te ves rodeado por agentes de los Sastres que te piden que entregues las armas. Un hombre con una sonrisa de tiburón y un cigarro en la mano sonríe. \"Bienvenido a la instalación Brook. ¿Últimas palabras?\".",
       "characters": 267,
       "inputHash": "7b9d15e155719e6847389057b3a0ddffa326132d04796c14234a2025839d3152",
-      "sha256": "dfb7f87dcc06edb43e337e704f89bf74a6eb170abf43c592f20fea2cf2e69e2a",
-      "bytes": 379967,
+      "sha256": "7f22bd6d27da72d63cd7f8214b5577668238aaaffbaf0d64dc212d04fda6094b",
+      "bytes": 317275,
       "credits": 107
     },
     {
@@ -729,8 +734,8 @@
       "text": "\"¡Calma, Martínez! Aquí estamos todos en el mismo bando. Estos son Sastres encubiertos. Han estado trabajando para mí, haciendo labores de vigilancia\".\n\nGreyson se coloca entre vosotros y el tipo ceñudo.\n\n\"¿Y cómo es que no he oído hablar de ellos antes?\".\n\n\"Somos una organización clandestina, Martínez. Sólo nos cuentan lo básico. No necesito que te guste. Sólo necesito que nos dejes tiempo para bajar ahí abajo y conseguir que West acabe su trabajo\".\n\nDespués de un momento de tensión, los agentes os permiten el paso. Greyson os hace avanzar y junto con West entráis en el vestíbulo de la instalación. \"No se lo agradezcáis demasiado pronto\" dice West. \"Tenemos unos 30 minutos antes de que se den cuenta de que les he mentido\".",
       "characters": 733,
       "inputHash": "7944f63619a764cb11b7bef7a01d6eed55cf818ee721419abf8fbac265e22631",
-      "sha256": "ce178a43ce337c6d8b9c734f62ab50a37bcf24eba0311fcde4ec22a202aa5f4c",
-      "bytes": 964692,
+      "sha256": "d2f24959d9edc5f0f4e4ee7adfc67e56265720a0f4ef0c516f53ca1d9d9894c1",
+      "bytes": 823005,
       "credits": 293
     },
     {
@@ -739,8 +744,8 @@
       "text": "La voz de Herbert West se escucha por encima del alboroto. \"¡Estúpidos! ¿Es que no sois capaces de reconocer a mis socios? No voy a ser capaz de encontrar una solución a vuestro problema sin mis vitales asistentes\".\nDespués de un momento de tensión, los agentes os permiten el paso. West os hace avanzar y te sigue dentro del vestíbulo de la instalación. \"No me lo agradezcáis demasiado pronto. Tenemos unos 30 minutos antes de que se den cuenta de que les he mentido\".",
       "characters": 469,
       "inputHash": "7f0a35990925d9276c9c8cbcc8301093afec3adb498c962c1b262f2c64ffc4e1",
-      "sha256": "ed71a37d100ad176c43688798ad9950a634701e3605f0b48e366f7c565f9516c",
-      "bytes": 556764,
+      "sha256": "3fe5752caaac45b975797fbae1e89bad4840383bd001f68a3de581b185a196ef",
+      "bytes": 476099,
       "credits": 188
     },
     {
@@ -749,8 +754,8 @@
       "text": "West frunce el ceño. \"¿Habéis venido hasta mí buscando una solución a todo esto? Pues bien, no la tengo. Trato día a día con la vida y la muerte, lo que está ocurriendo aquí está más allá de ambas. Pickman debería haberlo sabido, pero ahora está fuera de juego. Pero aquí tenemos un aliado común, Robison. Avezado en conocimientos arcanos. Diría que está como una cabra si no fuera por sus resultados. El comité financió su investigación sobre supuestos seres que le ofrecían conocimiento. Un día vino fanfarroneando de que por el precio adecuado podría obtener la respuesta a cualquier pregunta. Si podemos llegar a su laboratorio privado, tal vez podamos obligarle a demostrar si eso es cierto. Desgraciadamente, el hombre es un paranoico. Su ala de investigación está protegida por todo tipo de cerraduras y barreras. Afortunadamente se dónde podemos encontrar una de las llaves\".\n\nExpresas tu confusión a West. ¿Ala de investigación? No viste ningún ala de investigación ayer, y eso que exploraste la instalación de arriba abajo.\n\n\"¿Seguro?\" Dice West mientras empuja un panel de la pared. Detrás hay una habitación del pánico llena de suministros. \"Bueno, vosotros sois los expertos\".",
       "characters": 1189,
       "inputHash": "a474ac25aabd6cf115a945053f2279a8a5c222844eec5e39d57da46b0f5f38c4",
-      "sha256": "944f3b78ed5a69ddc73bd81170246d3bf13febf9faa30cff187dad549a4352f8",
-      "bytes": 1490903,
+      "sha256": "8bc6b062a1c69024ca5c5e7d113c0b804b4566db25467dac3f9d0a44cfa16839",
+      "bytes": 1268550,
       "credits": 476
     },
     {
@@ -759,8 +764,8 @@
       "text": "Tu mente reposa en el limbo que hay entre el desvanecimiento y el letargo. Sientes la fría piedra debajo de ti. Tratas de abrir un ojo, pero sólo atisbas el frío vacío del espacio.\n\nTe incorporas y lo que ves a tu alrededor te deja estupefacto. Te encuentras en lo que parece ser uno de los infinitos y estrechos caminos entrelazados que atraviesan una aterradora nada adornada de estrellas.\n\nA tu alrededor, horribles voces cantan suavemente y te esfuerzas por escuchar. \"¡Ia! ¡Ia! ¡Yog-Sothoth!\". Te das cuenta, no sin cierta desazón, de que lo que parecían estrellas en el horizonte, no lo son. Son en realidad ojos.\n\n\"Bueno, podría haber ido mejor\". Un hombre delgado, con una camisa hecha jirones y gafas, se acerca hacia ti. \"Vamos. Tenemos... mucho de lo que hablar\".",
       "characters": 774,
       "inputHash": "a02c78253ed4f05f638425af1878ff1beb7126c03334a06b2fe8dc171ea51ad2",
-      "sha256": "e587933cfa80102822665eec69e56ae923a46a421e7179be8352271259b31c76",
-      "bytes": 992278,
+      "sha256": "6e47009f2f1bb0a8edf4634361439a1a73b27ae48cb8b313fc4a3a25e596e2a9",
+      "bytes": 858532,
       "credits": 310
     },
     {
@@ -769,8 +774,8 @@
       "text": "Sobrevives de nuevo, más allá de tu propósito. Qué alimañas tan inflexibles. Se ha interesado. No creas en sus falsas esperanzas. No puedes detener lo que está por venir. Ni siquiera controlas tu carne. Cede a tu mezquina mortalidad y MUERE.",
       "characters": 241,
       "inputHash": "1f390a08ec0dee40f44ac2a5f392a06eabb6502f17e2a8b9496d2c9211ef6371",
-      "sha256": "a105a4d631e5f3bcdaaa3a5525bdd160e3572ad21fbfc5ae68b90d426a384d99",
-      "bytes": 348621,
+      "sha256": "1605ae80db6b6fa46ede9180bdfcc8fb5e37b2495774c406cd77ebb1ebe06bcd",
+      "bytes": 303482,
       "credits": 96
     },
     {
@@ -779,8 +784,8 @@
       "text": "El delgado hombre se presenta como Robison. \"Me estaba buscando, ¿verdad? Yo también le buscaba a usted. Mi Maestro está preocupado por los acontecimientos que están teniendo lugar en Arkham\".\n\nAntes de que puedas preguntarle nada, él responde. \"Llegué a un acuerdo... con el creador de este reino. Digamos sólo que mi supervivencia estaba en peligro y él era la clave. Usted también está en deuda con él. Usted habría perecido también al colapsar mi ala de investigación si él no le hubiera sacado de allí.\n\nPero vamos al grano. Supongo que ha llegado hasta aquí para escuchar lo que sé\".",
       "characters": 589,
       "inputHash": "641613dea1588334ae6f722b0c450e00c21d4e77626c90e4e3d2626b4290b8c3",
-      "sha256": "36f3d68b4b6373ad261e642f3cea7d90e5998a668d2d3c98f88f76832d3a7b8d",
-      "bytes": 692183,
+      "sha256": "391f90a55f0a5a21a1d5cb4b378a952d2effe8aa5c67dae7f7650e6da0b04848",
+      "bytes": 596471,
       "credits": 236
     },
     {
@@ -789,191 +794,370 @@
       "text": "Tus ojos desenfocan la mirada mientras eres transportado en lo que parece ser una infinita camilla de cemento. Pasa una eternidad y la única sensación es la mano que te empuja.\n\nDe pronto, algo te impele fuera de donde estás y tropiezas. Te detienes justo al borde de un precipicio. Cuando observas, puedes ver incontables caminos estrechos entrelazados de piedra suspendidos como por arte de magia en el vacío del espacio.\n\n\"Bienvenido al reino de mi Maestro\". Un delgado hombre con una camisa harapienta y gafas está delante de ti, sobre los estrechos caminos, asiente levemente. \"Soy el Dr. Robison. Me estaba buscando, ¿verdad? Yo también le buscaba a usted. Venga, le explicaré lo que sé\".",
       "characters": 694,
       "inputHash": "e5a75636224d6a0a7447e6c38a879bb704394b953350b5a1fd51cc89c8f39b9b",
-      "sha256": "972a4c85dc95383851a64c40f43b885797d8b8afd02af013c961d90cecffe0ab",
-      "bytes": 865218,
+      "sha256": "4f0a44752e941ec94854caa6f5a20b43d0209d6278a41c1c88b1f98c6ba7b9da",
+      "bytes": 746519,
       "credits": 278
-    }
-  ],
-  "pending": [
+    },
     {
       "key": "story.plaguebearer.war.intro1",
       "file": "plaguebearer-war-intro1-martin-osborne.mp3",
-      "text": "3:02 p. m.\n\nTe revuelves debajo de una sábana. Te levantas de golpe, como esperando ver a los cadáveres de la morgue otra vez. En vez de eso, estás tendido en un sofá observado por un adolescente de mandíbula cuadrada. “¿West?¡Se han despertado!”. Desde el cuarto de al lado, Herbert West entra garabateando en un cuaderno. “Gracias, Dan. Qué bien que estéis ya despiertos y espabilados. Os encontramos justo fuera de la instalación. Tuvisteis mucha suerte. Lamento mi ausencia. Me perdí, pero creo que he encontrado la forma de destruir a esa criatura que parece estar persiguiéndoos”.\n\nLe dais a West las malas noticias. Sus emociones son difíciles de interpretar, pero podríais jurar que le parece divertido. “Bueno, pues el monstruo tendrá que esperar. Tenemos una ciudad que salvar”."
+      "text": "3:02 p. m.\n\nTe revuelves debajo de una sábana. Te levantas de golpe, como esperando ver a los cadáveres de la morgue otra vez. En vez de eso, estás tendido en un sofá observado por un adolescente de mandíbula cuadrada. “¿West?¡Se han despertado!”. Desde el cuarto de al lado, Herbert West entra garabateando en un cuaderno. “Gracias, Dan. Qué bien que estéis ya despiertos y espabilados. Os encontramos justo fuera de la instalación. Tuvisteis mucha suerte. Lamento mi ausencia. Me perdí, pero creo que he encontrado la forma de destruir a esa criatura que parece estar persiguiéndoos”.\n\nLe dais a West las malas noticias. Sus emociones son difíciles de interpretar, pero podríais jurar que le parece divertido. “Bueno, pues el monstruo tendrá que esperar. Tenemos una ciudad que salvar”.",
+      "characters": 788,
+      "inputHash": "85242eaab38aaeaf27a10eee48433da94ed00ae036c3d93ca5a7abbe63e6298a",
+      "sha256": "0c5fb626d5a220f1b67a5bcc2ba5cd2b9615d28913f4fc90cf55525975ff2e77",
+      "bytes": 861039,
+      "credits": 173
     },
     {
       "key": "story.plaguebearer.war.intro2",
       "file": "plaguebearer-war-intro2-martin-osborne.mp3",
-      "text": "3:02 p. m.\n\nSientes la lluvia golpear suavemente tus piernas y cómo su abrazo húmedo se cuela poco a poco por tu ropa. Levantándote del lodo, echas un vistazo al callejón. Estás de nuevo en Arkham. En algún lugar del Barrio Este."
+      "text": "3:02 p. m.\n\nSientes la lluvia golpear suavemente tus piernas y cómo su abrazo húmedo se cuela poco a poco por tu ropa. Levantándote del lodo, echas un vistazo al callejón. Estás de nuevo en Arkham. En algún lugar del Barrio Este.",
+      "characters": 229,
+      "inputHash": "f7dd5e3e34ce3fa0f4bb1a468defdf889f396abfb7607f124ed33da602ad5223",
+      "sha256": "b6e6abc2fe610e25bf5f1b3c72880ffcda9e85b77ecaf876328c17af7d50f401",
+      "bytes": 319364,
+      "credits": 50
     },
     {
       "key": "story.plaguebearer.war.intro3",
       "file": "plaguebearer-war-intro3-martin-osborne.mp3",
-      "text": "Es una tarde triste. El cielo es una pesada manta gris y a cada paso que das tus pies se pegan al viscoso suelo que pisas. La extenuación que sufren tu mente y tu cuerpo hace que quieras abandonarlo todo y tirar la toalla, pero no puedes permitirte ese lujo.\n\nMeditas sobre lo que has aprendido. El Portador de la Plaga, Baalshandor, infectó o creó al Primero, esa horrenda criatura que te ha intentado dar caza por toda la ciudad. Todos los terrores que han aparecido en Arkham en las últimas veinticuatro horas han sido convocados por su heraldo. Cada asesino retorcido que acechaba por las calles es una brizna de la consciencia del Portador de la Plaga, controlado por los microscópicos organismos encontrados en el miasma.\n\nY ahora las fuerzas gemelas de la Llama y el Rey se preparan para descender sobre Arkham y destruir cada rastro de vida para prevenir algo que ya ha ocurrido. Piensas que seguramente valdría la pena. Arkham sería un pequeño precio si toda la Tierra está amenazada. Pero si el doctor dijo la verdad, sus drásticas medidas harán poco más que retrasar el plan del dios de la enfermedad.\n\nLo que significa que todo depende de ti. Si quieres parar los pies a Baalshandor, tendrás que sobrevivir hasta la medianoche. Y para conseguir eso, primero tendrás que detener el asalto. Para frustrar cualquier plan de destrucción que los Primigenios tengan para Arkham.\n\nSubes a la cima de una colina y te vuelves para echar un vistazo a Arkham. Es un lugar oscuro y peligroso. Una ciudad llena de últimas oportunidades y terribles sacrificios. Pero también hay calidez, camaradería e incluso amor. Mucha gente vive aquí y has venido a defender Arkham a pesar de sus pecados. Y ahora, para esta ciudad, para esta gente, tú eres la única esperanza.\n\nEstás preparado.\n\nY el cielo se abre."
+      "text": "Es una tarde triste. El cielo es una pesada manta gris y a cada paso que das tus pies se pegan al viscoso suelo que pisas. La extenuación que sufren tu mente y tu cuerpo hace que quieras abandonarlo todo y tirar la toalla, pero no puedes permitirte ese lujo.\n\nMeditas sobre lo que has aprendido. El Portador de la Plaga, Baalshandor, infectó o creó al Primero, esa horrenda criatura que te ha intentado dar caza por toda la ciudad. Todos los terrores que han aparecido en Arkham en las últimas veinticuatro horas han sido convocados por su heraldo. Cada asesino retorcido que acechaba por las calles es una brizna de la consciencia del Portador de la Plaga, controlado por los microscópicos organismos encontrados en el miasma.\n\nY ahora las fuerzas gemelas de la Llama y el Rey se preparan para descender sobre Arkham y destruir cada rastro de vida para prevenir algo que ya ha ocurrido. Piensas que seguramente valdría la pena. Arkham sería un pequeño precio si toda la Tierra está amenazada. Pero si el doctor dijo la verdad, sus drásticas medidas harán poco más que retrasar el plan del dios de la enfermedad.\n\nLo que significa que todo depende de ti. Si quieres parar los pies a Baalshandor, tendrás que sobrevivir hasta la medianoche. Y para conseguir eso, primero tendrás que detener el asalto. Para frustrar cualquier plan de destrucción que los Primigenios tengan para Arkham.\n\nSubes a la cima de una colina y te vuelves para echar un vistazo a Arkham. Es un lugar oscuro y peligroso. Una ciudad llena de últimas oportunidades y terribles sacrificios. Pero también hay calidez, camaradería e incluso amor. Mucha gente vive aquí y has venido a defender Arkham a pesar de sus pecados. Y ahora, para esta ciudad, para esta gente, tú eres la única esperanza.\n\nEstás preparado.\n\nY el cielo se abre.",
+      "characters": 1801,
+      "inputHash": "91cb67c986c8b792a2026dccf26df14a0ef4f4b69d3ab1dda6c23860ecb1e6ac",
+      "sha256": "69e224bb74dd81cf3fc559ed6174cab7c4820c12f314a5c5c0aadb1fdd429569",
+      "bytes": 1954839,
+      "credits": 396
     },
     {
       "key": "story.plaguebearer.war.resolution1",
       "file": "plaguebearer-war-resolution1-martin-osborne.mp3",
-      "text": "Por un momento, sólo por un momento, algo existe en Arkham. Algo antiguo e inmenso. Desgarra el cielo. Domina todo el paisaje. En unos momentos, es todo lo que pueden ver tus ojos. Todo en lo que puedes pensar. Es imposible. Bello. Perfecto. El fin de todo. Y ciertamente, tu fin."
+      "text": "Por un momento, sólo por un momento, algo existe en Arkham. Algo antiguo e inmenso. Desgarra el cielo. Domina todo el paisaje. En unos momentos, es todo lo que pueden ver tus ojos. Todo en lo que puedes pensar. Es imposible. Bello. Perfecto. El fin de todo. Y ciertamente, tu fin.",
+      "characters": 280,
+      "inputHash": "f0c12b7872138c57b1916142c4eace74b0c44358fa880b694e13acaeaf7b6bb6",
+      "sha256": "93c2c3b9bd07fe593324d75fa53548ad4407228dd7c57f5a3243d1e76210c3fe",
+      "bytes": 330649,
+      "credits": 62
     },
     {
       "key": "story.plaguebearer.war.resolution2",
       "file": "plaguebearer-war-resolution2-martin-osborne.mp3",
-      "text": "Las llamas y los gritos alcanzan un ritmo febril. Un súbito resplandor arde en el cielo, girando más y más según asciende. En unos instantes ha alcanzado el sigilo que flota sobre la ciudad. Entonces el sigilo comienza a arder. Pero no sólo el sigilo. El cielo comienza a ennegrecerse y resquebrajarse, como los bordes de una fotografía que acercas al fuego. Pronto, todo a tu alrededor son cenizas. Y después la ciudad. Y después tú."
+      "text": "Las llamas y los gritos alcanzan un ritmo febril. Un súbito resplandor arde en el cielo, girando más y más según asciende. En unos instantes ha alcanzado el sigilo que flota sobre la ciudad. Entonces el sigilo comienza a arder. Pero no sólo el sigilo. El cielo comienza a ennegrecerse y resquebrajarse, como los bordes de una fotografía que acercas al fuego. Pronto, todo a tu alrededor son cenizas. Y después la ciudad. Y después tú.",
+      "characters": 434,
+      "inputHash": "54fbcea2e026baf1cf6027aaa954633e1ac5e8f9dfa498799e519f1eb52efa4c",
+      "sha256": "b3485bd0ee5ec696957fbe3cd383e7c398fe627807a985ab42201ffa703bd261",
+      "bytes": 549242,
+      "credits": 95
     },
     {
       "key": "story.plaguebearer.war.resolution3",
       "file": "plaguebearer-war-resolution3-martin-osborne.mp3",
-      "text": "Tan pronto como cierras el segundo portal, un furioso grito sacude el cielo. Te preparas para el impacto, pero nunca llega. Los monstruos alienígenas que asolaban la ciudad, desvinculados de su reino, comienzan a deshacerse entre llamas y los sectarios restantes huyen presas del pánico.\n\nLo has logrado. Las hordas han sido rechazadas y la ciudad está a salvo. Por ahora."
+      "text": "Tan pronto como cierras el segundo portal, un furioso grito sacude el cielo. Te preparas para el impacto, pero nunca llega. Los monstruos alienígenas que asolaban la ciudad, desvinculados de su reino, comienzan a deshacerse entre llamas y los sectarios restantes huyen presas del pánico.\n\nLo has logrado. Las hordas han sido rechazadas y la ciudad está a salvo. Por ahora.",
+      "characters": 372,
+      "inputHash": "d7d572003c1079cece633240c1d54591fdf395c1cb38b249e8ee8273cc34cce6",
+      "sha256": "4efa18f5cc8ad702cf634522ac6c1b9462a86bdd3036c4b6c09cf03b49913021",
+      "bytes": 426362,
+      "credits": 82
     },
     {
       "key": "story.plaguebearer.war.whispers",
       "file": "plaguebearer-war-whispers-martin-osborne.mp3",
-      "text": "Divertido. Has trabajado tan duro para intentar salirte del camino que te ha sido dado. ¿Te sientes poderoso? Destruyendo a los campeones de mis enemigos. Mi campeón demostrará que es indestructible.\n\nLa hora bruja se acerca. Te doy esta última oportunidad para morir antes de que llegue.\n\nTe estás empezando a cansar de esto."
+      "text": "Divertido. Has trabajado tan duro para intentar salirte del camino que te ha sido dado. ¿Te sientes poderoso? Destruyendo a los campeones de mis enemigos. Mi campeón demostrará que es indestructible.\n\nLa hora bruja se acerca. Te doy esta última oportunidad para morir antes de que llegue.\n\nTe estás empezando a cansar de esto.",
+      "characters": 326,
+      "inputHash": "eaee6799cc71c62db75b952dbc6925856e3923c889af5032888dade87b6ae6c8",
+      "sha256": "e439544bae4565bdd465954a4e8d54aecadea2119ea6629f495d951131e45f98",
+      "bytes": 346532,
+      "credits": 72
     },
     {
       "key": "story.plaguebearer.confrontation.section1",
       "file": "plaguebearer-confrontation-section1-martin-osborne.mp3",
-      "text": "Tienes varias cosas que echarle en cara a Herbert West. Ha estado mintiéndote, si no directamente, si por omisión, sobre su implicación en todo este asunto. Mientras West da vueltas alrededor de la cámara del reloj, balbuceando sobre el ritual, le agarras del brazo y demandas respuestas.\n\nWest se queda inmóvil. Tras un instante de miraros fijamente a los ojos, te pregunta. “¿De qué me estás acusando exactamente?”.\n\nAsesinato. Conspiración. ¡Maldición! Podría ser perfectamente un esclavo de Baalshandor. Él creó al Primero de muchos. Estaba experimentando cerca de donde apareció la Pústula abominable. Además tiene la molesta manía de desaparecer justo cuando las cosas van a ponerse feas. Y puede que hasta intentara matarte en el Hospital de Santa María.\n\nWest te mira con el ceño fruncido. “Está siendo ridículo. Si insiste en perder el tiempo con esto, renuncio a participar en ello”. Hace ademán de irse, pero le tienes bien agarrado."
+      "text": "Tienes varias cosas que echarle en cara a Herbert West. Ha estado mintiéndote, si no directamente, si por omisión, sobre su implicación en todo este asunto. Mientras West da vueltas alrededor de la cámara del reloj, balbuceando sobre el ritual, le agarras del brazo y demandas respuestas.\n\nWest se queda inmóvil. Tras un instante de miraros fijamente a los ojos, te pregunta. “¿De qué me estás acusando exactamente?”.\n\nAsesinato. Conspiración. ¡Maldición! Podría ser perfectamente un esclavo de Baalshandor. Él creó al Primero de muchos. Estaba experimentando cerca de donde apareció la Pústula abominable. Además tiene la molesta manía de desaparecer justo cuando las cosas van a ponerse feas. Y puede que hasta intentara matarte en el Hospital de Santa María.\n\nWest te mira con el ceño fruncido. “Está siendo ridículo. Si insiste en perder el tiempo con esto, renuncio a participar en ello”. Hace ademán de irse, pero le tienes bien agarrado.",
+      "characters": 944,
+      "inputHash": "006e36019b31db60126408eefa17ab58df899c2f156573eec348bec307e6bbbc",
+      "sha256": "2072ca24e2ab2fcd665562b6f3c00afd10967390ac9fa9fa5021149f6ff68a5b",
+      "bytes": 919972,
+      "credits": 207
     },
     {
       "key": "story.plaguebearer.confrontation.section2",
       "file": "plaguebearer-confrontation-section2-martin-osborne.mp3",
-      "text": "No puedes dejar esto al azar. Incluso si Herbert West no es tu enemigo, es un monstruo. West te mira sorprendido mientras intenta zafarse de tu agarre.\n\n“¿Estamos recurriendo a la violencia física como los cavernícolas? Me decepciona. Y pensar que...”.\n\nDe repente, West se lanza contra ti. Sus ojos brillan con un tono esmeralda y lleva una jeringa en su mano. Caes de espaldas, y mientras West se abalanza sobre ti, se tropieza. El traspié le lleva de cabeza contra uno de los engranajes del reloj. Justo cuando el reloj anuncia la medianoche, un horrible crujido resuena en toda la estancia.\n\nComienzas a incorporarte, cuando de pronto se oye una risa imposiblemente profunda.\n\n¡Ya os estáis matando!\n\nTe giras para ver un enorme ojo verde a través de una de las esferas del reloj. Antes de que puedas reaccionar, un brazo del tamaño de un autobús atraviesa la torre, mandándote un par de pisos más abajo.\n\nBaalshandor ha llegado a la ciudad."
+      "text": "No puedes dejar esto al azar. Incluso si Herbert West no es tu enemigo, es un monstruo. West te mira sorprendido mientras intenta zafarse de tu agarre.\n\n“¿Estamos recurriendo a la violencia física como los cavernícolas? Me decepciona. Y pensar que...”.\n\nDe repente, West se lanza contra ti. Sus ojos brillan con un tono esmeralda y lleva una jeringa en su mano. Caes de espaldas, y mientras West se abalanza sobre ti, se tropieza. El traspié le lleva de cabeza contra uno de los engranajes del reloj. Justo cuando el reloj anuncia la medianoche, un horrible crujido resuena en toda la estancia.\n\nComienzas a incorporarte, cuando de pronto se oye una risa imposiblemente profunda.\n\n¡Ya os estáis matando!\n\nTe giras para ver un enorme ojo verde a través de una de las esferas del reloj. Antes de que puedas reaccionar, un brazo del tamaño de un autobús atraviesa la torre, mandándote un par de pisos más abajo.\n\nBaalshandor ha llegado a la ciudad.",
+      "characters": 945,
+      "inputHash": "395480261d472d334fcc7dc69183f949dfde9b33fab5c0e97f7b293bf7211749",
+      "sha256": "3306db51e468b0e33580f565a99bc2c778d66127f9836ebca5f2e7271756aed7",
+      "bytes": 1013595,
+      "credits": 208
     },
     {
       "key": "story.plaguebearer.confrontation.section3",
       "file": "plaguebearer-confrontation-section3-martin-osborne.mp3",
-      "text": "West ha cometido terribles errores, pero no es tu enemigo. Le dejas liberarse de tu presa y se alisa las mangas de la camisa.\n\nLa campana del reloj comienza a dar la medianoche y West suelta un grito de pánico. Te giras para mirar qué ha visto. Un enorme ojo verde te observa a través de una de las esferas del reloj. Un gigantesco brazo comienza a destrozar la torre, apartas a West de su camino. Ambos os precipitáis al vacío dando con vuestros cuerpos contra un montón de arbustos.\n\nWest te agarra del brazo y te levanta. “Ha salvado mi vida, estoy en deuda con usted”.\n\nSus palabras reconfortan poco dado el mayúsculo ser que tienes a tu lado y que tiene la mirada fija en ti.\n\nHas vuelto a sobrevivir. Nunca más. Hora de morir.\n\nBaalshandor ha llegado a la ciudad."
+      "text": "West ha cometido terribles errores, pero no es tu enemigo. Le dejas liberarse de tu presa y se alisa las mangas de la camisa.\n\nLa campana del reloj comienza a dar la medianoche y West suelta un grito de pánico. Te giras para mirar qué ha visto. Un enorme ojo verde te observa a través de una de las esferas del reloj. Un gigantesco brazo comienza a destrozar la torre, apartas a West de su camino. Ambos os precipitáis al vacío dando con vuestros cuerpos contra un montón de arbustos.\n\nWest te agarra del brazo y te levanta. “Ha salvado mi vida, estoy en deuda con usted”.\n\nSus palabras reconfortan poco dado el mayúsculo ser que tienes a tu lado y que tiene la mirada fija en ti.\n\nHas vuelto a sobrevivir. Nunca más. Hora de morir.\n\nBaalshandor ha llegado a la ciudad.",
+      "characters": 769,
+      "inputHash": "b86fde6abfa6b2bfb54a863d51ab58320efb6d61cb7723140022e1bdd97d4c77",
+      "sha256": "11b72410b63f77adf62e7d40e223f3bc6f4d6204a1c66d0a12e1eeb565ee06dd",
+      "bytes": 820915,
+      "credits": 169
     },
     {
       "key": "story.plaguebearer.confrontation.section4",
       "file": "plaguebearer-confrontation-section4-martin-osborne.mp3",
-      "text": "Tienes muchas cosas que decirle a Herbert West. Pero ni es el momento, ni el lugar. Si la visión era cierta, aún estás en peligro. Agarras a West del brazo y le llevas escaleras abajo .\n\nSegún sales del Ayuntamiento, las campanas anuncian la medianoche. Miras atrás y te quedas de piedra al ver a un titánico ser destruyendo con su brazo la torre del reloj. Sus incontables ojos te buscan y te miran fijamente.\n\nMi brillante instrumento de liberación. Hora de morir.\n\nBaalshandor ha llegado a la ciudad."
+      "text": "Tienes muchas cosas que decirle a Herbert West. Pero ni es el momento, ni el lugar. Si la visión era cierta, aún estás en peligro. Agarras a West del brazo y le llevas escaleras abajo .\n\nSegún sales del Ayuntamiento, las campanas anuncian la medianoche. Miras atrás y te quedas de piedra al ver a un titánico ser destruyendo con su brazo la torre del reloj. Sus incontables ojos te buscan y te miran fijamente.\n\nMi brillante instrumento de liberación. Hora de morir.\n\nBaalshandor ha llegado a la ciudad.",
+      "characters": 503,
+      "inputHash": "4961be9e11fb54069b9c2d7eae77a49c28d9f232eb63d354627de084590e9003",
+      "sha256": "d0a84add58d42d55ca3ba11d67ec902ae5d9546c8874a1f0ef761bc001a5452e",
+      "bytes": 586858,
+      "credits": 111
     },
     {
       "key": "story.plaguebearer.sundown.intro1",
       "file": "plaguebearer-sundown-intro1-martin-osborne.mp3",
-      "text": "7:37 p. m.\n\nTe saca de tu momentáneo lapsus mental el ratatatata de las metralletas. Un contingente de Sastres montados en veloces coches va dejando una excesiva estela de plomo tras de sí. El aire se te escapa del pecho cuando ves a su objetivo aparecer tras ellos. Pese a que la talla del amasijo de carne es ahora la de un pequeño edificio, no puede ser otro más que el Primero de muchos."
+      "text": "7:37 p. m.\n\nTe saca de tu momentáneo lapsus mental el ratatatata de las metralletas. Un contingente de Sastres montados en veloces coches va dejando una excesiva estela de plomo tras de sí. El aire se te escapa del pecho cuando ves a su objetivo aparecer tras ellos. Pese a que la talla del amasijo de carne es ahora la de un pequeño edificio, no puede ser otro más que el Primero de muchos.",
+      "characters": 391,
+      "inputHash": "b97fb76ffbccd551719b80d88b6e7fbe7799572c8f26439588612efc4ddbb9ca",
+      "sha256": "5ff1d6fc1f1b7c6d8ba666df6d65d7769c8bdd6d30072e2e04cf4282797f23b8",
+      "bytes": 442662,
+      "credits": 86
     },
     {
       "key": "story.plaguebearer.sundown.intro2",
       "file": "plaguebearer-sundown-intro2-martin-osborne.mp3",
-      "text": "“¡Rápido!”. West te grita señalando los agentes. “Ya han comenzado. ¿Recuerdas mi plan? Los Sastres han debido reunir los materiales necesarios y están llevando a la criatura al ayuntamiento. Debemos llegar antes de que esa cosa lo consiga”.\n\nEncuentras un coche abandonado y te pones en movimiento. A pesar de que la ruta es complicada teniendo en cuenta el estado de Arkham, consigues llegar a la Plaza de la Independencia sin mayores percances. Un grupo de Sastres que miran alrededor nerviosamente te reciben con las manos en sus armas cuando bajas del coche. West se aclara la garganta."
+      "text": "“¡Rápido!”. West te grita señalando los agentes. “Ya han comenzado. ¿Recuerdas mi plan? Los Sastres han debido reunir los materiales necesarios y están llevando a la criatura al ayuntamiento. Debemos llegar antes de que esa cosa lo consiga”.\n\nEncuentras un coche abandonado y te pones en movimiento. A pesar de que la ruta es complicada teniendo en cuenta el estado de Arkham, consigues llegar a la Plaza de la Independencia sin mayores percances. Un grupo de Sastres que miran alrededor nerviosamente te reciben con las manos en sus armas cuando bajas del coche. West se aclara la garganta.",
+      "characters": 591,
+      "inputHash": "8e1fcf8c6f72d049d00ea0828628cc10dfe7c249c1c49c5f4bc4d7a1a6c6ae5f",
+      "sha256": "7416a5400d7ad3bf56b395a326fcf73d31e2333be2b681c3b89b5ab8ce6aa175",
+      "bytes": 606084,
+      "credits": 130
     },
     {
       "key": "story.plaguebearer.sundown.intro3",
       "file": "plaguebearer-sundown-intro3-martin-osborne.mp3",
-      "text": "“Eso no tiene ningún sentido...” Greyson observa pensativamente. “Espera. Deben de estar trabajando en una trampa. Le están llevando hacia algún lugar, ¿tal vez West haya encontrado una solución? Deberíamos seguirles ¡vamos, tomaremos mi coche!”."
+      "text": "“Eso no tiene ningún sentido...” Greyson observa pensativamente. “Espera. Deben de estar trabajando en una trampa. Le están llevando hacia algún lugar, ¿tal vez West haya encontrado una solución? Deberíamos seguirles ¡vamos, tomaremos mi coche!”.",
+      "characters": 246,
+      "inputHash": "5887a5b33e4375dd13c5e1b9b020ac0316149ee51a70dcedbcde4a6afd1f6846",
+      "sha256": "fd88634029c406e87d2724a56f95180743759b44aa25e0e7c5c6c8f0af9fabc7",
+      "bytes": 325634,
+      "credits": 54
     },
     {
       "key": "story.plaguebearer.sundown.intro4",
       "file": "plaguebearer-sundown-intro4-martin-osborne.mp3",
-      "text": "Los Sastres tienen pánico y están desorganizados, pero no son suicidas. Si están atrayendo la atención del monstruo, debe haber una razón tras ello.\n\nEncuentras un coche abandonado y sigues el sonido de los disparos."
+      "text": "Los Sastres tienen pánico y están desorganizados, pero no son suicidas. Si están atrayendo la atención del monstruo, debe haber una razón tras ello.\n\nEncuentras un coche abandonado y sigues el sonido de los disparos.",
+      "characters": 216,
+      "inputHash": "00e80f4e414c17e1a640befcdaa838078e55d6f20f4ebb1ff4f4368dfda89980",
+      "sha256": "427b88b5e46ac377c6ee82afbbda28c811d4f4ec09c5e8fb04af13a149634d64",
+      "bytes": 237444,
+      "credits": 47
     },
     {
       "key": "story.plaguebearer.sundown.intro5",
       "file": "plaguebearer-sundown-intro5-martin-osborne.mp3",
-      "text": "Atraviesas la ciudad siguiendo a los agentes lo mejor que puedes. Mientras el coche “señuelo” sigue atrayendo la atención de la criatura, observas un grupo cruzando la Plaza de la Independencia. Reconoces de inmediato la diminuta silueta de Herbert West entre ellos. Aparcas el coche a un lado y gritas al doctor, que se gira para mirarte."
+      "text": "Atraviesas la ciudad siguiendo a los agentes lo mejor que puedes. Mientras el coche “señuelo” sigue atrayendo la atención de la criatura, observas un grupo cruzando la Plaza de la Independencia. Reconoces de inmediato la diminuta silueta de Herbert West entre ellos. Aparcas el coche a un lado y gritas al doctor, que se gira para mirarte.",
+      "characters": 339,
+      "inputHash": "78d5ebf0aa89042bea385d9510ec1183741ec99424f133cd869088d34e4de912",
+      "sha256": "83638a5baf1a731eae219093bab27b1533b41ad35e500bcc9c0c2d4438dca1a6",
+      "bytes": 365340,
+      "credits": 75
     },
     {
       "key": "story.plaguebearer.sundown.intro6",
       "file": "plaguebearer-sundown-intro6-martin-osborne.mp3",
-      "text": "“Bueno, me alegra que todos lo hayamos conseguido”. Dice West en alto, invitándote a que le acompañes. “Esa criatura, Pickman, es el origen de todo esto. Si le destruimos, tendremos una minúscula posibilidad de acabar con esta locura. No será sencillo. Ya ha demostrado ser frustrantemente persistente a la hora de morirse”.\n\n“Afortunadamente, mis socios eran expertos en ciencias sobrenaturales. Hay un ritual, detallado en las notas de Robison, que permite ‘entrar en los recuerdos de un alma atormentada’ donde, si se está preparado, uno puede ‘purificar al anfitrión y permitirle descansar para siempre’. Puede servir a nuestros propósitos si conseguimos eliminar la infección subyacente y lo que sea que le mantiene vivo. Sin esas dos cosas no es más que un amasijo de carne que a duras penas puede levantar su propio peso. ¡Tendremos a este engendro muerto a la puesta de sol!”."
+      "text": "“Bueno, me alegra que todos lo hayamos conseguido”. Dice West en alto, invitándote a que le acompañes. “Esa criatura, Pickman, es el origen de todo esto. Si le destruimos, tendremos una minúscula posibilidad de acabar con esta locura. No será sencillo. Ya ha demostrado ser frustrantemente persistente a la hora de morirse”.\n\n“Afortunadamente, mis socios eran expertos en ciencias sobrenaturales. Hay un ritual, detallado en las notas de Robison, que permite ‘entrar en los recuerdos de un alma atormentada’ donde, si se está preparado, uno puede ‘purificar al anfitrión y permitirle descansar para siempre’. Puede servir a nuestros propósitos si conseguimos eliminar la infección subyacente y lo que sea que le mantiene vivo. Sin esas dos cosas no es más que un amasijo de carne que a duras penas puede levantar su propio peso. ¡Tendremos a este engendro muerto a la puesta de sol!”.",
+      "characters": 884,
+      "inputHash": "959f18eaa4c64ddc2d6dfab91be5d0ce153520de33797fe0753512f3c7dfc60f",
+      "sha256": "52b8c42b0172f8b3ce0bf8d9cb1c6643f5ce977cde8427a72934a2bb83c1f24f",
+      "bytes": 948811,
+      "credits": 194
     },
     {
       "key": "story.plaguebearer.sundown.resolution1",
       "file": "plaguebearer-sundown-resolution1-martin-osborne.mp3",
-      "text": "Pese a que una intensa sensación de victoria llena tu corazón, tu mente da vueltas. La memoria de Pickman se está desvaneciendo junto con su vida. Tienes que darte prisa en salir antes de morir con él. Pero algo dentro de ti te dice que esperes un instante. Sientes un fuerte palpitar en tus sienes y te desmayas.\n\nFue preocupante cuando el sujeto escapó. Su avanzado estado de infección se podía extender a la fauna local, que pronto estuvo totalmente fuera de control. Tuvimos mucha suerte de que West ofreciera su ayuda, algo nada común en ese pequeño egomaníaco, y la junta le entregó el control de la investigación del suero. Sus horribles Reanimados son nefastos soldados, pero cazadores aceptables.\n\nEl sujeto murió fácilmente, pero ya había infectado a un grupo de ciervos locales. Cazarlos a todos nos llevó toda una irritante noche. Pero ahora sólo queda el último. Le llamas y él se acerca, confundiéndote con un compañero infectado. Sólo un paso más cerca y...\n\nUn disparo resuena en el bosque, pero no es tuyo. El ciervo cae. Sientes un escalofrío. Te palpas instintivamente el torso y cuando levantas las manos para mirarlas , están húmedas, y mojadas de algo cálido y pegajoso.\n\nCaes de rodillas, angustiado, pidiendo ayuda al animal moribundo. Te patea en su agonía y caes al suelo sobre un enorme charco de la sangre del animal. Tus ojos comienzan a fallar mientras observas el cielo nocturno. Pese a que tu cuerpo ya no responde, tu mente bulle de ira, ¡después de todo lo que has peleado, no puedes morir así!\n\nUna figura que sujeta un humeante rifle aparece en tu campo de visión. “Bueno, esto no pinta bien para ti, Elias. En nuestro campo de estudio, no podemos permitirnos gente tan laxa en temas de seguridad. Afortunadamente, estoy preparado para esta eventualidad. Pronto estarás bien, una contribución a los avances de la ciencia”. La figura busca en su abrigo y saca una jeringa llena de un brillante líquido verde. Mientras le miras a los ojos, sientes un dolor punzante.\n\nTe despierta el zarandeo de una mano en tu hombro. Abres los ojos y ves a Herbert West, mirándote con preocupación. “¿Estás vivo? El monstruo ya no, lo hemos logrado”."
+      "text": "Pese a que una intensa sensación de victoria llena tu corazón, tu mente da vueltas. La memoria de Pickman se está desvaneciendo junto con su vida. Tienes que darte prisa en salir antes de morir con él. Pero algo dentro de ti te dice que esperes un instante. Sientes un fuerte palpitar en tus sienes y te desmayas.\n\nFue preocupante cuando el sujeto escapó. Su avanzado estado de infección se podía extender a la fauna local, que pronto estuvo totalmente fuera de control. Tuvimos mucha suerte de que West ofreciera su ayuda, algo nada común en ese pequeño egomaníaco, y la junta le entregó el control de la investigación del suero. Sus horribles Reanimados son nefastos soldados, pero cazadores aceptables.\n\nEl sujeto murió fácilmente, pero ya había infectado a un grupo de ciervos locales. Cazarlos a todos nos llevó toda una irritante noche. Pero ahora sólo queda el último. Le llamas y él se acerca, confundiéndote con un compañero infectado. Sólo un paso más cerca y...\n\nUn disparo resuena en el bosque, pero no es tuyo. El ciervo cae. Sientes un escalofrío. Te palpas instintivamente el torso y cuando levantas las manos para mirarlas , están húmedas, y mojadas de algo cálido y pegajoso.\n\nCaes de rodillas, angustiado, pidiendo ayuda al animal moribundo. Te patea en su agonía y caes al suelo sobre un enorme charco de la sangre del animal. Tus ojos comienzan a fallar mientras observas el cielo nocturno. Pese a que tu cuerpo ya no responde, tu mente bulle de ira, ¡después de todo lo que has peleado, no puedes morir así!\n\nUna figura que sujeta un humeante rifle aparece en tu campo de visión. “Bueno, esto no pinta bien para ti, Elias. En nuestro campo de estudio, no podemos permitirnos gente tan laxa en temas de seguridad. Afortunadamente, estoy preparado para esta eventualidad. Pronto estarás bien, una contribución a los avances de la ciencia”. La figura busca en su abrigo y saca una jeringa llena de un brillante líquido verde. Mientras le miras a los ojos, sientes un dolor punzante.\n\nTe despierta el zarandeo de una mano en tu hombro. Abres los ojos y ves a Herbert West, mirándote con preocupación. “¿Estás vivo? El monstruo ya no, lo hemos logrado”.",
+      "characters": 2169,
+      "inputHash": "c4bbe458dff9e142e8b970d6625fc8549204961bbc91d64e60145113e98e183e",
+      "sha256": "ac2cb23ad52eb5b9c46049b82324b9e57418f6c8b46de67c63c56db21f276b26",
+      "bytes": 2327658,
+      "credits": 477
     },
     {
       "key": "story.plaguebearer.sundown.resolution2",
       "file": "plaguebearer-sundown-resolution2-martin-osborne.mp3",
-      "text": "Según la criatura trepa por el edificio, West se apresura desesperadamente para completar el ritual. Le ves atravesar el portal, para caer en las manos de Pickman, que le estaba esperando. “Dr. West, me agrada tanto que lo haya conseguido”. Los zarcillos del Primero se meten en el portal y un espeluznante grito te cala hasta los huesos. Pero no vas a tener que vivir demasiado con esa desagradable sensación, ya que el Primero acaba de aparecer para reclamar tu cuerpo también."
+      "text": "Según la criatura trepa por el edificio, West se apresura desesperadamente para completar el ritual. Le ves atravesar el portal, para caer en las manos de Pickman, que le estaba esperando. “Dr. West, me agrada tanto que lo haya conseguido”. Los zarcillos del Primero se meten en el portal y un espeluznante grito te cala hasta los huesos. Pero no vas a tener que vivir demasiado con esa desagradable sensación, ya que el Primero acaba de aparecer para reclamar tu cuerpo también.",
+      "characters": 479,
+      "inputHash": "ea4732f82082dc5aa6b64a780ff4144e063a729d77c1f586cab364524fb0e6d0",
+      "sha256": "46cc1074e89d877dffff62172ee0f31a48527679ed6f2fec116e8d2e68f5cbc8",
+      "bytes": 506192,
+      "credits": 105
     },
     {
       "key": "story.plaguebearer.sundown.tablet",
       "file": "plaguebearer-sundown-tablet-martin-osborne.mp3",
-      "text": "No.\nImposible.\nHe sido demasiado indulgente contigo.\nMe encargaré de ti personalmente."
+      "text": "No.\nImposible.\nHe sido demasiado indulgente contigo.\nMe encargaré de ti personalmente.",
+      "characters": 86,
+      "inputHash": "d9b285080fd14d9bd28611e171958297456e9b0ca43c5970624232b1bf6590bf",
+      "sha256": "fc11c8f64ac90b51e1c33424261394fb99eb73ca3514bd48d1bc2766de127079",
+      "bytes": 102026,
+      "credits": 19
     },
     {
       "key": "story.plaguebearer.sundown.defeated",
       "file": "plaguebearer-sundown-defeated-martin-osborne.mp3",
-      "text": "Cuando fuiste derrotado por el Primero, fue, de alguna manera, un alivio. Terriblemente doloroso, eso por supuesto. Pero hay algo tranquilizador en estar muerto. Los muertos no tienen que preocuparse por Baalshandor o del destino del mundo.\n\nPero según te vas sumiendo en tu ensueño, sientes un repentino tirón de gravedad...\n\nTus ojos se abren de golpe y ves a tus compañeros observándote nerviosamente. “¡No le quites el ojo a ese!” Grita West desde el otro lado de la habitación. “El serum puede que les deje algo inestables de ahora en adelante”."
+      "text": "Cuando fuiste derrotado por el Primero, fue, de alguna manera, un alivio. Terriblemente doloroso, eso por supuesto. Pero hay algo tranquilizador en estar muerto. Los muertos no tienen que preocuparse por Baalshandor o del destino del mundo.\n\nPero según te vas sumiendo en tu ensueño, sientes un repentino tirón de gravedad...\n\nTus ojos se abren de golpe y ves a tus compañeros observándote nerviosamente. “¡No le quites el ojo a ese!” Grita West desde el otro lado de la habitación. “El serum puede que les deje algo inestables de ahora en adelante”.",
+      "characters": 550,
+      "inputHash": "3066ce7f83ac2421a478a6418e25a875ff2e8319e533a9ce66ce64114cc130b8",
+      "sha256": "791aa43f2c31e6e7c6f63ca2a0bc5550f0de01da95ce7c66afc0485bd95705c5",
+      "bytes": 601487,
+      "credits": 121
     },
     {
       "key": "story.plaguebearer.midnight.intro1",
       "file": "plaguebearer-midnight-intro1-martin-osborne.mp3",
-      "text": "12:01 a. m.\n\nBaalshandor camina por las calles de Arkham. Al principio, la monstruosa figura parecía haber destruido la Plaza de la Independencia, pero según prestas más atención, te das cuenta de que en realidad ES la Plaza de la Independencia. Las vallas y restos del parque, junto con piezas de los edificios circundantes, forman los huesos de la criatura que ves ante ti. Alrededor de ellos la carne comienza a crecer y a tejerse. El sinuoso mal te persigue por toda la ciudad. Tus huesos están doloridos tras horas sin parar. Todo lo que ha ocurrido en este último e infernal día, la instalación, la procesión, el Primero, te ha llevado hasta aquí. Te das ánimos y te preparas para una lucha desesperada."
+      "text": "12:01 a. m.\n\nBaalshandor camina por las calles de Arkham. Al principio, la monstruosa figura parecía haber destruido la Plaza de la Independencia, pero según prestas más atención, te das cuenta de que en realidad ES la Plaza de la Independencia. Las vallas y restos del parque, junto con piezas de los edificios circundantes, forman los huesos de la criatura que ves ante ti. Alrededor de ellos la carne comienza a crecer y a tejerse. El sinuoso mal te persigue por toda la ciudad. Tus huesos están doloridos tras horas sin parar. Todo lo que ha ocurrido en este último e infernal día, la instalación, la procesión, el Primero, te ha llevado hasta aquí. Te das ánimos y te preparas para una lucha desesperada.",
+      "characters": 709,
+      "inputHash": "2e6474c8a44c4845bf8345b1d761b9c2beebabf261288dc7dcf5f963bf3ef803",
+      "sha256": "7610a527f1170fc2259db2be09a7d94504b9430e9bacb4dcecad6eb135853c4d",
+      "bytes": 775358,
+      "credits": 156
     },
     {
       "key": "story.plaguebearer.midnight.intro2",
       "file": "plaguebearer-midnight-intro2-martin-osborne.mp3",
-      "text": "Le has dado vueltas al acertijo durante horas. Pero ahora, cuando ves toda esta destrucción a tu alrededor, las palabras comienzan a cobrar sentido. El mensaje es el mismo, pero dentro contiene un encantamiento, el mismo encantamiento que una vez ató al Portador de la Plaga. De algún modo, en tu cabeza, sabes que podría ser un mecanismo de defensa si el resto de soluciones no consiguen detener la matanza."
+      "text": "Le has dado vueltas al acertijo durante horas. Pero ahora, cuando ves toda esta destrucción a tu alrededor, las palabras comienzan a cobrar sentido. El mensaje es el mismo, pero dentro contiene un encantamiento, el mismo encantamiento que una vez ató al Portador de la Plaga. De algún modo, en tu cabeza, sabes que podría ser un mecanismo de defensa si el resto de soluciones no consiguen detener la matanza.",
+      "characters": 408,
+      "inputHash": "4c26d8f71a7853e83cb302eb0721d33f439c8fcd122f7bb36eea048a28782835",
+      "sha256": "9e0000dbd00df7b9a2d63a77d9edb77fda550256373fd34a00b00e2e5b743a5c",
+      "bytes": 446842,
+      "credits": 90
     },
     {
       "key": "story.plaguebearer.midnight.resolution0",
       "file": "plaguebearer-midnight-resolution0-martin-osborne.mp3",
-      "text": "Y por esto nunca podré ser derrotado completamente.\nPorque mis curiosos hijos buscarán siempre donde no deberían.\nSiempre dejarán que sus impulsos primitivos se impongan a sus mentes pensantes.\nY de este modo, toda la vida me sirve."
+      "text": "Y por esto nunca podré ser derrotado completamente.\nPorque mis curiosos hijos buscarán siempre donde no deberían.\nSiempre dejarán que sus impulsos primitivos se impongan a sus mentes pensantes.\nY de este modo, toda la vida me sirve.",
+      "characters": 232,
+      "inputHash": "025632fd05b1164f1ccf81b1d1604f2d18eb5bbb35f4143096477eb8b1172223",
+      "sha256": "b4e247d66f6422ae46ac8e08ce20a89b56c8b757b3a45a6d915513ca4ca2e412",
+      "bytes": 263358,
+      "credits": 51
     },
     {
       "key": "story.plaguebearer.midnight.resolution1",
       "file": "plaguebearer-midnight-resolution1-martin-osborne.mp3",
-      "text": "Regocijaos.\nHa sido como se predijo.\nEl Portador de Plagas ya no se lamenta.\nEsta miserable ciudad ha escuchado la llamada.\nA medida que la medianoche se extiende.\nMientras mi nuevo reino excede cualquier límite.\nEstas míseras especies han escuchado la llamada.\nToda forma de vida está ahora bajo mi influencia.\nTodo es mío y todo soy yo.\nEste nimio planeta ha escuchado la llamada.\nPero la guerra aún no está ganada.\nLa carne de mis nuevos siervos acelerará la caída de los que se opusieron a mí.\nY todas las realidades estarán bajo mi dominio.\nEscucha la llamada."
+      "text": "Regocijaos.\nHa sido como se predijo.\nEl Portador de Plagas ya no se lamenta.\nEsta miserable ciudad ha escuchado la llamada.\nA medida que la medianoche se extiende.\nMientras mi nuevo reino excede cualquier límite.\nEstas míseras especies han escuchado la llamada.\nToda forma de vida está ahora bajo mi influencia.\nTodo es mío y todo soy yo.\nEste nimio planeta ha escuchado la llamada.\nPero la guerra aún no está ganada.\nLa carne de mis nuevos siervos acelerará la caída de los que se opusieron a mí.\nY todas las realidades estarán bajo mi dominio.\nEscucha la llamada.",
+      "characters": 565,
+      "inputHash": "81a0cddf2a9b9c98386cbeeca77d31e4c31ce036f74f560ea6872b268c3a265a",
+      "sha256": "0f8dfad66906afe0f46f8ed87533b1528caf13ee0362059b76545816bcb5138d",
+      "bytes": 633252,
+      "credits": 124
     },
     {
       "key": "story.plaguebearer.midnight.resolution2",
       "file": "plaguebearer-midnight-resolution2-martin-osborne.mp3",
-      "text": "Tú.\nHas frustado mis planes.\nHas prevenido lo que se vaticinó.\nMi odio hacia ti es incognoscible.\nPero tendrás la eternidad para aprender.\nPorque estamos unidos para siempre.\nY la muerte es mi dominio."
+      "text": "Tú.\nHas frustado mis planes.\nHas prevenido lo que se vaticinó.\nMi odio hacia ti es incognoscible.\nPero tendrás la eternidad para aprender.\nPorque estamos unidos para siempre.\nY la muerte es mi dominio.",
+      "characters": 201,
+      "inputHash": "e070eede2aced6e4d809e0c0db2959423d1b75dfadf889a99da5d7d04cc4484a",
+      "sha256": "2c420251eda1d4ece6f5e554d4e45d0d87330a9117b2ab30ba663099b593f7fd",
+      "bytes": 303064,
+      "credits": 44
     },
     {
       "key": "story.plaguebearer.midnight.resolution3",
       "file": "plaguebearer-midnight-resolution3-martin-osborne.mp3",
-      "text": "La gigantesca forma de Baalshandor te atrapa y comienza a aumentar su temperatura rápidamente. Notas como la carne del Primigenio y la tuya propia comienzan a burbujear y a arder. Antes de que puedas siquiera gritar, pierdes la consciencia."
+      "text": "La gigantesca forma de Baalshandor te atrapa y comienza a aumentar su temperatura rápidamente. Notas como la carne del Primigenio y la tuya propia comienzan a burbujear y a arder. Antes de que puedas siquiera gritar, pierdes la consciencia.",
+      "characters": 240,
+      "inputHash": "e7814da537daf72c369f54669f634ddf097c0b1cc8f3c88f2a955c058129c33a",
+      "sha256": "b61a7e8858e8b4237550f4d0de504e6dcbf74e27976326a8f8cf3ea43a33d2c3",
+      "bytes": 288853,
+      "credits": 53
     },
     {
       "key": "story.plaguebearer.midnight.resolution4",
       "file": "plaguebearer-midnight-resolution4-martin-osborne.mp3",
-      "text": "Te despiertas sobresaltado en un charco de tu propio sudor. Los vampiros emiten sonidos de enojo cuando te incorporas, pero parece que se enojan cada vez que haces cualquier cosa. Tu piel, quemada hace tiempo hasta las cenizas, es prueba de ello. Cthugha no va a dejar que mueras. Es el don que te otorga por haber encadenado al Portador de la Plaga otra vez. Pero por desgracia, como también ayudaste a liberarlo en primer término, te corresponde una eternidad de experimentos por parte de los sirvientes de la Llama Viviente. Pero este destino es aceptable si es el precio a pagar por salvar a la humanidad."
+      "text": "Te despiertas sobresaltado en un charco de tu propio sudor. Los vampiros emiten sonidos de enojo cuando te incorporas, pero parece que se enojan cada vez que haces cualquier cosa. Tu piel, quemada hace tiempo hasta las cenizas, es prueba de ello. Cthugha no va a dejar que mueras. Es el don que te otorga por haber encadenado al Portador de la Plaga otra vez. Pero por desgracia, como también ayudaste a liberarlo en primer término, te corresponde una eternidad de experimentos por parte de los sirvientes de la Llama Viviente. Pero este destino es aceptable si es el precio a pagar por salvar a la humanidad.",
+      "characters": 609,
+      "inputHash": "302bb74db325f323bfaf53c04d943f611aba90feb3449e2bb00fba9151837d52",
+      "sha256": "ebf21a0ff10f8b702b4330f21a667da6fcc1e12c4eebf8709cc46abdae023e78",
+      "bytes": 626564,
+      "credits": 134
     },
     {
       "key": "story.plaguebearer.midnight.resolution5",
       "file": "plaguebearer-midnight-resolution5-martin-osborne.mp3",
-      "text": "Te despiertas inquieto con el sonido de unos golpes en la puerta. Te han vuelto a encontrar. Estos estúpidos no lo entienden, ¡el Rey! El Portador de la Plaga puede que haya sido encandenado de nuevo con tu ayuda. Pero no ha sido derrotado completamente. La humanidad nunca estará a salvo hasta que su digno propietario llegue a nuestro mundo. Tú ya has dado pasos para que eso ocurra, los manuscritos, firmados con sangre y enviados a personas clave. No es culpa tuya que sus inútiles mentes no sean capaces de asimilar el segundo acto. Sólo los fuertes servirán al trono del Rey Harapiento. Estos son los pensamientos que asaltan tu cabeza mientras saltan astillas de la puerta y revientan las bisagras. En unos instantes morirás. Pero este destino es aceptable si es el precio a pagar por salvar a la humanidad."
+      "text": "Te despiertas inquieto con el sonido de unos golpes en la puerta. Te han vuelto a encontrar. Estos estúpidos no lo entienden, ¡el Rey! El Portador de la Plaga puede que haya sido encandenado de nuevo con tu ayuda. Pero no ha sido derrotado completamente. La humanidad nunca estará a salvo hasta que su digno propietario llegue a nuestro mundo. Tú ya has dado pasos para que eso ocurra, los manuscritos, firmados con sangre y enviados a personas clave. No es culpa tuya que sus inútiles mentes no sean capaces de asimilar el segundo acto. Sólo los fuertes servirán al trono del Rey Harapiento. Estos son los pensamientos que asaltan tu cabeza mientras saltan astillas de la puerta y revientan las bisagras. En unos instantes morirás. Pero este destino es aceptable si es el precio a pagar por salvar a la humanidad.",
+      "characters": 814,
+      "inputHash": "7a9db6e00655d9256717c7dbb868bf0c765368a5138d2310fdf00de7476ca636",
+      "sha256": "780d07463c0b8695639d32dcc69985dab0672af41ac0079d83acd6183b5871a0",
+      "bytes": 885281,
+      "credits": 179
     },
     {
       "key": "story.plaguebearer.midnight.resolution6",
       "file": "plaguebearer-midnight-resolution6-martin-osborne.mp3",
-      "text": "Tu mente reposa en el limbo entre la consciencia y el letargo. ¿Estás muerto? ¿Vivo? ¿Importa realmente? Baalshandor ha sido encadenado de nuevo. Puedes sentirlo en tu alma. La plaga de miasma que descendió sobre Arkham, convirtiéndola en la nueva carne de su dios, ha sido erradicada por completo. Has salvado, no sólo a la ciudad, sino a la humanidad entera.\n\nPruebas a intentar abrir un ojo.\n\nArkham es caos. Pero el caos de una fuerza paramilitar enloquecida tratando de calmar a una población traumatizada a niveles increíbles es un bálsamo comparado con todo lo que has afrontado en las últimas horas. Mientras unos hombres uniformados te dan indicaciones, sonríes para tus adentros y sigues adelante. ¿Cómo podrías siquiera comenzar a explicar lo ocurrido?\n\nSe te aísla en cuarentena junto con otros muchos ciudadanos. Mientras que algunos te reconocen, dudas que ninguno sepa por lo qué has pasado o lo qué has hecho realmente por ellos. Lo cual te sienta bien. Mientras te recuestas en un camastro, te das cuenta que lo que más ansiabas durante las últimas treinta horas era dormir como si no hubiera un mañana. Y eso es justo lo que vas a hacer."
+      "text": "Tu mente reposa en el limbo entre la consciencia y el letargo. ¿Estás muerto? ¿Vivo? ¿Importa realmente? Baalshandor ha sido encadenado de nuevo. Puedes sentirlo en tu alma. La plaga de miasma que descendió sobre Arkham, convirtiéndola en la nueva carne de su dios, ha sido erradicada por completo. Has salvado, no sólo a la ciudad, sino a la humanidad entera.\n\nPruebas a intentar abrir un ojo.\n\nArkham es caos. Pero el caos de una fuerza paramilitar enloquecida tratando de calmar a una población traumatizada a niveles increíbles es un bálsamo comparado con todo lo que has afrontado en las últimas horas. Mientras unos hombres uniformados te dan indicaciones, sonríes para tus adentros y sigues adelante. ¿Cómo podrías siquiera comenzar a explicar lo ocurrido?\n\nSe te aísla en cuarentena junto con otros muchos ciudadanos. Mientras que algunos te reconocen, dudas que ninguno sepa por lo qué has pasado o lo qué has hecho realmente por ellos. Lo cual te sienta bien. Mientras te recuestas en un camastro, te das cuenta que lo que más ansiabas durante las últimas treinta horas era dormir como si no hubiera un mañana. Y eso es justo lo que vas a hacer.",
+      "characters": 1155,
+      "inputHash": "39da8062a3e5e5f93255e814d03026af2722add9d32a0a88cfb62af2d1514c01",
+      "sha256": "e672d3cd5a4d4a7e8cbd922335c49f9091777594b515e2f3e0864d707fcb608c",
+      "bytes": 1272311,
+      "credits": 254
     },
     {
       "key": "story.plaguebearer.midnight.resolution7",
       "file": "plaguebearer-midnight-resolution7-martin-osborne.mp3",
-      "text": "Según terminas el encantamiento, Baalshandor se queda inmóvil. Observas cómo la carne del Primigenio comienza a desintegrarse, se deshace en tiras que suben con movimientos espirales hacia la atmósfera. Y ves cómo la forma que te ha perseguido por tus más oscuros pensamientos desaparece poco a poco de la existencia.\n\nInspiras profundamente. Pero por una vez tu mente no está en alerta. No hay nada en los límites de tu conciencia. Baalshandor ya no está encadenado. Simplemente no está. Con el reactivo y tu espíritu inquebrantable, habéis eliminado al Portador de la Plaga. Un Primigenio, un Dios. Borrado de la existencia por tus propias manos.\n\nArkham es caos. Pero el caos de una fuerza paramilitar enloquecida tratando de calmar a una población traumatizada a niveles increíbles es un bálsamo comparado con todo lo que has afrontado en las últimas horas. Hombres de uniforme tratan de indicarte algo, como si su autoridad significara lo más mínimo para ti.\n\nSoldados y ciudadanos están demasiado impactados por el pánico y el terror de lo vivido como para impedirte emprender el camino hacia casa. Te sienta realmente bien. Mientras te sientas en tu cama, te das cuenta que lo que más ansiabas durante las últimas treinta horas era dormir como si no hubiera un mañana. Y eso es justo lo que vas a hacer."
+      "text": "Según terminas el encantamiento, Baalshandor se queda inmóvil. Observas cómo la carne del Primigenio comienza a desintegrarse, se deshace en tiras que suben con movimientos espirales hacia la atmósfera. Y ves cómo la forma que te ha perseguido por tus más oscuros pensamientos desaparece poco a poco de la existencia.\n\nInspiras profundamente. Pero por una vez tu mente no está en alerta. No hay nada en los límites de tu conciencia. Baalshandor ya no está encadenado. Simplemente no está. Con el reactivo y tu espíritu inquebrantable, habéis eliminado al Portador de la Plaga. Un Primigenio, un Dios. Borrado de la existencia por tus propias manos.\n\nArkham es caos. Pero el caos de una fuerza paramilitar enloquecida tratando de calmar a una población traumatizada a niveles increíbles es un bálsamo comparado con todo lo que has afrontado en las últimas horas. Hombres de uniforme tratan de indicarte algo, como si su autoridad significara lo más mínimo para ti.\n\nSoldados y ciudadanos están demasiado impactados por el pánico y el terror de lo vivido como para impedirte emprender el camino hacia casa. Te sienta realmente bien. Mientras te sientas en tu cama, te das cuenta que lo que más ansiabas durante las últimas treinta horas era dormir como si no hubiera un mañana. Y eso es justo lo que vas a hacer.",
+      "characters": 1310,
+      "inputHash": "bc46246f852a5c4eb9efc69029c8c1f5be46a161e34e5189922f060e7ace29f0",
+      "sha256": "6396f6d410baf6d4ad85e998a069d670a7e050de5b5744aa719136b972afcdd9",
+      "bytes": 1319541,
+      "credits": 288
     },
     {
       "key": "story.plaguebearer.midnight.resolution8",
       "file": "plaguebearer-midnight-resolution8-martin-osborne.mp3",
-      "text": "Según destruyes el último resto de carne corrupta, Baalshandor se queda inmóvil. Observas cómo la carne del Primigenio comienza a desintegrarse, se deshace en tiras que suben con movimientos espirales hacia la atmósfera. Y ves cómo la forma que te ha perseguido por tus más oscuros pensamientos desaparece poco a poco de la existencia.\n\nInspiras profundamente. Pero por una vez tu mente no está en alerta. No hay nada en los límites de tu conciencia. Baalshandor ya no está encadenado. Simplemente no está. Con la brillantez de West y la fuerza de tu carne, habéis eliminado al Portador de la Plaga. Un Primigenio, un Dios. Borrado de la existencia a manos de un científico loco.\n\nBuscas a West en vano. El hombre simplemente se ha ido. Sin duda consumido por el Portador de la Plaga durante los últimos instantes de existencia de ambos. Pero siempre te quedará la duda.\n\nArkham es caos. Pero por una vez no es tu problema. Simplemente atraviesas la línea de cuarentena y te diriges a casa. Los soldados y ciudadanos están demasiado desorganizados como para detenerte. Te sienta realmente bien. Mientras te recuestas en tu cama, te das cuenta que lo que más ansiabas durante las últimas treinta horas era dormir como si no hubiera un mañana. Y eso es justo lo que vas a hacer."
+      "text": "Según destruyes el último resto de carne corrupta, Baalshandor se queda inmóvil. Observas cómo la carne del Primigenio comienza a desintegrarse, se deshace en tiras que suben con movimientos espirales hacia la atmósfera. Y ves cómo la forma que te ha perseguido por tus más oscuros pensamientos desaparece poco a poco de la existencia.\n\nInspiras profundamente. Pero por una vez tu mente no está en alerta. No hay nada en los límites de tu conciencia. Baalshandor ya no está encadenado. Simplemente no está. Con la brillantez de West y la fuerza de tu carne, habéis eliminado al Portador de la Plaga. Un Primigenio, un Dios. Borrado de la existencia a manos de un científico loco.\n\nBuscas a West en vano. El hombre simplemente se ha ido. Sin duda consumido por el Portador de la Plaga durante los últimos instantes de existencia de ambos. Pero siempre te quedará la duda.\n\nArkham es caos. Pero por una vez no es tu problema. Simplemente atraviesas la línea de cuarentena y te diriges a casa. Los soldados y ciudadanos están demasiado desorganizados como para detenerte. Te sienta realmente bien. Mientras te recuestas en tu cama, te das cuenta que lo que más ansiabas durante las últimas treinta horas era dormir como si no hubiera un mañana. Y eso es justo lo que vas a hacer.",
+      "characters": 1276,
+      "inputHash": "f2b550385bea775225681ee03bc5df474d403ac03c9e6cfc8f7817795018656b",
+      "sha256": "e4840eacf058686dece8f3397260e1bb90c6eb08914a9c34dff59ccff1d8a23d",
+      "bytes": 1339185,
+      "credits": 280
     },
     {
       "key": "story.plaguebearer.midnight.epilogue.reagent",
       "file": "plaguebearer-midnight-epilogue-reagent-martin-osborne.mp3",
-      "text": "Has tratado de combatirlo. Cuando el polvo se asentó y la ciudad se recuperó, trataste, de todas las maneras posibles, de volver a tu vida normal. Pero no estás vivo, y eso dificulta las cosas.\n\nLos impulsos no te incomodaron durante los sucesos de aquel fatídico día. Pero ahora, ¿en paz? Al principio fueron accidentes. Una reacción violenta. Un brazo roto. Pero tus ansias de matanza no hacen más que aumentar y tu voluntad languidece por momentos.\n\nHas tratado de convencerte de que debías hacerlo. Y además, eras un vagabundo al que nadie echará de menos. Pero una vez que quitas una vida se vuelve mucho más sencillo arrebatar la siguiente.\n\nCuando encontraron el escondite de los cuerpos, hacía tiempo que te habías ido. Lo que te dejó en una situación lamentable. Arrastrándote por las alcantarillas, hundiendo tus dientes en las ratas sólo para sentir la cálida sangre chorreando por tu boca.\n\nLa luz de una linterna te ciega y gruñes a la figura que la sostiene. Justo cuando estás a punto de golpear, caes en la cuenta de que el hombre frente a ti no tiene cabeza sobre sus hombros. Pero en la otra mano lleva una cabeza que reconoces vagamente. Y la cabeza comienza a hablar.\n\n“¿Disgustado? Es un proceso. West nos creó así y luego nos tiró como una colilla. ¿Qué te parece un poco de venganza?”."
+      "text": "Has tratado de combatirlo. Cuando el polvo se asentó y la ciudad se recuperó, trataste, de todas las maneras posibles, de volver a tu vida normal. Pero no estás vivo, y eso dificulta las cosas.\n\nLos impulsos no te incomodaron durante los sucesos de aquel fatídico día. Pero ahora, ¿en paz? Al principio fueron accidentes. Una reacción violenta. Un brazo roto. Pero tus ansias de matanza no hacen más que aumentar y tu voluntad languidece por momentos.\n\nHas tratado de convencerte de que debías hacerlo. Y además, eras un vagabundo al que nadie echará de menos. Pero una vez que quitas una vida se vuelve mucho más sencillo arrebatar la siguiente.\n\nCuando encontraron el escondite de los cuerpos, hacía tiempo que te habías ido. Lo que te dejó en una situación lamentable. Arrastrándote por las alcantarillas, hundiendo tus dientes en las ratas sólo para sentir la cálida sangre chorreando por tu boca.\n\nLa luz de una linterna te ciega y gruñes a la figura que la sostiene. Justo cuando estás a punto de golpear, caes en la cuenta de que el hombre frente a ti no tiene cabeza sobre sus hombros. Pero en la otra mano lleva una cabeza que reconoces vagamente. Y la cabeza comienza a hablar.\n\n“¿Disgustado? Es un proceso. West nos creó así y luego nos tiró como una colilla. ¿Qué te parece un poco de venganza?”.",
+      "characters": 1308,
+      "inputHash": "6929b0e91f66fbf280f12e16dfb2da1fe3fe00c1da2cb18d40af565e71c7c4ea",
+      "sha256": "d9717f21042702ddf63cae68d3e2c5f4e738dee393098392c83111a15e9874fa",
+      "bytes": 1380145,
+      "credits": 287
     },
     {
       "key": "story.plaguebearer.midnight.epilogue.gift",
       "file": "plaguebearer-midnight-epilogue-gift-martin-osborne.mp3",
-      "text": "Por novena noche consecutiva, te encuentras de pie sobre los escombros de la Instalación Brook. Cada una de las veces sin recuerdos de como llegaste, con tus manos cubiertas de polvo y tus músculos suplicando descanso.\n\nEsta noche es distinto. Hoy te encuentras en un cuarto sin apenas luz, con un enorme tanque lleno de un líquido verde mar. Un ojo carmesí del tamaño de un plato llano se fija en ti y una voz resuena en tu mente.\n\n“Él está encadenado. Pero gracias a ti, él vive de nuevo. Escucha la llamada”.\n\nCaes de rodillas y te regocijas. ¿Qué otra opción tienes más que contestar?"
+      "text": "Por novena noche consecutiva, te encuentras de pie sobre los escombros de la Instalación Brook. Cada una de las veces sin recuerdos de como llegaste, con tus manos cubiertas de polvo y tus músculos suplicando descanso.\n\nEsta noche es distinto. Hoy te encuentras en un cuarto sin apenas luz, con un enorme tanque lleno de un líquido verde mar. Un ojo carmesí del tamaño de un plato llano se fija en ti y una voz resuena en tu mente.\n\n“Él está encadenado. Pero gracias a ti, él vive de nuevo. Escucha la llamada”.\n\nCaes de rodillas y te regocijas. ¿Qué otra opción tienes más que contestar?",
+      "characters": 588,
+      "inputHash": "7d92515c03592d1bb4b168f27cfd2e5aeb3e0ae864a07a10a2eadaa8186e146c",
+      "sha256": "628af82210b9f9b5f6a3b1a3a167bb7d2e7c1a0a83f20b1602ed72bf4e38e116",
+      "bytes": 632834,
+      "credits": 129
     },
     {
       "key": "story.plaguebearer.midnight.epilogue.united",
       "file": "plaguebearer-midnight-epilogue-united-martin-osborne.mp3",
-      "text": "El motel está iluminado, se oye ruido de conversaciones y música. Los supervivientes de Arkham no necesitan una prohibición y tienen mucho que celebrar. Un coche negro aparca justo delante y dos caballeros trajeados bajan de él.\n\nAtraviesan la multitud hasta la barra, donde un enorme hombre con delantal no para de colocar botellas en los estantes.\n\n“¿Joshua Hibbert?”.\n\n“Llámeme Hibb”.\n\n“Trabajamos para el FBI. Este establecimiento está operando ilegalmente. Vamos a necesitar que nos acompañe”.\n\n“Faltaría más, amigos”. Hibb se gira, con una escopeta apuntando a los agentes. “¿Les importaría si la llevo conmigo?”.\n\nLos agentes miran a su alrededor, sólo para encontrarse con un centenar de rostros cabreados mirándoles fijamente.\n\n“Lo siento amigos. Pero creo que nuestra ciudad ha tenido ya su ración de que le digan qué puede y qué no puede hacer. Prueben otra noche si les apetece”."
+      "text": "El motel está iluminado, se oye ruido de conversaciones y música. Los supervivientes de Arkham no necesitan una prohibición y tienen mucho que celebrar. Un coche negro aparca justo delante y dos caballeros trajeados bajan de él.\n\nAtraviesan la multitud hasta la barra, donde un enorme hombre con delantal no para de colocar botellas en los estantes.\n\n“¿Joshua Hibbert?”.\n\n“Llámeme Hibb”.\n\n“Trabajamos para el FBI. Este establecimiento está operando ilegalmente. Vamos a necesitar que nos acompañe”.\n\n“Faltaría más, amigos”. Hibb se gira, con una escopeta apuntando a los agentes. “¿Les importaría si la llevo conmigo?”.\n\nLos agentes miran a su alrededor, sólo para encontrarse con un centenar de rostros cabreados mirándoles fijamente.\n\n“Lo siento amigos. Pero creo que nuestra ciudad ha tenido ya su ración de que le digan qué puede y qué no puede hacer. Prueben otra noche si les apetece”.",
+      "characters": 891,
+      "inputHash": "524fa81baca2d11d849d3e8644eae048665764c87caf8e253cb666fe330154bd",
+      "sha256": "d4220b8b1f11b081819be46f75082bb60cf06559af8f1d51e602f3b27970682d",
+      "bytes": 927077,
+      "credits": 196
     },
     {
       "key": "story.plaguebearer.midnight.epilogue.west",
       "file": "plaguebearer-midnight-epilogue-west-martin-osborne.mp3",
-      "text": "“Sus crímenes contra nuestra organización son muy graves Doctor West”.\n\nLas caras tenebrosas observan desde sus asientos a la lánguida figura que se encuentra en el centro de la sala con una leve sonrisa en la cara.\n\n“Subversión, conspiración, asesinato. No tenemos más remedio que cesarlo en su trabajo con extremo prejuicio”.\n\n“Pese a todo, dados sus actos de excepcional mérito durante los últimos eventos ocurridos durante la crisis de Arkham y los grandes avances en su investigación, es la opinión de este consejo el hacer la vista gorda sobre todos sus errores pasados. Además de ofrecerle un nuevo puesto como supervisor en nuestra instalación de Manhattan”.\n\n“Si acepto”, pregunta West, “¿tendré voz y mando sobre la dirección de la investigación de esta rama?”.\n\n“Correcto, Dr. West. ¿Tiene algún plan ya en mente?”.\n\nUn destello de excitación aparece en los ojos esmeralda de Herbert West. “Creo que es hora de expandir nuestros experimentos”."
+      "text": "“Sus crímenes contra nuestra organización son muy graves Doctor West”.\n\nLas caras tenebrosas observan desde sus asientos a la lánguida figura que se encuentra en el centro de la sala con una leve sonrisa en la cara.\n\n“Subversión, conspiración, asesinato. No tenemos más remedio que cesarlo en su trabajo con extremo prejuicio”.\n\n“Pese a todo, dados sus actos de excepcional mérito durante los últimos eventos ocurridos durante la crisis de Arkham y los grandes avances en su investigación, es la opinión de este consejo el hacer la vista gorda sobre todos sus errores pasados. Además de ofrecerle un nuevo puesto como supervisor en nuestra instalación de Manhattan”.\n\n“Si acepto”, pregunta West, “¿tendré voz y mando sobre la dirección de la investigación de esta rama?”.\n\n“Correcto, Dr. West. ¿Tiene algún plan ya en mente?”.\n\nUn destello de excitación aparece en los ojos esmeralda de Herbert West. “Creo que es hora de expandir nuestros experimentos”.",
+      "characters": 954,
+      "inputHash": "3a51a5274a673ef04737e97d344b95ecebb1821592ddab8317a540753651b776",
+      "sha256": "f2122db6aa3fd5beff7cb27a277a9552d17df37ee558d2fedc5397d2d9f1e416",
+      "bytes": 1011087,
+      "credits": 210
     }
-  ]
+  ],
+  "pending": []
 }

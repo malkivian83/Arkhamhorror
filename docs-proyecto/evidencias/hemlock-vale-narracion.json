@@ -1589,380 +1589,2219 @@
       "credits": 196,
       "bytes": 599814,
       "audioSha256": "44a3bfd4b875013ed095c339915062c4f7a42a84d109ac9cc73dcec0299a92af"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-intro-c828d8b0.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.intro.body"
+      ],
+      "textSha256": "c828d8b0033e0aaba6daf6b3ecd1347e7be37d46d9edd289db3d0ace3a3c4e71",
+      "characters": 251,
+      "credits": 55,
+      "bytes": 298883,
+      "audioSha256": "8ab8473838ec08c79ab59792ad7d83cb4bf56a96e8f9534fc6578ffcdedb8b5b"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-hemlock-curse-15ef0644.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.hemlockCurse.body"
+      ],
+      "textSha256": "15ef0644105f2a53763e8f13c74833c2e10e2ee00b4b9dc6897b99ed4ea93d33",
+      "characters": 284,
+      "credits": 62,
+      "bytes": 329394,
+      "audioSha256": "5b2a46f9e332ede5413955e0935d2ebcb1062401a20a5c981d88cf660ad9b7ef"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-wolfish-hunger-27beb2da.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.wolfishHunger.body"
+      ],
+      "textSha256": "27beb2da1a7fc4d6f4948b5e6d589b398429c5c36dc92b5d1c5ae9d9150a9dac",
+      "characters": 149,
+      "credits": 33,
+      "bytes": 171824,
+      "audioSha256": "e143f94bee0ea17e9e5632feacc29a55251e636aab357ee4b428caff0241e0d3"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-rachel-1-d8fc1f1c.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.rachel1.body"
+      ],
+      "textSha256": "d8fc1f1ca8f2179af0d9932d33deff06e504eb6020ae63c567e1889d7779f508",
+      "characters": 360,
+      "credits": 79,
+      "bytes": 425525,
+      "audioSha256": "08ca6acfde117e2396a775faf95b5f4ef6fb68d155da72ddcad41688efbdb6be"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-rachel-2-9cddb252.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.rachel2.body"
+      ],
+      "textSha256": "9cddb25212c6c83d5932b3e592c2ef6052385a468373563e0d901a743b1fef63",
+      "characters": 534,
+      "credits": 117,
+      "bytes": 637848,
+      "audioSha256": "874754f39f4b324044c924bbff3203153d7e9981122b19a439e1edcb91ca3347"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-rachel-3-63d0af8c.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.rachel3.body"
+      ],
+      "textSha256": "63d0af8cd65ee366b103f1685b6d2dd38f791b077c6ae06bd8381c5bb0e035e8",
+      "characters": 353,
+      "credits": 78,
+      "bytes": 387491,
+      "audioSha256": "c896994c8206c08cffb48b92500ae7b1db7f3336de8c87ac50aa20decb9f53e5"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-simeon-plan-0569a485.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.simeonPlan.body"
+      ],
+      "textSha256": "0569a485e6a47f764638ffd354f8995451e48cd44780e583ff869535535b2ed6",
+      "characters": 653,
+      "credits": 144,
+      "bytes": 754459,
+      "audioSha256": "19ba5100cce57910d6135284543693ab520efcc32ba957ac6e17a425291230f8"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-simeon-a9faacc6.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.simeon.body"
+      ],
+      "textSha256": "a9faacc632a17add0860191f96c225062182e1bdf7ab80c759d5d35aaa35b80e",
+      "characters": 210,
+      "credits": 46,
+      "bytes": 236607,
+      "audioSha256": "7296128c606d5f350baa175b7409025470d05f00950a65a91d4a7a7f53944e99"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-william-96dcb279.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.william.body"
+      ],
+      "textSha256": "96dcb279d3ef741ac9a27f8f3cc13004b276573f873a7dabca1a4e5c7bc80092",
+      "characters": 132,
+      "credits": 29,
+      "bytes": 140059,
+      "audioSha256": "3f536b442ee227c0a4db2bf56f54848490dfa234bec8ea33cd7c33a6f97371a1"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-river-66f64341.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.river.body"
+      ],
+      "textSha256": "66f64341ee5271be0512b28b2df8404101d10e5329ab0ec10d36f5f38c4ee632",
+      "characters": 226,
+      "credits": 50,
+      "bytes": 234936,
+      "audioSha256": "2d6606d6f76e32a89b649e734dda6e9198935436301528713d6c45a3c32b76f9"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-gideon-1-acecd255.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.gideon1.body"
+      ],
+      "textSha256": "acecd2559c69b8f1f5e98e9a4f555f2602f6c5e253f65df2f7cafbd1a9e644e2",
+      "characters": 286,
+      "credits": 63,
+      "bytes": 307243,
+      "audioSha256": "40c3308b555bbb9c1bd008e57630ceec9e4cd87660f42dbb8b7132fedc72f4cf"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-gideon-2-819db667.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.gideon2.body"
+      ],
+      "textSha256": "819db667b2f30c922d35522c79cd546befe9f1037861b78ada827ca09c0a9936",
+      "characters": 509,
+      "credits": 112,
+      "bytes": 591873,
+      "audioSha256": "03153953fd42539a5992b72cb1a6c58630f6ff0a538ea6bffe7fa8540b8eb0cb"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-gideon-3-69ed202b.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.gideon3.body"
+      ],
+      "textSha256": "69ed202b34b4d9a49f088f97f16783947fd2a334294cd9b742dc24560a97cfac",
+      "characters": 217,
+      "credits": 48,
+      "bytes": 243295,
+      "audioSha256": "67bb37383d215792e941725320bbfcf80b197b0e6deb17999fd5238f6d843d95"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-judith-1-22722fba.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.judith1.body"
+      ],
+      "textSha256": "22722fba92361da0739b7d8600208e82d86c1e2f810f4ada39b43d1b3a713400",
+      "characters": 383,
+      "credits": 84,
+      "bytes": 432630,
+      "audioSha256": "39348d8c2c0e71323f6fcc23d493263a6952de5b730c8dd3c74094e80af0610a"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-judith-2-a960ed0c.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.judith2.body"
+      ],
+      "textSha256": "a960ed0c7efece95b38efc57f565f94572ff1a0efaab22252516fddd0c4bb57e",
+      "characters": 268,
+      "credits": 59,
+      "bytes": 328558,
+      "audioSha256": "ad9c9ce35745e9ee60a2698bfca6b712454e3d838663eb3c45f086b78b17cdb0"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-judith-3-6d9d00ef.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.judith3.body"
+      ],
+      "textSha256": "6d9d00ef0b175686d1b4c59dd8107c7a644e1f2c3f04c24944a93cbee1db0e95",
+      "characters": 203,
+      "credits": 45,
+      "bytes": 244967,
+      "audioSha256": "270fc50121356e36219c1be24da7912ad7140b3b416ad8f1fcd2e2c67dd01d05"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-judith-4-d67df937.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.judith4.body"
+      ],
+      "textSha256": "d67df93787bb8e7d6d248e8ddff5b6eaf71d37473685345302366100fafda72d",
+      "characters": 107,
+      "credits": 24,
+      "bytes": 138387,
+      "audioSha256": "1a2e2cadfa9c6e776ae5b1c5256f5431df549267c4fbf2d1cde749ea3be98064"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-theo-bear-1d932bac.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.theoBear.body"
+      ],
+      "textSha256": "1d932bac977190670c9cd07cd4d139da86290c1ff3a84bb41f66b1d76c1dfa48",
+      "characters": 643,
+      "credits": 141,
+      "bytes": 747772,
+      "audioSha256": "1514be63f02c3fa9e0d03021c27af96ffcfd2c726ef8d3fe4cb72e61f30ea1ba"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-theo-36b8b797.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.theo.body"
+      ],
+      "textSha256": "36b8b797a3187ac9f062697a721baca36301db0bd457e6cd1b564ed15770c067",
+      "characters": 301,
+      "credits": 66,
+      "bytes": 346531,
+      "audioSha256": "6d1ef44b1eda1decee0e3fb29d8d43ad96d0b431f2d604edccf8479512a49063"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-boarding-house-1bfef51c.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.boardingHouse.body"
+      ],
+      "textSha256": "1bfef51cbfcb70e1d004dbb2073925c732b6593f507201be0eec6b0123532ecd",
+      "characters": 310,
+      "credits": 68,
+      "bytes": 385819,
+      "audioSha256": "60ed99b642cdc58196ac4eee9e10669ba59ef6e4db6c86906f215bf6287d0d79"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-crossroads-9abcd3ba.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.crossroads.body"
+      ],
+      "textSha256": "9abcd3ba823b544ad997f2d6ab1f792e8d99f42d210d6e7a657ab8580d9b1370",
+      "characters": 437,
+      "credits": 96,
+      "bytes": 478188,
+      "audioSha256": "33da8f2cec6c2e611e92b390d488ef3f63d3dc4650baa01a0fb0802312fa1bdc"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-chapel-a1a8f3d2.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.chapel.body"
+      ],
+      "textSha256": "a1a8f3d290671f68c0ba794a369f239981438898c25f076cbf5464a7ef98ad27",
+      "characters": 562,
+      "credits": 124,
+      "bytes": 654985,
+      "audioSha256": "dc255fb57d0ee3c9926fe44efa9f7b195456aa16cbb3c29dac65eefbe38a26f7"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-old-mill-5f72fbf3.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.oldMill.body"
+      ],
+      "textSha256": "5f72fbf3e02ade3ae5668ac274745b75fc9f0db366c0e6f037e58ff25c02cb81",
+      "characters": 239,
+      "credits": 53,
+      "bytes": 261685,
+      "audioSha256": "4c3b3a94d86472d99ae2ea5c0694663badbe208bc5a3eac6196ab572d82ef1c6"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-atwood-house-96c5a611.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.atwoodHouse.body"
+      ],
+      "textSha256": "96c5a6118c84e20d7c90bc6df663f04c9c78da2486c368e9cf6e341c082f7f3d",
+      "characters": 314,
+      "credits": 69,
+      "bytes": 371190,
+      "audioSha256": "0fba9c719d8d992425f8b9680b92528b98a33656fd462d77861e7fa05007efa8"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-atwood-argue-58a5627c.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.atwoodArgue.body"
+      ],
+      "textSha256": "58a5627c396ea99239028b16d6e9382e951ed986fc85c13304c979b81f71f7b8",
+      "characters": 278,
+      "credits": 61,
+      "bytes": 333992,
+      "audioSha256": "922671b78c5085395ca08a3df18cc76c418d32932845b04aa6cb3ac63f401ea0"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-tads-errand-9b9e0f77.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.tadsErrand.body"
+      ],
+      "textSha256": "9b9e0f77cbb285061a77d0cd2def85bad669f84fc5fc58d41ae3f57ad0c3b246",
+      "characters": 262,
+      "credits": 58,
+      "bytes": 285091,
+      "audioSha256": "6f7e468ea61fe441ccd3e647535f0c904087aee237cd1a2dc2f45b0af5d1936a"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-tads-54f23188.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.tads.body"
+      ],
+      "textSha256": "54f23188309a4e1c5a6860b768a31d69c9f961e3c770304cbc7d75c288c68745",
+      "characters": 143,
+      "credits": 31,
+      "bytes": 154270,
+      "audioSha256": "81a57217701496329265cbec471b5c920550482a89af9fa74300252727f10d23"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-schoolhouse-e267189a.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.schoolhouse.body"
+      ],
+      "textSha256": "e267189a32659d95f062305f093a47973ac2b801b231c12033df43e4f3f75c9f",
+      "characters": 312,
+      "credits": 69,
+      "bytes": 374952,
+      "audioSha256": "000f7c16d3cfde2064c77a6ec879ee25a61ac7259b173f6b207c34beb8e19f61"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-commons-6d5f79a9.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.commons.body"
+      ],
+      "textSha256": "6d5f79a91c30810ff7858ee073625870ce19f2da174d0704e13e7572d90eb841",
+      "characters": 297,
+      "credits": 65,
+      "bytes": 308078,
+      "audioSha256": "f5424330406dbac820fe70feeef3c28696a8d5ee9053b7e5c4b6f774aaf44313"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-resolution-1-d492cc36.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.resolution1.body"
+      ],
+      "textSha256": "d492cc368f0685df79bab7ab0346cd6b62614f1c14d5e18b86f6c66cede99381",
+      "characters": 618,
+      "credits": 136,
+      "bytes": 762818,
+      "audioSha256": "2bb41a6d83d94a1d39dd5f9ea40e7cf19d21bcb5a62754607ae5a5521715bdea"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-resolution-2-b18cbdf1.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.resolution2.body"
+      ],
+      "textSha256": "b18cbdf18437745c14c9764173f0d6a4dbc55f3bb9f2c35d0882bdb227c76812",
+      "characters": 270,
+      "credits": 59,
+      "bytes": 329394,
+      "audioSha256": "e0b8e644cbbea21d14a844077afcc8fea3768ff2c01629417e951099ce5f4d41"
+    },
+    {
+      "file": "hemlock-vale-dawn-second-day-resolution-3-e085276f.mp3",
+      "keys": [
+        "story.hemlockVale.dawnSecondDay.resolution3.body"
+      ],
+      "textSha256": "e085276fbb56f6936604897f40e0951022b26e2fec88f3d24c3861ec75e5530f",
+      "characters": 423,
+      "credits": 93,
+      "bytes": 477352,
+      "audioSha256": "4c7b29c6df5697c593d973481a8f04d6401b54ca5044a8f1ce76396dc3414442"
+    },
+    {
+      "file": "hemlock-vale-second-evening-intro-1-4a2b57bf.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.intro1.body"
+      ],
+      "textSha256": "4a2b57bf0613fb354a73ee13a768c523a2ea370c5a44408b3e46b3f661c404eb",
+      "characters": 653,
+      "credits": 144,
+      "bytes": 750697,
+      "audioSha256": "399b4c036ec0a344ec315a26146294950b1080a8e799e39f7f5881dd39b2c2f4"
+    },
+    {
+      "file": "hemlock-vale-second-evening-intro-2-b963d848.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.intro2.body"
+      ],
+      "textSha256": "b963d8486a619b492a227c7cdcf0f151ecb465ddacf4d1d9f3821e3e184911ee",
+      "characters": 334,
+      "credits": 73,
+      "bytes": 390416,
+      "audioSha256": "e30468fbf5106e1aaaf2531c0483d76838d1dbf9043d6987499b8d964dcd5812"
+    },
+    {
+      "file": "hemlock-vale-second-evening-intro-3-a8763404.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.intro3.body"
+      ],
+      "textSha256": "a876340474bf44e40ed904b635a2fc1ae6ff9bab35520ea8e2836b22e349ede8",
+      "characters": 498,
+      "credits": 109,
+      "bytes": 580588,
+      "audioSha256": "26a17435c1d00c7bb6b5037d603b5461c9ac01ab5edc8cb2eee0779aaf0a336a"
+    },
+    {
+      "file": "hemlock-vale-second-evening-intro-4-275fe932.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.intro4.body"
+      ],
+      "textSha256": "275fe932749caf75f21f0011c1ee8b33b6b4418f12b37fa97351769fbdfc3bd2",
+      "characters": 326,
+      "credits": 72,
+      "bytes": 373280,
+      "audioSha256": "37930b5c93250310aab50ed672de19ae2ff0d80d60bf4c595f372184fc63005f"
+    },
+    {
+      "file": "hemlock-vale-second-evening-codex-1-029d3fdb.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.codex1.body"
+      ],
+      "textSha256": "029d3fdb3d95417be37d55dc8d172da4bb2e21c578822d36754b715abdeb403f",
+      "characters": 388,
+      "credits": 85,
+      "bytes": 456454,
+      "audioSha256": "65f83251bff8145e1fc25f1425d3d86980cf9c48b20dff75b2db44344058c3e1"
+    },
+    {
+      "file": "hemlock-vale-second-evening-codex-2searching-e71b312f.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.codex2Searching.body"
+      ],
+      "textSha256": "e71b312fca32426d86429b21fb73883fb79c055c39152686a88d7ec567422c80",
+      "characters": 197,
+      "credits": 43,
+      "bytes": 236607,
+      "audioSha256": "32a7444f0b44b52b49b9ce14dbacb46c91b2ec3bd72f8e31fa014bcb7d0bfbe8"
+    },
+    {
+      "file": "hemlock-vale-second-evening-codex-2-da416824.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.codex2.body"
+      ],
+      "textSha256": "da41682467ccc0d5aeaa3c6c76149fc7e4c9330f90c205ddfb4fce7c765df5c0",
+      "characters": 196,
+      "credits": 43,
+      "bytes": 217381,
+      "audioSha256": "42fa62bfa7b38fcc0fa5dfe4dc69c4ebfd1d70f346d918f91ea3569fc21951af"
+    },
+    {
+      "file": "hemlock-vale-second-evening-codex-3dance-5cfc077b.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.codex3Dance.body"
+      ],
+      "textSha256": "5cfc077bcc8d77848a8064baf12c2f0880d959d8739006217d8c4a7b79f06ffa",
+      "characters": 310,
+      "credits": 68,
+      "bytes": 323543,
+      "audioSha256": "ffeb2b7b8ac292c166823d4bdb699e53199e8304e53b578bc4de4041d0a3768f"
+    },
+    {
+      "file": "hemlock-vale-second-evening-codex-3-4eef3c75.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.codex3.body"
+      ],
+      "textSha256": "4eef3c75b87d99276f56c130fb1bd2a1d0b299572b9fb1ca61bd00a845b5f66f",
+      "characters": 131,
+      "credits": 29,
+      "bytes": 169734,
+      "audioSha256": "6c119e94eddc5d36d3ebec478f96627723d9121d00c0b7606ca004553aa14d14"
+    },
+    {
+      "file": "hemlock-vale-second-evening-codex-4dance-97248880.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.codex4Dance.body"
+      ],
+      "textSha256": "972488809312f2108e5182c320031c0084e4ef237bb583ec5de37fc3d4ee8281",
+      "characters": 315,
+      "credits": 69,
+      "bytes": 347367,
+      "audioSha256": "cff1afb1afd61e92563babf3e3d6eb5c2ead09d14499f53cb8028d520a831594"
+    },
+    {
+      "file": "hemlock-vale-second-evening-codex-4-6e50d205.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.codex4.body"
+      ],
+      "textSha256": "6e50d205ebe769c46157742e2589d2c44a99c728853051b1b032d7f25eb2e976",
+      "characters": 117,
+      "credits": 26,
+      "bytes": 122087,
+      "audioSha256": "fafab3d2cd7be4bf2424aa088cd89d46155bda4b8e902c33eb3d92439a7ed9fe"
+    },
+    {
+      "file": "hemlock-vale-second-evening-codex-5dance-b0e1b8fd.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.codex5Dance.body"
+      ],
+      "textSha256": "b0e1b8fd664c901535967d1d90ecd421b467fd2919f5753c282b90b89b402eae",
+      "characters": 307,
+      "credits": 67,
+      "bytes": 331902,
+      "audioSha256": "ed7532d23b97ae8dbe83dcc128ff7be89c2e6606d655f01b1e605f2f80070543"
+    },
+    {
+      "file": "hemlock-vale-second-evening-codex-5-418e2a19.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.codex5.body"
+      ],
+      "textSha256": "418e2a1986b5cc7d4ab71124041f39ab17265f2445b24473f192a95386189dad",
+      "characters": 143,
+      "credits": 31,
+      "bytes": 158031,
+      "audioSha256": "263a348214967a35fab22d6a9d86c4b54af9450122ef65ce55b0b09005de20ad"
+    },
+    {
+      "file": "hemlock-vale-second-evening-codex-6dance-2b2712df.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.codex6Dance.body"
+      ],
+      "textSha256": "2b2712df1f7ca06e1d8b624dfab8aca21566c0dfdd430e58c46483ffa215cf5a",
+      "characters": 281,
+      "credits": 62,
+      "bytes": 336082,
+      "audioSha256": "68b909af9616881dc389512b8150bdbcf9c544e58a6b4f23e62ab4fe1fbf0398"
+    },
+    {
+      "file": "hemlock-vale-second-evening-codex-6-7c250da2.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.codex6.body"
+      ],
+      "textSha256": "7c250da2c6e14ea42d20008cc14deb4265c371dc3a053ea3b2aa69b7962d032d",
+      "characters": 96,
+      "credits": 21,
+      "bytes": 114563,
+      "audioSha256": "89f34644792e4ec862f87ef258a954d34f8c15d3b0799fce8ec274923327cb83"
+    },
+    {
+      "file": "hemlock-vale-second-evening-codex-7dance-7129f290.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.codex7Dance.body"
+      ],
+      "textSha256": "7129f2902e83e613030ccf7e3a5b4edca5285f3aa05b389ad75f5c8951de55b5",
+      "characters": 292,
+      "credits": 64,
+      "bytes": 315184,
+      "audioSha256": "da9151ef5ff7454b545e3ee16a63e1f488b66f7c75ec15593d83e90b0325303a"
+    },
+    {
+      "file": "hemlock-vale-second-evening-codex-7-79304120.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.codex7.body"
+      ],
+      "textSha256": "793041204e5555cedecd7db0831f867c3abd68afa247f137895ff9f30eb08e8c",
+      "characters": 191,
+      "credits": 42,
+      "bytes": 210694,
+      "audioSha256": "cc1811c222b73408ae97726d8414a5eea17feac293e319b6ecaae82ed8b79f12"
+    },
+    {
+      "file": "hemlock-vale-second-evening-codex-8dance-96657383.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.codex8Dance.body"
+      ],
+      "textSha256": "9665738314cf5d0775cfc14d2e9c3a3087fff53961005e216ebd5de7427cbcd1",
+      "characters": 261,
+      "credits": 57,
+      "bytes": 301809,
+      "audioSha256": "b702a8aa950589eac3f5cc12854fc7384261ccfcb17ae3912712dac0ec24616d"
+    },
+    {
+      "file": "hemlock-vale-second-evening-codex-8-df17bed0.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.codex8.body"
+      ],
+      "textSha256": "df17bed0f5789da624fba9a43ae8d962413b7e945e3269609735fe06d6ea2bad",
+      "characters": 269,
+      "credits": 59,
+      "bytes": 316020,
+      "audioSha256": "0c8e7974b932c64b97db6bb7a1845e4e8ad264f16d68e9613e60e7527bd2b25a"
+    },
+    {
+      "file": "hemlock-vale-second-evening-codex-9-ec46a3f9.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.codex9.body"
+      ],
+      "textSha256": "ec46a3f9b2949823955216a94e8a5de0cffb38d3ce713ce190af05a5044e2764",
+      "characters": 399,
+      "credits": 88,
+      "bytes": 466903,
+      "audioSha256": "95c525eb866ce79c0d4dfcc4b54e0d4d9c56e1564e5eebfe5b4c26313aeb0b27"
+    },
+    {
+      "file": "hemlock-vale-second-evening-codex-omega-joined-75d8a2dc.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.codexOmegaJoined.body"
+      ],
+      "textSha256": "75d8a2dca4124b04d113581f00d7f1ed3045d83ee700240184731a3d55cd015d",
+      "characters": 370,
+      "credits": 81,
+      "bytes": 415076,
+      "audioSha256": "4b8030eeb22e7c1e5159185f97da9145e53119aabf3a073de16edcea25381b90"
+    },
+    {
+      "file": "hemlock-vale-second-evening-codex-omega-reunited-fbb92df1.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.codexOmegaReunited.body"
+      ],
+      "textSha256": "fbb92df1050aa6114de763e8dc72b8a7e7b3ef5508a2c42bcd685cacbafc308e",
+      "characters": 675,
+      "credits": 148,
+      "bytes": 765744,
+      "audioSha256": "45d9245deab33b6821a7efd39c4aca9b29c6755d7737289a746012bd992bd0bc"
+    },
+    {
+      "file": "hemlock-vale-second-evening-codex-omega-90f707fb.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.codexOmega.body"
+      ],
+      "textSha256": "90f707fb2e7826c0a4a470bd58d93a6ed2849214f15ff2115317fd3747aa2340",
+      "characters": 282,
+      "credits": 62,
+      "bytes": 353218,
+      "audioSha256": "2fc772da7fb8ca07f8d7510760939bf36bc843926f8bd5cefc386cb9fd765b2a"
+    },
+    {
+      "file": "hemlock-vale-second-evening-codex-theta-55bec2c4.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.codexTheta.body"
+      ],
+      "textSha256": "55bec2c45cce896f16603c410eff4fd78c4ed1180b2c5659fe2a68be3f60ba8d",
+      "characters": 260,
+      "credits": 57,
+      "bytes": 300555,
+      "audioSha256": "19bcf1c12ca3a11fe9c2df7f604ec9dddddfabbfb50e3527bafa4a59b1e0737a"
+    },
+    {
+      "file": "hemlock-vale-second-evening-resolution-1-8f4dc516.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.resolution1.body"
+      ],
+      "textSha256": "8f4dc516e29618903a9dcdccd2402f3214848abcb48992a71f1a0396683c4d62",
+      "characters": 721,
+      "credits": 158,
+      "bytes": 850172,
+      "audioSha256": "afd5be6f47a0e0b93224c338e9e4b97110d17a9e16a072d6f5fdfaef5ed060a6"
+    },
+    {
+      "file": "hemlock-vale-second-evening-resolution-2-cd5c71a9.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.resolution2.body"
+      ],
+      "textSha256": "cd5c71a9f2eec65fcbe212344ceed669db3b00545bb80ed743972f6f359dc932",
+      "characters": 636,
+      "credits": 140,
+      "bytes": 757385,
+      "audioSha256": "590eabaf4282daea6fada7f170d88ed9d44ac523f09ff4a83772e46d7c861ff4"
+    },
+    {
+      "file": "hemlock-vale-second-evening-resolution-3-722dc745.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.resolution3.body"
+      ],
+      "textSha256": "722dc745c74cd258c7ac801dc1600d91b2f05c95bdc42bcd9cca7109bc4c6d79",
+      "characters": 1651,
+      "credits": 363,
+      "bytes": 1923909,
+      "audioSha256": "7aa0655f1eaae7904f97f2f5c801a29f8f53255a064c94b94c8b6b018c551b46"
+    },
+    {
+      "file": "hemlock-vale-second-evening-resolution-4-209d77a9.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.resolution4.body"
+      ],
+      "textSha256": "209d77a9b84c6e96ede7c45725ca51a0c9a50c51c788bc2b046ef27d13bafeda",
+      "characters": 419,
+      "credits": 92,
+      "bytes": 525835,
+      "audioSha256": "c9765fb35008f88486aa34d501d650a3256f91eb42935af1984e4e05421703ee"
+    },
+    {
+      "file": "hemlock-vale-second-evening-resolution-5-eeca81c2.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.resolution5.body"
+      ],
+      "textSha256": "eeca81c2252a72d2ef710f84c1a07be751217b713e225fb7f9684b089655537e",
+      "characters": 515,
+      "credits": 113,
+      "bytes": 619458,
+      "audioSha256": "3ec123f612bb4da8592ab44c5a63732cd18e6a1c3bc161045099ecb0fec58406"
+    },
+    {
+      "file": "hemlock-vale-second-evening-resolution-6-ada5c0eb.mp3",
+      "keys": [
+        "story.hemlockVale.secondEvening.resolution6.body"
+      ],
+      "textSha256": "ada5c0eb00fdcf48ea8db638e6f236010c74404273830436799b7a100e52e0d2",
+      "characters": 603,
+      "credits": 133,
+      "bytes": 664598,
+      "audioSha256": "de0d8309ba5ea9d44e29b470e6f63c0ff1c2eb4a4775040d02effdab35d614f6"
+    },
+    {
+      "file": "hemlock-vale-longest-night-intro-1-f37bae94.mp3",
+      "keys": [
+        "story.hemlockVale.longestNight.intro1.body"
+      ],
+      "textSha256": "f37bae94946aa19e8544791632a06d7fe2a6ac113b689a6a5b3ddb656e8ff97a",
+      "characters": 2037,
+      "credits": 448,
+      "bytes": 2326821,
+      "audioSha256": "429621415292e6699a9925b5d88a91cb993861739fa99aa6e0889a2ff0cbecc8"
+    },
+    {
+      "file": "hemlock-vale-longest-night-intro-2-0f7106b8.mp3",
+      "keys": [
+        "story.hemlockVale.longestNight.intro2.body"
+      ],
+      "textSha256": "0f7106b8c874ea7b486c97e58da5f048b313de0acaaf405c3142fb46fa780bb2",
+      "characters": 152,
+      "credits": 33,
+      "bytes": 168898,
+      "audioSha256": "475da8dee4a865105a9c8a229c4baa5c8cf044a1d25eb1850d9d092ff8a25676"
+    },
+    {
+      "file": "hemlock-vale-longest-night-intro-3-3748e358.mp3",
+      "keys": [
+        "story.hemlockVale.longestNight.intro3.body"
+      ],
+      "textSha256": "3748e358ecab5542746f63a151710809a1a07c69f710fc6c1c6e3718bba240c0",
+      "characters": 261,
+      "credits": 57,
+      "bytes": 339843,
+      "audioSha256": "23d8214e1a043ffef5dd50f1d561abe74f6f748957c9a9eebc8f818c8cb4e936"
+    },
+    {
+      "file": "hemlock-vale-longest-night-intro-4-c7f8ee1a.mp3",
+      "keys": [
+        "story.hemlockVale.longestNight.intro4.body"
+      ],
+      "textSha256": "c7f8ee1a377498139e197ad441c8ddac10722e6b105901fb05e63e721a37f969",
+      "characters": 757,
+      "credits": 166,
+      "bytes": 863546,
+      "audioSha256": "7d0487c4472f086791fb221eee24ef98697691259cae80a16364f621661c35b6"
+    },
+    {
+      "file": "hemlock-vale-longest-night-intro-5-dcd87f77.mp3",
+      "keys": [
+        "story.hemlockVale.longestNight.intro5.body"
+      ],
+      "textSha256": "dcd87f778d4992aac6ae111a2d9cbf6054548009b42dae082a98108f2de1da25",
+      "characters": 241,
+      "credits": 53,
+      "bytes": 295958,
+      "audioSha256": "e902047a242e2b36f5c3d9aff4cf476de38d1e97f220611a481c03686f630b00"
+    },
+    {
+      "file": "hemlock-vale-longest-night-intro-6-1fc0bd6b.mp3",
+      "keys": [
+        "story.hemlockVale.longestNight.intro6.body"
+      ],
+      "textSha256": "1fc0bd6b89d3f36528761cdd48dc782c8f12f488918b5b9730f6c4206229c39f",
+      "characters": 231,
+      "credits": 51,
+      "bytes": 284255,
+      "audioSha256": "0e650f1e2d398ac74277e825eb43a7fe29a8dc209af8f76e619f42f7ba37b093"
+    },
+    {
+      "file": "hemlock-vale-longest-night-intro-7-24f57fa6.mp3",
+      "keys": [
+        "story.hemlockVale.longestNight.intro7.body"
+      ],
+      "textSha256": "24f57fa6403926d2874649ffae894b256231edf3f17aee5fcfdceba812db0bcf",
+      "characters": 317,
+      "credits": 70,
+      "bytes": 373280,
+      "audioSha256": "b2b0e22e270cf00fc2f0dc8e0d126c9e860abde485c9a2b1277dcc085e6ba9c3"
+    },
+    {
+      "file": "hemlock-vale-longest-night-intro-8-ca0b68e2.mp3",
+      "keys": [
+        "story.hemlockVale.longestNight.intro8.body"
+      ],
+      "textSha256": "ca0b68e2fd15e6d70d3371644f37866a29bccc1087f2a6c9d9ef6773319f3e9e",
+      "characters": 2108,
+      "credits": 463,
+      "bytes": 2485646,
+      "audioSha256": "5f2703b461cbe81263b270984586e18fdac7a8a7f8a716c8333ab57b396b0058"
+    },
+    {
+      "file": "hemlock-vale-longest-night-codex-2-4d3e1be6.mp3",
+      "keys": [
+        "story.hemlockVale.longestNight.codex2.body"
+      ],
+      "textSha256": "4d3e1be6c64aa5a94fc10d9774360ad136da39dddcaf7ddc303421909ad0e2b2",
+      "characters": 186,
+      "credits": 41,
+      "bytes": 235772,
+      "audioSha256": "1b1593798bff82a300927389cd03a929eb79e9d837d91a83b8a32a7764b740c7"
+    },
+    {
+      "file": "hemlock-vale-longest-night-codex-3-9723ddf3.mp3",
+      "keys": [
+        "story.hemlockVale.longestNight.codex3.body"
+      ],
+      "textSha256": "9723ddf319e6e1cd352f210c0e455495c421ce755a7c35d3c3a6de884f0f3721",
+      "characters": 350,
+      "credits": 77,
+      "bytes": 395014,
+      "audioSha256": "fe432d9c9cb6708a8f5d85def207bd080100473bf2af6c0f1eeb95716e02862c"
+    },
+    {
+      "file": "hemlock-vale-longest-night-codex-4-04089621.mp3",
+      "keys": [
+        "story.hemlockVale.longestNight.codex4.body"
+      ],
+      "textSha256": "04089621de4e09ad99aee7b8988a15f62c0c88d4a69b2e61681c9070e159df5d",
+      "characters": 267,
+      "credits": 59,
+      "bytes": 271716,
+      "audioSha256": "345c3b3e09991ae6e7a98e287f9a9fd970d1930cdd4fd1ae47c5a5f73e23df78"
+    },
+    {
+      "file": "hemlock-vale-longest-night-codex-5-956ff302.mp3",
+      "keys": [
+        "story.hemlockVale.longestNight.codex5.body"
+      ],
+      "textSha256": "956ff302485ab1d05986860582c87850bf10184d212ad8a7a42a3bf224230edb",
+      "characters": 315,
+      "credits": 69,
+      "bytes": 337754,
+      "audioSha256": "7960a7a5e4422157417e0e0fbb046b24f64e9b9a609d8c661ab3295aa55c5ee5"
+    },
+    {
+      "file": "hemlock-vale-longest-night-codex-6-976c7404.mp3",
+      "keys": [
+        "story.hemlockVale.longestNight.codex6.body"
+      ],
+      "textSha256": "976c7404ec8271395a0309c8c4460d36fce5791da08964ecba7d09d800b35c9b",
+      "characters": 284,
+      "credits": 62,
+      "bytes": 334828,
+      "audioSha256": "23a0b97e6e6e1a122b983a1426d139e2e337f1a40c5d68260545e67054a61e56"
+    },
+    {
+      "file": "hemlock-vale-longest-night-codex-7-62de527e.mp3",
+      "keys": [
+        "story.hemlockVale.longestNight.codex7.body"
+      ],
+      "textSha256": "62de527e23fd6d09ca04881fb3190ae4bde6fb9a87648b6481b89cb14124c98b",
+      "characters": 239,
+      "credits": 53,
+      "bytes": 257505,
+      "audioSha256": "12cced66dff376ecc9f733c9bf5d428016d6172078353f2cbb59b1ab8ebd20c4"
+    },
+    {
+      "file": "hemlock-vale-longest-night-codex-8-2e8e5538.mp3",
+      "keys": [
+        "story.hemlockVale.longestNight.codex8.body"
+      ],
+      "textSha256": "2e8e5538cb2bad39c830ffc5baddc48e37a088f204c88a8661e23a412c5f8603",
+      "characters": 249,
+      "credits": 55,
+      "bytes": 270880,
+      "audioSha256": "f65fb4199bf8e64564722a6f43d0ac92805f785f18cdbce82fa057774069ce31"
+    },
+    {
+      "file": "hemlock-vale-longest-night-codex-theta-8f6fbf30.mp3",
+      "keys": [
+        "story.hemlockVale.longestNight.codexTheta.body"
+      ],
+      "textSha256": "8f6fbf30aa304dd4ea6e316d9fe0a6e1379f6f769e770aaee051eaec529f396b",
+      "characters": 293,
+      "credits": 64,
+      "bytes": 350292,
+      "audioSha256": "853635bdb3b82c6111212671c89d6999509c88c0c62c96c2bd7d3d6993f02d34"
+    },
+    {
+      "file": "hemlock-vale-longest-night-codex-omega-8b3405f7.mp3",
+      "keys": [
+        "story.hemlockVale.longestNight.codexOmega.body"
+      ],
+      "textSha256": "8b3405f7f0acaa96542e5dde3231d001f9f04753ab3d66e9a52dd7ab6c4e005c",
+      "characters": 355,
+      "credits": 78,
+      "bytes": 408389,
+      "audioSha256": "57d78b9c8664332717f95b4fdfdc9181385567ae545fb61da0d3179ee487e763"
+    },
+    {
+      "file": "hemlock-vale-longest-night-investigator-defeat-b15bc89c.mp3",
+      "keys": [
+        "story.hemlockVale.longestNight.investigatorDefeat.body"
+      ],
+      "textSha256": "b15bc89cf524cd45d7ef2a3c4e9164b793b341df39dda48bcc0dcdba6e56d57a",
+      "characters": 386,
+      "credits": 156,
+      "creditsEstimated": true,
+      "bytes": 472754,
+      "audioSha256": "384cf0643ecfaf6efdf6ba88f785db84eb0a91b07dd923b2a46159eae6b67f0f"
+    },
+    {
+      "file": "hemlock-vale-longest-night-resolution-1-96526a34.mp3",
+      "keys": [
+        "story.hemlockVale.longestNight.resolution1.body"
+      ],
+      "textSha256": "96526a3418ee7d8b8c6bece999f69639f3fb4df61971f7ed7c6b1fb3252b13df",
+      "characters": 805,
+      "credits": 177,
+      "bytes": 953825,
+      "audioSha256": "ddb18f1f26efd4709748d802ced0c2e9d936a2c013f16f871409e0f8044d4e74"
+    },
+    {
+      "file": "hemlock-vale-longest-night-resolution-2-b2dfa0e7.mp3",
+      "keys": [
+        "story.hemlockVale.longestNight.resolution2.body"
+      ],
+      "textSha256": "b2dfa0e754b99079b52bad84ea0e3609b4957aff35a1b3d4f2b3009454b256e9",
+      "characters": 671,
+      "credits": 147,
+      "bytes": 794583,
+      "audioSha256": "64a3aaa63ebb66975dd8f33730c20580aa6dc32197b9146c73eb19281ccfc3ed"
+    },
+    {
+      "file": "hemlock-vale-longest-night-resolution-3-349b8e54.mp3",
+      "keys": [
+        "story.hemlockVale.longestNight.resolution3.body"
+      ],
+      "textSha256": "349b8e5494a8c7d94ab51be74dbedd6e15ec0ebd866e9ca4f309d07c3b69b374",
+      "characters": 410,
+      "credits": 90,
+      "bytes": 467739,
+      "audioSha256": "4c1719db09d3536032d7f3b78d156162d5d0b9a11b771c08e28000f5837621f4"
+    },
+    {
+      "file": "hemlock-vale-longest-night-resolution-4-4ad460aa.mp3",
+      "keys": [
+        "story.hemlockVale.longestNight.resolution4.body"
+      ],
+      "textSha256": "4ad460aabef7ff33f9201a4b793d3bc87cb1b62b33bc480787b3b1aac1bbe766",
+      "characters": 1906,
+      "credits": 419,
+      "bytes": 2227347,
+      "audioSha256": "60469f703e531b3c8f99cfaea626ec9f56a97ea6eb7e87ec80f3c10e6ddba018"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-intro-1-a9864df2.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.intro1.body"
+      ],
+      "textSha256": "a9864df2ec3ad67439f2437a7efdfd7cd8f7d11f77d8a3483a0d89974a0442d6",
+      "characters": 300,
+      "credits": 66,
+      "bytes": 367429,
+      "audioSha256": "a952e3b92c06bca07a2db7fb0afa56601268344657bc9c2d3ce6b1b57b0a1157"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-intro-2-cc20296a.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.intro2.body"
+      ],
+      "textSha256": "cc20296a82c3af161d34c362ff16cc138a562dac1fc622a1183df7636a623c21",
+      "characters": 408,
+      "credits": 90,
+      "bytes": 482367,
+      "audioSha256": "18f31d8aaeb0c3f88e7eec6fd3895ef86a26c6a5d8d0ead606d05e2be55ed6c7"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-intro-3-f8372185.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.intro3.body"
+      ],
+      "textSha256": "f83721857d03f3794c88c66e07027c4008ca9456f5337b9066e533669fe067e1",
+      "characters": 382,
+      "credits": 84,
+      "bytes": 435556,
+      "audioSha256": "59f3e27040a472dcfa852b093c92b24bf6247d42886b2f90a52f469a431913a4"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-rachel-1-6509fa08.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.rachel1.body"
+      ],
+      "textSha256": "6509fa08b7580cf5476ecf635518f66612f9aadd1361a343af5f7fd73e69356b",
+      "characters": 235,
+      "credits": 52,
+      "bytes": 265447,
+      "audioSha256": "d7970780b8f41f78852671ea7a776b2a8182e0a77a7b257f33ff3939309ddeb1"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-rachel-2-fa9d279d.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.rachel2.body"
+      ],
+      "textSha256": "fa9d279d11c9c775e0c8b875df7a37c4548bf77301467705035e9beb6cdb74bc",
+      "characters": 322,
+      "credits": 71,
+      "bytes": 381639,
+      "audioSha256": "0057a3afd423b65f5b62648fb5c8eb722066dbddbf03dffd3c025b1f7817ddee"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-rachel-3-a39421da.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.rachel3.body"
+      ],
+      "textSha256": "a39421da5643be3d14cbe07d052b3a34942a3f06f868e28dc09e6240d1e8f107",
+      "characters": 192,
+      "credits": 42,
+      "bytes": 206932,
+      "audioSha256": "a1759e3bd037c0479d780f00faa4f6f2c55b351f2ea898305352e7498df01985"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-rachel-4-f0fbc481.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.rachel4.body"
+      ],
+      "textSha256": "f0fbc4810de0773e0eb4696de8e663908ad887fbd5f1fa1d359b7f37a859a2c5",
+      "characters": 197,
+      "credits": 43,
+      "bytes": 238697,
+      "audioSha256": "dc137635d805ee214303795a7a1264bfc0e9b1bd4cb8cf8b03d84abbe6c0e3e8"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-leah-alone-5b802e59.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.leahAlone.body"
+      ],
+      "textSha256": "5b802e592b382c81f68dbdc24bca757b46816c75fd5770743122b0392f784904",
+      "characters": 327,
+      "credits": 72,
+      "bytes": 364503,
+      "audioSha256": "28b88e3df09ddafab568f8b0759979d94d0aa72f6c75afa6a24eb528c048ccb6"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-leah-b9f57294.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.leah.body"
+      ],
+      "textSha256": "b9f5729409ae13f7a05e05413ea79fb43221dd0a127cbeb7fd9ecd2ec3685497",
+      "characters": 331,
+      "credits": 73,
+      "bytes": 397940,
+      "audioSha256": "65b758cf50bb910800db8466e49d830482d3a3aef06088ba08180763f1bea403"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-william-1-6c968a9f.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.william1.body"
+      ],
+      "textSha256": "6c968a9fae3d27239054779a0571dca94950abdbd1ad354eaabe2520b305caa8",
+      "characters": 348,
+      "credits": 76,
+      "bytes": 414240,
+      "audioSha256": "135508a0ea302c67b6cd97238663b014eb9fe1c755a2de8acca56a78f4d5a41e"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-william-2-deadfee4.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.william2.body"
+      ],
+      "textSha256": "deadfee452825a5de86d07fa0448b07c8123658a61d8c8038a43699b9d60831c",
+      "characters": 277,
+      "credits": 61,
+      "bytes": 285509,
+      "audioSha256": "6bf894f8418dc193b4fec10f36d7943f7dc4c3d42cc564c95fe71fc6f583eb6f"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-william-3-fbc849a1.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.william3.body"
+      ],
+      "textSha256": "fbc849a1e4963c09e0319bc19c2ce6b185b8e83af990dfe5599ed30069113fa7",
+      "characters": 223,
+      "credits": 49,
+      "bytes": 292196,
+      "audioSha256": "810fd64c85e6bf096277a5fec73ed6f222f9b0a0b0320ed0d8c8be4653a58a57"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-river-05b5a380.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.river.body"
+      ],
+      "textSha256": "05b5a38068af6b0133c223c1bccda3889d1b4f28d4b5e0af21abd36e097ea49a",
+      "characters": 262,
+      "credits": 58,
+      "bytes": 304317,
+      "audioSha256": "765b61e0152444c6daa609f31df21087344da4a92a243aa3e420985b83646d81"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-river-sauce-e74c4d93.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.riverSauce.body"
+      ],
+      "textSha256": "e74c4d93c59736d80aca78251283d7867ea7ff1c1bf654b597cd0c1a15d6ed77",
+      "characters": 480,
+      "credits": 105,
+      "bytes": 524163,
+      "audioSha256": "82da13617c14a02218147293057cf4774579a3b92ccf6518a0545ab8ba309b5f"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-gideon-c98e2dc8.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.gideon.body"
+      ],
+      "textSha256": "c98e2dc867dd8ea62bf4ee1eb0d4466927142a43105648c72ac59c1e37f8942f",
+      "characters": 330,
+      "credits": 73,
+      "bytes": 359905,
+      "audioSha256": "f0817524c46a22fedaed1d3c0906e04ee8219a3935873726742b5489f70e2950"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-gideon-asleep-19fe2950.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.gideonAsleep.body"
+      ],
+      "textSha256": "19fe2950d7860b3245f4d1cc2e21e01b6c1d13e5e4ef97107667fcb4606da4ac",
+      "characters": 160,
+      "credits": 35,
+      "bytes": 176421,
+      "audioSha256": "5c7a2c560f36f896f06b368389b16b5c42c00089675ee1053931712bf64636be"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-judith-1-3cacc655.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.judith1.body"
+      ],
+      "textSha256": "3cacc655de75b6c3817542e09cdc3a0a38791eb0f096ea3ff7e1e780b45813de",
+      "characters": 299,
+      "credits": 66,
+      "bytes": 346531,
+      "audioSha256": "7bf29f1d693a10c2e11e6227cb86a43962d5ae24316f1bde708730f1b455354d"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-judith-2-5eb39b4c.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.judith2.body"
+      ],
+      "textSha256": "5eb39b4cbe87788583d1a22f964f75c2f696b9c50219a924f5a091beff5f521f",
+      "characters": 174,
+      "credits": 38,
+      "bytes": 203171,
+      "audioSha256": "2c576ed06a15d449d3c7a84822a1333ca4eec9bac7d47f8b02360242a969d3f6"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-judith-3-88f98fbd.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.judith3.body"
+      ],
+      "textSha256": "88f98fbd8f6f36fa4ba3d1f0731f20228ec1be7e4b81e96bb8ada76e46f33f17",
+      "characters": 241,
+      "credits": 53,
+      "bytes": 295122,
+      "audioSha256": "c73c73008dfa23a76aeb69a4dfec10cfbbc48e8f4e48933305315a018c0416f2"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-theo-2b5cd20b.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.theo.body"
+      ],
+      "textSha256": "2b5cd20b9e6c06a8b0445ba4d77840f2e623e36af14a20179ce65ebeb0f022b9",
+      "characters": 583,
+      "credits": 128,
+      "bytes": 643700,
+      "audioSha256": "692b72ce7ab139e2f1cff482cca9a419b2240e0adffef5c8cc696b72dec9f137"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-theo-package-2997adfb.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.theoPackage.body"
+      ],
+      "textSha256": "2997adfbb45c119b0fe3d98e584d8219e1513fce5c0fdef6feed9db2f5f23b84",
+      "characters": 184,
+      "credits": 40,
+      "bytes": 212784,
+      "audioSha256": "61423f7b001434780cd76ee51f8b016bc33a11dd3d6b37afd191a63a380e3db2"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-boarding-house-4c85f610.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.boardingHouse.body"
+      ],
+      "textSha256": "4c85f610961232a82a544bede0de96a9be8d72f5c5186fbf2525c9cfe003f6d4",
+      "characters": 121,
+      "credits": 27,
+      "bytes": 125848,
+      "audioSha256": "08ba3880b3041f6f2c20d1587b99ea6c04d605c65c22bdc80468a73d09dd191f"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-crossroads-plan-89e3e4ea.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.crossroadsPlan.body"
+      ],
+      "textSha256": "89e3e4ea7dbdd9ec3c83eb58561331b366c7d28b9135b963db53a5f1b5746362",
+      "characters": 123,
+      "credits": 27,
+      "bytes": 136297,
+      "audioSha256": "41a93535ab669cfc9fcd9ecd51480fc42eeabf8bec97a6f7f98043fdf4478b90"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-crossroads-99acc9ee.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.crossroads.body"
+      ],
+      "textSha256": "99acc9eeb56e7292044ac23f5f9c8b6953d002e2a863caf8a185597ac644bb94",
+      "characters": 143,
+      "credits": 31,
+      "bytes": 160957,
+      "audioSha256": "ae34639821f0a86159492ac1603c54d721cf365370f11bed345e413ff3f3fd0d"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-chapel-plan-e1f56870.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.chapelPlan.body"
+      ],
+      "textSha256": "e1f568703c900414cd78d39ecdd35e7704a0c532135d34af38dc51ed3a60f688",
+      "characters": 176,
+      "credits": 39,
+      "bytes": 186870,
+      "audioSha256": "cb1053efce53fdd35316ebbbf66816ea12ed5eb35a532be4e65a12ab43c5c96a"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-chapel-2ce2fce6.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.chapel.body"
+      ],
+      "textSha256": "2ce2fce662ae408b2eb287d8d5e36bb506d004f3b06ce418080308215a82c57c",
+      "characters": 124,
+      "credits": 27,
+      "bytes": 132536,
+      "audioSha256": "2fa4f3507f90cbbdcda52ecf89ba0024e66cce11dd41a27dc38ff05f05b6dd89"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-atwood-house-47cf594f.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.atwoodHouse.body"
+      ],
+      "textSha256": "47cf594f3921e0beaea6f872e6c7be4f922fcc0a1f05f981be1059e8190fc316",
+      "characters": 94,
+      "credits": 21,
+      "bytes": 111220,
+      "audioSha256": "73b3d37f06017d765dd9058853e91af8da0cfb8a731591c209ed5a32ba76c2f5"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-tads-plan-06d0ae18.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.tadsPlan.body"
+      ],
+      "textSha256": "06d0ae18ad48556cef3adadcb8a2e80931af9766bbe1883da7698a8dffb1486e",
+      "characters": 149,
+      "credits": 33,
+      "bytes": 166808,
+      "audioSha256": "5f15a6646707c4527d52747f3bbb8701d499cb527ec8efcb75284751ba1659d5"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-tads-7bf10494.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.tads.body"
+      ],
+      "textSha256": "7bf10494d4aa57f5b5d6b9218b91a7863b325af1a2f941a1ecea2107f1b23181",
+      "characters": 134,
+      "credits": 29,
+      "bytes": 150508,
+      "audioSha256": "b4f0c01e1691ecfd94497adc1f8ddfbf107a002c7d98fcb85f2c66df7f1e87e3"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-schoolhouse-plan-3f054fc3.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.schoolhousePlan.body"
+      ],
+      "textSha256": "3f054fc393714318f06348efb2003cec29e0096e2651bf72285d1fe7e1d97412",
+      "characters": 129,
+      "credits": 28,
+      "bytes": 142149,
+      "audioSha256": "dcf91ad56172330066a96005dac2ac318115fddec833c087737c50d7bddf761c"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-schoolhouse-41ecb2f4.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.schoolhouse.body"
+      ],
+      "textSha256": "41ecb2f4bd4b41d494a0bba831b8b24be34c93145e37faf01fdd7cfaa741ce13",
+      "characters": 117,
+      "credits": 26,
+      "bytes": 124594,
+      "audioSha256": "9c3a998a7784cdc336d689f1ef5bab0354de8abaa6c1bf9ab675b559312530b4"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-commons-package-648719f8.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.commonsPackage.body"
+      ],
+      "textSha256": "648719f80679fe6414ee35ea35138a1455ff4931cf4f02d2463544e6108a8d4b",
+      "characters": 151,
+      "credits": 33,
+      "bytes": 162211,
+      "audioSha256": "77dd20b62abb2e7271e8d4ce1cc5a659fb2b0e0387e0d9552f76fc279e867e44"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-commons-15f478e1.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.commons.body"
+      ],
+      "textSha256": "15f478e1c75b5271cc03e8268fd9c0f640669ca11eb4e63ddd4acea3979971b9",
+      "characters": 164,
+      "credits": 36,
+      "bytes": 176421,
+      "audioSha256": "d3527984f35ab552be369e3e8ba8a1f9f1f0cbd47fef474aba2912719d87bf64"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-bertie-joins-d6104948.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.bertieJoins.body"
+      ],
+      "textSha256": "d6104948703e470684158449d7154428705398ac69517cc355af3f7d115953c0",
+      "characters": 364,
+      "credits": 80,
+      "bytes": 408389,
+      "audioSha256": "f1ad66fbc91a65b91fcb091e28540938b351495bc07b728235e1f7e5299f129a"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-bertie-choice-bb52df98.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.bertieChoice.body"
+      ],
+      "textSha256": "bb52df98132a7d57201d632c533b6f8e80039772cbbf6e4ffd91b51bc3c197df",
+      "characters": 432,
+      "credits": 95,
+      "bytes": 508699,
+      "audioSha256": "e7c2a40bc59be294ac79f5e6fb0013f405b721f4951022e6eae32da79b0734cf"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-no-resolution-b1ae86ad.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.noResolution.body"
+      ],
+      "textSha256": "b1ae86ad100094befd0bd4d0ea738a2365d99ac2fecb4161569b57c14297151b",
+      "characters": 243,
+      "credits": 53,
+      "bytes": 273806,
+      "audioSha256": "f3f48fbe4473353f08efb775666863cbc32fe864a5351ebe35eb88d2d16ac4d7"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-resolution-1-6a769190.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.resolution1.body"
+      ],
+      "textSha256": "6a7691909a48ce36fe24f82d46fa7d902c783049132855dcea3827c6e4fc5386",
+      "characters": 403,
+      "credits": 89,
+      "bytes": 429705,
+      "audioSha256": "117726465ab2b4e9b1afbfce76abb1a7ceb51636c76b45b025133abb305fed17"
+    },
+    {
+      "file": "hemlock-vale-dawn-final-day-resolution-2-f0f17134.mp3",
+      "keys": [
+        "story.hemlockVale.dawnFinalDay.resolution2.body"
+      ],
+      "textSha256": "f0f17134fe71649b709167143ed5144c5d627a8c5d74d65e1e6f2a11af9933ad",
+      "characters": 170,
+      "credits": 37,
+      "bytes": 199409,
+      "audioSha256": "b196a8119de74643a9047283ce681c7bc1faa22ef04feb4004a700d6cb445649"
+    },
+    {
+      "file": "hemlock-vale-final-evening-intro-1-d6ae4331.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.intro1.body"
+      ],
+      "textSha256": "d6ae433101a956bf2ac29d18c0d7e9446619f189a0d62eb37c7c94f2d164f079",
+      "characters": 376,
+      "credits": 83,
+      "bytes": 448931,
+      "audioSha256": "4130e0a5086e403d3708b506a40a0bdb047b5bb62fcf883032a245876d9b7855"
+    },
+    {
+      "file": "hemlock-vale-final-evening-leah-1-741790c4.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.leah1.body"
+      ],
+      "textSha256": "741790c4c3be62d7ba3acdc9f330882c6ee13ac5cbbe5aed9060fd4886a2dd1f",
+      "characters": 212,
+      "credits": 47,
+      "bytes": 240369,
+      "audioSha256": "0bf1b310088bade8be8a65ed94ce5548a15453b0e2c89a14aa376d837779ca25"
+    },
+    {
+      "file": "hemlock-vale-final-evening-old-mill-36ce7b44.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.oldMill.body"
+      ],
+      "textSha256": "36ce7b448a4626a4675e64f2dbdc61fab3c96bbcb80ec2d8ac6ee7e78f2d7fed",
+      "characters": 116,
+      "credits": 25,
+      "bytes": 127938,
+      "audioSha256": "4f13d3c8a370471a0d1fb5499c11bfec103958b7e35dbf0f4cfccf0afea00d67"
+    },
+    {
+      "file": "hemlock-vale-final-evening-intro-2-5e52d78a.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.intro2.body"
+      ],
+      "textSha256": "5e52d78a26b1c295619dfe5effea9e867f685b4cdf640c508f17eeadcb8e52ea",
+      "characters": 601,
+      "credits": 132,
+      "bytes": 722694,
+      "audioSha256": "5b61595ee1f48b8809933edd43060dd2bffb00d29b1a8834d21734b7c91697e8"
+    },
+    {
+      "file": "hemlock-vale-final-evening-intro-3-8feb07e0.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.intro3.body"
+      ],
+      "textSha256": "8feb07e04ae2c1f239dbd5d119829eed1be62bb73029cdd364cf3693609a0956",
+      "characters": 368,
+      "credits": 81,
+      "bytes": 431376,
+      "audioSha256": "743071144af9a14348a5df80d816a4d557993a5edea779729c91dfb13d231ffa"
+    },
+    {
+      "file": "hemlock-vale-final-evening-intro-4-61ba6d84.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.intro4.body"
+      ],
+      "textSha256": "61ba6d84e5b9582cd19e63a3ddd8aaec80407a5fe47117af79c7640bed777a0b",
+      "characters": 359,
+      "credits": 79,
+      "bytes": 425525,
+      "audioSha256": "a2cac1cc00365ef576e8b0f33dda88c0bb0a863d2eca8d6222e9eab04f4d9f62"
+    },
+    {
+      "file": "hemlock-vale-final-evening-intro-5-3296732a.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.intro5.body"
+      ],
+      "textSha256": "3296732a970bb09e0d89e92159524743b45f0b663d5293c5b5b73562102dc903",
+      "characters": 689,
+      "credits": 151,
+      "bytes": 831781,
+      "audioSha256": "1b6cf64a1e4f85556d25cf02354ba57e28c2bd9e0a24f3cf7e9a508c9960cddb"
+    },
+    {
+      "file": "hemlock-vale-final-evening-rachel-believed-140c563a.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.rachelBelieved.body"
+      ],
+      "textSha256": "140c563a1c58b9f7ea82dbb196e41f5e681198226957242b8c093602ab7b9bc1",
+      "characters": 663,
+      "credits": 146,
+      "bytes": 799181,
+      "audioSha256": "836fe3971925432f6cae8c1dc6a57b2ee991ade3d9c0c019e461247a7d9f97e7"
+    },
+    {
+      "file": "hemlock-vale-final-evening-rachel-lied-caf7182b.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.rachelLied.body"
+      ],
+      "textSha256": "caf7182b9fc5a8d669b20fac35b8048596c5287c37e205440865d7a178ec93ea",
+      "characters": 753,
+      "credits": 165,
+      "bytes": 866054,
+      "audioSha256": "9a4a8f2826eda39c9462abdf70b49f63098900a33f360f7fc88d72d9d152e794"
+    },
+    {
+      "file": "hemlock-vale-final-evening-rachel-ca86c5f4.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.rachel.body"
+      ],
+      "textSha256": "ca86c5f43c9c68fe9003c384111f91850dfffa16d0b3b09dd3c573cd02b86b27",
+      "characters": 430,
+      "credits": 95,
+      "bytes": 458962,
+      "audioSha256": "bf7ea693a9e7d5240c7787b995aa3411bb9dfe588d3f6b0018c89764ebcf88ad"
+    },
+    {
+      "file": "hemlock-vale-final-evening-leah-2-1d87a164.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.leah2.body"
+      ],
+      "textSha256": "1d87a164c90b6ecb0ac1c07732573d84452d6cbf98013dfa024ce27006999a82",
+      "characters": 351,
+      "credits": 77,
+      "bytes": 423853,
+      "audioSha256": "be74829a677160ec658bb5b79af5ca117fc63a209a29ef3111f41c6e1a3df864"
+    },
+    {
+      "file": "hemlock-vale-final-evening-leah-3-4ae67777.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.leah3.body"
+      ],
+      "textSha256": "4ae677778b81b724c50953219ff58d70d454b79cb9e93e173b5c3dfcb66911c5",
+      "characters": 314,
+      "credits": 69,
+      "bytes": 351128,
+      "audioSha256": "5bb2dd5202b4662c4b59da07abd4ec325bcce5803d7d5d36cfec454a0050abe0"
+    },
+    {
+      "file": "hemlock-vale-final-evening-leah-71fe51ca.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.leah.body"
+      ],
+      "textSha256": "71fe51cad03b60eb7149e5afb61e1e64843c33ad5c2691ab2868cdea4587bca8",
+      "characters": 292,
+      "credits": 64,
+      "bytes": 346531,
+      "audioSha256": "2027d96b7531e0a7d7f842d7b44030fc96827bae645ba32dfccf686797014ac2"
+    },
+    {
+      "file": "hemlock-vale-final-evening-simeon-fireworks-a6a73fb4.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.simeonFireworks.body"
+      ],
+      "textSha256": "a6a73fb424b52b5b56ed9f84a85c712ae99c72e548f57d3f46159983c896059a",
+      "characters": 412,
+      "credits": 91,
+      "bytes": 477352,
+      "audioSha256": "3b93d051fd9fac454d8452c966def1253ba057d0bcf59db8113113bbcbd7a915"
+    },
+    {
+      "file": "hemlock-vale-final-evening-simeon-d4a5205e.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.simeon.body"
+      ],
+      "textSha256": "d4a5205e96179a71b76d43a393112b8404a36f50ea5da9a3e9e82ed730c177be",
+      "characters": 295,
+      "credits": 65,
+      "bytes": 350292,
+      "audioSha256": "f65444f5a21876a32c309e5fd2ac7e2f912438993f106d62c47ccc46afe8eb64"
+    },
+    {
+      "file": "hemlock-vale-final-evening-codex-4-31d1217e.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.codex4.body"
+      ],
+      "textSha256": "31d1217e9f5f8c0df0acdc903e69970c303c5157c12689a242b5b97bbd56a282",
+      "characters": 374,
+      "credits": 82,
+      "bytes": 448513,
+      "audioSha256": "2e823c5050e14961db859c5e5cb95267b82ca936405474e98da6b5f81c60e307"
+    },
+    {
+      "file": "hemlock-vale-final-evening-codex-5-edce9888.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.codex5.body"
+      ],
+      "textSha256": "edce98885570bc45b9869e2ff95dda3497fafb114717a8fb172b033632f86ae1",
+      "characters": 384,
+      "credits": 84,
+      "bytes": 445587,
+      "audioSha256": "4b03e83adeadea95a8b2364f5f399a0d1f45501f0a7e32414743b77e3a8344ae"
+    },
+    {
+      "file": "hemlock-vale-final-evening-gideon-treasure-36dee547.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.gideonTreasure.body"
+      ],
+      "textSha256": "36dee54744d3d099cc548f928427b3b39695449e2ded4d2744ea9bdacfc69bed",
+      "characters": 1185,
+      "credits": 260,
+      "bytes": 1376382,
+      "audioSha256": "4b8412ce81389665114b74317dadb21d70e9e487e9f502ed2b0c7bfbbb732557"
+    },
+    {
+      "file": "hemlock-vale-final-evening-gideon-cbb20dae.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.gideon.body"
+      ],
+      "textSha256": "cbb20dae8db2283d9dcdac35189391238309c3f3119af248d7091beb68afa553",
+      "characters": 334,
+      "credits": 73,
+      "bytes": 392506,
+      "audioSha256": "1e6cde645c2d9e3b031713dc404fd6c8297407211aee938ebb2ca2ee0dca1d44"
+    },
+    {
+      "file": "hemlock-vale-final-evening-judith-backed-737d901f.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.judithBacked.body"
+      ],
+      "textSha256": "737d901f7a53d145ce4742037615a2ed24d703536b7c9c1a6f1ceac5498da69a",
+      "characters": 538,
+      "credits": 118,
+      "bytes": 643700,
+      "audioSha256": "498525fb3242977c391e49de4a106179e2e93b358b2ee2523cd29b3a3cd186e0"
+    },
+    {
+      "file": "hemlock-vale-final-evening-judith-d899f936.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.judith.body"
+      ],
+      "textSha256": "d899f936ccb50db05b121ed0be70beee13c74e15471c6499c5e4241eec24f9de",
+      "characters": 439,
+      "credits": 96,
+      "bytes": 525835,
+      "audioSha256": "c7a7256dce460f0fb20c1f58cdc4269129c3e658428a7a9e12a0680476ab8057"
+    },
+    {
+      "file": "hemlock-vale-final-evening-theo-both-e04506be.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.theoBoth.body"
+      ],
+      "textSha256": "e04506bebfd0fcd5622d666e721a92da0bf66c3b223ff4d875eeb4907b1e2c07",
+      "characters": 316,
+      "credits": 69,
+      "bytes": 358652,
+      "audioSha256": "74b09cf9ffb8606a4348c9bcc2a9e4552976becd6773d1337c46dac36e0f2955"
+    },
+    {
+      "file": "hemlock-vale-final-evening-theo-doubts-b7e18844.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.theoDoubts.body"
+      ],
+      "textSha256": "b7e188446b0d766222917473bbec14ef7a311cf5111ded5fbbd22d81acb7212e",
+      "characters": 357,
+      "credits": 78,
+      "bytes": 435138,
+      "audioSha256": "c5940bbe5c55e29d8f05f8f224f0e240bb8bd0b0a24bf4ad53f0053ad8f4fe44"
+    },
+    {
+      "file": "hemlock-vale-final-evening-theo-1089f41d.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.theo.body"
+      ],
+      "textSha256": "1089f41db7637d95154e355e743b8b291d6e73a8194aefdbc6dc0a8b45a60dc4",
+      "characters": 406,
+      "credits": 89,
+      "bytes": 467739,
+      "audioSha256": "1bbca672d03f38013858ecdc0589fef8871bccc591821af4cc6340a3a8aa2cce"
+    },
+    {
+      "file": "hemlock-vale-final-evening-boarding-house-5d731b40.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.boardingHouse.body"
+      ],
+      "textSha256": "5d731b401a1b4c3348896bfca6d2e64567d004691d092e3eaead941ec7735442",
+      "characters": 194,
+      "credits": 43,
+      "bytes": 226158,
+      "audioSha256": "e2c48efe124c248ae4f12df2a57fcf4905013b9def7b5e50482bb74b4ff07533"
+    },
+    {
+      "file": "hemlock-vale-final-evening-chapel-5eefa9bd.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.chapel.body"
+      ],
+      "textSha256": "5eefa9bde7dbc6a57c6bdcc2d4b112a7f3566a3739ad44976d0071404dcbb769",
+      "characters": 266,
+      "credits": 58,
+      "bytes": 294704,
+      "audioSha256": "3636c365291d302f5df90cd8cdef8799c0fcbf17547a07ce6f76ea604d84b054"
+    },
+    {
+      "file": "hemlock-vale-final-evening-atwood-truce-5ca09bcf.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.atwoodTruce.body"
+      ],
+      "textSha256": "5ca09bcf832a02189c76f26e3a5c2bac6f84e30af4cfa7ca66004cdf51fb5f2a",
+      "characters": 452,
+      "credits": 99,
+      "bytes": 520402,
+      "audioSha256": "37952a4351d6e07b6f8c728a2d99ce2af4c2570aeb3a16ff797858fe2bb6ec51"
+    },
+    {
+      "file": "hemlock-vale-final-evening-atwood-house-fed43022.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.atwoodHouse.body"
+      ],
+      "textSha256": "fed43022d815b877e03b404be781e01720b38d177f735f39ca44826bc6aa35fe",
+      "characters": 530,
+      "credits": 116,
+      "bytes": 608173,
+      "audioSha256": "b60672b204d56e6a1b2aac3d7a3ee4c2079d2b7ab66cc46f718970ad8f3b0921"
+    },
+    {
+      "file": "hemlock-vale-final-evening-tads-c7a8b8dc.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.tads.body"
+      ],
+      "textSha256": "c7a8b8dc67ccd6848bc896e3b9517767586ddfbd0a605e40cc42ed086114ff7e",
+      "characters": 296,
+      "credits": 65,
+      "bytes": 345277,
+      "audioSha256": "3bb928fe0041bb78dd12da39c98dc8cd2653343035ba366534af50cee70137e2"
+    },
+    {
+      "file": "hemlock-vale-final-evening-schoolhouse-39aa615f.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.schoolhouse.body"
+      ],
+      "textSha256": "39aa615f65ae1a1d3448e281e3b60238ad4e20b1c64a6612d40cad68eed7d045",
+      "characters": 237,
+      "credits": 52,
+      "bytes": 276732,
+      "audioSha256": "41233e8c729b2a3033917f933ba090cd605a32b1e6170a43cc286476535dba25"
+    },
+    {
+      "file": "hemlock-vale-final-evening-commons-e99ad80c.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.commons.body"
+      ],
+      "textSha256": "e99ad80cd336bb6e01190cfcbd65e13d23d6fd96e6fd1720813a14fc3d7b375e",
+      "characters": 430,
+      "credits": 95,
+      "bytes": 493652,
+      "audioSha256": "a9e61fa77bf85c431e0c7d8e88a4799115d8143ddae711c8042585a0f623ac63"
+    },
+    {
+      "file": "hemlock-vale-final-evening-codex-omega-c038fc14.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.codexOmega.body"
+      ],
+      "textSha256": "c038fc14582eef3cd2ce555580beb70a45fb814138e21dd5a2b8925ea01a904d",
+      "characters": 507,
+      "credits": 111,
+      "bytes": 607337,
+      "audioSha256": "631432e77a8f080251acc2b8106be4cdd837d6b809b0a354826fb1c483746af4"
+    },
+    {
+      "file": "hemlock-vale-final-evening-codex-theta-684cb6c5.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.codexTheta.body"
+      ],
+      "textSha256": "684cb6c5d1d3b0ab5068787c5a1a72cc917d2905f758c0577fb8b6e394426daa",
+      "characters": 343,
+      "credits": 75,
+      "bytes": 410478,
+      "audioSha256": "b70d99112cb0463d5db886315d518bceef7c5c7eb27c54902a44a2b80c18f6b2"
+    },
+    {
+      "file": "hemlock-vale-final-evening-no-resolution-f2a14141.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.noResolution.body"
+      ],
+      "textSha256": "f2a1414133b2fdb17ac2d2d2bafc9e8cd2ba91746e8f40b6dce7ac2c173ec475",
+      "characters": 361,
+      "credits": 79,
+      "bytes": 441825,
+      "audioSha256": "79b7c836077f8501bf6932a7d270e6b02d741140987a9fd5b5d3966ea9d8cacc"
+    },
+    {
+      "file": "hemlock-vale-final-evening-resolution-1-38a7f272.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.resolution1.body"
+      ],
+      "textSha256": "38a7f272f7dc801b18a74e578da9a19c9ac1c910f9a0df3c5cf2b4fd71c9c68e",
+      "characters": 730,
+      "credits": 160,
+      "bytes": 885280,
+      "audioSha256": "3770a8bb877c2887c7a2cbacec1acdf5f6456216e73aee1a41d822a5542242db"
+    },
+    {
+      "file": "hemlock-vale-final-evening-resolution-2-68d6da83.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.resolution2.body"
+      ],
+      "textSha256": "68d6da83da6eb873a75fc4eeeab12bce118d5200e9b3e6d552da94d4c781426f",
+      "characters": 324,
+      "credits": 71,
+      "bytes": 372026,
+      "audioSha256": "e5e283c533b5e8eb28dadb3c0e2f9090597eddcef0d880a1f43067f9abc50ec2"
+    },
+    {
+      "file": "hemlock-vale-final-evening-resolution-3-3f88f438.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.resolution3.body"
+      ],
+      "textSha256": "3f88f438cd05d1135bd51c20a3257424c2cc45fe3f7fee7f38b809d4b1cc568f",
+      "characters": 1325,
+      "credits": 291,
+      "bytes": 1622978,
+      "audioSha256": "c18beb6f664957d0161f098ccbed0adb89e46481afc1d543c6b7c01f28099e09"
+    },
+    {
+      "file": "hemlock-vale-final-evening-resolution-4-46076c75.mp3",
+      "keys": [
+        "story.hemlockVale.finalEvening.resolution4.body"
+      ],
+      "textSha256": "46076c75baff8aefa306c6315d216af73156c2860f16371c58563fffe6b9b730",
+      "characters": 723,
+      "credits": 159,
+      "bytes": 882354,
+      "audioSha256": "5c66408a7e99dd301f10ce78847db514ea35d545ef5bfce88a6ef3d56ea691e7"
+    },
+    {
+      "file": "hemlock-vale-fate-intro-b52e27f2.mp3",
+      "keys": [
+        "story.hemlockVale.fate.intro.body"
+      ],
+      "textSha256": "b52e27f2337e4b83a47f8249f63c804e970d2798e733f27c453cad1d426d46bf",
+      "characters": 2306,
+      "credits": 507,
+      "bytes": 2779889,
+      "audioSha256": "12c73a5deb8b8b6ccf02ca15d3492014364e69ac4f05335d6997ce79980d54bd"
+    },
+    {
+      "file": "hemlock-vale-fate-fate-1-5a555bba.mp3",
+      "keys": [
+        "story.hemlockVale.fate.fate1.body"
+      ],
+      "textSha256": "5a555bba6da4ad8308ac98016be060163da33d5bf5eac5354fd05b8a22780b2b",
+      "characters": 300,
+      "credits": 66,
+      "bytes": 362831,
+      "audioSha256": "318d27ac82da2ba174f92265e5d9c275bb30ac4fc8a881c2e578cadb2c104bfb"
+    },
+    {
+      "file": "hemlock-vale-fate-fate-2-c49c2ee2.mp3",
+      "keys": [
+        "story.hemlockVale.fate.fate2.body"
+      ],
+      "textSha256": "c49c2ee291920b2133acc4a1fc288b373e262ee047e52fa54351aeeaf8dc1a87",
+      "characters": 393,
+      "credits": 86,
+      "bytes": 463977,
+      "audioSha256": "1db0f63f31f72762d22ac6bc4922302adf001a1e005630700a5b09050ae8a6b2"
+    },
+    {
+      "file": "hemlock-vale-fate-fate-3-1505f4a3.mp3",
+      "keys": [
+        "story.hemlockVale.fate.fate3.body"
+      ],
+      "textSha256": "1505f4a377ea7bcc0be21484284e5df73065a72470a6fb75b3427f7711daf2a8",
+      "characters": 358,
+      "credits": 79,
+      "bytes": 420927,
+      "audioSha256": "1055dd616553b0e443dce85fa773fb611bd0f6007def5bb14cc7759dff54e1af"
+    },
+    {
+      "file": "hemlock-vale-fate-fate-4-dacde38d.mp3",
+      "keys": [
+        "story.hemlockVale.fate.fate4.body"
+      ],
+      "textSha256": "dacde38d83032c066f1557abcbd44f2856bdcacc3383a8a8a7566f9a78d98ca8",
+      "characters": 415,
+      "credits": 91,
+      "bytes": 513714,
+      "audioSha256": "5583600b96ecf17899a26c7a46f982404b6d03b2248a42f038bdcb009f1ad1ab"
+    },
+    {
+      "file": "hemlock-vale-fate-fate-5-79ed67fd.mp3",
+      "keys": [
+        "story.hemlockVale.fate.fate5.body"
+      ],
+      "textSha256": "79ed67fdd2fc9146ee74cbe242524517b62cfa5b72977a69ea5bd83395b5549a",
+      "characters": 113,
+      "credits": 25,
+      "bytes": 145910,
+      "audioSha256": "56d3082384398a63e0ddcafdc626af623a1a997cea62947c0edf4e96d7237be5"
+    },
+    {
+      "file": "hemlock-vale-fate-codex-2act-2-9f1fccce.mp3",
+      "keys": [
+        "story.hemlockVale.fate.codex2act2.body"
+      ],
+      "textSha256": "9f1fccce37d260b8278b13e8da9de99094dc8997b1a6ba49c441f7759197ea19",
+      "characters": 139,
+      "credits": 31,
+      "bytes": 173496,
+      "audioSha256": "81d6794b57bb7bb496b41639793257df62f26f9fd53deefb3b73b5b2b0983247"
+    },
+    {
+      "file": "hemlock-vale-fate-codex-2-a52c961a.mp3",
+      "keys": [
+        "story.hemlockVale.fate.codex2.body"
+      ],
+      "textSha256": "a52c961ab69e94ba3d9ec82c490402aca2e773a72b469a30a80862422fb99aea",
+      "characters": 136,
+      "credits": 30,
+      "bytes": 170570,
+      "audioSha256": "7138ea21285a5ec730ed37dad5b58a78ff8df45c6718db6a863475f7ed3b28ad"
+    },
+    {
+      "file": "hemlock-vale-fate-codex-3act-2-2aa87cef.mp3",
+      "keys": [
+        "story.hemlockVale.fate.codex3act2.body"
+      ],
+      "textSha256": "2aa87cef32c3785c2d374c185ba191b3b6b32c028cc0837311648790f41327bd",
+      "characters": 123,
+      "credits": 27,
+      "bytes": 158031,
+      "audioSha256": "1ddd6d8f3ad27755c3de1c3a3afa303852771e2efaf2cb0059ff13eb5ce49fbb"
+    },
+    {
+      "file": "hemlock-vale-fate-codex-3burn-b5a0df82.mp3",
+      "keys": [
+        "story.hemlockVale.fate.codex3burn.body"
+      ],
+      "textSha256": "b5a0df82f57be7ac10ad81aefd373562d3de9ef671c7a2bdc8b2836697750563",
+      "characters": 154,
+      "credits": 34,
+      "bytes": 186870,
+      "audioSha256": "32954b0d60f72b665171e924ca6d878ff14e54d6b915e9bb98266fcac3a39692"
+    },
+    {
+      "file": "hemlock-vale-fate-codex-3-d6235fa9.mp3",
+      "keys": [
+        "story.hemlockVale.fate.codex3.body"
+      ],
+      "textSha256": "d6235fa94918570d9a20d0bf930594b8a4658d3f89021e82c9c0048004c5a6ae",
+      "characters": 89,
+      "credits": 20,
+      "bytes": 99099,
+      "audioSha256": "5e397ab4a9004776c91b597b5f3d3242f9d0aa54e0425a2bf378ba0f77f88aa4"
+    },
+    {
+      "file": "hemlock-vale-fate-codex-4act-2-a4767aaf.mp3",
+      "keys": [
+        "story.hemlockVale.fate.codex4act2.body"
+      ],
+      "textSha256": "a4767aafbd1b356a8a2bc15ba64c2433c1994be415540cb2c04367d080393359",
+      "characters": 140,
+      "credits": 31,
+      "bytes": 168898,
+      "audioSha256": "067b3233b1d0086bfaa29eaf6202814a68f0a4373f148674cc66e671648bf538"
+    },
+    {
+      "file": "hemlock-vale-fate-codex-4rescue-01c5cac6.mp3",
+      "keys": [
+        "story.hemlockVale.fate.codex4rescue.body"
+      ],
+      "textSha256": "01c5cac6836fad7ddef741dd391fc94974173f01f0829825509535404c074a5d",
+      "characters": 76,
+      "credits": 17,
+      "bytes": 91576,
+      "audioSha256": "ec7a38efa631fb4fcb9ac8d1d4260f500d8e61f1cbc23a69a20a3584690f08fc"
+    },
+    {
+      "file": "hemlock-vale-fate-codex-4-31440fca.mp3",
+      "keys": [
+        "story.hemlockVale.fate.codex4.body"
+      ],
+      "textSha256": "31440fca943bb0f28444b4ce9c682efb8d62508d12983f7607595d8eca65545d",
+      "characters": 220,
+      "credits": 48,
+      "bytes": 264193,
+      "audioSha256": "4621f1dd131dc2e54b452d7da16c9a8b73b8874143b464811234c7dbebb41334"
+    },
+    {
+      "file": "hemlock-vale-fate-codex-5act-2-ae0c61b7.mp3",
+      "keys": [
+        "story.hemlockVale.fate.codex5act2.body"
+      ],
+      "textSha256": "ae0c61b766cf00c2362480d3a273ba791f2b5b096d39b4e35bf112de71939371",
+      "characters": 136,
+      "credits": 30,
+      "bytes": 155523,
+      "audioSha256": "96bec11bdaf2bbc8cb295b8cb1abf467d6db3a3988c4ec6638d93f20b2200eb0"
+    },
+    {
+      "file": "hemlock-vale-fate-codex-5rescue-ca67e3c8.mp3",
+      "keys": [
+        "story.hemlockVale.fate.codex5rescue.body"
+      ],
+      "textSha256": "ca67e3c87e5b8600239d8541af4eb3422863349452536c0369a59600f4fc3e63",
+      "characters": 126,
+      "credits": 28,
+      "bytes": 146746,
+      "audioSha256": "0a5b69766389c56b1c5036d52d0c275a01b31e5622d78ebf22bc9a7ce90027f4"
+    },
+    {
+      "file": "hemlock-vale-fate-codex-5-e3262be6.mp3",
+      "keys": [
+        "story.hemlockVale.fate.codex5.body"
+      ],
+      "textSha256": "e3262be6ac8e03a16459f5b95f506ae76a4b28988042afb096fd1c06b7eef608",
+      "characters": 233,
+      "credits": 51,
+      "bytes": 294704,
+      "audioSha256": "acc5fc76bb45e2300fdfc9a1e2799e31d46fed1d12fd2f2b29cc7d1458f1e48d"
+    },
+    {
+      "file": "hemlock-vale-fate-codex-6act-2-46c3d2dc.mp3",
+      "keys": [
+        "story.hemlockVale.fate.codex6act2.body"
+      ],
+      "textSha256": "46c3d2dc4b7b9b1b3738cf5e60f885ddb807425b6e4048260aa71d73abc18bf6",
+      "characters": 137,
+      "credits": 30,
+      "bytes": 180183,
+      "audioSha256": "6054605d4c55c5b2369e3773f45c36fd3a67490b4cb580cc0fa539933018e57b"
+    },
+    {
+      "file": "hemlock-vale-fate-codex-6end-3bb53551.mp3",
+      "keys": [
+        "story.hemlockVale.fate.codex6end.body"
+      ],
+      "textSha256": "3bb535511cb2d0150ea61fc2f0204f875f652494cc6ae054145d5db1980a136e",
+      "characters": 137,
+      "credits": 30,
+      "bytes": 164718,
+      "audioSha256": "561b921f5b8c80c96692198cc632b2719f216f9f31be0d1a4602b0e24aaa0f09"
+    },
+    {
+      "file": "hemlock-vale-fate-codex-6-b1011991.mp3",
+      "keys": [
+        "story.hemlockVale.fate.codex6.body"
+      ],
+      "textSha256": "b10119916ff4ebe90285eae9489b2ea21291e8ba4cf100198545caee04a264ec",
+      "characters": 161,
+      "credits": 35,
+      "bytes": 172660,
+      "audioSha256": "6b16ad450fabc88cb86232aa96599950c870c34bb50fe000410f02ee6899e23c"
+    },
+    {
+      "file": "hemlock-vale-fate-codex-7act-2-23231ff7.mp3",
+      "keys": [
+        "story.hemlockVale.fate.codex7act2.body"
+      ],
+      "textSha256": "23231ff74e43feb947e2ea2074f443393b68ce600fc8633ba05436b627e039f8",
+      "characters": 139,
+      "credits": 31,
+      "bytes": 167644,
+      "audioSha256": "af29b9cdbe57780f28a02aa99c8a2dd1a182e66c5268497874b6ed8e8eb1b5e4"
+    },
+    {
+      "file": "hemlock-vale-fate-codex-7-5b9f06ef.mp3",
+      "keys": [
+        "story.hemlockVale.fate.codex7.body"
+      ],
+      "textSha256": "5b9f06ef80fc6fa9c32728d8467d49a1055a74fb46f0fadf3fb2ce28084bfe21",
+      "characters": 201,
+      "credits": 44,
+      "bytes": 244967,
+      "audioSha256": "7ba24c7dcf239f1b5a2e88dd6dc449246b9741796f130921e617ea47bd11b7b4"
+    },
+    {
+      "file": "hemlock-vale-fate-codex-8act-2-2fb1c93f.mp3",
+      "keys": [
+        "story.hemlockVale.fate.codex8act2.body"
+      ],
+      "textSha256": "2fb1c93f72b35c2d1ae95fd3d973c3ec445e8d0f613b982c31c62b59e1d3a5bc",
+      "characters": 291,
+      "credits": 64,
+      "bytes": 345695,
+      "audioSha256": "57ba94c3870ac049bf4e39b14b5e15baaff0f990b280d6b1489db345e29dbd9a"
+    },
+    {
+      "file": "hemlock-vale-fate-codex-8-b9ed0996.mp3",
+      "keys": [
+        "story.hemlockVale.fate.codex8.body"
+      ],
+      "textSha256": "b9ed0996e1e486d9c0d0adfdfbea57727f5a8c9092fd23695ce1bf9f734379bf",
+      "characters": 104,
+      "credits": 23,
+      "bytes": 137133,
+      "audioSha256": "ad2ae92198a81c573e53d21ef4e114df883264a51a258a72052aa811a35b3252"
+    },
+    {
+      "file": "hemlock-vale-fate-codex-theta-1-344813e4.mp3",
+      "keys": [
+        "story.hemlockVale.fate.codexTheta1.body"
+      ],
+      "textSha256": "344813e49f81f7d97824cc614dd31e559bd4ce818ddf9c7ce0fd6a741abb079b",
+      "characters": 169,
+      "credits": 37,
+      "bytes": 234518,
+      "audioSha256": "f653e9c2c9ad471a7763d0109f0867b9aa6c804ace3a99c0ea929fe355dc42a6"
+    },
+    {
+      "file": "hemlock-vale-fate-codex-theta-end-bceda5a7.mp3",
+      "keys": [
+        "story.hemlockVale.fate.codexThetaEnd.body"
+      ],
+      "textSha256": "bceda5a7e34de7553f9613cd2f64f341f5f262df2c5b25179969df166ce7a030",
+      "characters": 886,
+      "credits": 195,
+      "bytes": 1087990,
+      "audioSha256": "ea4348286ab92d260422af460e107032fbb4bd54daef965cc5e25ef38d9dd5ca"
+    },
+    {
+      "file": "hemlock-vale-fate-codex-theta-27b89c13.mp3",
+      "keys": [
+        "story.hemlockVale.fate.codexTheta.body"
+      ],
+      "textSha256": "27b89c1327502536ad8e12d2ae05878203208ee706e75b3ee3474401a2910a38",
+      "characters": 93,
+      "credits": 20,
+      "bytes": 117071,
+      "audioSha256": "0107243ea347f6027ac5d168c9b86de4bd4ac3eb7abc9529d4837652416f84b1"
+    },
+    {
+      "file": "hemlock-vale-fate-codex-omega-7ca304b8.mp3",
+      "keys": [
+        "story.hemlockVale.fate.codexOmega.body"
+      ],
+      "textSha256": "7ca304b873f269c945bb84df162acae9b1efecf6b3c647ab8342cbfe7ba90ea0",
+      "characters": 385,
+      "credits": 85,
+      "bytes": 446841,
+      "audioSha256": "3374b55feb558486b0d38976f2abd068663794ca1024d2fcd8b219acd13a3514"
+    },
+    {
+      "file": "hemlock-vale-fate-no-resolution-b8dda848.mp3",
+      "keys": [
+        "story.hemlockVale.fate.noResolution.body"
+      ],
+      "textSha256": "b8dda8487c4cf04ce1a4f30484ed18b0e9463724fed5d56239bcf43728849603",
+      "characters": 787,
+      "credits": 173,
+      "bytes": 963856,
+      "audioSha256": "592abaa2ffcb6aa3c122db58f870015a7c59b868fbc36bf725c235aed9c4f53e"
+    },
+    {
+      "file": "hemlock-vale-fate-resolution-1-18d64f8d.mp3",
+      "keys": [
+        "story.hemlockVale.fate.resolution1.body"
+      ],
+      "textSha256": "18d64f8d2b7a3714cdee560de9cb03401355b5356885ee746483871f1d857322",
+      "characters": 1431,
+      "credits": 315,
+      "bytes": 1685672,
+      "audioSha256": "4c99bb4860fe052666fbcd9af5551c30f7ac1366b2f85871a2ecf3067cf6f7ba"
+    },
+    {
+      "file": "hemlock-vale-fate-resolution-2-780b4e56.mp3",
+      "keys": [
+        "story.hemlockVale.fate.resolution2.body"
+      ],
+      "textSha256": "780b4e565e5e83a90771894fb4e958c662ea3119b85801dbb6069e14e56a053a",
+      "characters": 1122,
+      "credits": 247,
+      "bytes": 1335422,
+      "audioSha256": "c56da04aa40c3fbce300504836767768c5ab9eb74e84eb7a9f0a817806c6d07d"
+    },
+    {
+      "file": "hemlock-vale-fate-resolution-3-b2431b63.mp3",
+      "keys": [
+        "story.hemlockVale.fate.resolution3.body"
+      ],
+      "textSha256": "b2431b63787a0d29a044c69aa6ba6c5bee6a4a1de6a71de4ed4b421ff9e9d540",
+      "characters": 1101,
+      "credits": 242,
+      "bytes": 1324973,
+      "audioSha256": "b98382d0949b105d3778958463c4295818ca207b9fbb04d845789802656ff8b5"
+    },
+    {
+      "file": "hemlock-vale-fate-resolution-4-16ec2ec7.mp3",
+      "keys": [
+        "story.hemlockVale.fate.resolution4.body"
+      ],
+      "textSha256": "16ec2ec72de3e96cf25d2bc4bf9f3a164d34fd726ee9cdbefe697cf849a425ca",
+      "characters": 885,
+      "credits": 195,
+      "bytes": 1114740,
+      "audioSha256": "cac9b8109a19863bd43a546076f9700db91ccf8cf70925a7d3fa9bad9dd1616d"
+    },
+    {
+      "file": "hemlock-vale-fate-resolution-5-a774b938.mp3",
+      "keys": [
+        "story.hemlockVale.fate.resolution5.body"
+      ],
+      "textSha256": "a774b938cc2292c1a3b0ad31af3304e3d98ef0a2052bb4bcf2447dad370af745",
+      "characters": 1409,
+      "credits": 310,
+      "bytes": 1673551,
+      "audioSha256": "1cbce22dfa20ae63671c69b93cdbc8eb348eb68ee6e3802b7a48c430f59a9de6"
+    },
+    {
+      "file": "hemlock-vale-fate-epilogue-1-10634d0f.mp3",
+      "keys": [
+        "story.hemlockVale.fate.epilogue1.body"
+      ],
+      "textSha256": "10634d0f0729cbbb85453ef647e761212084eeb29c9e46a3e62c468dc5c460ee",
+      "characters": 1054,
+      "credits": 232,
+      "bytes": 1303657,
+      "audioSha256": "bf68b2684f4622f6049abc0425eabc7eb44816f6644bc45ef06d6870b552ec60"
+    },
+    {
+      "file": "hemlock-vale-fate-epilogue-2-d6bc1609.mp3",
+      "keys": [
+        "story.hemlockVale.fate.epilogue2.body"
+      ],
+      "textSha256": "d6bc1609e88aeec0741d985283ee574d72364cef189af1f15afb6fc50b0419e0",
+      "characters": 822,
+      "credits": 181,
+      "bytes": 973052,
+      "audioSha256": "e29da6fb52809d68a94f706c2873b24e9822242ab998759ffaa31b5ac97c37f1"
+    },
+    {
+      "file": "hemlock-vale-fate-epilogue-3-1f061846.mp3",
+      "keys": [
+        "story.hemlockVale.fate.epilogue3.body"
+      ],
+      "textSha256": "1f061846e47e5bd167fd5e3a854ab5ff0d9c4569419c325800e198793293c140",
+      "characters": 886,
+      "credits": 195,
+      "bytes": 1097603,
+      "audioSha256": "a2566737039a664114524a1973d870976bdfb1ed05c59208e3e1c2550ac42649"
+    },
+    {
+      "file": "hemlock-vale-fate-epilogue-atwoods-c28553ce.mp3",
+      "keys": [
+        "story.hemlockVale.fate.epilogueAtwoods.body"
+      ],
+      "textSha256": "c28553cee68a8c35bf0cbd216f4df6a8dea7fcf33d22b2b37071a93730f179ca",
+      "characters": 476,
+      "credits": 105,
+      "bytes": 586439,
+      "audioSha256": "046653966ecae7c7dc5bf5462c7f87bd1c7b281b16562ac705d70d27db9be857"
+    },
+    {
+      "file": "hemlock-vale-fate-epilogue-hemlocks-9205a045.mp3",
+      "keys": [
+        "story.hemlockVale.fate.epilogueHemlocks.body"
+      ],
+      "textSha256": "9205a0453a67688435f9c234bae5c0afad437ffb766941c8ed903ff082c74753",
+      "characters": 701,
+      "credits": 154,
+      "bytes": 845156,
+      "audioSha256": "e1d5c033da330034ecea212817fbbd2930feaac559909b064be23ab89b90d392"
+    },
+    {
+      "file": "hemlock-vale-fate-epilogue-judith-135c615a.mp3",
+      "keys": [
+        "story.hemlockVale.fate.epilogueJudith.body"
+      ],
+      "textSha256": "135c615ad09d13bb91371e83da0d2a3346ab9c6c2e99bf47230ee0684949a8c1",
+      "characters": 939,
+      "credits": 206,
+      "bytes": 1009414,
+      "audioSha256": "dde3abd4508d30681fe1de300dbc66bf8602d06e4835250910a055ff632b50fe"
+    },
+    {
+      "file": "hemlock-vale-fate-epilogue-theo-12aafc8b.mp3",
+      "keys": [
+        "story.hemlockVale.fate.epilogueTheo.body"
+      ],
+      "textSha256": "12aafc8bf460ccfa43785f3734f718aec6965eeafc9ba7f627a82b84586d1817",
+      "characters": 729,
+      "credits": 160,
+      "bytes": 895729,
+      "audioSha256": "8bbe2f27fcee46fd575e4b0f01f58661be28143164fabbd903cc649a376ec146"
     }
   ],
-  "pending": [
-    {
-      "key": "story.hemlockVale.dawnSecondDay.intro.body",
-      "file": "hemlock-vale-dawn-second-day-intro-c828d8b0.mp3",
-      "textSha256": "c828d8b0033e0aaba6daf6b3ecd1347e7be37d46d9edd289db3d0ace3a3c4e71",
-      "characters": 251
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.hemlockCurse.body",
-      "file": "hemlock-vale-dawn-second-day-hemlock-curse-15ef0644.mp3",
-      "textSha256": "15ef0644105f2a53763e8f13c74833c2e10e2ee00b4b9dc6897b99ed4ea93d33",
-      "characters": 284
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.wolfishHunger.body",
-      "file": "hemlock-vale-dawn-second-day-wolfish-hunger-27beb2da.mp3",
-      "textSha256": "27beb2da1a7fc4d6f4948b5e6d589b398429c5c36dc92b5d1c5ae9d9150a9dac",
-      "characters": 149
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.rachel1.body",
-      "file": "hemlock-vale-dawn-second-day-rachel-1-d8fc1f1c.mp3",
-      "textSha256": "d8fc1f1ca8f2179af0d9932d33deff06e504eb6020ae63c567e1889d7779f508",
-      "characters": 360
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.rachel2.body",
-      "file": "hemlock-vale-dawn-second-day-rachel-2-9cddb252.mp3",
-      "textSha256": "9cddb25212c6c83d5932b3e592c2ef6052385a468373563e0d901a743b1fef63",
-      "characters": 534
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.rachel3.body",
-      "file": "hemlock-vale-dawn-second-day-rachel-3-63d0af8c.mp3",
-      "textSha256": "63d0af8cd65ee366b103f1685b6d2dd38f791b077c6ae06bd8381c5bb0e035e8",
-      "characters": 353
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.simeonPlan.body",
-      "file": "hemlock-vale-dawn-second-day-simeon-plan-0569a485.mp3",
-      "textSha256": "0569a485e6a47f764638ffd354f8995451e48cd44780e583ff869535535b2ed6",
-      "characters": 653
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.simeon.body",
-      "file": "hemlock-vale-dawn-second-day-simeon-a9faacc6.mp3",
-      "textSha256": "a9faacc632a17add0860191f96c225062182e1bdf7ab80c759d5d35aaa35b80e",
-      "characters": 210
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.william.body",
-      "file": "hemlock-vale-dawn-second-day-william-96dcb279.mp3",
-      "textSha256": "96dcb279d3ef741ac9a27f8f3cc13004b276573f873a7dabca1a4e5c7bc80092",
-      "characters": 132
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.river.body",
-      "file": "hemlock-vale-dawn-second-day-river-66f64341.mp3",
-      "textSha256": "66f64341ee5271be0512b28b2df8404101d10e5329ab0ec10d36f5f38c4ee632",
-      "characters": 226
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.gideon1.body",
-      "file": "hemlock-vale-dawn-second-day-gideon-1-acecd255.mp3",
-      "textSha256": "acecd2559c69b8f1f5e98e9a4f555f2602f6c5e253f65df2f7cafbd1a9e644e2",
-      "characters": 286
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.gideon2.body",
-      "file": "hemlock-vale-dawn-second-day-gideon-2-819db667.mp3",
-      "textSha256": "819db667b2f30c922d35522c79cd546befe9f1037861b78ada827ca09c0a9936",
-      "characters": 509
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.gideon3.body",
-      "file": "hemlock-vale-dawn-second-day-gideon-3-69ed202b.mp3",
-      "textSha256": "69ed202b34b4d9a49f088f97f16783947fd2a334294cd9b742dc24560a97cfac",
-      "characters": 217
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.judith1.body",
-      "file": "hemlock-vale-dawn-second-day-judith-1-22722fba.mp3",
-      "textSha256": "22722fba92361da0739b7d8600208e82d86c1e2f810f4ada39b43d1b3a713400",
-      "characters": 383
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.judith2.body",
-      "file": "hemlock-vale-dawn-second-day-judith-2-a960ed0c.mp3",
-      "textSha256": "a960ed0c7efece95b38efc57f565f94572ff1a0efaab22252516fddd0c4bb57e",
-      "characters": 268
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.judith3.body",
-      "file": "hemlock-vale-dawn-second-day-judith-3-6d9d00ef.mp3",
-      "textSha256": "6d9d00ef0b175686d1b4c59dd8107c7a644e1f2c3f04c24944a93cbee1db0e95",
-      "characters": 203
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.judith4.body",
-      "file": "hemlock-vale-dawn-second-day-judith-4-d67df937.mp3",
-      "textSha256": "d67df93787bb8e7d6d248e8ddff5b6eaf71d37473685345302366100fafda72d",
-      "characters": 107
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.theoBear.body",
-      "file": "hemlock-vale-dawn-second-day-theo-bear-1d932bac.mp3",
-      "textSha256": "1d932bac977190670c9cd07cd4d139da86290c1ff3a84bb41f66b1d76c1dfa48",
-      "characters": 643
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.theo.body",
-      "file": "hemlock-vale-dawn-second-day-theo-36b8b797.mp3",
-      "textSha256": "36b8b797a3187ac9f062697a721baca36301db0bd457e6cd1b564ed15770c067",
-      "characters": 301
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.boardingHouse.body",
-      "file": "hemlock-vale-dawn-second-day-boarding-house-1bfef51c.mp3",
-      "textSha256": "1bfef51cbfcb70e1d004dbb2073925c732b6593f507201be0eec6b0123532ecd",
-      "characters": 310
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.crossroads.body",
-      "file": "hemlock-vale-dawn-second-day-crossroads-9abcd3ba.mp3",
-      "textSha256": "9abcd3ba823b544ad997f2d6ab1f792e8d99f42d210d6e7a657ab8580d9b1370",
-      "characters": 437
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.chapel.body",
-      "file": "hemlock-vale-dawn-second-day-chapel-a1a8f3d2.mp3",
-      "textSha256": "a1a8f3d290671f68c0ba794a369f239981438898c25f076cbf5464a7ef98ad27",
-      "characters": 562
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.oldMill.body",
-      "file": "hemlock-vale-dawn-second-day-old-mill-5f72fbf3.mp3",
-      "textSha256": "5f72fbf3e02ade3ae5668ac274745b75fc9f0db366c0e6f037e58ff25c02cb81",
-      "characters": 239
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.atwoodHouse.body",
-      "file": "hemlock-vale-dawn-second-day-atwood-house-96c5a611.mp3",
-      "textSha256": "96c5a6118c84e20d7c90bc6df663f04c9c78da2486c368e9cf6e341c082f7f3d",
-      "characters": 314
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.atwoodArgue.body",
-      "file": "hemlock-vale-dawn-second-day-atwood-argue-58a5627c.mp3",
-      "textSha256": "58a5627c396ea99239028b16d6e9382e951ed986fc85c13304c979b81f71f7b8",
-      "characters": 278
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.tadsErrand.body",
-      "file": "hemlock-vale-dawn-second-day-tads-errand-9b9e0f77.mp3",
-      "textSha256": "9b9e0f77cbb285061a77d0cd2def85bad669f84fc5fc58d41ae3f57ad0c3b246",
-      "characters": 262
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.tads.body",
-      "file": "hemlock-vale-dawn-second-day-tads-fb1a943f.mp3",
-      "textSha256": "fb1a943f36343a4468667e38b80cb4ff39e996ba56b0c666d6921c259becb479",
-      "characters": 321
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.schoolhouse.body",
-      "file": "hemlock-vale-dawn-second-day-schoolhouse-e267189a.mp3",
-      "textSha256": "e267189a32659d95f062305f093a47973ac2b801b231c12033df43e4f3f75c9f",
-      "characters": 312
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.commons.body",
-      "file": "hemlock-vale-dawn-second-day-commons-6d5f79a9.mp3",
-      "textSha256": "6d5f79a91c30810ff7858ee073625870ce19f2da174d0704e13e7572d90eb841",
-      "characters": 297
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.resolution1.body",
-      "file": "hemlock-vale-dawn-second-day-resolution-1-d492cc36.mp3",
-      "textSha256": "d492cc368f0685df79bab7ab0346cd6b62614f1c14d5e18b86f6c66cede99381",
-      "characters": 618
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.resolution2.body",
-      "file": "hemlock-vale-dawn-second-day-resolution-2-b18cbdf1.mp3",
-      "textSha256": "b18cbdf18437745c14c9764173f0d6a4dbc55f3bb9f2c35d0882bdb227c76812",
-      "characters": 270
-    },
-    {
-      "key": "story.hemlockVale.dawnSecondDay.resolution3.body",
-      "file": "hemlock-vale-dawn-second-day-resolution-3-e085276f.mp3",
-      "textSha256": "e085276fbb56f6936604897f40e0951022b26e2fec88f3d24c3861ec75e5530f",
-      "characters": 423
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.intro1.body",
-      "file": "hemlock-vale-second-evening-intro-1-4a2b57bf.mp3",
-      "textSha256": "4a2b57bf0613fb354a73ee13a768c523a2ea370c5a44408b3e46b3f661c404eb",
-      "characters": 653
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.intro2.body",
-      "file": "hemlock-vale-second-evening-intro-2-b963d848.mp3",
-      "textSha256": "b963d8486a619b492a227c7cdcf0f151ecb465ddacf4d1d9f3821e3e184911ee",
-      "characters": 334
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.intro3.body",
-      "file": "hemlock-vale-second-evening-intro-3-a8763404.mp3",
-      "textSha256": "a876340474bf44e40ed904b635a2fc1ae6ff9bab35520ea8e2836b22e349ede8",
-      "characters": 498
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.intro4.body",
-      "file": "hemlock-vale-second-evening-intro-4-275fe932.mp3",
-      "textSha256": "275fe932749caf75f21f0011c1ee8b33b6b4418f12b37fa97351769fbdfc3bd2",
-      "characters": 326
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.codex1.body",
-      "file": "hemlock-vale-second-evening-codex-1-029d3fdb.mp3",
-      "textSha256": "029d3fdb3d95417be37d55dc8d172da4bb2e21c578822d36754b715abdeb403f",
-      "characters": 388
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.codex2Searching.body",
-      "file": "hemlock-vale-second-evening-codex-2searching-e71b312f.mp3",
-      "textSha256": "e71b312fca32426d86429b21fb73883fb79c055c39152686a88d7ec567422c80",
-      "characters": 197
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.codex2.body",
-      "file": "hemlock-vale-second-evening-codex-2-da416824.mp3",
-      "textSha256": "da41682467ccc0d5aeaa3c6c76149fc7e4c9330f90c205ddfb4fce7c765df5c0",
-      "characters": 196
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.codex3Dance.body",
-      "file": "hemlock-vale-second-evening-codex-3dance-5cfc077b.mp3",
-      "textSha256": "5cfc077bcc8d77848a8064baf12c2f0880d959d8739006217d8c4a7b79f06ffa",
-      "characters": 310
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.codex3.body",
-      "file": "hemlock-vale-second-evening-codex-3-4eef3c75.mp3",
-      "textSha256": "4eef3c75b87d99276f56c130fb1bd2a1d0b299572b9fb1ca61bd00a845b5f66f",
-      "characters": 131
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.codex4Dance.body",
-      "file": "hemlock-vale-second-evening-codex-4dance-97248880.mp3",
-      "textSha256": "972488809312f2108e5182c320031c0084e4ef237bb583ec5de37fc3d4ee8281",
-      "characters": 315
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.codex4.body",
-      "file": "hemlock-vale-second-evening-codex-4-6e50d205.mp3",
-      "textSha256": "6e50d205ebe769c46157742e2589d2c44a99c728853051b1b032d7f25eb2e976",
-      "characters": 117
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.codex5Dance.body",
-      "file": "hemlock-vale-second-evening-codex-5dance-b0e1b8fd.mp3",
-      "textSha256": "b0e1b8fd664c901535967d1d90ecd421b467fd2919f5753c282b90b89b402eae",
-      "characters": 307
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.codex5.body",
-      "file": "hemlock-vale-second-evening-codex-5-418e2a19.mp3",
-      "textSha256": "418e2a1986b5cc7d4ab71124041f39ab17265f2445b24473f192a95386189dad",
-      "characters": 143
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.codex6Dance.body",
-      "file": "hemlock-vale-second-evening-codex-6dance-2b2712df.mp3",
-      "textSha256": "2b2712df1f7ca06e1d8b624dfab8aca21566c0dfdd430e58c46483ffa215cf5a",
-      "characters": 281
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.codex6.body",
-      "file": "hemlock-vale-second-evening-codex-6-7c250da2.mp3",
-      "textSha256": "7c250da2c6e14ea42d20008cc14deb4265c371dc3a053ea3b2aa69b7962d032d",
-      "characters": 96
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.codex7Dance.body",
-      "file": "hemlock-vale-second-evening-codex-7dance-7129f290.mp3",
-      "textSha256": "7129f2902e83e613030ccf7e3a5b4edca5285f3aa05b389ad75f5c8951de55b5",
-      "characters": 292
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.codex7.body",
-      "file": "hemlock-vale-second-evening-codex-7-55ca9885.mp3",
-      "textSha256": "55ca988592a5cc384f97443b2e48ff9f2743a37c093756f5b80e36cd515aa38b",
-      "characters": 192
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.codex8Dance.body",
-      "file": "hemlock-vale-second-evening-codex-8dance-96657383.mp3",
-      "textSha256": "9665738314cf5d0775cfc14d2e9c3a3087fff53961005e216ebd5de7427cbcd1",
-      "characters": 261
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.codex8.body",
-      "file": "hemlock-vale-second-evening-codex-8-df17bed0.mp3",
-      "textSha256": "df17bed0f5789da624fba9a43ae8d962413b7e945e3269609735fe06d6ea2bad",
-      "characters": 269
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.codex9.body",
-      "file": "hemlock-vale-second-evening-codex-9-ec46a3f9.mp3",
-      "textSha256": "ec46a3f9b2949823955216a94e8a5de0cffb38d3ce713ce190af05a5044e2764",
-      "characters": 399
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.codexOmegaJoined.body",
-      "file": "hemlock-vale-second-evening-codex-omega-joined-75d8a2dc.mp3",
-      "textSha256": "75d8a2dca4124b04d113581f00d7f1ed3045d83ee700240184731a3d55cd015d",
-      "characters": 370
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.codexOmegaReunited.body",
-      "file": "hemlock-vale-second-evening-codex-omega-reunited-fbb92df1.mp3",
-      "textSha256": "fbb92df1050aa6114de763e8dc72b8a7e7b3ef5508a2c42bcd685cacbafc308e",
-      "characters": 675
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.codexOmega.body",
-      "file": "hemlock-vale-second-evening-codex-omega-90f707fb.mp3",
-      "textSha256": "90f707fb2e7826c0a4a470bd58d93a6ed2849214f15ff2115317fd3747aa2340",
-      "characters": 282
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.codexTheta.body",
-      "file": "hemlock-vale-second-evening-codex-theta-55bec2c4.mp3",
-      "textSha256": "55bec2c45cce896f16603c410eff4fd78c4ed1180b2c5659fe2a68be3f60ba8d",
-      "characters": 260
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.resolution1.body",
-      "file": "hemlock-vale-second-evening-resolution-1-8f4dc516.mp3",
-      "textSha256": "8f4dc516e29618903a9dcdccd2402f3214848abcb48992a71f1a0396683c4d62",
-      "characters": 721
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.resolution2.body",
-      "file": "hemlock-vale-second-evening-resolution-2-cd5c71a9.mp3",
-      "textSha256": "cd5c71a9f2eec65fcbe212344ceed669db3b00545bb80ed743972f6f359dc932",
-      "characters": 636
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.resolution3.body",
-      "file": "hemlock-vale-second-evening-resolution-3-722dc745.mp3",
-      "textSha256": "722dc745c74cd258c7ac801dc1600d91b2f05c95bdc42bcd9cca7109bc4c6d79",
-      "characters": 1651
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.resolution4.body",
-      "file": "hemlock-vale-second-evening-resolution-4-209d77a9.mp3",
-      "textSha256": "209d77a9b84c6e96ede7c45725ca51a0c9a50c51c788bc2b046ef27d13bafeda",
-      "characters": 419
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.resolution5.body",
-      "file": "hemlock-vale-second-evening-resolution-5-eeca81c2.mp3",
-      "textSha256": "eeca81c2252a72d2ef710f84c1a07be751217b713e225fb7f9684b089655537e",
-      "characters": 515
-    },
-    {
-      "key": "story.hemlockVale.secondEvening.resolution6.body",
-      "file": "hemlock-vale-second-evening-resolution-6-ada5c0eb.mp3",
-      "textSha256": "ada5c0eb00fdcf48ea8db638e6f236010c74404273830436799b7a100e52e0d2",
-      "characters": 603
-    }
-  ]
+  "pending": []
 }

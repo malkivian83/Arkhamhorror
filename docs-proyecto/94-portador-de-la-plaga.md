@@ -8,8 +8,8 @@ La traducción y maquetación al castellano (cartas y guía) es de Los Archivos 
 Arkham. Ninguna de las dos versiones indica número de versión ni fecha.
 
 Estado: **campaña completa y jugable: escenarios I–VIII, Interludios I–V y epílogo.
-Material completo en EN y ES.** Pendientes: locución de los relatos y caras nuevos de VI–VIII
-(saldo de ElevenLabs a cero) y revisión visual de la persona usuaria. Este documento recoge
+Material completo en EN y ES.** Locuciones completas (26/12/2026).
+Pendientes: escucha y revisión visual de la persona usuaria. Este documento recoge
 el inventario, las diferencias entre versiones y las decisiones tomadas. No sustituye a las
 guías: al implementar, contrasta cada paso con el PDF.
 
@@ -37,8 +37,8 @@ si cambian textos, audios, manifiestos, reproductores o generadores afectados.
 - VIII (`midnight-hour.ts`, datos en `midnight-data.ts`; guía ES pp. 21–24 / EN pp. 24–29;
   cartas ES 268–309, EN 262–303, códigos `78213`–`78249`; enemigos de Lugar `78222b`–`78229b`
   y `78241b`). Con él termina la campaña: R1 la pierde; R2 y R4–R8 la ganan (`campaignWon`).
-- Narración: 36 relatos y 47 caras de planes/actos pendientes de locución.
-- Siguiente: locuciones y revisión visual; no queda contenido de la guía por implementar.
+- Narración: completada el 26/12/2026 con 36 relatos y 47 caras (119 relatos y 94 caras en total).
+- Siguiente: escucha y revisión visual; no queda contenido de la guía por implementar.
 
 ## Fuentes
 
@@ -65,6 +65,11 @@ con cuota disponible. Para las caras restantes se usa
 Ambos generadores reutilizan las grabaciones verificadas y registran el coste
 comunicado por la API. Las transcripciones EN/ES de los siete planes y actos del V
 ya están en el catálogo narrativo.
+
+Ritmo (26/12/2026): la voz resultaba lenta, así que las 213 grabaciones se aceleraron con
+FFmpeg 9.1 (pausas de 0,45 s como máximo y un 15 % más de velocidad, sin cambiar el tono).
+El filtro exacto está en `postprocess` de ambas evidencias; una grabación nueva de esta
+campaña necesita el mismo tratamiento.
 
 ## Inventario de cartas
 
