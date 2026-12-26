@@ -146,7 +146,7 @@ export const NPCS = [
   { code: '78031', name: 'Abner Weems', metric: 'skills', base: 1, per: 2 },
   { code: '78032', name: 'Doyle Jeffries', metric: 'events', base: 1, per: 2 },
   { code: '78033', name: 'Henry Armitage', metric: 'hand', base: 4, per: 2 },
-  { code: '78034', name: 'Hibbs', metric: 'skill', base: 4, per: 0 },
+  { code: '78034', name: 'Hibbs', metric: 'skill', base: 0, per: 4 },
   { code: '78035', name: 'Ma Matheson', metric: 'ally', base: 3, per: 1 },
   { code: '78036', name: 'Miriam Beecher', metric: 'nonAlly', base: 3, per: 1 },
   { code: '78037', name: 'The Loving Couple', metric: 'assets', base: 4, per: 1 },

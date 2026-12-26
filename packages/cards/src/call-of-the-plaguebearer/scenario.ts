@@ -55,7 +55,7 @@ export function lateRisers({
     chaosBag: [...PLAGUEBEARER_CHAOS_BAGS[difficulty]],
     tokenValues: { skull: 0, cultist: -3, tablet: -2, elderThing: 0 },
     setup: [
-      specific('plaguebearer.initBarricade', { location: L.omega, amount: 1 }),
+      specific('plaguebearer.initBarricade', { location: L.omega }),
       specific('plaguebearer.hidden', { index: 0 }),
     ],
   }

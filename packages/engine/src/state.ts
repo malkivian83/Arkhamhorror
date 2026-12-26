@@ -57,6 +57,9 @@ export function turnActionTiming(
   if (completed === 1 || (completed === 2 && pending === 0)) return 'middle'
   return 'late'
 }
+/** Actions lost outside their own turn (and any "as if" action of theirs) count for the next. */
+export const losesNextTurnActions = (s: GameState, by: InvestigatorId) =>
+  !s.immediateActions?.length && turnActionTiming(s, by) === null
 /** Temporary "as if" actions do not create or extend the actual turn. */
 export const currentTurnSkillEffect = (s: GameState, by: InvestigatorId) => {
   const effect = getInvestigator(s, by).turnSkillEffect

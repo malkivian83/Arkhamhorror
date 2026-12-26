@@ -130,6 +130,7 @@ export {
   spendableClues,
   fightEnemies,
   huntingSteps,
+  losesNextTurnActions,
   turnActionTiming,
   turnAheadThisRound,
   turnStartedAt,

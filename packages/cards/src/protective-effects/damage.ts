@@ -3,6 +3,7 @@ import {
   assetVitals,
   getInvestigator,
   investigatorsAt,
+  losesNextTurnActions,
   playerCardDef,
   type Choice,
   type GameState,
@@ -77,14 +78,16 @@ registerAdvancedCard({
   },
 })
 
-const opposite = (by: string, aspect: string, n: number): Message => {
+const opposite = (s: GameState, by: string, aspect: string, n: number): Message => {
   switch (aspect) {
     case 'cards':
       return { type: 'DrawCards', investigator: by, amount: n }
     case 'resources':
       return { type: 'GainResources', investigator: by, amount: n }
     case 'actions':
-      return { type: 'GainActions', investigator: by, amount: n }
+      return losesNextTurnActions(s, by)
+        ? { type: 'NextTurnBenefits', investigator: by, actions: n, code: '05280' }
+        : { type: 'GainActions', investigator: by, amount: n }
     default:
       return {
         type: 'Heal',
@@ -133,7 +136,7 @@ for (const code of DENY)
                     horror: aspect === 'horror' ? n : 0,
                   }
                 : { type: 'CancelPendingLoss', investigator: by },
-              ...(code === '05280' ? [opposite(by, aspect, n)] : []),
+              ...(code === '05280' ? [opposite(s, by, aspect, n)] : []),
             ],
           },
         ],

@@ -391,8 +391,8 @@ for (const [code, effect] of Object.entries(climb))
                     type: 'PlaceCluesOnLocationFromPool',
                     location: self.id,
                     amount: state.campaignLog?.notes.includes(scouted)
-                      ? Math.ceil(activeInvestigators(state).length / 2)
-                      : activeInvestigators(state).length,
+                      ? Math.ceil(state.startingInvestigatorCount / 2)
+                      : state.startingInvestigatorCount,
                   },
                 ]
               : [],
@@ -593,7 +593,7 @@ export const forbiddenPeaksRules: ScenarioBehavior = {
             .map(({ id }) => peaksMessage('loseAllExpedition', { investigator: id })),
           {
             type: 'SpawnEnemy',
-            card: terrorOfTheStars(activeInvestigators(state).length),
+            card: terrorOfTheStars(state.startingInvestigatorCount),
             location,
             engageWith: null,
             after: [peaksMessage('tragedy')],

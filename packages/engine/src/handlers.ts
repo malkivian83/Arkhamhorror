@@ -37,14 +37,7 @@ import {
   settleBorrowedPlay,
 } from './borrowed-cards'
 import { prepareStoredPlay, handleStored } from './stored-cards'
-import {
-  encounterSource,
-  handleInterrupt,
-  interrupt,
-  overheals,
-  shieldsInPlay,
-  shieldStep,
-} from './interrupts'
+import { encounterSource, handleInterrupt, interrupt, overheals, shieldStep } from './interrupts'
 import { filterImmediateActions, filterImmediateAbilities } from './immediate-options'
 import {
   replacementLeaves,
@@ -185,6 +178,7 @@ import {
   turnStartedAt,
   turnActionTiming,
   currentTurnSkillEffect,
+  losesNextTurnActions,
   updateEnemy,
   updateInvestigator,
   updateLocation,
@@ -4366,15 +4360,8 @@ export function handle(state: GameState, message: Message): GameState {
           })
         return push(state, {
           type: 'AssignDamage',
-          ...(lethalAssignmentObservers(state) ||
-          shieldsInPlay(state) ||
-          (!direct &&
-            message.horror > 0 &&
-            Object.values(state.assets).some(
-              (a) => a.owner === message.investigator && assetBehavior(state, a)?.takesOwnerHorror,
-            ))
-            ? { deferInvestigator: true }
-            : {}),
+          // RR "Dealing Damage/Horror": everything is assigned first and placed together.
+          deferInvestigator: true,
           ...(direct ? { direct: true } : {}),
           investigator: message.investigator,
           assignmentAssets: Object.values(state.assets).filter(
@@ -11620,6 +11607,12 @@ export function handle(state: GameState, message: Message): GameState {
       // FAQ (additional actions): standard actions are lost first; then the additional ones,
       // in the order the investigator chooses.
       const investigator = getInvestigator(state, message.investigator)
+      // Outside their turn the loss applies to their next one (Something in the Drinks).
+      if (losesNextTurnActions(state, investigator.id))
+        return updateInvestigator(state, investigator.id, (i) => ({
+          ...i,
+          nextTurnActionLoss: (i.nextTurnActionLoss ?? 0) + message.amount,
+        }))
       const overflow = message.amount - investigator.actionsRemaining
       const lost = updateInvestigator(state, investigator.id, (i) => ({
         ...i,
@@ -12854,6 +12847,8 @@ export function handle(state: GameState, message: Message): GameState {
           const [step] = steps
           if (step === undefined) continue
           if (steps.length > 1 && state.interactive && lead) {
+            // Choosing the path does not make it any less a hunter move (Swift Byakhee).
+            next = updateEnemy(next, enemy.id, (e) => ({ ...e, huntedRound: state.round }))
             choices.push({
               type: 'Ask',
               investigator: lead.id,
@@ -14929,7 +14924,8 @@ export function handle(state: GameState, message: Message): GameState {
         discard: i.discard.filter((_, n) => n !== index),
         hand: [...i.hand, message.code],
       }))
-      if (!message.drawFound) return recovered
+      if (!message.drawFound)
+        return weaknessEntersHand(recovered, message.investigator, message.code)
       const investigator = message.investigator,
         card = message.code
       return push(
@@ -15076,6 +15072,7 @@ export function handle(state: GameState, message: Message): GameState {
             'log.searchCanceled',
             { name: investigator.name, card: playerCardDef(deadEnd)?.name ?? deadEnd },
           ),
+          { type: 'ResolveDrawnRevelations', investigator: investigator.id, cards: [deadEnd] },
           shuffleDeck,
         )
       }
@@ -15114,11 +15111,19 @@ export function handle(state: GameState, message: Message): GameState {
           for (const w of weaknesses) deck.splice(deck.indexOf(w), 1)
           return { ...i, deck, hand: [...i.hand, ...weaknesses] }
         })
-        return push(drawn, {
-          ...message,
-          drawWeaknesses: false,
-          top: (message.top ?? 0) - weaknesses.length,
-        })
+        return push(
+          drawn,
+          {
+            type: 'ResolveDrawnRevelations',
+            investigator: investigator.id,
+            cards: weaknesses,
+          },
+          {
+            ...message,
+            drawWeaknesses: false,
+            top: (message.top ?? 0) - weaknesses.length,
+          },
+        )
       }
       const matches = [...new Set(searched)].filter((code) => {
         const def = playerCardDef(code)
@@ -15226,7 +15231,7 @@ export function handle(state: GameState, message: Message): GameState {
                 trigger: { type: 'afterCardsDrawn', investigator: investigator.id, amount: 1 },
               },
             )
-          : taken
+          : weaknessEntersHand(taken, investigator.id, message.code)
       if (message.to === 'put' && message.controller && message.controller !== investigator.id)
         return push(
           updateInvestigator(state, investigator.id, (i) => ({
@@ -19345,6 +19350,13 @@ function asPayments(costs: Message[] | undefined): Message[] {
         ? { ...m, asPayment: true }
         : m,
   )
+}
+
+/** RR "Weakness": one that enters the hand without being drawn resolves as if just drawn. */
+function weaknessEntersHand(state: GameState, investigator: string, code: string): GameState {
+  return playerCardDef(code)?.weakness
+    ? push(state, { type: 'ResolveDrawnRevelations', investigator, cards: [code] })
+    : state
 }
 
 function simultaneousAssignment(state: GameState, assets?: Asset[]): boolean {

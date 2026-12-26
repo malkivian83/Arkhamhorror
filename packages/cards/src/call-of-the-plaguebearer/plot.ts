@@ -31,7 +31,13 @@ on('plaguebearer.initBarricade', (s, d) => {
   const id = String(d.location),
     l = s.locations[id]
   return l
-    ? { ...s, locations: { ...s.locations, [id]: { ...l, resources: Number(d.amount) } } }
+    ? {
+        ...s,
+        locations: {
+          ...s.locations,
+          [id]: { ...l, resources: Number(d.amount ?? s.startingInvestigatorCount) },
+        },
+      }
     : s
 })
 const removeAbilities = (s: GameState, _self: unknown, investigator: string): AbilityOption[] => {

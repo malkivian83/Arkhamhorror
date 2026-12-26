@@ -112,7 +112,8 @@ const ask = (investigator: InvestigatorId, prompt: string, choices: Choice[]): M
 const isHard = (state: GameState) => state.difficulty === 'hard' || state.difficulty === 'expert'
 const lead = (state: GameState): InvestigatorId => activeInvestigators(state)[0]?.id ?? ''
 const dayOf = (state: GameState) => valleyTime(state.campaignLog)?.day ?? 1
-const players = (state: GameState) => activeInvestigators(state).length
+/** "Por investigador": cuenta a quienes empezaron el escenario, también a los eliminados. */
+const players = (state: GameState) => state.startingInvestigatorCount
 
 // ---------------------------------------------------------------------------
 // Lugares: Akwan y el mazo de Cavernas (p. 24)

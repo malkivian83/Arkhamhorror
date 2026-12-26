@@ -429,7 +429,13 @@ on('war.spread', (s, d) => {
   const fewest = Math.min(...group.map(placed))
   const options = group.filter((id) => placed(id) === fewest)
   const kind = String(d.kind) as TokenKind
-  if (options.length === 1) return push(s, tokens(options[0]!, kind, 1))
+  // 1 ficha por investigador, cada una en el Lugar que menos tenga en ese momento.
+  const left = Number(d.left ?? s.startingInvestigatorCount) - 1
+  const place = (id: string): Message[] => [
+    tokens(id, kind, 1),
+    ...(left > 0 ? [specific('war.spread', { group: String(d.group), kind, left })] : []),
+  ]
+  if (options.length === 1) return push(s, ...place(options[0]!))
   return ask(
     s,
     lead(s),
@@ -437,7 +443,7 @@ on('war.spread', (s, d) => {
       label: 'choice.location',
       params: { location: s.locations[id]!.name },
       target: { type: 'location' as const, id },
-      then: [tokens(id, kind, 1)],
+      then: place(id),
     })),
     `prompt.plaguebearer.war.spread.${kind}`,
   )
@@ -689,7 +695,7 @@ on('war.split', (s) =>
       then: [
         { type: 'SetScenarioMeta', key: 'warChose', value: side } as Message,
         actStory(1, side),
-        ...revealPortal(side === 'Flame' ? W.flame : W.king, 1),
+        ...revealPortal(side === 'Flame' ? W.flame : W.king, s.startingInvestigatorCount),
       ],
     })),
     'prompt.plaguebearer.war.split',
@@ -705,7 +711,10 @@ registerAct({
   onAdvance: (s) =>
     [W.flame, W.king]
       .filter((id) => s.locations[id] && !s.locations[id]!.revealed)
-      .flatMap((id) => [actStory(3, id === W.flame ? 'Flame' : 'King'), ...revealPortal(id, 2)]),
+      .flatMap((id) => [
+        actStory(3, id === W.flame ? 'Flame' : 'King'),
+        ...revealPortal(id, 2 * s.startingInvestigatorCount),
+      ]),
 })
 registerAct({
   code: W.acts[3],

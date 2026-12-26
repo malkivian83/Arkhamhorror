@@ -110,7 +110,8 @@ const ask = (investigator: InvestigatorId, prompt: string, choices: Choice[]): M
 })
 const isHard = (state: GameState) => state.difficulty === 'hard' || state.difficulty === 'expert'
 const lead = (state: GameState): InvestigatorId => activeInvestigators(state)[0]?.id ?? ''
-const players = (state: GameState) => activeInvestigators(state).length
+/** "Por investigador": cuenta a quienes empezaron el escenario, también a los eliminados. */
+const players = (state: GameState) => state.startingInvestigatorCount
 export const darkness = (state: GameState) => meta(state, 'darkness')
 
 // ---------------------------------------------------------------------------
@@ -298,7 +299,7 @@ for (const code of Object.keys(LIT_SIDE))
                   type: 'PutAssetIntoPlay',
                   investigator,
                   code: LIT_SIDE[code]!,
-                  noSlot: players(state) === 1,
+                  noSlot: activeInvestigators(state).length === 1,
                 },
               ],
             },
@@ -972,7 +973,7 @@ export function twistedHollow(context: ScenarioContext): ScenarioDefinition {
 
 function giveControl(state: GameState, code: string): Message[] {
   const list = activeInvestigators(state)
-  const noSlot = code === HEATH.drRosaMarquez || players(state) === 1
+  const noSlot = code === HEATH.drRosaMarquez || list.length === 1
   const put = (investigator: InvestigatorId): Message => ({
     type: 'PutAssetIntoPlay',
     investigator,
