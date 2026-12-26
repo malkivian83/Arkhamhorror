@@ -35,7 +35,7 @@ import { defineStore } from 'pinia'
 import { computed, nextTick, shallowRef } from 'vue'
 import { markOf, undoTarget, type UndoKind } from '../game/undo'
 import {
-  decodeSession,
+  openSession,
   readSession,
   refreshBackup,
   session,
@@ -293,6 +293,7 @@ export const useGameStore = defineStore('game', () => {
   function insertCarnevale() {
     if (!campaign.value || latest) return
     setCampaign(addCarnevale(campaign.value))
+    persist()
   }
 
   /** Gasta experiencia en una carta para el mazo de un investigador. */
@@ -305,6 +306,7 @@ export const useGameStore = defineStore('game', () => {
     if (!campaign.value || state.value) return
     try {
       setCampaign(customize(campaign.value, investigator, code, sheet, options))
+      persist()
       error.value = null
     } catch (e) {
       failed(e)
@@ -511,7 +513,7 @@ export const useGameStore = defineStore('game', () => {
   /** Import is validated and persisted before replacing the visible session. */
   function importSession(raw: string): boolean {
     try {
-      const data = decodeSession(raw)
+      const { data, historyReset } = openSession(raw)
       writeSession(accountStorage, data)
       if (data.campaign?.log.rewards?.length) useDecksStore().addRewards(data.campaign.log.rewards)
       campaign.value = data.campaign
@@ -522,7 +524,7 @@ export const useGameStore = defineStore('game', () => {
       state.value = data.state
       notifyLocalChange('game', exportSession())
       error.value = null
-      storageIssue.value = null
+      storageIssue.value = historyReset ? 'historyReset' : null
       return true
     } catch (e) {
       storageIssue.value = e instanceof SessionError ? e.reason : 'invalid'

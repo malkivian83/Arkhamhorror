@@ -4442,7 +4442,7 @@
       "invalid": "El guardado es inválido o está dañado. Abre otra partida desde tu biblioteca.",
       "incompatible": "Este guardado necesita otra versión del juego o del contenido. Se ha conservado sin cambios.",
       "recovered": "El último guardado es ilegible. Se ha recuperado el anterior; pueden faltar algunas decisiones recientes.",
-      "historyReset": "Se ha recuperado la campaña, pero el historial anterior era incoherente. Deshacer empieza desde la mesa recuperada."
+      "historyReset": "Se ha recuperado la partida tal como estaba, pero las reglas o el historial han cambiado. Deshacer empieza desde este punto."
     },
     "save": "Guardar partida",
     "unsaved": "Cambios sin guardar. Se conservan en esta pestaña si recargas.",

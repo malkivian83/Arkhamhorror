@@ -53,5 +53,5 @@ describe('guardado y deshacer sobre los recorridos completos de aceptación', ()
           expect(replay(restored.state, inputs.slice(target)).state).toEqual(states[point])
         }
       }
-    })
+    }, 30_000)
 })

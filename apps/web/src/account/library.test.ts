@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { CloudDocument, DocumentWrite } from '@lcg/shared'
-import { newCampaign } from '@lcg/cards'
+import { newCampaign, startScenario } from '@lcg/cards'
 import { session } from '@lcg/saves'
 
 class MemoryStorage {
@@ -364,6 +364,46 @@ describe('guardado online de la biblioteca', () => {
     expect((remote.get(id)!.payload as typeof later).campaign.name).toBe('Later')
     expect(remote.size).toBe(1)
     expect(storage.data.size).toBe(0)
+  })
+  it('al recargar conserva una partida cuyo historial ya no se reproduce', async () => {
+    const campaign = newCampaign('brethren-of-ash', ['joe'], 'standard')
+    const base = startScenario(campaign, 5)
+    const stale = session(
+      { ...base, doom: base.doom + 1 },
+      { base, inputs: [], marks: [] },
+      campaign,
+    )
+    library.trackGame(JSON.stringify(stale))
+    vi.resetModules()
+    await boot()
+    expect(JSON.parse(scoped.accountStorage.getItem('lcg:session:v1')!).state.doom).toBe(
+      base.doom + 1,
+    )
+    expect(library.unsavedGame.value).toBe(true)
+  })
+  it('una copia ilegible de la pestaña se aparta, se avisa y se abre la de la biblioteca', async () => {
+    await library.saveGame(JSON.stringify(game()))
+    const id = library.documents.value[0]!.id
+    const broken = { ...game(), content: 'future' }
+    library.trackGame(JSON.stringify(broken))
+    vi.resetModules()
+    await boot()
+    expect(scoped.accountStorage.getItem('active-save')).toBe(id)
+    expect(JSON.parse(scoped.accountStorage.getItem('lcg:session:v1')!).content).not.toBe('future')
+    expect(JSON.parse(tabStorage.getItem('lcg:unreadable-adventure:user-a')!).payload.content).toBe(
+      'future',
+    )
+    expect(library.syncStatus.value).toBe('error')
+    expect(library.syncError.value).toBe('invalid_save')
+  })
+  it('una partida ilegible sin copia en la biblioteca no se borra', async () => {
+    const raw = JSON.stringify({ ...game(), content: 'future' })
+    library.trackGame(raw)
+    vi.resetModules()
+    await boot()
+    expect(tabStorage.getItem('lcg:unreadable-adventure:user-a')).toContain('future')
+    // La mesa la recibe para poder avisar de que no se puede abrir.
+    expect(scoped.accountStorage.getItem('lcg:session:v1')).toBe(raw)
   })
   it('al recargar prefiere la versión de otro dispositivo si el servidor ya avanzó', async () => {
     await library.saveGame(JSON.stringify(game()))

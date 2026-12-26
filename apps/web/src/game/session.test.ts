@@ -5,6 +5,7 @@ import {
   BACKUP_KEY,
   RECOVERY_KEY,
   decodeSession,
+  openSession,
   readSession,
   replay,
   SESSION_KEY,
@@ -179,6 +180,58 @@ describe('guardado de campaña y mesa', () => {
     expect(() => decodeSession(encode(bad))).toThrow('invalid')
     bad.history!.base.engineVersion++
     expect(() => decodeSession(encode(bad))).toThrow()
+  })
+  it('una partida a medias se abre tal cual aunque las reglas nuevas repitan distinto su historial', () => {
+    const data = initial()
+    const input = { investigator: data.state!.pending!.investigator, choice: 0 }
+    const state = applyInput(data.state!, input)
+    // Como si una corrección hubiera cambiado el resultado de esa decisión.
+    const saved = {
+      ...data,
+      state: { ...state, doom: state.doom + 1 },
+      history: { base: data.state!, inputs: [input], marks: [] },
+    }
+    const raw = encode(saved)
+    expect(() => decodeSession(raw)).toThrow('invalid')
+    const opened = openSession(raw)
+    expect(opened.historyReset).toBe(true)
+    expect(opened.data.state).toEqual(saved.state)
+    expect(opened.data.campaign).toEqual(data.campaign)
+    expect(opened.data.history).toEqual({
+      base: saved.state,
+      inputs: [],
+      marks: [markOf(saved.state)],
+    })
+    const storage = new MemoryStorage()
+    storage.setItem(SESSION_KEY, raw)
+    const read = readSession(storage)
+    expect(read).toEqual({ data: opened.data, issue: 'historyReset' })
+    // Se sigue jugando y guardando con comprobación completa desde ese punto.
+    const next = { investigator: saved.state.pending!.investigator, choice: 0 }
+    const after = replay(saved.state, [next])
+    writeSession(storage, session(after.state, after.history, data.campaign))
+    expect(readSession(storage).issue).toBeUndefined()
+    expect(openSession(storage.getItem(BACKUP_KEY)!).data.state).toEqual(saved.state)
+  })
+  it('abrir una partida sigue rechazando una mesa dañada o de otro formato', () => {
+    const broken = initial()
+    Reflect.deleteProperty(broken.state!.investigators[0]!, 'hand')
+    expect(() => openSession(encode(broken))).toThrow('invalid')
+    const other = initial()
+    other.state!.engineVersion++
+    expect(() => openSession(encode(other))).toThrow('incompatible')
+  })
+  it('guarda un escenario terminado en una resolución alta', () => {
+    // Portador de la Plaga llega a la resolución 8 y el Valle a la 6.
+    const campaign = newCampaign('call-of-the-plaguebearer', ['joe'], 'standard')
+    const state = {
+      ...startScenario(campaign, 3),
+      pending: null,
+      queue: [],
+      outcome: { type: 'resolution' as const, resolution: 8 },
+    }
+    const data = session(state, { base: state, inputs: [], marks: [markOf(state)] }, campaign)
+    expect(decodeSession(encode(data))).toEqual(data)
   })
   it('no importa una simulación sin ventanas interactivas como si fuera una mesa jugable', () => {
     const data = initial()

@@ -2,6 +2,7 @@ import { accountStorage } from '../account/storage'
 import {
   cardPool,
   finishScenario,
+  isStandard,
   newCampaign,
   starterDeckList,
   startScenario,
@@ -58,6 +59,36 @@ describe('recuperación de recompensas junto con la campaña', () => {
     expect(useGameStore().campaign?.encounterSetVariant).toBe('chapter-two')
     expect(useGameStore().state?.scenarioId).toBe('the-house-always-wins')
     expect(useGameStore().storageIssue).toBeNull()
+  })
+  it('guarda al momento la personalización de una carta e insertar Carnevale', () => {
+    const campaign = newCampaign('brethren-of-ash', ['joe'], 'standard')
+    const [member] = campaign.investigators
+    const id = member!.id
+    const game = useGameStore()
+    game.importSession(
+      JSON.stringify(
+        session(null, null, {
+          ...campaign,
+          scenarioIndex: 1,
+          results: [{ scenario: 'spreading-flames', outcome: { type: 'noResolution' }, xp: {} }],
+          log: {
+            ...campaign.log,
+            investigators: { [id]: { ...campaign.log.investigators[id]!, xp: 10 } },
+          },
+        }),
+      ),
+    )
+    const saved = () => JSON.parse(accountStorage.getItem(SESSION_KEY)!).campaign
+    game.customizeCard(
+      id,
+      '09042',
+      { 'card:Medical Texts': 0 },
+      { copies: 1, remove: member!.deck.filter(isStandard).slice(0, 1) },
+    )
+    expect(game.error).toBeNull()
+    expect(saved().log.investigators[id].xp).toBe(9)
+    game.insertCarnevale()
+    expect(saved().carnevaleAt).toBe(1)
   })
   it('inicia una campaña con un mazo válido que incluye una recompensa ganada', () => {
     const decks = useDecksStore()

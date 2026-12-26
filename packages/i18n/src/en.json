@@ -4442,7 +4442,7 @@
       "invalid": "The save is invalid or damaged. Open another game from your library.",
       "incompatible": "This save needs a different game or content version. It has been preserved without changes.",
       "recovered": "The latest save is unreadable. The previous readable save has been recovered; some recent decisions may be missing.",
-      "historyReset": "The campaign was recovered, but the old undo history was inconsistent. Undo starts from the recovered table."
+      "historyReset": "The game was recovered as you left it, but its rules or undo history have changed. Undo starts from this point."
     },
     "save": "Save game",
     "unsaved": "Unsaved changes. They are kept in this tab if you reload.",

@@ -1,6 +1,6 @@
 import { shallowRef } from 'vue'
 import type { CloudDocument, CloudMetadata, DocumentKind, DocumentWrite } from '@lcg/shared'
-import { canonical, decodeSession, SESSION_KEY } from '@lcg/saves'
+import { canonical, openSession, SESSION_KEY } from '@lcg/saves'
 import type { DeckList } from '@lcg/cards'
 import { account, api, ApiError, recoverAccountSession } from './api'
 import { accountStorage, onLocalChange, tabStorage } from './storage'
@@ -164,6 +164,7 @@ interface TabAdventure {
   base: number
   payload: unknown
 }
+const unreadableKey = () => `lcg:unreadable-adventure:${account.value.user?.id}`
 /** The open adventure has changes that are not in the library. */
 export const unsavedGame = shallowRef(false)
 const tabKey = () => `lcg:active-adventure:${account.value.user?.id}`
@@ -330,7 +331,7 @@ export async function activateCampaign(id: string, load: (raw: string) => boolea
   const record = records.get(id)
   if (!record || record.deleted || record.conflict) return false
   const raw = JSON.stringify(record.payload)
-  decodeSession(raw)
+  openSession(raw)
   accountStorage.setItem('active-save', id)
   rememberAdventure(id, record.revision, record.payload)
   unsavedGame.value = false
@@ -352,17 +353,36 @@ function reopenAdventure() {
     saved.payload != null &&
     (!record ||
       (saved.base >= record.revision && canonical(saved.payload) !== canonical(record.payload)))
-  const payload = local ? saved.payload : record!.payload
-  try {
+  const open = (payload: unknown, unsaved: boolean) => {
     const raw = JSON.stringify(payload)
-    decodeSession(raw)
+    try {
+      openSession(raw)
+    } catch {
+      return false
+    }
     if (record) accountStorage.setItem('active-save', record.id)
     accountStorage.setItem(SESSION_KEY, raw)
-    unsavedGame.value = local
-  } catch {
-    accountStorage.removeItem(SESSION_KEY)
-    newAdventure()
+    unsavedGame.value = unsaved
+    return true
   }
+  if (local) {
+    if (open(saved.payload, true)) return
+    // Changes that exist only here: set them aside before anything else uses the tab copy.
+    const raw = JSON.stringify(saved)
+    tabStorage((storage) => {
+      storage.removeItem(tabKey())
+      storage.setItem(unreadableKey(), raw)
+    })
+    syncStatus.value = 'error'
+    syncError.value = 'invalid_save'
+  }
+  if (record && open(record.payload, false)) {
+    rememberAdventure(record.id, record.revision, record.payload)
+    return
+  }
+  newAdventure()
+  // Left as the working copy so that the game reports it; the library keeps its own entry.
+  accountStorage.setItem(SESSION_KEY, JSON.stringify(local ? saved.payload : record!.payload))
 }
 function restoreWorkingDecks() {
   const live = [...records.values()].filter((d) => !d.deleted)
