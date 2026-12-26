@@ -82,6 +82,33 @@ describe('private online lobbies', () => {
       expect(stored.game?.encounterDeck.some((c) => c.code === '01159')).toBe(false)
     },
   )
+  it('plays Call of the Plaguebearer from setup to the first turn', async () => {
+    // La calavera depende del Lugar: la mesa debe poder verse antes de colocar a nadie.
+    const { db } = memory()
+    const service = new LobbyService(db)
+    let lobby = await service.create('host')
+    lobby = await service.configure(
+      lobby.id,
+      'host',
+      lobby.revision,
+      'call-of-the-plaguebearer',
+      'standard',
+    )
+    lobby = await service.select(lobby.id, 'host', lobby.revision, deck('joe'))
+    lobby = await service.ready(lobby.id, 'host', lobby.revision, true)
+    lobby = await service.start(lobby.id, 'host', lobby.revision)
+    let view = await service.game(lobby.id, 'host')
+    expect(view.table!.investigators[0]!.location).toBeNull()
+    for (let n = 0; n < 40 && view.pending?.prompt !== 'prompt.chooseAction'; n++)
+      view = await service.decide(lobby.id, 'host', {
+        commandId: randomUUID(),
+        revision: view.revision,
+        questionId: view.pending!.id,
+        choice: 0,
+      })
+    expect(view.pending?.prompt).toBe('prompt.chooseAction')
+    expect(view.table!.investigators[0]!.location).not.toBeNull()
+  })
   it('persists Chapter Two encounters authoritatively and resets readiness when changed', async () => {
     const { db, data } = memory()
     const service = new LobbyService(db)

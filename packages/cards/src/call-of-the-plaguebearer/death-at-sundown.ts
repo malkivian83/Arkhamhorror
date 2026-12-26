@@ -299,7 +299,11 @@ on('sundown.tendrilsBack', (s) => {
 })
 on('sundown.reached', (s) => {
   const floor = floorOf(enemyOf(s, Z.first)?.location)
-  if (floor === 4 && !(s.victoryDisplay.includes(Z.blade) && s.victoryDisplay.includes(Z.words)))
+  // El acto 3 exige haber colocado ambas en la zona de victoria: desde entonces están vinculadas
+  // a la Memoria de Pickman (que está en esa zona) o las usan los investigadores.
+  const ready =
+    act(s) === Z.acts[2] || [Z.blade, Z.words].every((code) => s.victoryDisplay.includes(code))
+  if (floor === 4 && !ready)
     return push(s, { type: 'EndScenario', outcome: { type: 'resolution', resolution: 2 } })
   if (floor >= 5) return push(s, { type: 'AgendaAdvanced', from: Z.agendas[1] })
   return s

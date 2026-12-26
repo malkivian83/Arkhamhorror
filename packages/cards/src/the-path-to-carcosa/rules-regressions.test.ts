@@ -125,6 +125,69 @@ describe('Carcosa: complete printed effects', () => {
     expect(getInvestigator(state, 'a').damage).toBe(0)
   })
 
+  it('Dance leaves a Lunatic that cannot move where it is', () => {
+    // 10090 Putrescent Rot: "attached enemy cannot move".
+    const card = ENCOUNTER_SETS.hastursGift.find((c) => c.code === SETS.maniac) as EnemyCard
+    let state = during(fixture(), keep, {
+      type: 'SpawnEnemy',
+      card,
+      location: 'C',
+      engageWith: null,
+    })
+    const enemy = Object.keys(state.enemies)[0]!
+    state = during(
+      state,
+      (s) => ({
+        ...s,
+        treacheries: {
+          ...s.treacheries,
+          rot: {
+            id: 'rot',
+            code: '10090',
+            name: 'Rot',
+            owner: 'a',
+            kind: 'treachery',
+            keywords: [],
+            clues: 0,
+            placement: { type: 'enemy', enemy },
+          },
+        },
+      }),
+      { type: 'ScenarioSpecific', key: 'carcosaDance', data: { investigator: 'a' } },
+    )
+    expect(state.enemies[enemy]).toMatchObject({ location: 'C', engagedWith: null })
+    expect(getInvestigator(state, 'a').damage).toBe(0)
+  })
+
+  it('Corrosion skips Items that cannot leave play and surges without other Items', () => {
+    // 03102 + 01009: The Necronomicon cannot leave play while it has horror on it.
+    const table = during(fixture(), keep, {
+      type: 'ResolveWeakness',
+      investigator: 'a',
+      code: '01009',
+    })
+    expect(Object.values(table.assets).map((a) => a.code)).toEqual(['01009'])
+    const corrosion = {
+      type: 'ScenarioSpecific' as const,
+      key: 'carcosaCorrosion',
+      data: { investigator: 'a', remaining: 2, discarded: 0 },
+    }
+    expect(encounterSpecific(table, corrosion.key, corrosion.data)?.queue[0]).toEqual({
+      type: 'GainSurge',
+    })
+    const withItem = during(
+      table,
+      (s) => ({
+        ...s,
+        investigators: s.investigators.map((i) => ({ ...i, hand: ['12019'] })),
+      }),
+      corrosion,
+    )
+    // La única opción posible es el Objeto de la mano.
+    expect(getInvestigator(withItem, 'a').discard).toContain('12019')
+    expect(Object.values(withItem.assets).map((a) => a.code)).toEqual(['01009'])
+  })
+
   it('Dance lets the lead choose between equally short routes', () => {
     const card = ENCOUNTER_SETS.hastursGift.find((c) => c.code === SETS.maniac) as EnemyCard
     let state = during(

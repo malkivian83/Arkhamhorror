@@ -183,6 +183,36 @@ describe('Muerte a la puesta de sol · reglas', () => {
     ])
   })
 
+  it('con el Primero en el Piso 4 solo se pierde si faltan la Hoja o las Palabras', () => {
+    // 78183b: ambas cuentan en la zona de victoria también vinculadas a la Memoria de Pickman.
+    const fourth = Object.keys(FLOOR).find((id) => FLOOR[id] === 4)!
+    const climb = (s: GameState) =>
+      settle(
+        emit(
+          run(
+            { ...s, agendaIndex: 1 },
+            { type: 'SpawnSetAsideEnemy', code: Z.first, location: fourth },
+          ),
+          specific('sundown.reached'),
+        ),
+      )
+    const { s } = sundownGame()
+    const ready = settle(
+      emit(
+        { ...s, actIndex: 1, victoryDisplay: [Z.blade, Z.words, Z.runes] },
+        { type: 'AdvanceAct', paid: true },
+      ),
+    )
+    expect(ready.actIndex).toBe(2)
+    const taken = Object.values(ready.placedAssets ?? {}).find((p) => p.code === Z.words)!
+    expect(climb(ready).outcome).toBeNull()
+    expect(
+      climb(run(ready, { type: 'TakeControlOfPlaced', placed: taken.id, investigator: 'a' }))
+        .outcome,
+    ).toBeNull()
+    expect(climb({ ...s, actIndex: 1, victoryDisplay: [Z.blade] }).outcome).not.toBeNull()
+  })
+
   it('las Palabras de muerte derrotan a Pickman y el acto 3 lleva a la R1', () => {
     let { s } = sundownGame()
     s = { ...s, actIndex: 1, victoryDisplay: [Z.blade, Z.words, Z.runes] }
