@@ -30,6 +30,13 @@ import type {
   ValleyCarry,
 } from './types'
 
+/**
+ * Forma del estado guardado, no de las reglas. Una partida guardada contiene la mesa completa y
+ * sigue jugándose con las reglas nuevas: corregir una carta o una regla **no** cambia este número.
+ * Se sube solo si un estado antiguo ya no se puede interpretar; entonces los guardados locales se
+ * rechazan y las mesas en línea se reconstruyen repitiendo sus decisiones hasta donde encajen.
+ * Lo mismo vale para el `rulesVersion` de cada escenario.
+ */
 export const ENGINE_VERSION = 1
 
 export type { LocationCard } from './types'

@@ -25,6 +25,8 @@ export const RECOVERY_KEY = 'lcg:session:unreadable:v1'
 export const CONTENT_VERSION = 'brethren-of-ash:2026-10-17'
 const MAX_BYTES = 20_000_000
 const MAX_INPUTS = 30_000
+/** Ningún escenario pasa de la resolución 8; La Gala tiene seis. */
+const MAX_RESOLUTION = 20
 const verifiedWrites = new WeakMap<StoragePort, string>()
 /** Investigadores de una campaña, contando a los que se fueron y a sus sustitutos. */
 const MAX_CAMPAIGN_INVESTIGATORS = 32
@@ -353,7 +355,7 @@ function game(value: unknown): asserts value is GameState {
     value.outcome.type === 'resolution' &&
     (!integer(value.outcome.resolution) ||
       value.outcome.resolution < 1 ||
-      value.outcome.resolution > (value.scenarioId === 'the-midwinter-gala' ? 6 : 3))
+      value.outcome.resolution > (value.scenarioId === 'the-midwinter-gala' ? 6 : MAX_RESOLUTION))
   )
     fail()
   if (value.victorySkills !== undefined) {
@@ -567,7 +569,25 @@ export function session(
   }
 }
 
+/** Strict check: the undo history must reproduce the state exactly. */
 export function decodeSession(raw: string, verifyHistory = true): Session {
+  return decode(raw, verifyHistory ? 'exact' : 'structure').data
+}
+
+/**
+ * Opens a stored session for playing. The saved table is complete by itself, so a rules or
+ * card fix that makes its old decisions replay differently must not lose the game: the table
+ * is kept as it was and undo starts from it (`historyReset`).
+ */
+export function openSession(raw: string): { data: Session; historyReset: boolean } {
+  return decode(raw, 'open')
+}
+
+function decode(
+  raw: string,
+  mode: 'exact' | 'structure' | 'open',
+): { data: Session; historyReset: boolean } {
+  let historyReset = false
   if (raw.length > MAX_BYTES) fail()
   let value: unknown
   try {
@@ -590,7 +610,7 @@ export function decodeSession(raw: string, verifyHistory = true): Session {
   } else {
     game(value.state)
     if (!object(value.history) || !Array.isArray(value.history.inputs)) fail()
-    if (verifyHistory) {
+    if (mode !== 'structure') {
       const base = value.history.base as GameState
       const inputs = value.history.inputs as PlayerInput[]
       const expected = canonical(value.state)
@@ -599,13 +619,16 @@ export function decodeSession(raw: string, verifyHistory = true): Session {
         if (canonical(restored.state) !== expected) fail()
         value.history = restored.history
       } catch (error) {
+        if (mode === 'open') historyReset = true
         // Old forced decisions have different indices. Only checkpoint an exact replay.
-        if (!(error instanceof SessionError) || value.state.investigators.some((i) => i.taboo))
+        else if (!(error instanceof SessionError) || value.state.investigators.some((i) => i.taboo))
           throw error
-        game(base)
-        if (base.investigators.some((i) => i.taboo)) throw error
-        const restored = replayInputs(base, inputs, true)
-        if (canonical(restored.state) !== expected) throw error
+        else {
+          game(base)
+          if (base.investigators.some((i) => i.taboo)) throw error
+          const restored = replayInputs(base, inputs, true)
+          if (canonical(restored.state) !== expected) throw error
+        }
         value.history = { base: value.state, inputs: [], marks: [markOf(value.state)] }
       }
     } else {
@@ -638,7 +661,7 @@ export function decodeSession(raw: string, verifyHistory = true): Session {
         fail()
     }
   }
-  return value as unknown as Session
+  return { data: value as unknown as Session, historyReset }
 }
 
 export function readSession(storage: StoragePort): { data: Session; issue?: SessionIssue } {
@@ -650,11 +673,12 @@ export function readSession(storage: StoragePort): { data: Session; issue?: Sess
   }
   if (raw) {
     try {
-      return { data: decodeSession(raw) }
+      const { data, historyReset } = openSession(raw)
+      return { data, ...(historyReset ? { issue: 'historyReset' as const } : {}) }
     } catch (e) {
       try {
         const backup = storage.getItem(BACKUP_KEY)
-        if (backup) return { data: decodeSession(backup), issue: 'recovered' }
+        if (backup) return { data: openSession(backup).data, issue: 'recovered' }
       } catch {
         /* Leave both originals intact for recovery. */
       }
@@ -721,7 +745,7 @@ export function writeSession(
     if (previous && !options.trustedHistory) {
       let valid = false
       try {
-        if (verifiedWrites.get(storage) !== previous) decodeSession(previous)
+        if (verifiedWrites.get(storage) !== previous) openSession(previous)
         valid = true
       } catch {
         /* Preserve an older good backup. */
