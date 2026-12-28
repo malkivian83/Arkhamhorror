@@ -525,7 +525,9 @@ registerEnemy({
   code: DEPTHS.forestWatcher,
   spawn: (state) => {
     const empty = Object.keys(state.locations).filter(
-      (l) => !activeInvestigators(state).some((i) => i.location === l),
+      (l) =>
+        !activeInvestigators(state).some((i) => i.location === l) &&
+        !Object.values(state.enemies).some((e) => e.location === l),
     )
     return empty.length ? empty : Object.keys(state.locations)
   },

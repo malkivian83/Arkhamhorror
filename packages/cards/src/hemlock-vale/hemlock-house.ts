@@ -118,13 +118,20 @@ const lead = (state: GameState): InvestigatorId => activeInvestigators(state)[0]
 // Lugares (lado Letargo) y Lugares-Enemigo (reverso)
 // ---------------------------------------------------------------------------
 
-const room = (id: string, name: string, shroud: number, clueValue: number): LocationCard => ({
+const room = (
+  id: string,
+  name: string,
+  shroud: number,
+  clueValue: number,
+  victory?: number,
+): LocationCard => ({
   id,
   name,
   shroud,
   clueValue,
   cluesPerInvestigator: true,
   connections: [],
+  ...(victory ? { victory } : {}),
 })
 
 /** Los 12 Lugares de doble cara. Dormitorio: velo X = piso + 1 (`shroudModifier`). */
@@ -132,8 +139,8 @@ export const ROOMS: LocationCard[] = [
   ...BEDROOMS.map((id) => room(id, 'Bedroom', 0, 1)),
   ...WASHROOMS.map((id) => room(id, 'Washroom', 4, 1)),
   ...LIBRARIES.map((id) => room(id, 'Library', 3, 1)),
-  room(HOUSE.parlor, 'Parlor', 4, 2),
-  room(HOUSE.diningRoom, 'Dining Room', 2, 3),
+  room(HOUSE.parlor, 'Parlor', 4, 2, 1),
+  room(HOUSE.diningRoom, 'Dining Room', 2, 3, 1),
   room(HOUSE.foyer, 'Foyer', 2, 1),
 ]
 
@@ -369,17 +376,29 @@ function flip(state: GameState, location: LocationId): GameState {
         enemies,
         locations: {
           ...state.locations,
-          [location]: { ...rest, name: card.name, shroud: card.shroud },
+          [location]: {
+            ...rest,
+            name: card.name,
+            shroud: card.shroud,
+            ...(card.victory ? { victory: card.victory } : {}),
+          },
         },
       },
       { [`damage:${location}`]: enemyHere.damageTaken ?? 0 },
     )
   }
+  // La Victoria impresa en el lado Lugar no cuenta mientras se ve el lado Enemigo.
+  const { victory: _victory, ...hidden } = here
   const flipped: GameState = {
     ...state,
     locations: {
       ...state.locations,
-      [location]: { ...here, name: side.card.name, shroud: side.shroud, shownCode: side.card.code },
+      [location]: {
+        ...hidden,
+        name: side.card.name,
+        shroud: side.shroud,
+        shownCode: side.card.code,
+      },
     },
   }
   const damage = meta(state, `damage:${location}`)

@@ -2,6 +2,8 @@ import { createGame, dispatch, emptyCampaignLog, newValley, type GameState } fro
 import { choose, testInvestigator, throughSetup } from '@lcg/engine/testing'
 import { describe, expect, it } from 'vitest'
 import { HEATH } from './silent-heath'
+import { forestWatcher } from './thing-in-the-depths'
+import { RESIDENTS } from './welcome'
 import {
   darkness,
   HOLLOW,
@@ -175,4 +177,103 @@ describe('La hondonada retorcida: resoluciones', () => {
     const game = send(quiet(settle(start(['a', 'b']))), 'resolution', { r: 0 })
     expect(notes(game)).toContain('hemlockValeBertieWasLost')
   })
+})
+
+// Guía, p. 38, y cartas 10607a, 10610, 10701 y 10733.
+describe('La hondonada retorcida: apariciones, Farol y Habitantes', () => {
+  const placedLantern = (state: GameState) =>
+    Object.values(state.placedAssets ?? {}).find((a) => a.code === HOLLOW.lanternBeaconUnlit)
+
+  it('el Vigilante del bosque aparece en un Lugar vacío con 1 perdición, no en la persecución', () => {
+    const game = quiet(settle(start(['a', 'b'])))
+    const drawn = run(
+      dispatch(
+        { ...game, encounterDeck: [forestWatcher, ...game.encounterDeck] },
+        { type: 'DrawEncounterCard', investigator: 'a' },
+      ),
+    )
+    const watcher = Object.values(drawn.enemies).find((e) => e.code === forestWatcher.code)!
+    expect(watcher.doom).toBe(1)
+    expect(watcher.location).not.toBe(HOLLOW.glimmeringWoods)
+    expect(pursuit(drawn)).toHaveLength(0)
+  })
+
+  it.each(['Resign', 'DefeatInvestigator'] as const)(
+    'el Farol queda apagado en el Lugar de su portador (%s)',
+    (type) => {
+      const game = quiet(settle(start(['a', 'b'])))
+      const { owner } = litLantern(game)!
+      const here = game.investigators.find((i) => i.id === owner)!.location!
+      const out = run(dispatch(game, { type, investigator: owner }))
+      expect(litLantern(out)).toBeUndefined()
+      expect(placedLantern(out)?.placement).toEqual({ type: 'location', location: here })
+    },
+  )
+
+  it('si el Lugar del Farol apagado vuelve al mazo de Bosque, el Farol pasa al más cercano', () => {
+    const dark = send(quiet(settle(start(['a', 'b']))), 'stolenLight')
+    const lantern = placedLantern(dark)!
+    const north = at(dark, 5, 4)!.id
+    const moved = {
+      ...dark,
+      placedAssets: {
+        ...dark.placedAssets,
+        [lantern.id]: { ...lantern, placement: { type: 'location' as const, location: north } },
+      },
+    }
+    const after = dispatch(quiet(moved), { type: 'ScenarioSpecific', key: 'gatheringDarkness' })
+    const placement = placedLantern(after)!.placement
+    expect(placement.type === 'location' && !!after.locations[placement.location]).toBe(true)
+  })
+
+  it('salir con Bertie da 1 de experiencia más', () => {
+    const base = quiet(settle(start(['a', 'b'])))
+    const back = {
+      ...base,
+      agendas: [{ code: HOLLOW.backToTheVale, name: 'Back to the Vale!', doomThreshold: 9 }],
+      agendaIndex: 0,
+    } as GameState
+    const leave = (state: GameState) => {
+      const end = ['a', 'b'].reduce(
+        (s, investigator) => run(dispatch(quiet(s), { type: 'Resign', investigator })),
+        state,
+      )
+      expect(end.campaignLog!.notes).toContain('hemlockValeBertieWasRescued')
+      return end.campaignLog!.investigators.a!.xp
+    }
+    const bertie = run(
+      dispatch(back, { type: 'PutAssetIntoPlay', investigator: 'a', code: HOLLOW.bertieMusgrave }),
+    )
+    expect(leave(bertie)).toBe(leave(back) + 1)
+  })
+
+  it.each([RESIDENTS.judithPark.code, RESIDENTS.gideonMizrah.code, HOLLOW.bertieMusgrave])(
+    '%s derrotado se pone aparte, sin ir al descarte de nadie',
+    (code) => {
+      const game = quiet(settle(start(['a', 'b'])))
+      const played = run(dispatch(game, { type: 'PutAssetIntoPlay', investigator: 'a', code }))
+      const asset = Object.values(played.assets).find((a) => a.code === code)!
+      const valley = played.campaignLog!.valley!
+      const friendly: GameState = {
+        ...played,
+        campaignLog: {
+          ...played.campaignLog!,
+          valley: {
+            ...valley,
+            residents: {
+              ...valley.residents,
+              judithPark: { ...valley.residents.judithPark, level: 3 },
+            },
+          },
+        },
+      }
+      const hurt = run(
+        dispatch(quiet(friendly), { type: 'DamageAsset', asset: asset.id, damage: 9, horror: 0 }),
+      )
+      expect(hurt.assets[asset.id]).toBeUndefined()
+      expect(hurt.investigators.flatMap((i) => i.discard)).not.toContain(code)
+      const level = (s: GameState) => s.campaignLog!.valley!.residents.judithPark.level
+      expect(level(hurt)).toBe(code === RESIDENTS.judithPark.code ? 2 : 3)
+    },
+  )
 })

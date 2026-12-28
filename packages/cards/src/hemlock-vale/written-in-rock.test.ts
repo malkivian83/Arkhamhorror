@@ -1,4 +1,5 @@
 import {
+  availableAbilities,
   createGame,
   dispatch,
   emptyCampaignLog,
@@ -237,5 +238,45 @@ describe('Escrito en la roca en la campaña', () => {
     expect(joe.resources).toBe(4)
     expect(joe.clues).toBe(1)
     expect(game.campaignLog!.valley!.carry).toBeUndefined()
+  })
+})
+
+// Carta 10508: [rápida] durante tu turno, límite de grupo de una vez por partida.
+describe('Escrito en la roca: Puesto de control', () => {
+  const swap = (s: GameState, id = 'a') =>
+    availableAbilities({ ...s, activeTurn: id }, id).find(
+      (a) => a.key === `${ROCK.controlStation}:swap`,
+    )
+  // La ayuda coloca a los investigadores aquí sin pasar por el movimiento que lo revela.
+  const revealed = (s: GameState): GameState => ({
+    ...s,
+    locations: {
+      ...s.locations,
+      [ROCK.controlStation]: { ...s.locations[ROCK.controlStation]!, revealed: true },
+    },
+  })
+  it('en el acto 2 intercambia 2 vías adyacentes, una sola vez', () => {
+    const s = revealed(quiet(actTwo()))
+    const ability = swap(s)!
+    expect(ability).toMatchObject({ actions: 0, limit: { per: 'game', group: true } })
+    const asked = dispatch(
+      { ...s, activeTurn: 'a' },
+      { type: 'UseAbility', investigator: 'a', ...ability },
+    )
+    const [first] = asked.pending!.question.choices
+    const message = first!.then[0] as { type: 'SwapLocations'; a: string; b: string }
+    const done = choose(asked, first!.label, first!.params)
+    expect(done.locations[message.a]!.position).toEqual(s.locations[message.b]!.position)
+    expect(done.locations[message.b]!.position).toEqual(s.locations[message.a]!.position)
+    expect(swap(done)).toBeUndefined()
+    expect(swap(done, 'b')).toBeUndefined()
+  })
+  it('en el acto 1 no hay vías que intercambiar', () => {
+    const game = revealed(quiet(start()))
+    const there = {
+      ...game,
+      investigators: game.investigators.map((i) => ({ ...i, location: ROCK.controlStation })),
+    }
+    expect(swap(there)).toBeUndefined()
   })
 })

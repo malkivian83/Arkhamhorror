@@ -19,6 +19,7 @@ import {
   registerScenario,
   valleyTime,
   type AbilityOption,
+  type Asset,
   type CardCode,
   type Choice,
   type GameState,
@@ -487,6 +488,20 @@ function residentParley(
 }
 
 /** «Mientras controles a…, recibes +1 [habilidad]» (lado de Apoyo de historia). */
+/** «Set them aside, out of play»: un Habitante nunca va a la pila de descartes de un jugador. */
+export const setAsideOnDiscard = (
+  _state: GameState,
+  self: Asset,
+  reason: string,
+): Message[] | null =>
+  reason === 'discard'
+    ? [
+        { type: 'RemoveAssetFromGame', asset: self.id, leavingResolved: true },
+        // Rachel y Gideon dan ranuras mientras los controlas.
+        { type: 'CheckSlots', investigator: self.owner },
+      ]
+    : null
+
 const CONTROLLED_SKILL: Partial<Record<ValleyResident, SkillType>> = {
   leahAtwood: 'combat',
   simeonAtwood: 'agility',
@@ -504,6 +519,7 @@ for (const resident of Object.keys(RESIDENTS) as ValleyResident[]) {
       trigger.type === 'assetDefeated' && trigger.asset.id === self.id
         ? [{ type: 'ChangeRelationship', resident, amount: -1 }]
         : [],
+    leavesPlay: setAsideOnDiscard,
     // Bajo control, su dueño también puede Negociar (La hermana perdida: Theo y Gideon).
     abilities: (state, self, investigator) => {
       if (self.owner !== investigator || !state.scenarioId.startsWith('hemlock-vale-')) return []

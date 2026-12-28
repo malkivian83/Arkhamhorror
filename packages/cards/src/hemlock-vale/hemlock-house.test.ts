@@ -5,6 +5,7 @@ import {
   newValley,
   printedCode,
   scenarioBehavior,
+  victoryTotal,
   type GameState,
 } from '@lcg/engine'
 import { testInvestigator, throughSetup, choose } from '@lcg/engine/testing'
@@ -395,5 +396,23 @@ describe('La Casa Cicuta: habitantes y códice', () => {
     expect(placed(argued, '10696')).toBeUndefined()
     expect(argued.campaignLog!.valley!.residents.judithPark.level).toBe(1)
     expect(argued.scenarioMeta?.['codex:4']).toBe(1)
+  })
+})
+
+// Cartas 10541 y 10542: Victoria 1 impresa en su lado Lugar.
+describe('La Casa Cicuta: Victoria de los Lugares', () => {
+  it('la Salita y el Comedor dan 1 punto sin pistas, pero no por su lado Enemigo', () => {
+    const game = quiet(start())
+    const clear = (state: GameState): GameState => ({
+      ...state,
+      locations: Object.fromEntries(
+        Object.entries(state.locations).map(([id, l]) => [id, { ...l, clues: 0 }]),
+      ),
+    })
+    expect(victoryTotal(game)).toBe(0)
+    expect(victoryTotal(clear(game))).toBe(2)
+    const flipped = clear(send(game, 'flip', { location: HOUSE.parlor }))
+    expect(victoryTotal(flipped)).toBe(1)
+    expect(victoryTotal(send(quiet(flipped), 'flip', { location: HOUSE.parlor }))).toBe(2)
   })
 })

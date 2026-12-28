@@ -56,6 +56,7 @@ import {
   railsOf,
   rockActTwoDeck,
   sunkenRail,
+  swapChoices,
   switches,
 } from './written-in-rock-act2'
 
@@ -218,8 +219,26 @@ registerLocation({ code: ROCK.overgrownTunnel })
 registerLocation({ code: ROCK.mineralTunnel })
 
 // Puesto de control: [rápida] durante tu turno, intercambia 2 Lugares Ferrocarril adyacentes
-// (límite de grupo: una vez por partida). Solo tiene sentido en el acto 2 (lote 3c).
-registerLocation({ code: ROCK.controlStation })
+// (límite de grupo: una vez por partida). En el acto 1 no hay otros Lugares Ferrocarril.
+registerLocation({
+  code: ROCK.controlStation,
+  abilities: (state, self, investigator) => {
+    const choices = state.activeTurn === investigator ? swapChoices(state, true) : []
+    return choices.length
+      ? [
+          {
+            key: `${self.id}:swap`,
+            label: 'ability.hemlockVale.turnSwap',
+            actions: 0,
+            provokes: false,
+            limit: { per: 'game', group: true },
+            target: { type: 'location', id: self.id },
+            then: [ask(investigator, 'prompt.hemlockVale.slideOrSwap', choices)],
+          },
+        ]
+      : []
+  },
+})
 
 // ---------------------------------------------------------------------------
 // Plan 1, acto 1 y tarjeta de referencia
