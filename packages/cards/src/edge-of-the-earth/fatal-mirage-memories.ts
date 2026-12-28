@@ -64,7 +64,7 @@ const memories = [
   },
   {
     location: '08574',
-    partner: '08719',
+    partner: '08718',
     note: 'edgeOfTheEarthClaypoolConfrontedHisDemons',
     card: enemy({
       code: '08581',
@@ -79,7 +79,7 @@ const memories = [
   },
   {
     location: '08572',
-    partner: '08718',
+    partner: '08721',
     note: 'edgeOfTheEarthEllsworthConfrontedHisDemons',
     card: enemy({
       code: '08582',
@@ -124,7 +124,7 @@ const memories = [
   },
   {
     location: '08573',
-    partner: '08721',
+    partner: '08719',
     note: 'edgeOfTheEarthCookieConfrontedHisDemons',
     card: enemy({
       code: '08578',

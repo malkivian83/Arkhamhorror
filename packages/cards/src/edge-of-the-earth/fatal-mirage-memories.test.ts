@@ -56,9 +56,9 @@ describe('Fatal Mirage terminal stories', () => {
     ['08567', '08575', '08716', 6, 3],
     ['08570', '08576', '08717', 8, 2],
     ['08566', '08577', '08722', 8, 1],
-    ['08573', '08578', '08721', 6, 1],
+    ['08573', '08578', '08719', 6, 1],
     ['08569', '08579', '08714', 10, 2],
-    ['08572', '08582', '08718', 8, 4],
+    ['08572', '08582', '08721', 8, 4],
     ['08571', '08583', '08720', 6, 2],
   ] as const)('spawns and resolves the memory at %s', (location, code, partner, health, damage) => {
     const spawned = explore(atMemory(location))
@@ -128,6 +128,22 @@ describe('Fatal Mirage terminal stories', () => {
       else expect(paid.chaosBag).toContain('frost')
     },
   )
+
+  // Cartas 08572 a 08574, 08578, 08581 y 08582: Ellsworth, Cookie y Claypool.
+  it.each([
+    ['08572', '08721', 'edgeOfTheEarthEllsworthConfrontedHisDemons'],
+    ['08573', '08719', 'edgeOfTheEarthCookieConfrontedHisDemons'],
+    ['08574', '08718', 'edgeOfTheEarthClaypoolConfrontedHisDemons'],
+  ] as const)('the memory at %s belongs to its printed partner', (location, partner, note) => {
+    const spawned = explore(atMemory(location))
+    const foe = Object.values(spawned.enemies)[0]!
+    expect(foe.prey).toMatchObject({ code: partner })
+    const defeated = dispatch(spawned, { type: 'DefeatEnemy', enemy: foe.id, by: 'a' })
+    const partners = defeated.campaignLog!.expedition!.partners
+    expect(partners[partner]?.status).toBe('resolute')
+    expect(Object.values(partners).filter((p) => p.status === 'resolute')).toHaveLength(1)
+    expect(defeated.campaignLog!.notes).toContain(note)
+  })
 
   it('destroys the terminal location and returns investigators to the Prison if its partner is gone', () => {
     const eliminated = dispatch(atMemory('08566'), {

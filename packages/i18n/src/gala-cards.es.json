@@ -71,7 +71,7 @@
   "71015": {
     "name": "La Fundación",
     "summary": "Si la Joya está aquí y El Exangüe no está en juego, una acción permite tomarla y ponerle 1 daño. Al final de la ronda, controla la Joya y gasta 2 pistas por investigador para terminar. Puntuación de facción: 4 sin enemigos que no sean Debilidad en juego, 2 con uno y 0 con más.",
-    "backSummary": "Rival: baraja Policía novato en Encuentros y haz aparecer a Valeriya rival junto al jefe. Negociar con combate (3) coloca 1 de tus pistas aquí si aciertas. Con 1 pista por investigador, la Historia y el Líder van a victoria y se retira su carta Rival."
+    "backSummary": "Rival: baraja Policía novato en Encuentros y haz aparecer a Valeriya rival junto al jefe. Negociar con combate (3) coloca 1 de tus pistas aquí si aciertas. Con 1 más 1 pista por investigador, la Historia y el Líder van a victoria y se retira su carta Rival."
   },
   "71016": {
     "name": "Valeriya Antonova",
@@ -98,7 +98,7 @@
   "71021": {
     "name": "Universidad Miskatonic",
     "summary": "Negocia con Declan aquí para ponerle 1 o 2 de tus pistas. Con 3 por investigador, toma su Joya y ponlo en victoria; es inmune al daño mientras la tenga. Controlar la Joya al final de la ronda completa el objetivo. Puntúa 1 por cada 2 cartas por investigador en las manos del grupo, máximo 4.",
-    "backSummary": "Rival: baraja Confusión en Encuentros y haz aparecer a Caldwell rival junto al jefe. Negociar con intelecto (3) coloca 1 de tus pistas aquí si aciertas. Con 1 pista por investigador se supera la Historia Rival y se retira su carta Rival."
+    "backSummary": "Rival: baraja Confusión en Encuentros y haz aparecer a Caldwell rival junto al jefe. Negociar con intelecto (3) coloca 1 de tus pistas aquí si aciertas. Con 1 más 1 pista por investigador se supera la Historia Rival y se retira su carta Rival."
   },
   "71022": {
     "name": "Caldwell Philips",
@@ -125,7 +125,7 @@
   "71027": {
     "name": "El Sindicato",
     "summary": "Acción, gastar 1 pista por investigador: mira los misterios bajo tu Lugar. Durante tu turno puedes robar un misterio de un Lugar revelado con hasta 1 pista por investigador. Al final de la ronda controla la Joya en el Vestíbulo y gasta 4 pistas por investigador para terminar. Puntúa 1 por cada 3 recursos por investigador, máximo 4.",
-    "backSummary": "Rival: baraja Mala racha en Encuentros y haz aparecer a Johnny rival junto al jefe. Negociar con agilidad (3) coloca 1 de tus pistas aquí si aciertas. Con 1 pista por investigador se supera la Historia Rival y se retira su carta Rival."
+    "backSummary": "Rival: baraja Mala racha en Encuentros y haz aparecer a Johnny rival junto al jefe. Negociar con agilidad (3) coloca 1 de tus pistas aquí si aciertas. Con 1 más 1 pista por investigador se supera la Historia Rival y se retira su carta Rival."
   },
   "71028": {
     "name": "Johnny Valone",
@@ -152,7 +152,7 @@
   "71033": {
     "name": "Logia del Crepúsculo de Plata",
     "summary": "Acción, dos veces por ronda para el grupo: descarta la primera carta de Encuentros; puedes robarla. Al final de la ronda controla la Joya y gasta 5 pistas por investigador para terminar. Puntúa 1 por cada Traición sin Victoria en la zona de victoria, máximo 4.",
-    "backSummary": "Rival: baraja Sello de preservación en Encuentros y haz aparecer a Carl rival junto al jefe. Negociar con voluntad (3) coloca 1 de tus pistas aquí si aciertas. Con 1 pista por investigador se supera la Historia Rival y se retira su carta Rival."
+    "backSummary": "Rival: baraja Sello de preservación en Encuentros y haz aparecer a Carl rival junto al jefe. Negociar con voluntad (3) coloca 1 de tus pistas aquí si aciertas. Con 1 más 1 pista por investigador se supera la Historia Rival y se retira su carta Rival."
   },
   "71034": {
     "name": "Carl Sanford",
@@ -179,7 +179,7 @@
   "71039": {
     "name": "Lugareños de Kingsport",
     "summary": "Acción, combate o agilidad (3): retira 1 daño o perdición de la Joya colocada aquí; puedes tomarla. Al final de la ronda controla la Joya sin fichas y gasta 3 pistas por investigador para terminar. Puntúa 4 menos las cartas del mazo de Invitados, mínimo 0.",
-    "backSummary": "Rival: baraja Mala suerte en Encuentros y haz aparecer a William rival junto al jefe. Negociar con cualquier habilidad (4) coloca 1 de tus pistas aquí si aciertas. Con 1 pista por investigador se supera la Historia Rival y se retira su carta Rival."
+    "backSummary": "Rival: baraja Mala suerte en Encuentros y haz aparecer a William rival junto al jefe. Negociar con cualquier habilidad (4) coloca 1 de tus pistas aquí si aciertas. Con 1 más 1 pista por investigador se supera la Historia Rival y se retira su carta Rival."
   },
   "71040": {
     "name": "William Bain",

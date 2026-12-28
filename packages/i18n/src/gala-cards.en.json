@@ -71,7 +71,7 @@
   "71015": {
     "name": "The Foundation",
     "summary": "If the Jewel is here and the Bloodless Man is out of play, an action takes the Jewel and places 1 damage on it. At round end, control the Jewel and spend 2 clues per investigator to finish. Faction score: 4 points with no non-weakness enemies in play, 2 with one, otherwise 0.",
-    "backSummary": "Rival: shuffle Rookie Cop into the encounter deck and spawn rival Valeriya at the lead investigator. Parley combat (3), placing 1 of your clues here on success. With 1 clue per investigator, place the story and rival Leader in victory and remove their Rival card."
+    "backSummary": "Rival: shuffle Rookie Cop into the encounter deck and spawn rival Valeriya at the lead investigator. Parley combat (3), placing 1 of your clues here on success. With 1 plus 1 clue per investigator, place the story and rival Leader in victory and remove their Rival card."
   },
   "71016": {
     "name": "Valeriya Antonova",
@@ -98,7 +98,7 @@
   "71021": {
     "name": "Miskatonic University",
     "summary": "Parley with Declan here: place 1 or 2 of your clues on him. At 3 clues per investigator, take his Jewel and place him in victory; he is immune to damage while holding it. At round end, controlling the Jewel completes the objective. Score 1 point per 2 cards per investigator in the group's hands, maximum 4.",
-    "backSummary": "Rival: shuffle Confusion into the encounter deck and spawn rival Caldwell at the lead investigator. Parley intellect (3), placing 1 of your clues here on success. At 1 clue per investigator, defeat the Rival story and remove its Rival card."
+    "backSummary": "Rival: shuffle Confusion into the encounter deck and spawn rival Caldwell at the lead investigator. Parley intellect (3), placing 1 of your clues here on success. At 1 plus 1 clue per investigator, defeat the Rival story and remove its Rival card."
   },
   "71022": {
     "name": "Caldwell Philips",
@@ -125,7 +125,7 @@
   "71027": {
     "name": "The Syndicate",
     "summary": "Action, spend 1 clue per investigator: look at mysteries under your location. During your turn you may draw a mystery under a revealed location with at most 1 clue per investigator. At round end control the Jewel in the Lobby and spend 4 clues per investigator to finish. Score 1 point per 3 resources per investigator, maximum 4.",
-    "backSummary": "Rival: shuffle Cold Streak into the encounter deck and spawn rival Johnny at the lead investigator. Parley agility (3), placing 1 of your clues here on success. At 1 clue per investigator, defeat the Rival story and remove its Rival card."
+    "backSummary": "Rival: shuffle Cold Streak into the encounter deck and spawn rival Johnny at the lead investigator. Parley agility (3), placing 1 of your clues here on success. At 1 plus 1 clue per investigator, defeat the Rival story and remove its Rival card."
   },
   "71028": {
     "name": "Johnny Valone",
@@ -152,7 +152,7 @@
   "71033": {
     "name": "Silver Twilight Lodge",
     "summary": "Action, twice per round as a group: discard the top encounter card; you may draw it. At round end control the Jewel and spend 5 clues per investigator to finish. Score 1 point per treachery without victory points in victory, maximum 4.",
-    "backSummary": "Rival: shuffle Ward of Preservation into the encounter deck and spawn rival Carl at the lead investigator. Parley willpower (3), placing 1 of your clues here on success. At 1 clue per investigator, defeat the Rival story and remove its Rival card."
+    "backSummary": "Rival: shuffle Ward of Preservation into the encounter deck and spawn rival Carl at the lead investigator. Parley willpower (3), placing 1 of your clues here on success. At 1 plus 1 clue per investigator, defeat the Rival story and remove its Rival card."
   },
   "71034": {
     "name": "Carl Sanford",
@@ -179,7 +179,7 @@
   "71039": {
     "name": "Locals of Kingsport",
     "summary": "Action, combat or agility (3): remove 1 damage or doom from the Jewel placed here; you may take it. At round end control the token-free Jewel and spend 3 clues per investigator to finish. Score 4 minus the number of cards in the Guest deck, minimum 0.",
-    "backSummary": "Rival: shuffle Unlucky into the encounter deck and spawn rival William at the lead investigator. Parley with any skill (4), placing 1 of your clues here on success. At 1 clue per investigator, defeat the Rival story and remove its Rival card."
+    "backSummary": "Rival: shuffle Unlucky into the encounter deck and spawn rival William at the lead investigator. Parley with any skill (4), placing 1 of your clues here on success. At 1 plus 1 clue per investigator, defeat the Rival story and remove its Rival card."
   },
   "71040": {
     "name": "William Bain",

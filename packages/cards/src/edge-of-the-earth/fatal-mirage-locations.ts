@@ -23,9 +23,9 @@ const partnersAtLocations: Record<string, ExpeditionPartner> = {
   '08569': '08714',
   '08570': '08717',
   '08571': '08720',
-  '08572': '08718',
-  '08573': '08721',
-  '08574': '08719',
+  '08572': '08721',
+  '08573': '08719',
+  '08574': '08718',
 }
 
 export const mirageShroud: NonNullable<ScenarioBehavior['shroudModifier']> = (state, location) => {

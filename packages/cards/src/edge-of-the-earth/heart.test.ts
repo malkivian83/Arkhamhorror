@@ -1,6 +1,7 @@
 // Campaign guide pp. 49–60 and RR: Skill Tests, Hunter, Damage, Elimination, Replacement Effects.
 import {
   availableAbilities,
+  availableActions,
   dispatch,
   distancesFrom,
   fightEnemies,
@@ -485,8 +486,6 @@ describe('The Heart of Madness', () => {
     const by = me(s)
     s = { ...s, investigators: s.investigators.map((i) => ({ ...i, clues: 1 })) }
     s = dispatch(clean(s), { type: 'MoveTo', investigator: by, location: '08674' })
-    expect(s.pending?.question.prompt).toBe('prompt.edgeOfTheEarth.heartPay')
-    s = choose(s, 'choice.investigator', { name: getInvestigator(s, by).name })
     expect(getInvestigator(s, by).location).toBe('08674')
     expect(getInvestigator(s, by).clues).toBe(0)
     s = dispatch(
@@ -495,6 +494,28 @@ describe('The Heart of Madness', () => {
       { type: 'MoveTo', investigator: by, location: '08674' },
     )
     expect(getInvestigator(s, by).location).toBe('08674')
+  })
+  it('the basic move action also pays for the pylon, and is not offered without the clues', () => {
+    const base = start(2)
+    const by = me(base)
+    const pylon = Object.values(base.locations).find((l) => isPylon(l.id))!
+    const origin = pylon.connections.find((id) => !isPylon(id) && id !== GATE)!
+    const ready = (clues: number): GameState => ({
+      ...clean(base),
+      phase: 'investigation',
+      activeTurn: by,
+      enemies: {},
+      investigators: base.investigators.map((i) =>
+        i.id === by ? { ...i, location: origin, clues, actionsRemaining: 3 } : i,
+      ),
+    })
+    const action = { kind: 'move', to: pylon.id } as const
+    const offered = (s: GameState) =>
+      availableActions(s, by).some((a) => a.kind === 'move' && a.to === pylon.id)
+    expect(offered(ready(0))).toBe(false)
+    expect(offered(ready(1))).toBe(true)
+    const moved = dispatch(ready(1), { type: 'TakeAction', investigator: by, action })
+    expect(getInvestigator(moved, by)).toMatchObject({ location: pylon.id, clues: 0 })
   })
   it('resolves existing Tekeli-li without duplicating them or returning them to the scenario deck', () => {
     let s = start(2)

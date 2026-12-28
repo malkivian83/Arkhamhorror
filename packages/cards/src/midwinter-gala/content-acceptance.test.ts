@@ -394,11 +394,14 @@ describe('Enemigos: transformación y efectos principales', () => {
       const id = Object.keys(s.enemies)[0]!
       s = during(s, (g) => g, { type: 'DamageEnemy', enemy: id, amount: 100, by: 'a' })
       expect(s.enemies[id]!.damageTaken).toBe(0)
-      s = choose(s, 'ability.gala.parleyRival')
-      s = settle(s)
+      // 1 pista más 1 por investigador: con la primera no basta.
+      s = settle(choose(s, 'ability.gala.parleyRival'))
+      expect(s.victoryDisplay).not.toContain(codes[rival])
+      expect(s.enemies[id]).toBeDefined()
+      s = settle(choose(s, 'ability.gala.parleyRival'))
       expect(s.victoryDisplay).toEqual(expect.arrayContaining([codes[rival], leader.code]))
       expect(Object.values(s.enemies)).toEqual([])
-      expect(me(s).clues).toBe(3)
+      expect(me(s).clues).toBe(2)
     },
   )
 })
