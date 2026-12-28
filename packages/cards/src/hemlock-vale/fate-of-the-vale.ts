@@ -734,8 +734,11 @@ registerAct({
   code: FATE.fateV2,
   abilities: (state, _self, investigator) => {
     const at = here(state, investigator)
-    const hand = getInvestigator(state, investigator).hand.length
-    if (at === null || !hand || !beneath(state, at).length) return []
+    const cards = getInvestigator(state, investigator).hand
+    const hand = cards.length
+    // Las debilidades de la mano no pueden pagar el descarte.
+    const payable = cards.some((c) => !playerCardDef(c)?.weakness)
+    if (at === null || !payable || !beneath(state, at).length) return []
     return [
       {
         key: 'fate:rescue',

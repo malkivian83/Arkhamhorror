@@ -477,7 +477,7 @@ function residentParley(
     }
     case 'theoPeters': {
       const x = day(state)
-      if (self.hand.length < x) return null
+      if (self.hand.filter((c) => !playerCardDef(c)?.weakness).length < x) return null
       return {
         actions: 1,
         costs: [{ type: 'DiscardDownTo', investigator, size: self.hand.length - x }],

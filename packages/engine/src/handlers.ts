@@ -2034,6 +2034,7 @@ export function handle(state: GameState, message: Message): GameState {
       const actions =
         investigator.actionsRemaining > 0 ||
         investigator.extraEvade ||
+        investigator.extraMove ||
         engageActionsAvailable(state, id) > 0 ||
         (investigator.fightActionsThisTurn ?? 0) > 0 ||
         traitActionAvailable(state, id) ||
@@ -7232,7 +7233,9 @@ export function handle(state: GameState, message: Message): GameState {
 
     case 'DiscardDownTo': {
       const investigator = getInvestigator(state, message.investigator)
-      if (investigator.hand.length <= message.size) return state
+      // RR Weakness: a weakness cannot be chosen for a hand discard.
+      const cards = investigator.hand.filter((card) => !playerCardDef(card)?.weakness)
+      if (investigator.hand.length <= message.size || !cards.length) return state
       return push(state, {
         type: 'Ask',
         investigator: investigator.id,
@@ -7240,7 +7243,7 @@ export function handle(state: GameState, message: Message): GameState {
           kind: 'chooseOne',
           prompt: 'prompt.discardDownTo',
           promptParams: { n: message.size },
-          choices: [...new Set(investigator.hand)].map((card): Choice => ({
+          choices: [...new Set(cards)].map((card): Choice => ({
             label: 'choice.discard',
             params: { card },
             then: [{ type: 'DiscardFromHand', investigator: investigator.id, card }, message],
@@ -13017,7 +13020,6 @@ export function handle(state: GameState, message: Message): GameState {
         ...activeInvestigators(state).map((i): Message => ({
           type: 'AttacksAgainst',
           investigator: i.id,
-          enemies: engagedEnemies(state, i.id).map((e) => e.id),
         })),
         ...Object.values(state.enemies)
           .filter(
@@ -13031,9 +13033,13 @@ export function handle(state: GameState, message: Message): GameState {
 
     case 'AttacksAgainst': {
       const investigator = getInvestigator(state, message.investigator)
-      const ready = message.enemies
-        .map((id) => findEnemy(state, id))
-        .filter((e): e is Enemy => !!e && !e.exhausted)
+      // RR 3.3: quien ataca se decide al llegar a cada investigador, no al empezar el paso.
+      const attacked = message.attacked ?? []
+      const ready = investigator.eliminated
+        ? []
+        : engagedEnemies(state, investigator.id).filter(
+            (e) => !e.exhausted && !attacked.includes(e.id),
+          )
       if (investigator.eliminated || ready.length === 0) return state
       const attack = (e: Enemy): Message[] => [
         {
@@ -13042,7 +13048,7 @@ export function handle(state: GameState, message: Message): GameState {
           investigator: investigator.id,
           exhaustAfter: !isMassive(state, e),
         },
-        { ...message, enemies: message.enemies.filter((id) => id !== e.id) },
+        { ...message, attacked: [...attacked, e.id] },
       ]
       const [only] = ready
       if (ready.length === 1 || !state.interactive) return push(state, ...attack(only as Enemy))
@@ -18285,9 +18291,13 @@ function damageSource(state: GameState, enemy?: EnemyId): string | undefined {
 
 function forcedAbilities(state: GameState, trigger: Trigger): Message[] {
   state = supplementalWindowState(state, trigger)
-  const fromTreacheries = Object.values(state.treacheries)
-    .filter((t) => t.placement.type !== 'limbo')
-    .flatMap((t) => sourced(activeTreacheryBehavior(state, t)?.forced?.(state, trigger, t), t.name))
+  // Las traiciones con dueño son cartas de jugador (debilidades).
+  const treacheries = (fits: (t: Treachery) => boolean) =>
+    Object.values(state.treacheries)
+      .filter((t) => t.placement.type !== 'limbo' && fits(t))
+      .flatMap((t) =>
+        sourced(activeTreacheryBehavior(state, t)?.forced?.(state, trigger, t), t.name),
+      )
   const enemies = trigger.type === 'enemyDefeated' ? [trigger.enemy] : Object.values(state.enemies)
   const fromEnemies = enemies.flatMap((e) =>
     sourced(activeEnemyBehavior(e)?.forced?.(state, trigger, e), e.name),
@@ -18345,20 +18355,22 @@ function forcedAbilities(state: GameState, trigger: Trigger): Message[] {
         ),
       ),
     )
+  // Primero los obligados de las cartas de escenario; después, los de las de jugador.
   return [
-    ...activeInvestigators(state).flatMap(
-      (i) => frontBehavior(i)?.forced?.(state, trigger, i) ?? [],
-    ),
     ...fromScenario,
-    ...fromHands,
     ...fromStories,
-    ...fromPlaced,
-    ...fromAttachments,
     ...fromAgenda,
     ...fromAct,
     ...fromEnemies,
     ...fromLocations,
-    ...fromTreacheries,
+    ...treacheries((t) => !t.owner),
+    ...treacheries((t) => !!t.owner),
+    ...activeInvestigators(state).flatMap(
+      (i) => frontBehavior(i)?.forced?.(state, trigger, i) ?? [],
+    ),
+    ...fromHands,
+    ...fromPlaced,
+    ...fromAttachments,
     ...fromAssets,
   ]
 }
