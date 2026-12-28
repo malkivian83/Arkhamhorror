@@ -229,8 +229,7 @@ export function registerParley(code: string): boolean {
         if (!e) return []
         if (data.skill === 'willpower')
           return [{ type: 'RemoveDoom', target: { type: 'enemy', id: enemy }, amount: 1 }]
-        if (data.skill === 'combat')
-          return [{ type: 'DamageEnemy', enemy, amount: 2, investigator: by }]
+        if (data.skill === 'combat') return [{ type: 'DamageEnemy', enemy, amount: 2, by }]
         if (data.skill === 'agility')
           return [{ type: 'EvadeEnemy', enemy, by }, continuation(code, by, 'move', { enemy })]
       }

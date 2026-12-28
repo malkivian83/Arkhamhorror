@@ -1378,6 +1378,8 @@ export interface PlayerCardBehavior {
   evadeAction?: boolean
   noAttacksOfOpportunity?: boolean
   investigateAction?: boolean
+  /** The event may investigate other locations; its own `canPlay` checks which ones. */
+  investigatesElsewhere?: boolean
   /** Enemy-specific protection while this asset is controlled (Delores Gadling). */
   ignoresOpportunityAttacks?: (state: GameState, self: Asset, enemy: Enemy) => boolean
   /** Test options also usable during another investigator's test at this location. */

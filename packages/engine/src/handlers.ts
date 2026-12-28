@@ -80,6 +80,7 @@ import {
   availableActions,
   assetsBlocked,
   canAdvanceAct,
+  investigationForbidden,
   canAffordEntry,
   canEnter,
   cluesToAdvanceAct,
@@ -7903,11 +7904,7 @@ export function handle(state: GameState, message: Message): GameState {
       }
       if (
         message.kind.type === 'investigate' &&
-        scenarioBehavior(state.scenarioId)?.cannotInvestigate?.(
-          state,
-          message.investigator,
-          message.kind.location,
-        )
+        investigationForbidden(state, message.investigator, message.kind.location)
       )
         return state
       if (

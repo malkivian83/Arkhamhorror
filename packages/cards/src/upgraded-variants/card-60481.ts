@@ -24,7 +24,7 @@ registerPlayerCard({
             label: 'ability.investigateWith',
             params: { card: cardName(code), skill: 'willpower' },
             target: { type: 'location', id: here },
-            actions: 1 + (getLocation(state, here).investigateExtraActions ?? 0),
+            actions: 1,
             provokes: true,
             then: [
               {

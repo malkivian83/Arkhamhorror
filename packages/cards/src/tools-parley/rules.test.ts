@@ -1,6 +1,7 @@
 // RR: Activate, Costs, Fast, Skill Tests, Uses, Healing, Play, Parley, Drawing Cards.
 import { expect, it } from 'vitest'
 import {
+  availableAbilities,
   dispatch,
   playerCardBehavior,
   playerCardDef,
@@ -118,7 +119,9 @@ it.each([0, 1])(
 it('Cipher carries additional investigation costs into either mode', () => {
   const s = withAsset(start(), '07021')
   s.locations.A = { ...s.locations.A!, investigateExtraActions: 1 }
-  expect(options(s, '07021').map((o) => o.actions)).toEqual([0, 2])
+  // El motor suma el coste adicional a la capacidad con acción.
+  const offered = availableAbilities(s, 'a').filter((o) => o.key.startsWith('07021:'))
+  expect(offered.map((o) => o.actions)).toEqual([0, 2])
   const paid = activate(foe(s), options(s, '07021')[0]!)
   expect(me(paid).actionsRemaining).toBe(2)
   expect(me(paid).actionsTaken ?? 0).toBe(0)

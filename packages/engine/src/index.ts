@@ -150,6 +150,7 @@ export {
   commitBlocked,
   fastAbilitiesBlocked,
   investigationBlocked,
+  investigationForbidden,
   leavingBlocked,
   moveBlocked,
   parleyCosts,

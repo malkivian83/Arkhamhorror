@@ -150,7 +150,15 @@ export function eventLegalAt(
   code: CardCode,
   location: LocationId,
 ): boolean {
-  const canPlay = playerCardBehavior(code)?.canPlay
+  const behavior = playerCardBehavior(code)
+  if (
+    behavior?.investigateAction &&
+    !behavior.investigatesElsewhere &&
+    playerCardDef(code)?.type === 'event' &&
+    investigationForbidden(state, id, location)
+  )
+    return false
+  const canPlay = behavior?.canPlay
   if (!canPlay) return true
   const investigator = getInvestigator(state, id)
   if (investigator.location === location) return canPlay(state, id)
@@ -469,7 +477,7 @@ function permittedActions(state: GameState, id: InvestigatorId): Action[] {
     ...playActions(state, id),
     { kind: 'draw' },
     { kind: 'resource' },
-    ...(investigationBlocked(state, here) ? [] : [{ kind: 'investigate' } as Action]),
+    ...(investigationForbidden(state, id, here) ? [] : [{ kind: 'investigate' } as Action]),
     ...(leavingBlocked(state, physicalLocation(state, id) ?? here) ||
     moveBlocked(state, id) ||
     scenarioBehavior(state.scenarioId)?.cannotLeave?.(physicalMovementState(state, id), id)
@@ -1168,10 +1176,18 @@ function printedAbilities(state: GameState, id: InvestigatorId): AbilityOption[]
               : named === 'move' && move
                 ? { kind: 'move', to: move.location }
                 : undefined
+      // El coste adicional es el del Lugar investigado, aunque no sea el propio (03027).
+      const at =
+        named === 'investigate' && test?.kind.type === 'investigate' ? test.kind.location : here
+      const elsewhere =
+        (state.locations[at]?.investigateExtraActions ?? 0) -
+        (location.investigateExtraActions ?? 0)
       return {
         ...a,
         actions:
-          a.actions > 0 && action ? a.actions + actionCost(state, id, action) - 1 : a.actions,
+          a.actions > 0 && action
+            ? a.actions + actionCost(state, id, action) - 1 + elsewhere
+            : a.actions,
       }
     })
     .filter(
@@ -1188,6 +1204,7 @@ function printedAbilities(state: GameState, id: InvestigatorId): AbilityOption[]
         !(noFast && a.actions === 0) &&
         withinLimit(state, a.key, id, a.limit) &&
         !attacksBlockedEnemy(state, id, a) &&
+        !investigatesForbidden(state, id, here, a) &&
         // Lesiones (Fortuna e insensatez): límite de habilidades [action] por turno.
         (a.actions === 0 ||
           (scenarioBehavior(state.scenarioId)?.actionAllowed?.(
@@ -1212,6 +1229,43 @@ export function investigationBlocked(state: GameState, location: LocationId): bo
       t.placement.location === location &&
       !!activeTreacheryBehavior(state, t)?.blocksInvestigation,
   )
+}
+
+/** This investigator cannot investigate that location, by any action, ability or event. */
+export function investigationForbidden(
+  state: GameState,
+  id: InvestigatorId,
+  location: LocationId,
+): boolean {
+  return (
+    investigationBlocked(state, location) ||
+    !!scenarioBehavior(state.scenarioId)?.cannotInvestigate?.(state, id, location)
+  )
+}
+
+/** Every way to resolve the ability investigates a location that cannot be investigated. */
+function investigatesForbidden(
+  state: GameState,
+  id: InvestigatorId,
+  here: LocationId,
+  a: AbilityOption,
+): boolean {
+  let found = false
+  const visit = (messages: Message[]): boolean =>
+    messages.some((m) => {
+      if (m.type === 'BeginSkillTest' && m.kind.type === 'investigate') {
+        found = true
+        return investigationForbidden(state, id, m.kind.location)
+      }
+      if (m.type === 'SpendAdditionalAction') return visit(m.then)
+      if (m.type === 'Ask') {
+        const real = m.question.choices.filter((c) => c.then.length)
+        return real.length > 0 && real.map((c) => visit(c.then)).every(Boolean)
+      }
+      return false
+    })
+  if (visit(a.then)) return true
+  return !found && a.actionKind === 'investigate' && investigationForbidden(state, id, here)
 }
 
 /**

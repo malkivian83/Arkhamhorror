@@ -15,7 +15,7 @@ registerPlayerCard({
             label: 'ability.inTheKnow',
             params: { card: playerCardDef(self.code)?.name ?? self.code, location: l.name },
             target: { type: 'location' as const, id: l.id },
-            actions: 1 + (l.investigateExtraActions ?? 0),
+            actions: 1,
             provokes: true,
             costs: [{ type: 'SpendUses' as const, asset: self.id, amount: 1 }],
             then: [

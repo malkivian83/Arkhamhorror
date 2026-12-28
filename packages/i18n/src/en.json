@@ -3595,7 +3595,7 @@
       "claspEffect": "An investigator must include the Clasp of Black Onyx weakness in their deck (it does not count toward deck size).",
       "cloakEffect": "Any investigator may add The Tattered Cloak to their deck (it does not count toward deck size).",
       "tokens1": "Remove all cultist, tablet and elder thing tokens from the chaos bag, then add 2 cultist tokens.",
-      "tokens2": "Remove all cultist, tablet and elder thing tokens from the chaos bag, then add 2 tablet tokens.",
+      "tokens2": "Remove all cultist, tablet and elder thing tokens from the chaos bag, then add 2 elder thing tokens.",
       "tokens3": "Remove all cultist, tablet and elder thing tokens from the chaos bag, then add 2 tablet tokens.",
       "tokens4": "Remove all cultist, tablet and elder thing tokens from the chaos bag, then add 1 of each."
     },

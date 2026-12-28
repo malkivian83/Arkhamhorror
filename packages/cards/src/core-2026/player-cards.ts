@@ -1224,9 +1224,8 @@ export function investigateAbility(position: number, options: InvestigateOptions
       label: 'ability.investigateWith',
       params: { card: name(position), skill },
       target: { type: 'location', id: here },
-      // FAQ 1.6: los costes adicionales de investigar la localización (Waterfront) también
-      // se pagan al investigar con una carta.
-      actions: 1 + (getLocation(state, here).investigateExtraActions ?? 0),
+      // FAQ 1.6: el motor suma los costes adicionales de investigar el Lugar (Waterfront).
+      actions: 1,
       provokes: true,
       costs: options.cost?.(self) ?? [],
       then: [
@@ -1330,29 +1329,26 @@ registerPlayerCard({
   reactions: (state, trigger, self) => {
     if (trigger.type !== 'skillTestEnded' || trigger.source !== self.id) return []
     if (trigger.kind !== 'fight' || self.exhausted || self.uses <= 0 || state.skillTest) return []
-    const enemy = trigger.enemy ? state.enemies[trigger.enemy] : undefined
-    const here = getInvestigator(state, self.owner).location
-    if (!enemy || enemy.location !== here) return []
-    return [
-      {
-        key: `${self.id}:second`,
-        investigator: self.owner,
-        label: 'ability.twinSecond',
-        params: { enemy: enemy.name },
-        then: [
-          spendUse(self),
-          { type: 'ExhaustAsset', asset: self.id },
-          {
-            type: 'BeginSkillTest',
-            investigator: self.owner,
-            skill: 'agility',
-            difficulty: enemy.fight,
-            modifier: 1,
-            kind: { type: 'fight', enemy: enemy.id, extraDamage: 1 },
-          },
-        ],
-      },
-    ]
+    // Es otra acción de Luchar: puede ir a cualquier enemigo, también si el primero cayó.
+    return attackable(state, self.owner).map((enemy) => ({
+      key: `${self.id}:second`,
+      investigator: self.owner,
+      label: 'ability.twinSecond',
+      params: { enemy: enemy.name },
+      target: { type: 'enemy', id: enemy.id },
+      then: [
+        spendUse(self),
+        { type: 'ExhaustAsset', asset: self.id },
+        {
+          type: 'BeginSkillTest',
+          investigator: self.owner,
+          skill: 'agility',
+          difficulty: enemy.fight,
+          modifier: 1,
+          kind: { type: 'fight', enemy: enemy.id, extraDamage: 1 },
+        },
+      ],
+    }))
   },
 })
 

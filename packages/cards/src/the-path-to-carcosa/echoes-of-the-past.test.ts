@@ -665,14 +665,14 @@ describe('Echoes of the Past: resolutions', () => {
     )
   })
 
-  it('R2: Doubt and 2 tablets; R3: 2 tablets and the Tattered Cloak is optional', () => {
+  it('R2: Doubt and 2 elder things (FAQ 1.1); R3: 2 tablets and the Tattered Cloak is optional', () => {
     const r2 = campaignGame()
     const next2 = finishScenario(
       r2.campaign,
       readAll(end(r2.state, { type: 'resolution', resolution: 2 })),
     )
     expect(carcosaCount(next2.log, 'doubt')).toBe(1)
-    expect(next2.log.chaosTokens).toEqual(['tablet', 'tablet'])
+    expect(next2.log.chaosTokens).toEqual(['elderThing', 'elderThing'])
     const r3 = campaignGame()
     let done = end(r3.state, { type: 'resolution', resolution: 3 })
     done = readAll(done, (ls) => Math.max(0, ls.indexOf('choice.echoes.nobody')))

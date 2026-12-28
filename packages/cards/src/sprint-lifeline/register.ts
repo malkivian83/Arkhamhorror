@@ -64,6 +64,7 @@ export function registerSprintLifeline(code: string) {
     registerAdvancedCard({
       code,
       investigateAction: true,
+      investigatesElsewhere: true,
       additionalPlayActions: 1,
       canPlay: (s, by) => destinations(s, by, {}).length > 0,
       play: (s, by) => next(s, by, {}),

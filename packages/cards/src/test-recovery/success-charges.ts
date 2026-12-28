@@ -1,5 +1,5 @@
 // RR: Skill Tests ST.7, Uses, Instead, Additional Actions, Costs.
-import { getInvestigator, playerCardBehavior, registerPlayerCard, type Message } from '@lcg/engine'
+import { type Message } from '@lcg/engine'
 import { registerBasicAsset } from '../basic-abilities/register'
 import { ask, cardName, continuation } from '../dunwich-pilot/effects'
 import { margin, ownTurn } from './helpers'
@@ -72,19 +72,5 @@ export function registerCharges(code: string): boolean {
       },
     }),
   )
-  const b = playerCardBehavior(code)!,
-    abilities = b.abilities!
-  registerPlayerCard({
-    ...b,
-    abilities: (s, a, by) =>
-      abilities(s, a, by).map((o) => ({
-        ...o,
-        actions:
-          o.actions +
-          (spec.action === 'investigate'
-            ? (s.locations[getInvestigator(s, by).location ?? '']?.investigateExtraActions ?? 0)
-            : 0),
-      })),
-  })
   return true
 }

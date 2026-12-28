@@ -59,7 +59,7 @@ export function registerCombat(code: string): boolean {
         abilities(s, a, by).flatMap((o) => {
           const i = getInvestigator(s, by),
             extra = getLocation(s, i.location!).investigateExtraActions ?? 0
-          if (o.actions > 0) return [{ ...o, actions: o.actions + extra }]
+          if (o.actions > 0) return [o]
           if (extra && (s.activeTurn !== by || i.actionsRemaining < extra)) return []
           const then = Array.from({ length: extra }).reduce<Message[]>(
             (then) => [{ type: 'SpendAdditionalAction', investigator: by, then }],
