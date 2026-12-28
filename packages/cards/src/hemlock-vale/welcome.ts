@@ -499,6 +499,7 @@ export const setAsideOnDiscard = (
         { type: 'RemoveAssetFromGame', asset: self.id, leavingResolved: true },
         // Rachel y Gideon dan ranuras mientras los controlas.
         { type: 'CheckSlots', investigator: self.owner },
+        { type: 'SetScenarioMeta', key: `leftPlay:${self.code}`, value: 1 },
       ]
     : null
 

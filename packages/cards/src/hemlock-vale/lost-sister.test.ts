@@ -3,6 +3,7 @@ import {
   dispatch,
   emptyCampaignLog,
   newValley,
+  playerCardBehavior,
   scenarioBehavior,
   type GameState,
 } from '@lcg/engine'
@@ -48,7 +49,6 @@ const run = (state: GameState): GameState => {
 }
 const send = (state: GameState, key: string, data: Record<string, string | number> = {}) =>
   run(dispatch(state, { type: 'ScenarioSpecific', key, data }))
-const behavior = () => scenarioBehavior(LOST_SISTER)!
 /** Resuelve solo las preguntas de la preparación (quién controla a cada habitante). */
 const settle = (state: GameState): GameState => {
   let next = state
@@ -66,6 +66,8 @@ const hybrid = (state: GameState) =>
   )!
 
 // Guía, p. 24.
+const quietly = (state: GameState): GameState => ({ ...state, pending: null, queue: [] })
+
 describe('La hermana perdida: preparación', () => {
   it('pone Akwan y tres Cavernas sin revelar a los lados y debajo; el resto forma el mazo', () => {
     const game = start()
@@ -131,19 +133,36 @@ describe('La hermana perdida: Lugares Oscuros', () => {
 
   it('Helen da +1 [combat] fuera de lo Oscuro y +1 [agility] en lo Oscuro', () => {
     const game = settle(start('night'))
-    const owner = Object.values(game.assets).find((a) => a.code === SISTER.helenPeters)!.owner
-    const test = (skill: string) =>
-      ({ investigator: owner, skill }) as unknown as Parameters<
-        NonNullable<ReturnType<typeof behavior>['skillModifier']>
-      >[1]
-    expect(behavior().skillModifier!(game, test('combat'))).toBe(1)
-    expect(behavior().skillModifier!(game, test('agility'))).toBe(0)
+    const helen = Object.values(game.assets).find((a) => a.code === SISTER.helenPeters)!
+    const owner = helen.owner
+    const bonus = (state: GameState, skill: string) =>
+      playerCardBehavior(SISTER.helenPeters)!.skillModifier!(state, helen, {
+        investigator: owner,
+        skill,
+      } as never)
+    expect(bonus(game, 'combat')).toBe(1)
+    expect(bonus(game, 'agility')).toBe(0)
     const dark = cavernAt(game, 6, 7)!.id
     const moved = {
       ...game,
       investigators: game.investigators.map((i) => (i.id === owner ? { ...i, location: dark } : i)),
     }
-    expect(behavior().skillModifier!(moved, test('agility'))).toBe(1)
+    expect(bonus(moved, 'agility')).toBe(1)
+    // Su reacción es de la carta: funciona en cualquier escenario.
+    const at = dispatch(quietly(moved), {
+      type: 'SpawnEnemy',
+      card: limulusLight,
+      location: dark,
+      engageWith: null,
+    })
+    const react = playerCardBehavior(SISTER.helenPeters)!.reactions!
+    const trigger = { type: 'afterMove', investigator: owner } as never
+    expect(react(quietly(at), trigger, helen).map((r) => r.key)).toEqual(
+      Object.values(at.enemies).some((e) => e.location === dark && !e.traits?.includes('Elite'))
+        ? [`${helen.id}:evade`]
+        : [],
+    )
+    expect(react(quietly(at), trigger, { ...helen, exhausted: true })).toEqual([])
   })
 })
 

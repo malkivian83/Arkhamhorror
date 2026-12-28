@@ -53,6 +53,8 @@ registerPlayerCards([
     cost: 1,
     slots: ['accessory'],
     traits: ['Item', 'Charm', 'Blessed'],
+    fast: true,
+    sanity: 2,
   },
 ])
 

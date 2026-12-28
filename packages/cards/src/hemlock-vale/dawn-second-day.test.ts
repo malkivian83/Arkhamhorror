@@ -1,7 +1,16 @@
-import { createGame, dispatch, emptyCampaignLog, newValley, type GameState } from '@lcg/engine'
+import {
+  createGame,
+  dispatch,
+  emptyCampaignLog,
+  newValley,
+  playerCardBehavior,
+  playerCardDef,
+  type GameState,
+} from '@lcg/engine'
 import { choose, testInvestigator, throughSetup } from '@lcg/engine/testing'
 import { describe, expect, it } from 'vitest'
 import { DAWN, DAWN_SECOND_DAY, dawnSecondDay } from './dawn-second-day'
+import { WORRY_ROCK } from './first-evening'
 import { VALE } from './vale-locations'
 import { RESIDENTS } from './welcome'
 
@@ -97,5 +106,53 @@ describe('Alba del segundo día', () => {
     )
     expect(game.outcome).toMatchObject({ type: 'resolution', resolution: 1 })
     expect(game.campaignLog?.valley?.route?.length).toBe(1)
+  })
+})
+
+describe('Alba del segundo día: cartas de historia', () => {
+  it('la Muñeca de hojas de maíz convierte una calavera en Símbolo arcano', () => {
+    const game = quiet(start())
+    const held = quiet(
+      dispatch(game, { type: 'PutAssetIntoPlay', investigator: 'a', code: DAWN.cornHuskDoll }),
+    )
+    const doll = Object.values(held.assets).find((a) => a.code === DAWN.cornHuskDoll)!
+    expect(doll.uses).toBe(3)
+    const revealing = (face: 'skull' | 'tablet') =>
+      playerCardBehavior(DAWN.cornHuskDoll)!.reactions!(
+        {
+          ...held,
+          skillTest: { revealing: { token: face, face } } as unknown as GameState['skillTest'],
+        },
+        { type: 'whenRevealChaosToken', investigator: 'b', token: face },
+        doll,
+      )
+    expect(revealing('tablet')).toHaveLength(0)
+    expect(revealing('skull')[0]!.then).toContainEqual({
+      type: 'TreatRevealedTokenAs',
+      token: 'elderSign',
+    })
+    expect(playerCardDef(DAWN.cornHuskDoll)?.health).toBe(1)
+    expect(playerCardDef(WORRY_ROCK)).toMatchObject({ fast: true, sanity: 2 })
+  })
+
+  it('puede jugarse la carta que se acaba de robar', () => {
+    const game = quiet(start())
+    const empty = {
+      ...game,
+      investigators: game.investigators.map((i) => ({ ...i, hand: [], resources: 9 })),
+    }
+    const card = '01016'
+    const drawn = {
+      ...empty,
+      investigators: empty.investigators.map((i) => ({ ...i, deck: [card, ...i.deck] })),
+      queue: [],
+    }
+    const first = dispatch(drawn, { type: 'DrawCards', investigator: 'a', amount: 1 })
+    const ask = dispatch(first, {
+      type: 'ScenarioSpecific',
+      key: 'playDrawn',
+      data: { investigator: 'a', traits: 'Weapon', assetsOnly: false },
+    })
+    expect(ask.pending?.question.choices.some((c) => c.params?.card)).toBe(true)
   })
 })

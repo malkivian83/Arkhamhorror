@@ -277,3 +277,128 @@ describe('La hondonada retorcida: apariciones, Farol y Habitantes', () => {
     },
   )
 })
+
+describe('La hondonada retorcida: persecución, Lugares y final', () => {
+  const chase = (state: GameState, list: object[]): GameState => ({
+    ...state,
+    scenarioMeta: { ...state.scenarioMeta, pursuit: JSON.stringify(list) },
+  })
+  const base = () => quiet(settle(start(['a', 'b'])))
+  const neighbour = (game: GameState) => Object.values(game.locations).find((l) => !l.revealed)!
+
+  it('la oscuridad final lleva a R2 aunque alguien haya desistido', () => {
+    const game = base()
+    const left = {
+      ...game,
+      investigators: game.investigators.map((i) =>
+        i.id === 'b' ? { ...i, eliminated: true, resigned: true } : i,
+      ),
+      agendas: game.agendas,
+      agendaIndex: game.agendas.length - 1,
+      scenarioMeta: { ...game.scenarioMeta, darkness: 5 },
+    }
+    const done = run(dispatch(left, { type: 'AdvanceAgenda' }))
+    expect(done.outcome).toEqual({ type: 'resolution', resolution: 2 })
+    expect(done.campaignLog!.investigators.a!.physicalTrauma).toBe(1)
+  })
+
+  it('la Arboleda de setas hace atacar al perseguidor sin sacarlo de la persecución', () => {
+    const list = [{ card: { ...stalkingHybrid, damage: 1, horror: 0 }, damage: 1, doom: 0 }]
+    const game = chase(base(), list)
+    const next = send(game, 'pursuerAt', {
+      stat: 'evade',
+      location: game.investigators[0]!.location!,
+      engage: 'a',
+      attack: 1,
+    })
+    expect(next.investigators[0]!.damage).toBe(1)
+    expect(pursuit(next)).toEqual(list)
+    expect(Object.keys(next.enemies)).toEqual(Object.keys(game.enemies))
+  })
+
+  it('un Enemigo vuelve de la persecución con su daño, su perdición y su maleza', () => {
+    const game = base()
+    const location = game.investigators[0]!.location!
+    const spawned = run(
+      dispatch(game, { type: 'SpawnEnemy', card: stalkingHybrid, location, engageWith: null }),
+    )
+    const id = Object.values(spawned.enemies).find((e) => e.code === stalkingHybrid.code)!.id
+    const marked = {
+      ...spawned,
+      enemies: { ...spawned.enemies, [id]: { ...spawned.enemies[id]!, damageTaken: 1, doom: 2 } },
+      scenarioMeta: { ...spawned.scenarioMeta, [`overgrowth:${id}`]: 3 },
+    }
+    const chasing = send(marked, 'toPursuit', { enemy: id })
+    expect(pursuit(chasing)).toHaveLength(1)
+    const back = send(chasing, 'pursuerAt', { stat: 'health', location, engage: '' })
+    const again = Object.values(back.enemies).find((e) => e.code === stalkingHybrid.code)!
+    expect(pursuit(back)).toHaveLength(0)
+    expect(again).toMatchObject({ damageTaken: 1, doom: 2 })
+    expect(back.scenarioMeta?.[`overgrowth:${again.id}`]).toBe(3)
+  })
+
+  it('la Marisma envenenada solo ofrece dañar a los Aliados si controlas alguno', () => {
+    const game = base()
+    const marsh = {
+      ...neighbour(game),
+      id: HOLLOW.poisonedMarsh,
+    }
+    const table = { ...game, assets: {}, locations: { ...game.locations, [marsh.id]: marsh } }
+    const reveal = (state: GameState) =>
+      dispatch(state, {
+        type: 'Forced',
+        trigger: { type: 'afterRevealLocation', location: marsh.id, investigator: 'a' },
+      })
+    const choices = (state: GameState) => state.pending!.question.choices.map((c) => c.label)
+    // Sin Aliados solo queda el daño directo, que se resuelve sin preguntar.
+    const hurt = reveal(table)
+    expect(hurt.pending).toBeNull()
+    expect(hurt.investigators[0]!.damage).toBe(1)
+    const helped = quiet(
+      dispatch(table, {
+        type: 'PutAssetIntoPlay',
+        investigator: 'a',
+        code: HOLLOW.bertieMusgrave,
+      }),
+    )
+    expect(choices(reveal(helped))).toContain('choice.hemlockVale.alliesTakeDamage')
+  })
+
+  it('al mirar un Lugar solo se ve su nombre real después de elegirlo', () => {
+    const game = base()
+    const [there, other] = Object.values(game.locations).filter((l) => !l.revealed) as [
+      GameState['locations'][string],
+      GameState['locations'][string],
+    ]
+    const options = `${there.id},${other.id}`
+    const ask = dispatch(game, {
+      type: 'ScenarioSpecific',
+      key: 'peek',
+      data: { investigator: 'a', options },
+    })
+    expect(ask.pending!.question.choices[0]!.params).toEqual({ location: 'Western Woods' })
+    const seen = choose(ask, 'choice.location', { location: 'Western Woods' })
+    const labels = seen.pending!.question.choices.map((c) => c.label)
+    expect(labels).toEqual(['choice.hemlockVale.moveThere', 'choice.skip'])
+    expect(seen.pending!.question.choices[0]!.params).toEqual({ location: there.name })
+    const look = dispatch(game, {
+      type: 'ScenarioSpecific',
+      key: 'look',
+      data: { investigator: 'a', options: there.id },
+    })
+    expect(look.pending!.question.choices.map((c) => c.params)).toEqual([{ location: there.name }])
+    // Solo el Farol ignora los efectos Obligado, y solo durante ese movimiento.
+    const lantern = choose(
+      dispatch(game, {
+        type: 'ScenarioSpecific',
+        key: 'peek',
+        data: { investigator: 'a', options, ignore: 1 },
+      }),
+      'choice.location',
+      { location: 'Western Woods' },
+    )
+    const moved = run(lantern)
+    expect(moved.investigators[0]!.location).toBe(there.id)
+    expect(moved.scenarioMeta?.[`ignoreReveal:${there.id}`]).toBe(0)
+  })
+})

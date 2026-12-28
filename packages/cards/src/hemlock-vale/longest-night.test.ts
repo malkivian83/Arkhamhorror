@@ -316,3 +316,37 @@ describe('Códice y Lugares', () => {
     expect(next.encounterDeck.filter((c) => c.code === fire.code)).toHaveLength(1)
   })
 })
+
+describe('La noche más larga: fuego y retirada', () => {
+  it('¡Fuego! también daña a los cautivos', () => {
+    const game = cleared(start())
+    const held = captives(game)!
+    const at = held.placement.type === 'location' ? held.placement.location : ''
+    const burning: GameState = {
+      ...game,
+      treacheries: {
+        f: { ...fire, id: 'f', placement: { type: 'location', location: at } },
+      },
+    }
+    const ended = run(dispatch(burning, { type: 'Forced', trigger: { type: 'roundEnds' } }))
+    expect(captives(ended)!.damage).toBe(1)
+  })
+
+  it('el sacrificio causa trauma a quien se retiró, no a quien fue derrotado', () => {
+    const game = cleared(start())
+    const mental = (resigned: boolean) => {
+      const out = {
+        ...game,
+        investigators: game.investigators.map((i) =>
+          i.id === 'b' ? { ...i, eliminated: true, resigned } : i,
+        ),
+      }
+      let next = dispatch({ ...out, doom: 10 }, { type: 'CheckAgenda' })
+      // Sin habitantes, el sacrificio se resuelve sin preguntar.
+      next = run(next)
+      return Object.values(next.campaignLog!.investigators).map((i) => i.mentalTrauma)
+    }
+    expect(mental(true)).toEqual([1, 1])
+    expect(mental(false)).toEqual([1, 0])
+  })
+})

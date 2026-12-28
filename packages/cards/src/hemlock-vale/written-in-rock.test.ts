@@ -7,7 +7,7 @@ import {
   scenarioBehavior,
   type GameState,
 } from '@lcg/engine'
-import { testInvestigator, throughSetup, choose } from '@lcg/engine/testing'
+import { choose, ghoul, testInvestigator, throughSetup } from '@lcg/engine/testing'
 import { describe, expect, it } from 'vitest'
 import { currentScenario, newCampaign, startScenario } from '../campaign'
 import { RESIDENTS } from './welcome'
@@ -278,5 +278,52 @@ describe('Escrito en la roca: Puesto de control', () => {
       investigators: game.investigators.map((i) => ({ ...i, location: ROCK.controlStation })),
     }
     expect(swap(there)).toBeUndefined()
+  })
+})
+
+describe('Escrito en la roca: Puente, Bestia y los Atwood', () => {
+  it('el velo del Puente férreo es su columna', () => {
+    const game = quiet(start())
+    const bridge = { ...game.locations[ROCK.controlStation]!, id: RAIL.railBridge }
+    const shroud = scenarioBehavior(WRITTEN_IN_ROCK)!.shroudModifier!
+    expect(shroud(game, { ...bridge, position: [4, 2] })).toBe(4)
+    expect(shroud(game, { ...bridge, position: [2, 4] })).toBe(2)
+  })
+
+  it('un Atwood derrotado queda apartado: R3 en vez de R5', () => {
+    const game = { ...quiet(start('day', 2)), placedAssets: {}, assets: {}, scenarioMeta: {} }
+    expect(exitResolution(game)).toBe(5)
+    const code = RESIDENTS.simeonAtwood.code
+    const held = quiet(dispatch(game, { type: 'PutAssetIntoPlay', investigator: 'a', code }))
+    expect(exitResolution(held)).toBe(1)
+    const asset = Object.values(held.assets).find((a) => a.code === code)!
+    const hurt = dispatch(held, { type: 'DamageAsset', asset: asset.id, damage: 9, horror: 0 })
+    expect(hurt.assets[asset.id]).toBeUndefined()
+    expect(exitResolution(hurt)).toBe(3)
+  })
+
+  it('la Bestia subterránea agotada no se prepara esta ronda', () => {
+    const game = quiet(start())
+    const location = game.investigators[0]!.location!
+    const beast = {
+      ...ghoul,
+      id: 'beast',
+      code: RAIL.subterraneanBeast,
+      maxHealth: 5,
+      damageTaken: 0,
+      location,
+      engagedWith: null,
+      exhausted: false,
+    }
+    const table = {
+      ...game,
+      activeTurn: 'a',
+      enemies: { beast },
+      investigators: game.investigators.map((i) => ({ ...i, clues: 2 })),
+    }
+    const ability = availableAbilities(table, 'a').find((x) => x.key === 'beast:exhaust')!
+    const used = ability.then.reduce((s, m) => dispatch(s, m), table as GameState)
+    expect(used.enemies.beast!.exhausted).toBe(true)
+    expect(dispatch(used, { type: 'ReadyAll' }).enemies.beast!.exhausted).toBe(true)
   })
 })

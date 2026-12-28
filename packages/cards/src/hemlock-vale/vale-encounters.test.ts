@@ -1,13 +1,16 @@
 import {
+  assetBehavior,
   createGame,
   dispatch,
   emptyCampaignLog,
   newValley,
   scenarioBehavior,
+  treacheryBehavior,
   type GameState,
 } from '@lcg/engine'
 import { testInvestigator, throughSetup, choose } from '@lcg/engine/testing'
 import { describe, expect, it } from 'vitest'
+import './dawn-second-day'
 import { HEMLOCK_HOUSE, hemlockHouse, HOUSE } from './hemlock-house'
 import { miasmaticShadow, VALE_CODES } from './vale-encounters'
 
@@ -122,4 +125,37 @@ describe('Encuentros del Valle', () => {
     const ended = run(dispatch(withCard, { type: 'Forced', trigger: { type: 'roundEnds' } }))
     expect(ended.treacheries.t1).toBeUndefined()
   })
+})
+
+it('Podredumbre fúngica deja en blanco la carta a la que está vinculada', () => {
+  const held = dispatch(start(), {
+    type: 'PutAssetIntoPlay',
+    investigator: 'a',
+    code: '10714',
+  })
+  const doll = Object.values(held.assets).find((x) => x.code === '10714')!
+  expect(assetBehavior(held, doll)?.reactions).toBeDefined()
+  const rot = {
+    id: 'rot',
+    kind: 'treachery' as const,
+    code: VALE_CODES.fungalRot,
+    name: 'Fungal Rot',
+    traits: ['Hazard', 'Blight'],
+    keywords: [],
+    placement: { type: 'threatArea' as const, investigator: 'a' },
+  }
+  const rotted = run(
+    dispatch(
+      { ...held, treacheries: { rot } },
+      { type: 'ScenarioSpecific', key: 'vale:attach', data: { treachery: 'rot', asset: doll.id } },
+    ),
+  )
+  expect(assetBehavior(rotted, doll)?.reactions).toBeUndefined()
+})
+
+it('Fulgor empíreo de día descarta 2 cartas aunque la mano haya cambiado', () => {
+  const [test] = treacheryBehavior('10730')!.revelation!(start('day'), 'a', {} as never)
+  expect(JSON.stringify(test)).toContain(
+    '"type":"ChooseDiscardFromHand","investigator":"a","amount":2',
+  )
 })

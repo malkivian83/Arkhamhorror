@@ -174,3 +174,57 @@ describe('La cosa de las profundidades: resoluciones', () => {
     )
   })
 })
+
+describe('La cosa de las profundidades: fichas y River', () => {
+  it('al hundirse el centro se descartan sus fichas', () => {
+    const game = quiet(settle(start()))
+    const center = at(game, CENTER)
+    const loaded = {
+      ...game,
+      locations: { ...game.locations, [center.id]: { ...center, clues: 3, doom: 1, resources: 2 } },
+    }
+    const sunk = at(send(loaded, 'nearMiss'), CENTER)
+    expect(sunk.clues).toBe(0)
+    expect(sunk.doom ?? 0).toBe(0)
+    expect(sunk.resources ?? 0).toBe(0)
+  })
+
+  it('R3: el trauma alcanza también a quien ya había sido eliminado', () => {
+    const game = quiet(settle(start()))
+    const out = {
+      ...game,
+      investigators: game.investigators.map((i) => (i.id === 'b' ? { ...i, eliminated: true } : i)),
+    }
+    expect(send(out, 'resolution', { r: 3 }).campaignLog!.investigators.b!.mentalTrauma).toBe(1)
+  })
+
+  it('River baja su relación en R5 aunque su portador fuera derrotado antes', () => {
+    const game = quiet(settle(start('day', 2)))
+    const valley = game.campaignLog!.valley!
+    const base = {
+      ...game,
+      campaignLog: {
+        ...game.campaignLog!,
+        valley: {
+          ...valley,
+          residents: {
+            ...valley.residents,
+            riverHawthorne: {
+              ...valley.residents.riverHawthorne,
+              level: 3,
+              notes: ['riverAskedForHelp'],
+            },
+          },
+        },
+      },
+    }
+    const river = Object.values(base.placedAssets!)[0]!
+    const held = run(
+      dispatch(base, { type: 'TakeControlOfPlaced', placed: river.id, investigator: 'b' }),
+    )
+    const lost = run(dispatch(held, { type: 'DefeatInvestigator', investigator: 'b' }))
+    const level = (s: GameState) => s.campaignLog!.valley!.residents.riverHawthorne.level
+    expect(level(send(lost, 'resolution', { r: 5 }))).toBe(2)
+    expect(level(send(base, 'resolution', { r: 5 }))).toBe(3)
+  })
+})
