@@ -181,7 +181,16 @@ export interface OnlineGame {
   tableStats?: OnlineTableStats
   ownInvestigator?: string
   /** Who owns the lobby and who sits where, to hand it over or close it (doc 100, S4). */
-  room?: { owner: boolean; members: { user: string; investigator: string | null }[] }
+  room?: {
+    owner: boolean
+    members: {
+      user: string
+      investigator: string | null
+      self?: boolean
+      /** Left the started game: the owner plays this investigator. */
+      absent?: boolean
+    }[]
+  }
   canFinish?: boolean
   campaign?: OnlineCampaignView
   revision: number

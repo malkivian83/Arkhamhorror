@@ -83,8 +83,25 @@ function dismissRules() {
 }
 /** The owner can hand the lobby over or close it during the game too (doc 100, S4). */
 const others = computed(() =>
-  (state.value?.room?.members ?? []).filter((m) => m.investigator !== state.value?.ownInvestigator),
+  (state.value?.room?.members ?? []).filter((m) => !m.self && !m.absent),
 )
+const away = computed(() => !!state.value?.room?.members.find((m) => m.self)?.absent)
+const memberName = (member: { user: string; investigator: string | null }) =>
+  member.investigator ? localName(cardName(member.investigator)) : member.user
+/** Absences (doc 100, S4): leave, come back, or the owner plays someone's investigator. */
+async function seatChange(path: 'leave' | 'return' | 'kick', question?: string, user?: string) {
+  if (!state.value || (question && !confirm(question))) return
+  try {
+    await api(
+      `/online/lobbies/${props.room}/${path}`,
+      'POST',
+      path === 'return' ? {} : { revision: state.value.revision, ...(user ? { user } : {}) },
+    )
+  } catch {
+    error.value = 'generic'
+  }
+  await refresh()
+}
 async function transferRoom(user: string) {
   if (!state.value || !confirm(t('online.room.transferConfirm'))) return
   try {
@@ -155,6 +172,22 @@ onBeforeUnmount(() => {
       }}</span>
       <button type="button" @click="dismissRules">{{ t('online.room.dismiss') }}</button>
     </div>
+    <div v-if="away" class="rules-update" role="status">
+      <span>{{ t('online.room.away') }}</span>
+      <button type="button" :disabled="busy" @click="seatChange('return')">
+        {{ t('online.room.comeBack') }}
+      </button>
+    </div>
+    <details v-else-if="state?.room && !state.room.owner" class="room-menu">
+      <summary>{{ t('online.room.title') }}</summary>
+      <button
+        type="button"
+        :disabled="busy"
+        @click="seatChange('leave', t('online.room.leaveGameConfirm'))"
+      >
+        {{ t('online.room.leaveGame') }}
+      </button>
+    </details>
     <details v-if="state?.room?.owner" class="room-menu">
       <summary>{{ t('online.room.title') }}</summary>
       <button
@@ -164,11 +197,22 @@ onBeforeUnmount(() => {
         :disabled="busy"
         @click="transferRoom(member.user)"
       >
-        {{
-          t('online.room.transferTo', {
-            name: member.investigator ? localName(cardName(member.investigator)) : member.user,
-          })
-        }}
+        {{ t('online.room.transferTo', { name: memberName(member) }) }}
+      </button>
+      <button
+        v-for="member in others"
+        :key="`play-${member.user}`"
+        type="button"
+        :disabled="busy"
+        @click="
+          seatChange(
+            'kick',
+            t('online.room.playForConfirm', { name: memberName(member) }),
+            member.user,
+          )
+        "
+      >
+        {{ t('online.room.playFor', { name: memberName(member) }) }}
       </button>
       <button type="button" class="quiet" :disabled="busy" @click="closeRoom">
         {{ t('online.room.close') }}

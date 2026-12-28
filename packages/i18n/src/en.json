@@ -9644,6 +9644,12 @@
   "online": {
     "room": {
       "title": "Lobby",
+      "leaveGame": "Leave the game",
+      "leaveGameConfirm": "Leave the game? The host will play your investigator. You can come back at any time with the same link.",
+      "playFor": "Play for {name}",
+      "playForConfirm": "Play for {name}? You will see their hand and make their decisions until that player comes back.",
+      "away": "The host is playing your investigator.",
+      "comeBack": "Return to the game",
       "leave": "Leave the lobby",
       "kick": "Remove",
       "transfer": "Hand over the lobby",
@@ -9716,6 +9722,7 @@
     "nextStage": "The game is saved. Online game decisions and the game board will be available in the next release.",
     "errors": {
       "too_many_lobbies": "You already have 10 lobbies. Close one to create another.",
+      "seat_absent": "That player has left the game.",
       "owner_cannot_leave": "The lobby owner cannot leave: hand it over or close it.",
       "generic": "The operation could not be completed. Please try again.",
       "network": "Could not connect. You can try again.",

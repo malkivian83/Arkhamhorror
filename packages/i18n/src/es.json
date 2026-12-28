@@ -9644,6 +9644,12 @@
   "online": {
     "room": {
       "title": "Sala",
+      "leaveGame": "Dejar la partida",
+      "leaveGameConfirm": "¿Dejar la partida? El anfitrión jugará tu investigador. Podrás volver cuando quieras con el mismo enlace.",
+      "playFor": "Jugar por {name}",
+      "playForConfirm": "¿Jugar por {name}? Verás su mano y tomarás sus decisiones hasta que esa persona vuelva.",
+      "away": "El anfitrión está jugando tu investigador.",
+      "comeBack": "Volver a la partida",
       "leave": "Salir de la sala",
       "kick": "Expulsar",
       "transfer": "Ceder la sala",
@@ -9716,6 +9722,7 @@
     "nextStage": "La partida está guardada. Las decisiones y la mesa de juego online estarán disponibles en la siguiente entrega.",
     "errors": {
       "too_many_lobbies": "Ya tienes 10 salas. Cierra alguna para crear otra.",
+      "seat_absent": "Esa persona ha dejado la partida.",
       "owner_cannot_leave": "Quien crea la sala no puede salir: cédela o ciérrala.",
       "generic": "No se pudo completar la operación. Vuelve a intentarlo.",
       "network": "No se pudo conectar. Puedes volver a intentarlo.",

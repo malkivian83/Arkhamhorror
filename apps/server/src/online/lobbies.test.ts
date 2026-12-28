@@ -17,10 +17,14 @@ const deck = (key: 'joe' | 'daniela' | 'marie' | 'marie2025') => ({
 // Transactional adapter for service tests. Real MySQL locking is tested separately.
 function memory() {
   const data = new Map<string, string>()
+  /** Accounts already removed; the owner column references `users`, as in migration 004. */
+  const deleted = new Set<string>()
   let tail = Promise.resolve()
   const db = {
     rows: async (sql: string, args: string[]) => {
       const lobbies = [...data.values()].map((payload) => JSON.parse(payload) as Lobby)
+      if (sql.includes('FROM users'))
+        return args.filter((id) => !deleted.has(id)).map((id) => ({ id }))
       if (sql.includes('COUNT(*)'))
         return [{ count: lobbies.filter((l) => l.owner === args[0]).length }]
       if (sql.includes('JSON_CONTAINS'))
@@ -31,7 +35,10 @@ function memory() {
       if (sql.startsWith('INSERT')) data.set(args[0]!, args[2]!)
       else if (sql.includes('updated_at')) return
       else if (sql.startsWith('DELETE')) data.delete(args[0]!)
-      else data.set(args.at(-1)!, args[0]!)
+      else {
+        if (deleted.has(args[1]!)) throw new Error('foreign key: owner_id')
+        data.set(args.at(-1)!, args[0]!)
+      }
     },
     transaction: async <T>(run: (tx: Database) => Promise<T>) => {
       const previous = tail
@@ -52,7 +59,7 @@ function memory() {
       }
     },
   }
-  return { db: db as unknown as Database, data }
+  return { db: db as unknown as Database, data, deleted }
 }
 
 describe('private online lobbies', () => {
@@ -1211,7 +1218,7 @@ describe('private online lobbies', () => {
 
 describe('rules updates and lobby lifecycle (doc 100, S3 and S4)', () => {
   async function playing() {
-    const { db, data } = memory(),
+    const { db, data, deleted } = memory(),
       service = new LobbyService(db)
     let lobby = await service.create('host')
     const invite = await service.invite(lobby.id, 'host')
@@ -1236,7 +1243,7 @@ describe('rules updates and lobby lifecycle (doc 100, S3 and S4)', () => {
         choice: Math.max(0, resource),
       })
     }
-    return { service, data, id: lobby.id, stored, store, decideOnce }
+    return { service, data, deleted, id: lobby.id, stored, store, decideOnce }
   }
   const oldRules = (lobby: Lobby): Lobby => ({
     ...lobby,
@@ -1336,6 +1343,108 @@ describe('rules updates and lobby lifecycle (doc 100, S3 and S4)', () => {
     expect((await service.game(id, 'friend')).room).toMatchObject({ owner: true })
     await expect(service.close(id, 'host')).rejects.toMatchObject({ code: 'not_owner' })
     await service.close(id, 'friend')
+    expect(data.has(id)).toBe(false)
+  })
+
+  /** Decides as `user` the pending question, whoever's investigator it is for. */
+  const decideAs = (service: LobbyService, lobby: Lobby, user: string) =>
+    service.decide(lobby.id, user, {
+      commandId: randomUUID(),
+      revision: lobby.revision,
+      questionId: String(lobby.revision),
+      choice: Math.max(
+        0,
+        lobby.game!.pending!.question.choices.findIndex((c) => c.label === 'action.endTurn'),
+      ),
+    })
+
+  it('the owner plays for a player who left a started game until they come back', async () => {
+    const { service, id, stored } = await playing()
+    const [joe, daniela] = ['host', 'friend'].map((m) => stored().decks![m]!.investigator)
+    await expect(service.leave(id, 'host', stored().revision)).rejects.toMatchObject({
+      code: 'owner_cannot_leave',
+    })
+    await service.leave(id, 'friend', stored().revision)
+    expect((await service.game(id, 'host')).room!.members).toEqual([
+      { user: 'host', investigator: joe, self: true },
+      { user: 'friend', investigator: daniela, absent: true },
+    ])
+    const acted = new Set<string>()
+    for (let n = 0; n < 40 && acted.size < 2; n++) {
+      const lobby = stored()
+      const decider = lobby.game!.pending!.investigator
+      const view = await service.game(id, 'host')
+      expect(view.ownInvestigator).toBe(decider)
+      expect(view.pending!.choices.length).toBeGreaterThan(0)
+      // Only that investigator's hand is shown, and the absent player sees neither.
+      expect(view.investigators.filter((i) => i.hand).map((i) => i.id)).toEqual([decider])
+      const outside = await service.game(id, 'friend')
+      expect(outside.ownInvestigator).toBeUndefined()
+      expect(outside.investigators.some((i) => i.hand)).toBe(false)
+      await expect(decideAs(service, lobby, 'friend')).rejects.toMatchObject({
+        code: 'not_your_decision',
+      })
+      await decideAs(service, lobby, 'host')
+      acted.add(decider)
+    }
+    expect([...acted].sort()).toEqual([joe, daniela].sort())
+    await expect(service.transfer(id, 'host', stored().revision, 'friend')).rejects.toMatchObject({
+      code: 'seat_absent',
+    })
+    await service.comeBack(id, 'friend')
+    expect((await service.game(id, 'friend')).ownInvestigator).toBe(daniela)
+    for (let n = 0; n < 40 && stored().game!.pending!.investigator !== daniela; n++)
+      await decideAs(service, stored(), 'host')
+    await expect(decideAs(service, stored(), 'host')).rejects.toMatchObject({
+      code: 'not_your_decision',
+    })
+    await decideAs(service, stored(), 'friend')
+  })
+
+  it('between scenarios the owner readies the decks of absent members one by one', async () => {
+    const { service, id, stored, store } = await playing()
+    const lobby = stored()
+    lobby.game!.outcome = { type: 'resolution', resolution: 1 }
+    lobby.game!.pending = null
+    store(lobby)
+    await service.leave(id, 'friend', lobby.revision)
+    const send = async (user: string, action: OnlineProgressAction) =>
+      service.progress(id, user, {
+        ...action,
+        commandId: randomUUID(),
+        revision: stored().revision,
+      })
+    let view = await send('host', { action: 'finish' })
+    expect(view.ownInvestigator).toBe(lobby.decks!.host!.investigator)
+    await expect(send('friend', { action: 'ready', ready: true })).rejects.toMatchObject({
+      code: 'seat_absent',
+    })
+    view = await send('host', { action: 'ready', ready: true })
+    expect(view.ownInvestigator).toBe(lobby.decks!.friend!.investigator)
+    expect(view.campaign!.allReady).toBe(false)
+    view = await send('host', { action: 'ready', ready: true })
+    expect(view.campaign!.allReady).toBe(true)
+    await send('host', { action: 'next' })
+    expect(stored().intermission).toBe(false)
+  })
+
+  it('a started game never passes to an account that no longer exists', async () => {
+    const { service, id, data, deleted, stored, store } = await playing()
+    const three = stored()
+    store({ ...three, members: ['host', 'friend', 'third'] })
+    await service.handOver('friend')
+    deleted.add('friend')
+    expect(stored()).toMatchObject({ owner: 'host', absent: ['friend'] })
+    // Games left before absences were recorded are refused and repaired as well.
+    const { absent: _absent, ...older } = stored()
+    store(older)
+    await expect(service.transfer(id, 'host', stored().revision, 'friend')).rejects.toMatchObject({
+      code: 'seat_absent',
+    })
+    await service.handOver('host')
+    deleted.add('host')
+    expect(stored()).toMatchObject({ owner: 'third', absent: ['host', 'friend'] })
+    await service.handOver('third')
     expect(data.has(id)).toBe(false)
   })
 

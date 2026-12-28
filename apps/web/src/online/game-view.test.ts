@@ -242,3 +242,28 @@ it('renders the physical discard top without showing an event still resolving', 
   expect(html).toContain('/01050.')
   expect(html).not.toContain('/01088.')
 })
+
+it('offers to leave, come back, or play for a player according to who looks at the lobby', async () => {
+  const table = fixture()
+  const [mine, other] = table.investigators.map((i) => i.id) as [string, string]
+  const room = messages.es.online.room
+  const seat = (user: string, investigator: string) => ({ user, investigator })
+  mock.state!.room = {
+    owner: true,
+    members: [{ ...seat('host', mine), self: true }, seat('friend', other)],
+  }
+  expect(await render()).toContain(room.playFor.split('{')[0])
+  // While the owner plays the absent investigator, that member gets no further options.
+  mock.state!.ownInvestigator = other
+  mock.state!.room.members[1]!.absent = true
+  expect(await render()).not.toContain(room.playFor.split('{')[0])
+  mock.state!.room = {
+    owner: false,
+    members: [seat('host', mine), { ...seat('friend', other), self: true }],
+  }
+  expect(await render()).toContain(room.leaveGame)
+  mock.state!.room.members[1]!.absent = true
+  const away = await render()
+  expect(away).toContain(room.comeBack)
+  expect(away).not.toContain(room.leaveGame)
+})

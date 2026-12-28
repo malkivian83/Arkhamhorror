@@ -731,8 +731,10 @@ Siguen abiertos F8 y N4.
   - Cada jugador puede tener como máximo 10 salas propias.
   - Las salas sin cambios en 90 días se borran al crear otra (migración 006: `updated_at`).
   - La sala guarda solo los 100 últimos identificadores de orden.
-  - Sin resolver: un jugador que abandona a mitad de partida deja su investigador sin
-    nadie que decida por él.
+  - **Investigador abandonado · corregido (28/12/2026):** quien deja una partida empezada
+    conserva su asiento y el anfitrión juega su investigador hasta que vuelva. Lo mismo
+    ocurre si borra su cuenta. El anfitrión también puede asumirlo desde el menú «Sala». La
+    sala nunca pasa a una cuenta borrada.
 - **Revisión en el navegador (02/11/2026):**
   - La preparación de la partida cabe sin desplazamiento a 1366×900 y a 1280×720.
   - El reparto funcionaba, pero permitía planificar daño y horror sobre un apoyo que el daño
@@ -751,9 +753,7 @@ Sustituye a los órdenes sugeridos anteriores: lo demás está corregido en las 
 
 ### Recomendado, por orden
 
-1. **Investigador abandonado online.** Si un jugador sale a mitad de partida o borra su
-   cuenta, su investigador se queda sin nadie que decida y la partida se bloquea. Propuesta:
-   que el anfitrión pueda asignar ese investigador a otro miembro o decidir por él.
+1. **Investigador abandonado online:** corregido el 28/12/2026 (S4).
 2. **J1 · Corrección manual:** ajustar daño, horror, pistas, recursos, perdición y posición,
    con registro en el historial, para seguir jugando cuando una carta falle.
 3. **Fuzzer en la CI:** incorporar al repositorio las partidas aleatorias de la tercera
