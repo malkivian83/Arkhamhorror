@@ -17,6 +17,8 @@ import {
   chooseTransferHeir,
   currentInvestigator,
   replaceInvestigator,
+  replaceableMembers,
+  replacementOptions,
   sameInvestigatorTitle,
   type Campaign,
 } from '@lcg/cards'
@@ -53,6 +55,8 @@ export interface Lobby {
   encounterSetVariant?: OnlineLobby['encounterSetVariant']
   decks?: Record<string, OnlineDeck>
   ready?: string[]
+  /** Members who left a started game: the owner plays their investigators (doc 100, S4). */
+  absent?: string[]
   campaign?: Campaign
   game?: GameState
   commands?: Record<string, { user: string; signature: string }>
@@ -80,6 +84,47 @@ function remember(lobby: Lobby, id: string, entry: { user: string; signature: st
   lobby.commands = Object.fromEntries(
     [...Object.entries(lobby.commands ?? {}), [id, entry] as const].slice(-KEPT_COMMANDS),
   )
+}
+
+/** Seats a player decides for: their own and, for the owner, those of absent members. */
+export function seatsOf(lobby: Lobby, user: string): string[] {
+  const absent = lobby.absent ?? []
+  if (absent.includes(user)) return []
+  return lobby.owner === user ? [user, ...absent] : [user]
+}
+
+/**
+ * The one seat a player acts from now. The owner's view follows the pending question to an
+ * absent member's investigator and, between scenarios, visits each deck until it is ready.
+ */
+export function actingSeat(lobby: Lobby, user: string): string | undefined {
+  const seats = seatsOf(lobby, user)
+  if (seats.length < 2) return seats[0]
+  const investigator = (seat: string) => lobby.decks?.[seat]?.investigator
+  if (!lobby.intermission) {
+    const decides = lobby.game?.pending?.investigator
+    return seats.find((seat) => decides && investigator(seat) === decides) ?? user
+  }
+  if (!lobby.campaign) return user
+  const leavers = replacementOptions(lobby.campaign).length
+    ? replaceableMembers(lobby.campaign)
+    : []
+  const active = activeMembers(lobby.campaign).map((i) => i.id)
+  const pending = (wanted: string[]) =>
+    seats.find((seat) => {
+      const id = investigator(seat)
+      return !!id && wanted.includes(id) && !lobby.campaignReady?.includes(seat)
+    })
+  // A dead investigator may stay unreplaced: it must not keep the owner from the other decks.
+  return (
+    (campaignCanContinue(lobby.campaign)
+      ? (pending(active) ?? pending(leavers))
+      : pending(leavers)) ?? user
+  )
+}
+const actingInvestigator = (lobby: Lobby, user: string) => {
+  const seat = actingSeat(lobby, user)
+  return seat === undefined ? undefined : lobby.decks?.[seat]?.investigator
 }
 
 /** Whether a stored scenario was built by the engine and scenario rules now deployed. */
@@ -215,7 +260,7 @@ export class LobbyService {
         409,
       )
       requireValue(
-        pending.investigator === lobby.decks?.[user]?.investigator,
+        pending.investigator === actingInvestigator(lobby, user),
         'not_your_decision',
         403,
       )
@@ -228,7 +273,7 @@ export class LobbyService {
       const steps = createOnlineSteps(
         lobby.game,
         Object.fromEntries(
-          lobby.members.map((member) => [member, lobby.decks?.[member]?.investigator]),
+          lobby.members.map((member) => [member, actingInvestigator(lobby, member)]),
         ),
       )
       const input = { investigator: pending.investigator, choice: command.choice }
@@ -305,6 +350,8 @@ export class LobbyService {
       }
       requireValue(command.revision === lobby.revision, 'stale_revision', 409)
       requireValue(lobby.game.outcome, 'scenario_not_finished', 409)
+      const seat = actingSeat(lobby, user)
+      requireValue(seat, 'seat_absent', 403)
       if (command.action === 'finish') {
         requireValue(lobby.owner === user, 'not_owner', 403)
         requireValue(!lobby.intermission, 'already_finished', 409)
@@ -364,7 +411,7 @@ export class LobbyService {
         }
       } else if (command.action === 'replace') {
         requireValue(lobby.intermission, 'not_intermission', 409)
-        const leaving = lobby.decks?.[user]?.investigator
+        const leaving = lobby.decks?.[seat]?.investigator
         requireValue(leaving, 'inactive_investigator', 403)
         try {
           lobby.campaign = replaceInvestigator(
@@ -376,13 +423,13 @@ export class LobbyService {
         } catch {
           requireValue(false, 'invalid_replacement')
         }
-        lobby.decks = { ...lobby.decks, [user]: structuredClone(command.deck) }
-        lobby.campaignReady = (lobby.campaignReady ?? []).filter((member) => member !== user)
+        lobby.decks = { ...lobby.decks, [seat]: structuredClone(command.deck) }
+        lobby.campaignReady = (lobby.campaignReady ?? []).filter((member) => member !== seat)
       } else {
         requireValue(lobby.intermission, 'not_intermission', 409)
         // Buying and readiness stay open while a deck is short or illegal, so it can be fixed.
         requireValue(campaignCanContinue(lobby.campaign), 'campaign_cannot_continue', 409)
-        const investigator = lobby.decks?.[user]?.investigator
+        const investigator = lobby.decks?.[seat]?.investigator
         const active = activeMembers(lobby.campaign)
         if (command.action === 'next') {
           requireValue(lobby.owner === user, 'not_owner', 403)
@@ -414,8 +461,8 @@ export class LobbyService {
             403,
           )
           if (command.action === 'ready') {
-            lobby.campaignReady = (lobby.campaignReady ?? []).filter((member) => member !== user)
-            if (command.ready) lobby.campaignReady.push(user)
+            lobby.campaignReady = (lobby.campaignReady ?? []).filter((member) => member !== seat)
+            if (command.ready) lobby.campaignReady.push(seat)
           } else {
             try {
               lobby.campaign =
@@ -437,7 +484,7 @@ export class LobbyService {
             } catch {
               requireValue(false, 'invalid_purchase')
             }
-            lobby.campaignReady = (lobby.campaignReady ?? []).filter((member) => member !== user)
+            lobby.campaignReady = (lobby.campaignReady ?? []).filter((member) => member !== seat)
           }
         }
       }
@@ -446,11 +493,11 @@ export class LobbyService {
       return gameView(lobby, user)
     })
   }
-  private async change<T>(id: string, run: (lobby: Lobby) => T) {
+  private async change<T>(id: string, run: (lobby: Lobby, tx: Database) => T | Promise<T>) {
     return this.db.transaction(async (tx) => {
       const lobby = await this.read(tx, id, true)
       upgradeRules(lobby)
-      const result = run(lobby)
+      const result = await run(lobby, tx)
       // The owner column follows the payload, so a transfer also moves the account link.
       await tx.exec('UPDATE online_lobbies SET payload = ?, owner_id = ? WHERE id = ?', [
         JSON.stringify(lobby),
@@ -460,13 +507,23 @@ export class LobbyService {
       return result
     })
   }
-  /** Before the game starts, a player leaves or the owner removes one (doc 100, S4). */
+  /**
+   * A player leaves or the owner removes one (doc 100, S4). In a started game the seat stays
+   * and the owner plays its investigator until the player comes back.
+   */
   async leave(id: string, user: string, revision: number, target = user) {
     return this.change(id, (lobby) => {
-      this.editable(lobby, user, revision)
+      requireValue(lobby.members.includes(user), 'not_member', 403)
+      requireValue(lobby.revision === revision, 'stale_revision', 409)
       requireValue(target === user || lobby.owner === user, 'not_owner', 403)
       requireValue(target !== lobby.owner, 'owner_cannot_leave', 409)
       requireValue(lobby.members.includes(target), 'not_member', 404)
+      if (lobby.game) {
+        if (lobby.absent?.includes(target)) return lobbyView(lobby)
+        lobby.absent = [...(lobby.absent ?? []), target]
+        lobby.revision++
+        return lobbyView(lobby)
+      }
       lobby.members = lobby.members.filter((member) => member !== target)
       if (lobby.decks) delete lobby.decks[target]
       lobby.ready = []
@@ -474,12 +531,33 @@ export class LobbyService {
       return lobbyView(lobby)
     })
   }
+  /** A player who had left a started game takes their investigator back. */
+  async comeBack(id: string, user: string) {
+    return this.change(id, (lobby) => {
+      requireValue(lobby.members.includes(user), 'not_member', 403)
+      if (!lobby.absent?.includes(user)) return lobbyView(lobby)
+      lobby.absent = lobby.absent.filter((member) => member !== user)
+      lobby.revision++
+      return lobbyView(lobby)
+    })
+  }
+  /** Members whose account still exists: a started game keeps the seats of deleted ones. */
+  private async withAccount(tx: Database, members: string[]): Promise<string[]> {
+    if (!members.length) return []
+    const rows = await tx.rows<{ id: string }>(
+      `SELECT id FROM users WHERE id IN (${members.map(() => '?').join(', ')})`,
+      members,
+    )
+    return members.filter((member) => rows.some(({ id }) => id === member))
+  }
   /** The owner hands the lobby to another member, also during a game. */
   async transfer(id: string, user: string, revision: number, target: string) {
-    return this.change(id, (lobby) => {
+    return this.change(id, async (lobby, tx) => {
       requireValue(lobby.owner === user, 'not_owner', 403)
       requireValue(lobby.revision === revision, 'stale_revision', 409)
       requireValue(target !== user && lobby.members.includes(target), 'not_member', 404)
+      requireValue(!lobby.absent?.includes(target), 'seat_absent', 409)
+      requireValue((await this.withAccount(tx, [target])).length, 'seat_absent', 409)
       lobby.owner = target
       lobby.revision++
       return lobbyView(lobby)
@@ -497,7 +575,7 @@ export class LobbyService {
   /**
    * Before an account is deleted, its lobbies pass to another member instead of being
    * removed by the cascade; a lobby with nobody else is closed. In lobbies that have not
-   * started, the account also gives up its seat.
+   * started, the account also gives up its seat; in the rest, the owner plays its investigator.
    */
   async handOver(user: string) {
     const rows = await this.db.rows<{ id: string }>(
@@ -508,15 +586,25 @@ export class LobbyService {
     for (const { id } of rows)
       await this.db.transaction(async (tx) => {
         const lobby = await this.read(tx, id, true)
-        const others = lobby.members.filter((member) => member !== user)
+        const others = await this.withAccount(
+          tx,
+          lobby.members.filter((member) => member !== user),
+        )
         if (lobby.owner === user && !others.length)
           return tx.exec('DELETE FROM online_lobbies WHERE id = ?', [id])
-        if (lobby.owner === user) lobby.owner = others[0]!
+        if (lobby.owner === user)
+          lobby.owner = others.find((member) => !lobby.absent?.includes(member)) ?? others[0]!
         if (!lobby.game) {
           lobby.members = others
           if (lobby.decks) delete lobby.decks[user]
           lobby.ready = []
-        }
+        } else
+          // Also repairs games left by accounts deleted before absences were recorded.
+          lobby.absent = lobby.members.filter(
+            (member) =>
+              member !== lobby.owner &&
+              (!others.includes(member) || !!lobby.absent?.includes(member)),
+          )
         lobby.revision++
         return tx.exec('UPDATE online_lobbies SET payload = ?, owner_id = ? WHERE id = ?', [
           JSON.stringify(lobby),
@@ -910,6 +998,11 @@ export function onlineLobbies(
     { schema: { params, body: bodySchema({ revision }) } },
     async (req) =>
       service.leave(req.params.id, (await auth.requireUser(req)).id, req.body.revision),
+  )
+  app.post<{ Params: { id: string } }>(
+    '/api/online/lobbies/:id/return',
+    { schema: { params } },
+    async (req) => service.comeBack(req.params.id, (await auth.requireUser(req)).id),
   )
   app.post<{ Params: { id: string }; Body: { revision: number; user: string } }>(
     '/api/online/lobbies/:id/kick',

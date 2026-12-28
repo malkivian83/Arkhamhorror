@@ -29,7 +29,6 @@ import { sledgeAbilities, supplyStep } from './forbidden-peaks-supplies'
 import { heartDeck, namelessMadness } from './heart-encounters'
 import {
   at,
-  canPay,
   collapsed,
   collapsedPylons,
   GATE,
@@ -474,22 +473,6 @@ const common: Omit<ScenarioBehavior, 'id'> = {
       : null,
   beforeMove: (s, move) => {
     const from = at(s, move.investigator)
-    if (
-      !meta(s, 'escape') &&
-      isPylon(move.location) &&
-      !s.locations[move.location]?.revealed &&
-      !move.entryPaid
-    ) {
-      if (!canPay(s, move.investigator, perInvestigator(s))) return []
-      return [
-        m('pay', {
-          investigator: move.investigator,
-          clues: perInvestigator(s),
-          next: 'enterPylon',
-          move: JSON.stringify(move),
-        }),
-      ]
-    }
     if (!meta(s, 'escape') || !from?.startsWith('0868') || from === '08686' || move.checked)
       return null
     const difficulty = 4 - Number(from.slice(4, 5)) + 2 // ramps 08682…08685: 4…1
@@ -827,11 +810,6 @@ function step(s: GameState, key: string, d: Record<string, string | number | boo
     }
     case 'pay':
       return payHeart(s, d)
-    case 'enterPylon':
-      return push(s, { ...JSON.parse(String(d.move)), entryPaid: true } as Extract<
-        Message,
-        { type: 'MoveTo' }
-      >)
     case 'putSeal':
       return collision(putSeal(s, seal, String(d.holder), !!d.active))
     case 'acquire':

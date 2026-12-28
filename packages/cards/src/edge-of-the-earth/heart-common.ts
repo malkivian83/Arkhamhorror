@@ -141,6 +141,8 @@ export function heartMap(part: 1 | 2, seed: number) {
       shroud: c.shroud!,
       clueValue: c.clues!,
       cluesPerInvestigator: true,
+      // Lado sin revelar: el grupo de tu Lugar gasta 1 pista por investigador para entrar.
+      ...(isPylon(code) ? { enterCost: 1, enterCostAtOrigin: true } : {}),
       position: [6 + offsets[spoke]![0] * ring, 6 + offsets[spoke]![1] * ring],
       connections: [
         id((ring - 1) * 5 + ((spoke + 4) % 5)),

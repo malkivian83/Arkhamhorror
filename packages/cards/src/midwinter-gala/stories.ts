@@ -297,7 +297,7 @@ for (const faction of FACTIONS) {
           : []),
       ]
     },
-    // Negociar con su Líder: si tienes éxito, pon 1 de tus pistas aquí. Con 1 por investigador,
+    // Negociar con su Líder: si tienes éxito, pon 1 de tus pistas aquí. Con 1 más 1 por investigador,
     // la carta y el Líder van a la zona de victoria.
     abilities: (state, self, investigator) => {
       const here = getInvestigator(state, investigator).location
@@ -474,7 +474,7 @@ function specific(state: GameState, key: string, data: Data): GameState {
     // Rival derrotado: la carta y su Líder van a la zona de victoria; su carta Rival sale de la partida.
     case 'checkRival': {
       const story = state.stories?.[data.story as string]
-      if (!story || story.clues < perInv(state, 1)) return state
+      if (!story || story.clues < 1 + perInv(state, 1)) return state
       const faction = FACTIONS.find((f) => `${FACTION_CARDS[f].story}b` === story.code)
       if (!faction) return state
       const leader = Object.values(state.enemies).find(

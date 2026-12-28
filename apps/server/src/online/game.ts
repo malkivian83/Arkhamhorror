@@ -1,6 +1,6 @@
 import type { OnlineGame } from '@lcg/shared'
 import { tekeliliCopies } from '@lcg/engine'
-import type { Lobby } from './lobbies'
+import { actingSeat, type Lobby } from './lobbies'
 import { tableStats, tableView } from './table'
 import {
   activeMembers,
@@ -24,7 +24,9 @@ import {
 /** Allowlist projection: adding an engine field can never disclose it accidentally. */
 export function gameView(lobby: Lobby, user: string): OnlineGame {
   const g = lobby.game!
-  const mine = lobby.decks?.[user]?.investigator
+  // The owner sees the table of an absent member's investigator while deciding for it.
+  const seat = actingSeat(lobby, user)
+  const mine = seat === undefined ? undefined : lobby.decks?.[seat]?.investigator
   const pending = g.pending
   const canDecide = pending?.investigator === mine
   const campaign = lobby.campaign
@@ -117,6 +119,8 @@ export function gameView(lobby: Lobby, user: string): OnlineGame {
       members: lobby.members.map((member) => ({
         user: member,
         investigator: lobby.decks?.[member]?.investigator ?? null,
+        ...(member === user ? { self: true } : {}),
+        ...(lobby.absent?.includes(member) ? { absent: true } : {}),
       })),
     },
     table: tableView(g, mine),
