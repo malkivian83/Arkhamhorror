@@ -9,6 +9,7 @@ import {
   activeInvestigators,
   distancesFrom,
   emptyAdjacentPositions,
+  enemyBehavior,
   getInvestigator,
   printedCode,
   push,
@@ -56,7 +57,7 @@ import {
   valeSpecific,
 } from './vale-encounters'
 import { registerDarkLocations } from './vale-time'
-import { registerCodexGate, RESIDENTS } from './welcome'
+import { registerCodexGate, RESIDENTS, setAsideOnDiscard } from './welcome'
 import { NEXT_PRELUDE } from './written-in-rock'
 
 export { TWISTED_HOLLOW }
@@ -186,7 +187,27 @@ function returnToWoods(state: GameState, ids: LocationId[]): GameState {
     delete locations[id]
     setAsideLocations[id] = card
   }
-  return recomputeConnections({ ...state, locations, setAsideLocations })
+  // Farol apagado en un Lugar que abandona el juego: pasa al más cercano que siga en él.
+  const lantern = unlitLantern(state)
+  const from = lantern?.placement.type === 'location' ? lantern.placement.location : undefined
+  let placedAssets = state.placedAssets
+  if (lantern && from && !locations[from]) {
+    const near = state.locations[from] ? distancesFrom(state, from) : new Map<LocationId, number>()
+    const [to] = Object.keys(locations).sort(
+      (a, b) => (near.get(a) ?? Infinity) - (near.get(b) ?? Infinity) || 0,
+    )
+    if (to)
+      placedAssets = {
+        ...placedAssets,
+        [lantern.id]: { ...lantern, placement: { type: 'location', location: to } },
+      }
+  }
+  return recomputeConnections({
+    ...state,
+    locations,
+    setAsideLocations,
+    ...(placedAssets ? { placedAssets } : {}),
+  })
 }
 
 /** Coloca cartas del mazo de Bosque, sin revelar, en los espacios vacíos alrededor del Lugar. */
@@ -284,6 +305,16 @@ registerPlayerCards([
     sanity: 2,
   },
 ])
+
+// Obligado: cuando fuese a abandonar el juego, se apaga y queda en el Lugar más cercano.
+for (const code of LIT)
+  registerPlayerCard({
+    code,
+    leavesPlay: (state, self) => {
+      const messages = dropLantern(state, getInvestigator(state, self.owner).location)
+      return messages.length ? messages : null
+    },
+  })
 
 for (const code of Object.keys(LIT_SIDE))
   registerPlayerCard({
@@ -1070,11 +1101,7 @@ export function resolutionMessages(state: GameState, r: number): Message[] {
   const time = valleyTime(state.campaignLog)
   const next = time ? NEXT_PRELUDE[time.time + ':' + time.day] : undefined
   const rescued = r === 1
-  const bertieResigned = state.investigators.some(
-    (i) =>
-      i.resigned &&
-      Object.values(state.assets).some((a) => a.owner === i.id && a.code === HOLLOW.bertieMusgrave),
-  )
+  const bertieResigned = !!meta(state, 'bertieResigned')
   return [
     ...read(state, r === 1 ? 'resolution1' : r === 2 ? 'resolution2' : 'noResolution'),
     {
@@ -1126,6 +1153,11 @@ registerScenario({
   cannotMoveEnemy: valeCannotMove,
   skillModifier: (state, test) => valeSkillModifier(state, test.investigator),
   tokenEffect,
+  // Al desistir se retiran los apoyos: se anota antes quién salió con Bertie (R3).
+  assetLeavesPlay: (_state, asset, reason) =>
+    reason === 'resigned' && asset.code === HOLLOW.bertieMusgrave
+      ? [setMeta('bertieResigned', 1)]
+      : null,
   forced: (state, trigger) => {
     // Acto 1: los Enemigos sin instrucciones de aparición robados del mazo van a la persecución.
     if (trigger.type === 'afterEncounterDrawn' && actIs(state, HOLLOW.desperateSearch)) {
@@ -1134,7 +1166,12 @@ registerScenario({
           m.type === 'ResolveEncounterCard' && m.draw?.id === trigger.draw,
       )
       const card = draw?.card
-      if (card?.kind === 'enemy' && card.spawnAt === undefined)
+      if (
+        card?.kind === 'enemy' &&
+        card.spawnAt === undefined &&
+        // Vigilante del bosque: «Aparición - Cualquier Lugar».
+        !enemyBehavior(card.code)?.spawn
+      )
         return [
           { type: 'CancelEncounterDraw', draw: trigger.draw, destination: 'discard' },
           specific('discardToPursuit', { code: card.code }),
@@ -1218,6 +1255,7 @@ registerScenario({
 // Bertie: [rápida] Recibe 1 daño o 1 horror y agótalo: Negociar. Roba 1 carta (códice Ω).
 registerPlayerCard({
   code: HOLLOW.bertieMusgrave,
+  leavesPlay: setAsideOnDiscard,
   abilities: (state, self, investigator) =>
     self.owner === investigator &&
     !self.exhausted &&
