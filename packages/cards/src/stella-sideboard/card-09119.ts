@@ -144,7 +144,7 @@ registerPlayerCard({
           then: chooseSkill(by, { ...data, card: code }),
         }))
     } else if (
-      (self.form === 'telescanner' && !investigationBlocked(s, by)) ||
+      (self.form === 'telescanner' && !investigationBlocked(s, here)) ||
       (self.form === 'realitycollapser' && alterFateTargets(s).length)
     ) {
       choices = skills.map((skill) => ({

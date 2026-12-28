@@ -127,7 +127,7 @@ export function registerDoom(code: string): boolean {
               key: a.id + ':investigate:' + skill + ':' + power,
               label: power ? 'choice.chargedDoom' : 'choice.chargedClear',
               params: { card: cardName(code), skill },
-              actions: power ? 1 : 1 + extra,
+              actions: 1,
               provokes: true,
               costs: doomCosts(a, power),
               then: power

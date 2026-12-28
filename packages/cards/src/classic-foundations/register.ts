@@ -2,7 +2,6 @@ import {
   healableBy,
   effectiveVitals,
   getInvestigator,
-  getLocation,
   playerCardDef,
   registerPlayerCard,
   shroudOf,
@@ -100,7 +99,7 @@ export function registerClassicCard(
                 key: self.id + ':flashlight',
                 label: 'ability.investigateWith',
                 params: { card: playerCardDef(code)!.name, skill: 'intellect' },
-                actions: 1 + (getLocation(state, here).investigateExtraActions ?? 0),
+                actions: 1,
                 provokes: true,
                 costs: [{ type: 'SpendUses', asset: self.id, amount: 1 }],
                 then: [

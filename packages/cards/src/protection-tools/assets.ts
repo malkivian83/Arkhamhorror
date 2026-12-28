@@ -5,7 +5,6 @@ import {
   playerCardBehavior,
   playerCardDef,
   getInvestigator,
-  getLocation,
   engagedEnemies,
   skillTestValue,
   type Message,
@@ -388,11 +387,7 @@ export function registerAssets(code: string): boolean {
       abilities: (s, a, by) =>
         abilities(s, a, by).map((o) => ({
           ...o,
-          actions:
-            2 +
-            (getInvestigator(s, by).location === null
-              ? 0
-              : (getLocation(s, getInvestigator(s, by).location!).investigateExtraActions ?? 0)),
+          actions: 2,
         })),
     })
     return true

@@ -94,7 +94,7 @@ export function registerEvents(code: string): boolean {
                 type: 'DamageEnemy',
                 enemy: String(data.enemy),
                 amount: Number(data.damage),
-                investigator: by,
+                by,
               },
             ]
           : [],

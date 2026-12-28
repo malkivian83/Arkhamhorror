@@ -1,4 +1,4 @@
-import { getInvestigator, getLocation, registerPlayerCard, shroudOf } from '@lcg/engine'
+import { getInvestigator, registerPlayerCard, shroudOf } from '@lcg/engine'
 import { cardName } from './effects'
 // RR ST.3 / ST.8. The delayed end is once, after results, even when success effects repeat.
 registerPlayerCard({
@@ -12,7 +12,7 @@ registerPlayerCard({
             key: `${self.id}:investigate`,
             label: 'ability.investigateWith',
             params: { card: cardName(self.code), skill: 'willpower' },
-            actions: 1 + (getLocation(state, here).investigateExtraActions ?? 0),
+            actions: 1,
             provokes: true,
             costs: [{ type: 'SpendUses', asset: self.id, amount: 1 }],
             then: [

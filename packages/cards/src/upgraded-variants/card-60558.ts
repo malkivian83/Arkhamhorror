@@ -1,7 +1,6 @@
 // RR: Investigate (additional location costs apply); retry the same test once by exhausting.
 import {
   getInvestigator,
-  getLocation,
   playerCardDef,
   registerPlayerCard,
   shroudOf,
@@ -30,7 +29,7 @@ registerPlayerCard({
             label: 'ability.investigateWith',
             params: { card: playerCardDef(code)!.name, skill: 'intellect' },
             target: { type: 'location', id: here },
-            actions: 1 + (getLocation(s, here).investigateExtraActions ?? 0),
+            actions: 1,
             provokes: true,
             then: [investigate(s, investigator, self.id, here)],
           },

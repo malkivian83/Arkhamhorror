@@ -2,7 +2,6 @@
 import {
   healableBy,
   getInvestigator,
-  getLocation,
   playerCardDef,
   playerCardBehavior,
   registerPlayerCard,
@@ -152,11 +151,6 @@ export function registerResearchTools(code: string): boolean {
         abilities(s, a, by).map((o) => ({
           ...o,
           provokes: code === '03193' ? false : o.provokes,
-          actions:
-            o.actions +
-            (getInvestigator(s, by).location === null
-              ? 0
-              : (getLocation(s, getInvestigator(s, by).location!).investigateExtraActions ?? 0)),
         })),
     })
     return true

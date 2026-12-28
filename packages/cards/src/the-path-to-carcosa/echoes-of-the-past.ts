@@ -521,7 +521,8 @@ function resolutionMessages(state: GameState, outcome: ScenarioOutcome): Message
   const slain = state.victoryDisplay.includes(sebastien.code)
   const steps: Record<number, { note: string; tokens: string[]; mark?: 'doubt' | 'conviction' }> = {
     1: { note: 'carcosaTookTheOnyxClasp', tokens: ['cultist', 'cultist'], mark: 'conviction' },
-    2: { note: 'carcosaLeftTheOnyxClasp', tokens: ['tablet', 'tablet'], mark: 'doubt' },
+    // FAQ oficial: la guía impresa dice tablilla; son 2 fichas de primigenio.
+    2: { note: 'carcosaLeftTheOnyxClasp', tokens: ['elderThing', 'elderThing'], mark: 'doubt' },
     3: { note: 'carcosaDestroyedTheOathspeaker', tokens: ['tablet', 'tablet'] },
     4: { note: 'carcosaFollowersFoundTheWay', tokens: ['cultist', 'tablet', 'elderThing'] },
   }

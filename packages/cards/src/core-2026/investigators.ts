@@ -121,10 +121,14 @@ registerInvestigator({
             label: o.label,
             ...(o.params ? { params: o.params } : {}),
             limit: ROUND,
-            then:
-              !state.legacyReplay && o.actions > 1
-                ? [{ type: 'LoseActions', investigator: self.id, amount: o.actions - 1 }, ...o.then]
-                : o.then,
+            // El ataque paga los demás costes de la capacidad del arma (munición, agotarla…).
+            then: [
+              ...(!state.legacyReplay && o.actions > 1
+                ? [{ type: 'LoseActions', investigator: self.id, amount: o.actions - 1 } as Message]
+                : []),
+              ...(o.costs ?? []),
+              ...o.then,
+            ],
           })),
       )
     return [basic, ...weapons]
