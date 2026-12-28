@@ -9,6 +9,7 @@ import {
   activeTreacheryBehavior,
 } from './content'
 import { EngineError } from './errors'
+import { skillValueFor } from './handlers'
 import type {
   Asset,
   Agenda,
@@ -27,6 +28,8 @@ import type {
   Message,
   PlacedAsset,
   Prey,
+  SkillTestKind,
+  SkillType,
 } from './types'
 
 /** A repeated turn in the same round has a distinct event position; no new state field is needed. */
@@ -800,6 +803,15 @@ export function distancesFrom(
   return distances
 }
 
+/** Sin tipo de prueba: solo cuentan los modificadores que valen siempre. */
+const PREY_CHECK: SkillTestKind = {
+  type: 'effect',
+  source: 'prey',
+  onSuccess: [],
+  onFail: [],
+  onFailEach: [],
+}
+
 /**
  * Los candidatos que mejor cumplen la presa de un enemigo (todos si no tiene
  * presa). Si quedan varios empatados, decide el jefe.
@@ -822,6 +834,10 @@ export function bestByPrey(
     const preferred = candidates.filter((i) => i.id === prey.investigator)
     return preferred.length ? preferred : candidates
   }
+  // RR Modifiers: las comparaciones usan el valor con sus modificadores activos.
+  const vitals = (i: Investigator) => (state ? effectiveVitals(state, i) : i)
+  const skill = (i: Investigator, s: SkillType) =>
+    state ? skillValueFor(state, i.id, s, PREY_CHECK) : i.skills[s]
   const value = (i: Investigator) =>
     prey.type === 'mostTreacheries'
       ? Object.values(state?.treacheries ?? {}).filter(
@@ -846,14 +862,14 @@ export function bestByPrey(
               : prey.type === 'mostHorror'
                 ? i.horror
                 : prey.type === 'mostRemainingSanity'
-                  ? i.sanity - i.horror
+                  ? vitals(i).sanity - i.horror
                   : prey.type === 'lowestRemainingSanity'
-                    ? i.horror - i.sanity
+                    ? i.horror - vitals(i).sanity
                     : prey.type === 'lowestRemainingHealth'
-                      ? i.damage - i.health
+                      ? i.damage - vitals(i).health
                       : prey.type === 'highestSkill'
-                        ? i.skills[prey.skill]
-                        : -i.skills[prey.skill]
+                        ? skill(i, prey.skill)
+                        : -skill(i, prey.skill)
   const best = Math.max(...candidates.map(value))
   return candidates.filter((i) => value(i) === best)
 }

@@ -2393,7 +2393,8 @@ type MessageBody =
       evenIfExhausted?: boolean
     }
   /** Fase de enemigos: el investigador elige en qué orden le atacan los que quedan. */
-  | { type: 'AttacksAgainst'; investigator: InvestigatorId; enemies: EnemyId[] }
+  /** `attacked`: enemies that already attacked this investigator in this step. */
+  | { type: 'AttacksAgainst'; investigator: InvestigatorId; attacked?: EnemyId[] }
   /** El jefe elige quién gasta la siguiente pista hasta reunir `amount` (acto, grupo). */
   | { type: 'PayGroupClues'; amount: number; from: InvestigatorId[]; recordPayment?: string }
   | {
