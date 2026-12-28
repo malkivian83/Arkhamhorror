@@ -469,6 +469,15 @@ registerTreachery({
           (a) => players.some((i) => i.id === a.owner) && (playerCardDef(a.code)?.health ?? 0) > 0,
         )
         .map((a): Message => ({ type: 'DamageAsset', asset: a.id, damage: 1, horror: 0 })),
+      // Apoyos sin dueño colocados en el Lugar (Los cautivos).
+      ...Object.values(state.placedAssets ?? {})
+        .filter(
+          (a) =>
+            a.placement.type === 'location' &&
+            a.placement.location === location &&
+            (playerCardDef(a.code)?.health ?? 0) > 0,
+        )
+        .map((a): Message => ({ type: 'DamagePlacedAsset', placed: a.id, damage: 1, horror: 0 })),
       ...Object.values(state.enemies)
         .filter((e) => e.location === location)
         .map((e): Message => ({

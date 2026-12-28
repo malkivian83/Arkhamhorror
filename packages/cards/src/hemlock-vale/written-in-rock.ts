@@ -489,6 +489,8 @@ registerScenario({
       ? 1
       : 0,
   shroudModifier: (state, location) => {
+    // Puente férreo: su velo es el número de su columna.
+    if (printedCode(location.id) === RAIL.railBridge) return location.position?.[0] ?? 0
     // Túnel mineral: +1 de velo por carta en la mano de quien investiga (máx. +6 en Fácil/Normal).
     if (printedCode(location.id) !== ROCK.mineralTunnel || !state.activeTurn) return 0
     const hand = getInvestigator(state, state.activeTurn).hand.length

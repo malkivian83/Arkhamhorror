@@ -52,7 +52,13 @@ export const feastLocations = (evening: boolean): LocationCard[] =>
     l.id === VALE.theCrossroads
       ? { ...l, id: evening ? FEAST.crossroadsEvening : FEAST.crossroadsMorning, shroud: 3 }
       : l.id === VALE.theOldMill
-        ? { ...l, id: evening ? FEAST.oldMillEvening : FEAST.oldMillMorning, shroud: 4 }
+        ? {
+            ...l,
+            id: evening ? FEAST.oldMillEvening : FEAST.oldMillMorning,
+            shroud: 4,
+            // 1 pista de mañana; 1 por investigador de tarde.
+            cluesPerInvestigator: evening,
+          }
         : l,
   )
 

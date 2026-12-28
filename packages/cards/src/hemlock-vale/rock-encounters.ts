@@ -210,7 +210,7 @@ registerTreachery({
       const hand = getInvestigator(state, investigator).hand.length
       return [
         effectTest(investigator, 'Empyrean Brilliance', 'willpower', hand >= 5 ? 4 : 2, {
-          onFail: [{ type: 'DiscardDownTo', investigator, size: Math.max(0, hand - 2) }],
+          onFail: [{ type: 'ChooseDiscardFromHand', investigator, amount: 2 }],
         }),
       ]
     }

@@ -6,6 +6,7 @@
  */
 import {
   activeInvestigators,
+  attachmentsAt,
   distancesFrom,
   getInvestigator,
   playerCardDef,
@@ -978,7 +979,8 @@ export function resolutionMessages(state: GameState, r: number): Message[] {
           ? [
               ...read(state, 'resolution3'),
               note('hemlockValeChelydranHybridWasDevoured'),
-              ...activeInvestigators(state).map((i): Message => ({
+              // También quienes ya no estaban en la partida.
+              ...state.investigators.map((i): Message => ({
                 type: 'SufferTrauma',
                 mental: 1,
                 investigator: i.id,
@@ -993,7 +995,7 @@ export function resolutionMessages(state: GameState, r: number): Message[] {
     ...read(state, 'resolution5'),
     // River «pidió» ayuda y un investigador la controla al terminar: baja su relación.
     ...(residentNote(state, 'riverHawthorne', 'riverAskedForHelp') &&
-    controlledAsset(state, RESIDENTS.riverHawthorne.code)
+    (controlledAsset(state, RESIDENTS.riverHawthorne.code) || meta(state, 'riverLeft'))
       ? [{ type: 'ChangeRelationship', resident: 'riverHawthorne', amount: -1 } as Message]
       : []),
     ...(grudge && thingDefeated ? raise('judithPark') : []),
@@ -1066,7 +1068,14 @@ registerScenario({
         ]
       : [],
   tokenEffect,
+  // River cuenta como controlada si su portador salió de la partida o si fue derrotada (R5).
+  assetLeavesPlay: (_state, asset, reason) =>
+    reason !== 'discard' && asset.code === RESIDENTS.riverHawthorne.code
+      ? [setMeta('riverLeft', 1)]
+      : null,
   forced: (state, trigger) => {
+    if (trigger.type === 'assetDefeated' && trigger.asset.code === RESIDENTS.riverHawthorne.code)
+      return [setMeta('riverLeft', 1)]
     // Introducción 5 o 6: −2 recursos al empezar o 1 acción menos en el primer turno.
     if (trigger.type === 'gameBegins' && meta(state, 'pushedTheTruck'))
       return activeInvestigators(state).map((i): Message => ({
@@ -1253,9 +1262,19 @@ export function depthsSpecific(
       // Reverso del plan 1: el centro pasa a Aguas abiertas y aparece la Cosa en él.
       const center = locationAt(state, CENTER)
       if (!center) return state
-      const sunk = sink(withMeta(state, { [`sink:${center.id}`]: 0 }), center.id)
+      // «Discarding all tokens and player card attachments».
+      const { doom: _doom, horror: _horror, resources: _resources, ...bare } = center
+      const emptied = {
+        ...withMeta(state, { [`sink:${center.id}`]: 0 }),
+        locations: { ...state.locations, [center.id]: { ...bare, clues: 0 } },
+      }
+      const sunk = sink(emptied, center.id)
       return push(
         { ...sunk, setAside: sunk.setAside.filter((c) => c.code !== DEPTHS.thingInTheDepths) },
+        ...attachmentsAt(state, center.id).map((a): Message => ({
+          type: 'DiscardLocationAttachment',
+          attachment: a.id,
+        })),
         { type: 'SpawnEnemy', card: thingInTheDepths, location: center.id, engageWith: null },
       )
     }

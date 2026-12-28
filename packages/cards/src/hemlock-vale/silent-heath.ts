@@ -408,8 +408,9 @@ registerPlayerCards([
     cost: 4,
     slots: ['ally'],
     traits: ['Ally', 'Miskatonic', 'Wayfarer'],
+    icons: { intellect: 1, agility: 1, wild: 1 },
     health: 2,
-    sanity: 3,
+    sanity: 2,
   },
 ])
 

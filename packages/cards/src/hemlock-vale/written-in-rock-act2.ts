@@ -699,7 +699,10 @@ registerEnemy({
             actions: 1,
             provokes: true,
             costs: [{ type: 'SpendGroupClues', amount: state.startingInvestigatorCount }],
-            then: [{ type: 'ExhaustEnemy', enemy: self.id }],
+            then: [
+              { type: 'ExhaustEnemy', enemy: self.id },
+              { type: 'EnemyStaysExhausted', enemy: self.id },
+            ],
           },
         ]
       : [],
@@ -889,6 +892,8 @@ const controlled = (state: GameState, code: string) =>
   Object.values(state.assets).some((a) => a.code === code)
 const uncontrolled = (state: GameState, resident: 'simeonAtwood' | 'leahAtwood') =>
   !!state.scenarioMeta?.[`setAside:${resident}`] ||
+  // Derrotados o descartados, quedan apartados.
+  !!state.scenarioMeta?.[`leftPlay:${RESIDENTS[resident].code}`] ||
   Object.values(state.placedAssets ?? {}).some((a) => a.code === RESIDENTS[resident].code)
 
 /** Reverso del acto 2: la resolución según los Atwood. */

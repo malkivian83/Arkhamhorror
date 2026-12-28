@@ -11,6 +11,7 @@ import {
   emptyAdjacentPositions,
   enemyBehavior,
   getInvestigator,
+  playerCardDef,
   printedCode,
   push,
   recomputeConnections,
@@ -49,6 +50,7 @@ import { daySetDeck } from './rock-encounters'
 import { HEATH } from './silent-heath'
 import { forestDeck, forestSpecific } from './thing-in-the-depths'
 import {
+  overgrowth,
   valeCannotMove,
   valeEnemyDamage,
   valeEnemyFight,
@@ -61,6 +63,9 @@ import { registerCodexGate, RESIDENTS, setAsideOnDiscard } from './welcome'
 import { NEXT_PRELUDE } from './written-in-rock'
 
 export { TWISTED_HOLLOW }
+
+/** Nombre del lado sin revelar de los Bosques. */
+const UNREVEALED_NAME = 'Western Woods'
 
 export const HOLLOW = {
   reference: '10605',
@@ -139,7 +144,7 @@ const woods = (
 ): LocationCard => ({
   id,
   name,
-  unrevealedName: 'Western Woods',
+  unrevealedName: UNREVEALED_NAME,
   shroud,
   clueValue,
   cluesPerInvestigator: perInvestigator,
@@ -363,7 +368,7 @@ registerPlayerCard({
             actions: 1,
             provokes: true,
             costs: [{ type: 'ExhaustAsset', asset: self.id }],
-            then: [specific('peek', { investigator, options: options.join(',') })],
+            then: [specific('peek', { investigator, options: options.join(','), ignore: 1 })],
           },
         ]
       : []
@@ -378,6 +383,8 @@ interface Pursuer {
   card: EnemyCard
   damage: number
   doom: number
+  /** Maleza de la Flor venenosa. */
+  overgrowth?: number
 }
 export const pursuit = (state: GameState): Pursuer[] => {
   const raw = state.scenarioMeta?.pursuit
@@ -401,9 +408,15 @@ function toPursuit(state: GameState, enemyId: string): GameState {
     ...card
   } = e
   const { [enemyId]: _drop, ...enemies } = state.enemies
+  const grown = overgrowth(state, e)
   return setPursuit({ ...state, enemies }, [
     ...pursuit(state),
-    { card: card as EnemyCard, damage: damageTaken, doom: doom ?? 0 },
+    {
+      card: card as EnemyCard,
+      damage: damageTaken,
+      doom: doom ?? 0,
+      ...(grown ? { overgrowth: grown } : {}),
+    },
   ])
 }
 
@@ -428,6 +441,18 @@ function fromPursuit(
       location,
       engageWith,
       ...(p.damage ? { initialDamage: p.damage } : {}),
+      // Conserva todas sus fichas al volver al juego (guía, p. 36).
+      ...(p.doom || p.overgrowth
+        ? {
+            after: [
+              specific('pursuerTokens', {
+                code: p.card.code,
+                doom: p.doom,
+                overgrowth: p.overgrowth ?? 0,
+              }),
+            ],
+          }
+        : {}),
     },
   )
 }
@@ -452,13 +477,21 @@ function choosePursuer(
   options: number[],
   location: LocationId,
   engage: boolean,
+  /** Ataca sin salir de la persecución (Arboleda de setas). */
+  attack = false,
 ): Message[] {
   const spawn = (index: number): Message =>
-    specific('fromPursuit', {
-      index,
-      location,
-      engage: engage ? investigator : '',
-    })
+    attack
+      ? {
+          type: 'AttackWithoutLocation',
+          card: pursuit(state)[index]!.card,
+          investigator,
+        }
+      : specific('fromPursuit', {
+          index,
+          location,
+          engage: engage ? investigator : '',
+        })
   if (options.length <= 1) return options.length ? [spawn(options[0]!)] : []
   const list = pursuit(state)
   // Los índices cambian al sacar uno; se resuelve en el momento con el nombre elegido.
@@ -534,20 +567,32 @@ registerLocation({
 // Marisma envenenada: 1 daño directo o 1 daño a cada Aliado que controles.
 registerLocation({
   code: HOLLOW.poisonedMarsh,
-  forced: revealForced((state, investigator) => [
-    ask(investigator, 'prompt.chooseEffect', [
-      {
-        label: 'choice.hemlockVale.directDamage',
-        then: [{ type: 'TakeDamage', investigator, damage: 1, horror: 0, direct: true }],
-      },
-      {
-        label: 'choice.hemlockVale.alliesTakeDamage',
-        then: Object.values(state.assets)
-          .filter((a) => a.owner === investigator && a.code !== HOLLOW.lanternBeacon)
-          .map((a): Message => ({ type: 'DamageAsset', asset: a.id, damage: 1, horror: 0 })),
-      },
-    ]),
-  ]),
+  forced: revealForced((state, investigator) => {
+    const allies = Object.values(state.assets).filter(
+      (a) => a.owner === investigator && playerCardDef(a.code)?.traits.includes('Ally'),
+    )
+    return [
+      ask(investigator, 'prompt.chooseEffect', [
+        {
+          label: 'choice.hemlockVale.directDamage',
+          then: [{ type: 'TakeDamage', investigator, damage: 1, horror: 0, direct: true }],
+        },
+        ...(allies.length
+          ? [
+              {
+                label: 'choice.hemlockVale.alliesTakeDamage',
+                then: allies.map((a): Message => ({
+                  type: 'DamageAsset',
+                  asset: a.id,
+                  damage: 1,
+                  horror: 0,
+                })),
+              },
+            ]
+          : []),
+      ]),
+    ]
+  }),
 })
 // Matorral fecundo: [agility] (oscuridad); si fallas, el de más salud aparece aquí.
 registerLocation({
@@ -563,7 +608,7 @@ registerLocation({
   code: HOLLOW.mushroomGrove,
   forced: revealForced((state, investigator, location) => [
     effectTest(investigator, 'Mushroom Grove', 'intellect', darkness(state), {
-      onFail: [specific('pursuerAt', { stat: 'evade', location, engage: investigator })],
+      onFail: [specific('pursuerAt', { stat: 'evade', location, engage: investigator, attack: 1 })],
     }),
   ]),
 })
@@ -808,6 +853,8 @@ registerAgenda({
     if (level >= 6)
       return [
         setMeta('darkness', level),
+        // (→R2) aunque alguien desistiera antes: Bertie se ha perdido.
+        setMeta('lostInTheDark', 1),
         ...activeInvestigators(state).flatMap((i): Message[] => [
           { type: 'SufferTrauma', physical: 1, investigator: i.id },
           { type: 'DefeatInvestigator', investigator: i.id },
@@ -1238,10 +1285,12 @@ registerScenario({
   },
   onAllInvestigatorsEliminated: (state) =>
     // ¡De vuelta al Valle!: si todos los no derrotados han desistido, (→R1).
-    state.agendas[state.agendaIndex]?.code === HOLLOW.backToTheVale &&
-    state.investigators.some((i) => i.resigned)
-      ? resolutionMessages(state, 1)
-      : resolutionMessages(state, 0),
+    meta(state, 'lostInTheDark')
+      ? resolutionMessages(state, 2)
+      : state.agendas[state.agendaIndex]?.code === HOLLOW.backToTheVale &&
+          state.investigators.some((i) => i.resigned)
+        ? resolutionMessages(state, 1)
+        : resolutionMessages(state, 0),
   specific: (state, key, data) => {
     if (key === 'resolution') return push(state, ...resolutionMessages(state, Number(data.r ?? 0)))
     return (
@@ -1374,7 +1423,11 @@ function gatheringDarkness(state: GameState): GameState {
     .map((l) => l.id)
   for (const l of unreveal) {
     const loc = next.locations[l]!
-    next = { ...next, locations: { ...next.locations, [l]: { ...loc, revealed: false } } }
+    // Si vuelve a revelarse, sus efectos Obligado se aplican de nuevo.
+    next = withMeta(
+      { ...next, locations: { ...next.locations, [l]: { ...loc, revealed: false } } },
+      { [`ignoreReveal:${l}`]: 0 },
+    )
   }
   const owner = litLantern(next)?.owner
   return push(
@@ -1441,6 +1494,16 @@ export function hollowSpecific(
         String(data.location),
         data.engage ? String(data.engage) : null,
       )
+    case 'pursuerTokens': {
+      const e = Object.values(state.enemies).findLast((x) => x.code === String(data.code))
+      if (!e) return state
+      const doom = Number(data.doom),
+        grown = Number(data.overgrowth)
+      return push(
+        grown ? withMeta(state, { [`overgrowth:${e.id}`]: grown }) : state,
+        ...(doom ? [{ type: 'PlaceDoomOnEnemy', enemy: e.id, amount: doom } as Message] : []),
+      )
+    }
     case 'pursuerAt': {
       const engage = String(data.engage ?? '')
       const stat = String(data.stat)
@@ -1452,7 +1515,10 @@ export function hollowSpecific(
           ? pursuit(state).map((_, i) => i)
           : pursuers(state, stat as 'fight' | 'evade' | 'health', 'max')
       const chooser = engage || lead(state)
-      return push(state, ...choosePursuer(state, chooser, options, location, !!engage))
+      return push(
+        state,
+        ...choosePursuer(state, chooser, options, location, !!engage, !!data.attack),
+      )
     }
     case 'tabletPursuer': {
       const here = getInvestigator(state, investigator).location
@@ -1528,39 +1594,67 @@ export function hollowSpecific(
       )
     }
     case 'look':
-    case 'peek': {
-      // Mira el lado revelado de un Lugar conectado; con `peek` puedes moverte a él ignorando
-      // sus efectos Obligado.
-      const options = String(data.options)
-        .split(',')
-        .filter((l) => state.locations[l])
+    case 'peek':
+    case 'seen': {
+      // Mira el lado revelado de un Lugar conectado; con `peek` puedes moverte a él (el Farol,
+      // además, ignora sus efectos Obligado). Al elegir solo se ve su lado sin revelar.
+      if (key !== 'seen') {
+        const options = String(data.options)
+          .split(',')
+          .filter((l) => state.locations[l])
+        return push(
+          state,
+          ask(
+            investigator,
+            'prompt.hemlockVale.lookAtLocation',
+            options.map((l) => ({
+              label: 'choice.location',
+              params: { location: UNREVEALED_NAME },
+              target: { type: 'location', id: l },
+              then: [
+                specific('seen', {
+                  investigator,
+                  location: l,
+                  move: key === 'peek' ? 1 : 0,
+                  ignore: data.ignore ? 1 : 0,
+                }),
+              ],
+            })),
+          ),
+        )
+      }
+      const l = String(data.location)
+      if (!state.locations[l]) return state
+      const params = { location: state.locations[l]!.name }
+      const target = { type: 'location' as const, id: l }
+      if (!data.move)
+        return push(state, {
+          type: 'Ask',
+          investigator,
+          question: {
+            kind: 'chooseOne',
+            prompt: 'prompt.hemlockVale.seenLocation',
+            // Con una sola opción se resolvería sin enseñar el Lugar.
+            alwaysAsk: true,
+            choices: [{ label: 'choice.hemlockVale.revealedSide', params, target, then: [] }],
+          },
+        })
+      const move: Message = { type: 'MoveTo', investigator, location: l }
       return push(
         state,
-        ask(
-          investigator,
-          'prompt.hemlockVale.lookAtLocation',
-          options.map((l) => ({
-            label: 'choice.hemlockVale.revealedSide',
-            params: { location: state.locations[l]!.name },
-            target: { type: 'location', id: l },
-            then:
-              key === 'peek'
-                ? [
-                    ask(investigator, 'prompt.hemlockVale.moveThere', [
-                      {
-                        label: 'choice.hemlockVale.moveIgnoringForced',
-                        params: { location: state.locations[l]!.name },
-                        then: [
-                          setMeta(`ignoreReveal:${l}`, 1),
-                          { type: 'MoveTo', investigator, location: l },
-                        ],
-                      },
-                      { label: 'choice.skip', then: [] },
-                    ]),
-                  ]
-                : [],
-          })),
-        ),
+        ask(investigator, 'prompt.hemlockVale.moveThere', [
+          {
+            label: data.ignore
+              ? 'choice.hemlockVale.moveIgnoringForced'
+              : 'choice.hemlockVale.moveThere',
+            params,
+            target,
+            then: data.ignore
+              ? [setMeta(`ignoreReveal:${l}`, 1), move, setMeta(`ignoreReveal:${l}`, 0)]
+              : [move],
+          },
+          { label: 'choice.skip', then: [] },
+        ]),
       )
     }
     case 'deepShadows': {
@@ -1742,6 +1836,7 @@ export function hollowSpecific(
             then: [
               setMeta(`ignoreReveal:${l.id}`, 1),
               { type: 'RevealLocation', location: l.id, investigator } as Message,
+              setMeta(`ignoreReveal:${l.id}`, 0),
             ],
           })),
           { label: 'choice.skip', then: [] },

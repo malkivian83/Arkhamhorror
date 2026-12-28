@@ -17,6 +17,7 @@ import {
   registerAgenda,
   registerEnemy,
   registerLocation,
+  registerPlayerCard,
   registerPlayerCards,
   registerScenario,
   registerTreachery,
@@ -862,13 +863,49 @@ registerPlayerCards([
     cost: 3,
     slots: ['ally'],
     traits: ['Ally', 'Hunter'],
+    icons: { willpower: 1, combat: 1, wild: 1 },
     health: 3,
     sanity: 2,
   },
 ])
+// Vale en todos los escenarios: la carta puede acabar en el mazo de un investigador.
+registerPlayerCard({
+  code: SISTER.helenPeters,
+  // (Día) +1 [combat]; (Noche) +1 [agility].
+  skillModifier: (state, self, test) =>
+    test.investigator === self.owner &&
+    test.skill === (nightFor(state, self.owner) ? 'agility' : 'combat')
+      ? 1
+      : 0,
+  // Después de entrar en un Lugar, agótala y hazle 1 daño: evita automáticamente a un Enemigo
+  // no Élite de tu Lugar.
+  reactions: (state, trigger, self) => {
+    if (trigger.type !== 'afterMove' || trigger.investigator !== self.owner || self.exhausted)
+      return []
+    const here = getInvestigator(state, self.owner).location
+    const enemies = Object.values(state.enemies).filter(
+      (e) => e.location === here && !e.traits?.includes('Elite'),
+    )
+    return enemies.length
+      ? [
+          {
+            key: `${self.id}:evade`,
+            investigator: self.owner,
+            label: 'ability.hemlockVale.helenEvades',
+            target: { type: 'asset', id: self.id },
+            then: [
+              { type: 'ExhaustAsset', asset: self.id },
+              { type: 'DamageAsset', asset: self.id, damage: 1, horror: 0 },
+              chooseEnemy(self.owner, enemies, (e) => [
+                { type: 'EvadeEnemy', enemy: e.id, by: self.owner },
+              ]),
+            ],
+          },
+        ]
+      : []
+  },
+})
 
-const controls = (state: GameState, investigator: InvestigatorId, code: string) =>
-  Object.values(state.assets).some((a) => a.owner === investigator && a.code === code)
 const controlledAsset = (state: GameState, code: string) =>
   Object.values(state.assets).find((a) => a.code === code)
 /** Lugar de un habitante: el de quien lo controla, o donde está colocado. */
@@ -1284,11 +1321,6 @@ const misSided = (state: GameState) =>
 registerScenario({
   id: LOST_SISTER,
   // Helen: (Día) +1 [combat]; (Noche) +1 [agility]. No ocupa espacio de aliado.
-  skillModifier: (state, test) => {
-    if (!controls(state, test.investigator, SISTER.helenPeters)) return 0
-    const night = nightFor(state, test.investigator)
-    return test.skill === (night ? 'agility' : 'combat') ? 1 : 0
-  },
   enemyStat: (state, e, stat) =>
     stat === 'fight' ? (luminousAt(state, e.location) ? 1 : 0) + crystalParasiteFight(state, e) : 0,
   enemyDamageModifier: (state, e) => (luminousAt(state, e.location) ? 1 : 0),
@@ -1330,32 +1362,6 @@ registerScenario({
           ],
         },
       ]
-    // Helen: después de entrar en un Lugar, agótala y hazle 1 daño: evita automáticamente a un
-    // Enemigo no Élite de tu Lugar.
-    if (trigger.type === 'afterMove') {
-      const helen = Object.values(state.assets).find(
-        (a) => a.code === SISTER.helenPeters && a.owner === trigger.investigator && !a.exhausted,
-      )
-      const here = getInvestigator(state, trigger.investigator).location
-      const enemies = Object.values(state.enemies).filter(
-        (e) => e.location === here && !e.traits?.includes('Elite'),
-      )
-      if (!helen || !enemies.length) return []
-      return [
-        {
-          key: 'sister:helen',
-          investigator: trigger.investigator,
-          label: 'ability.hemlockVale.helenEvades',
-          then: [
-            { type: 'ExhaustAsset', asset: helen.id },
-            { type: 'DamageAsset', asset: helen.id, damage: 1, horror: 0 },
-            chooseEnemy(trigger.investigator, enemies, (e) => [
-              { type: 'EvadeEnemy', enemy: e.id, by: trigger.investigator },
-            ]),
-          ],
-        },
-      ]
-    }
     return []
   },
   onAllInvestigatorsEliminated: (state) => resolutionMessages(state, 0),

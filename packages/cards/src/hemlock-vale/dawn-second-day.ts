@@ -79,9 +79,40 @@ registerPlayerCards([
     traits: ['Item', 'Charm'],
     icons: { willpower: 1, agility: 1 },
     fast: true,
+    health: 1,
     uses: { count: 3, type: 'wishes' },
   },
 ])
+
+// Muñeca de hojas de maíz: cuando se revela una calavera o un sectario en tu Lugar, gasta 1
+// deseo y agótala: trata esa ficha como el Símbolo arcano.
+registerPlayerCard({
+  code: DAWN.cornHuskDoll,
+  reactions: (state, trigger, self) => {
+    const here = getInvestigator(state, self.owner).location
+    return trigger.type === 'whenRevealChaosToken' &&
+      state.skillTest?.revealing &&
+      (trigger.token === 'skull' || trigger.token === 'cultist') &&
+      !self.exhausted &&
+      self.uses > 0 &&
+      here !== null &&
+      getInvestigator(state, trigger.investigator).location === here
+      ? [
+          {
+            key: `${self.id}:wish`,
+            investigator: self.owner,
+            label: 'ability.hemlockVale.cornHuskDoll',
+            target: { type: 'asset', id: self.id },
+            then: [
+              { type: 'SpendUses', asset: self.id, amount: 1 },
+              { type: 'ExhaustAsset', asset: self.id },
+              { type: 'TreatRevealedTokenAs', token: 'elderSign' },
+            ],
+          },
+        ]
+      : []
+  },
+})
 
 // La maldición Cicuta: sus iconos restan; si la prueba falla, descarta tu mano; al final de tu
 // turno, si está en tu mano, descarta 1 carta al azar.
@@ -147,6 +178,17 @@ export function place(state: GameState, resident: ValleyResident, location: stri
   ]
 }
 
+/** Juega una carta de la mano contando la que se acaba de robar. */
+const playDrawn = (
+  investigator: InvestigatorId,
+  traits: string[],
+  assetsOnly: boolean,
+): Message => ({
+  type: 'ScenarioSpecific',
+  key: 'playDrawn',
+  data: { investigator, traits: traits.join(','), assetsOnly },
+})
+
 /** Efectos de las entradas del códice (pp. 39–42). */
 function dawnCodex(state: GameState, n: number, investigator: InvestigatorId): Message[] {
   const done = setMeta(codexKey(n), 1)
@@ -166,7 +208,7 @@ function dawnCodex(state: GameState, n: number, investigator: InvestigatorId): M
           : [
               ...read(state, 'rachel3'),
               draw(investigator),
-              ...playFromHand(state, investigator, ['Charm', 'Spell'], true),
+              playDrawn(investigator, ['Charm', 'Spell'], true),
             ]),
       ]
     }
@@ -228,7 +270,7 @@ function dawnCodex(state: GameState, n: number, investigator: InvestigatorId): M
                 },
               ]),
             ]
-          : [draw(investigator), ...playFromHand(state, investigator, ['Weapon'], false)]),
+          : [draw(investigator), playDrawn(investigator, ['Weapon'], false)]),
       ]
     case 8:
       return hasNote(state, 'theoPeters', 'theoDistractedTheBear')
@@ -534,6 +576,11 @@ registerScenario({
       if (n === 14 ? codexResolved(state, 14, investigator) : codexResolved(state, n)) return state
       return push(state, ...dawnCodex(state, n, investigator))
     }
+    if (key === 'playDrawn')
+      return push(
+        state,
+        ...playFromHand(state, investigator, String(data.traits).split(','), !!data.assetsOnly),
+      )
     if (key === 'keepAsset')
       return push(state, keepAsset(state, investigator, Number(data.resources)))
     if (key === 'removeStoryAsset') return removeStoryAsset(state, investigator, String(data.code))

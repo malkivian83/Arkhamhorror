@@ -794,11 +794,10 @@ registerAgenda({
     ask(lead(state), 'prompt.hemlockVale.finalSacrifice', [
       {
         label: 'choice.hemlockVale.eachMentalTrauma',
-        then: activeInvestigators(state).map((i): Message => ({
-          type: 'SufferTrauma',
-          mental: 1,
-          investigator: i.id,
-        })),
+        // Quien se retiró no está derrotado.
+        then: state.investigators
+          .filter((i) => !i.eliminated || i.resigned)
+          .map((i): Message => ({ type: 'SufferTrauma', mental: 1, investigator: i.id })),
       },
       ...controlledResidents(state).map(({ resident, asset }): Choice => ({
         label: 'choice.hemlockVale.sacrificeResident',
