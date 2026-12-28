@@ -579,3 +579,54 @@ describe('The Pallid Mask: resolutions', () => {
     expect(next.log.chaosTokens.filter((t) => t === 'elderThing')).toHaveLength(2)
   })
 })
+
+describe('The Pallid Mask: group limits, search and collapse', () => {
+  it('Catacombs Docent: the game limit belongs to each copy', () => {
+    const state = prep(
+      game(),
+      [],
+      spawn(catacombsDocent, CODES.theGateToHell),
+      spawn(catacombsDocent, CODES.theGateToHell),
+    )
+    const keys = availableAbilities(state, 'a')
+      .filter((a) => a.label === 'ability.pallid.docent')
+      .map((a) => a.key)
+    expect(new Set(keys).size).toBe(2)
+  })
+
+  it('The Way Out: nothing collapses while The Gate to Hell is unrevealed', () => {
+    const state = prep(game(), [(s) => ({ ...s, actIndex: 2 })])
+    const closed: GameState = {
+      ...state,
+      locations: {
+        ...state.locations,
+        [CODES.theGateToHell]: { ...state.locations[CODES.theGateToHell]!, revealed: false },
+      },
+    }
+    expect(behavior().forced!(state, { type: 'roundEnds' })).toHaveLength(1)
+    expect(behavior().forced!(closed, { type: 'roundEnds' })).toEqual([])
+  })
+
+  it('searching deck and discard: the searcher chooses among different matches', () => {
+    const second: EncounterCard = { ...ghoulMinion, code: 'other-ghoul', name: 'Other Ghoul' }
+    let state = prep(
+      game(),
+      [
+        (s) => ({
+          ...s,
+          encounterDeck: [ghoulMinion, ghoulMinion, treacheryOf('x')],
+          encounterDiscard: [second],
+        }),
+      ],
+      { type: 'ScenarioSpecific', key: 'pallidFindGhoul', data: { investigator: 'a' } },
+    )
+    expect(labels(state)).toEqual([
+      'choice.zealot.searchDeckEnemy',
+      'choice.zealot.searchDiscardEnemy',
+    ])
+    state = choose(state, 'choice.zealot.searchDiscardEnemy')
+    expect(state.encounterDiscard).toHaveLength(0)
+    expect(state.encounterDeck).toHaveLength(3)
+    expect(enemyOf(state, 'other-ghoul')).toBeDefined()
+  })
+})

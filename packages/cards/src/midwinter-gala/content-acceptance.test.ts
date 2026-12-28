@@ -832,3 +832,23 @@ describe('71001 y planes: referencia, cambios de fase y derrota', () => {
     expect(s.encounterDiscard.some((c) => c.code === '71038')).toBe(true)
   })
 })
+
+it('71046b: la Lámpara Mortecina se rompe con el cuarto daño', () => {
+  let s = during(table(), (g) => g, {
+    type: 'PutAssetIntoPlay',
+    investigator: 'a',
+    code: CODES.paleLanternAura,
+    noSlot: true,
+    tokens: { damage: 2 },
+  } as Message)
+  const hit = (g: GameState) =>
+    during(g, (x) => x, {
+      type: 'ScenarioSpecific',
+      key: 'lanternDamage',
+      data: { investigator: 'a' },
+    })
+  s = hit(s)
+  expect(s.victoryDisplay).not.toContain(CODES.paleLantern)
+  s = hit(s)
+  expect(s.victoryDisplay).toContain(CODES.paleLantern)
+})

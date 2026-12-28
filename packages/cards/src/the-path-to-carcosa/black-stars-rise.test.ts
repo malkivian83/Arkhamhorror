@@ -814,3 +814,15 @@ describe('Black Stars Rise: encounter cards', () => {
     ])
   })
 })
+
+it('the clue ability of an agenda can only advance that agenda', () => {
+  const state = prep(game(), [atAgendas(0, 0), update('a', { clues: 1 })])
+  const first = state.agendas[0]!.doomThreshold!
+  // El primer plan ya alcanza su umbral; se usa la capacidad del segundo.
+  const ready = prep(state, [withDoom(first, 0)])
+  const mine = ready.secondAgenda!.agendas[0]!.code
+  const option = availableAbilities(ready, 'a').find((a) => a.key === `${mine}:clues`)!
+  const after = prep(ready, [], ...option.then)
+  expect([after.agendaIndex, after.secondAgenda!.index]).toEqual([0, 0])
+  expect(after.secondAgenda!.doom).toBe(1)
+})

@@ -3,7 +3,9 @@ import {
   availableActions,
   createGame,
   emptyCampaignLog,
+  enemyBehavior,
   getInvestigator,
+  type Enemy,
   type GameState,
 } from '@lcg/engine'
 import { choose, during, throughSetup } from '@lcg/engine/testing'
@@ -235,4 +237,16 @@ describe('Queen of Ash: robustez', () => {
       expect(game.outcome !== null || game.pending !== null).toBe(true)
     }
   })
+})
+
+it("Queen's Knight reacts to damage without an investigator (Fire!)", () => {
+  const knight = { id: 'knight', code: CODES.queensKnight } as Enemy
+  const forced = enemyBehavior(CODES.queensKnight)!.forced!
+  const state = {
+    ...newGame(),
+    enemies: { e: { ...elokossFaintEmbers(1), id: 'e' } as unknown as Enemy, knight },
+  }
+  expect(forced(state, { type: 'afterEnemyDamaged', enemy: 'knight', amount: 1 }, knight)).toEqual([
+    { type: 'DamageEnemy', enemy: 'e', amount: 1 },
+  ])
 })

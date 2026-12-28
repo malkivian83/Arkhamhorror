@@ -7,7 +7,6 @@ import {
   registerTreachery,
   shuffle,
   type ChaosToken,
-  type Enemy,
   type GameState,
   type InvestigatorId,
   type Message,
@@ -36,14 +35,6 @@ export function keysAround(state: GameState, investigator: InvestigatorId): Chao
       .flatMap(({ keys }) => keys ?? []),
   ]
 }
-/** Each key placed on an enemy goes to its location when it leaves play. */
-export const dropEnemyKeys = (enemy: Enemy): Message[] =>
-  (enemy.keys ?? []).map((key): Message => ({
-    type: 'PlaceKey',
-    key,
-    on: { type: 'location', id: enemy.location },
-  }))
-
 registerEnemy({
   code: BENIGN,
   // Spawn – Any empty location.
@@ -81,9 +72,7 @@ registerEnemy({
     // When this enemy engages you: place a key you control on it.
     if (trigger.type === 'afterEngage' && trigger.enemy === self.id)
       return [city('reawakenedKey', { investigator: trigger.investigator, enemy: self.id })]
-    // When it leaves play, place that key on its location.
-    if (trigger.type === 'enemyDefeated' && trigger.enemy.id === self.id)
-      return dropEnemyKeys(trigger.enemy)
+    // When it leaves play, the engine places that key on its location (removeEnemy).
     // An investigator at its location takes control of a key: it readies, engages and attacks.
     if (trigger.type === 'afterTakeKey' && at(state, trigger.investigator) === self.location)
       return [

@@ -17,6 +17,7 @@ import {
   getInvestigator,
   getLocation,
   playerCardDef,
+  push,
   registerEnemy,
   registerSharedSpecific,
   registerTreachery,
@@ -26,6 +27,7 @@ import {
   shuffle,
   totalDoom,
   type AbilityOption,
+  type EncounterCard,
   type Enemy,
   type GameState,
   type InvestigatorId,
@@ -1186,7 +1188,7 @@ export function encounterSpecific(
     case 'carcosaBeckons':
       return paleMaskBeckons(state)
     case 'carcosaFindCultist':
-      return investigator ? findCultist(state, investigator) : state
+      return investigator ? findCultist(state, investigator, data) : state
     case 'carcosaYellowSign':
       return investigator ? drawMadness(state, investigator) : state
     case 'carcosaHuntedByByakhee':
@@ -1318,36 +1320,76 @@ registerTreachery({
   },
 })
 
-/** Busca un Sectario en el mazo y los descartes de Encuentros, lo roba y baraja el mazo. */
-export function findCultist(state: GameState, investigator: InvestigatorId): GameState {
-  const inDeck = state.encounterDeck.findIndex((c) => c.kind === 'enemy' && isCultist(c))
-  const inDiscard = state.encounterDiscard.findIndex((c) => c.kind === 'enemy' && isCultist(c))
-  const card = inDeck >= 0 ? state.encounterDeck[inDeck] : state.encounterDiscard[inDiscard]
-  const rest = state.encounterDeck.filter((_, n) => n !== inDeck)
-  const [deck, rng] = shuffle(rest, state.rng)
-  return {
+/**
+ * Busca una carta en el mazo y los descartes de Encuentros, la roba y baraja el mazo. Con
+ * varias distintas elige quien busca: se repite el efecto `key` con `selected`.
+ */
+export function searchAndDraw(
+  state: GameState,
+  key: string,
+  investigator: InvestigatorId,
+  matches: (c: EncounterCard) => boolean,
+  data: Record<string, unknown>,
+): GameState {
+  const found = (['deck', 'discard'] as const).flatMap((zone) =>
+    (zone === 'deck' ? state.encounterDeck : state.encounterDiscard).flatMap((card, index) =>
+      matches(card) ? [{ id: `${zone}:${index}`, zone, index, card }] : [],
+    ),
+  )
+  // Las copias iguales de una misma zona son una sola opción.
+  const options = found.filter(
+    (f, n) => found.findIndex((o) => o.zone === f.zone && o.card.code === f.card.code) === n,
+  )
+  const chosen =
+    options.find((f) => f.id === data.selected) ?? (options.length === 1 ? options[0] : undefined)
+  if (!chosen && options.length)
+    return push(state, {
+      type: 'Ask',
+      investigator,
+      question: {
+        kind: 'chooseOne',
+        prompt: 'prompt.chooseEnemy',
+        choices: options.map((f) => ({
+          label:
+            f.zone === 'deck'
+              ? 'choice.zealot.searchDeckEnemy'
+              : 'choice.zealot.searchDiscardEnemy',
+          params: { enemy: f.card.name },
+          then: [{ type: 'ScenarioSpecific', key, data: { investigator, selected: f.id } }],
+        })),
+      },
+    })
+  const without = (zone: 'deck' | 'discard', cards: EncounterCard[]) =>
+    chosen?.zone === zone ? cards.filter((_, n) => n !== chosen.index) : cards
+  const [encounterDeck, rng] = shuffle(without('deck', state.encounterDeck), state.rng)
+  const next = {
     ...state,
     rng,
-    encounterDeck: deck,
-    encounterDiscard:
-      inDeck >= 0
-        ? state.encounterDiscard
-        : state.encounterDiscard.filter((_, n) => n !== inDiscard),
-    queue: [
-      ...(card
-        ? [
-            {
-              type: 'ResolveEncounterCard',
-              investigator,
-              card,
-              fromEncounterDeck: inDeck >= 0,
-            } as Message,
-          ]
-        : []),
-      ...state.queue,
-    ],
+    encounterDeck,
+    encounterDiscard: without('discard', state.encounterDiscard),
   }
+  return chosen
+    ? push(next, {
+        type: 'ResolveEncounterCard',
+        investigator,
+        card: chosen.card,
+        fromEncounterDeck: chosen.zone === 'deck',
+      })
+    : next
 }
+
+export const findCultist = (
+  state: GameState,
+  investigator: InvestigatorId,
+  data: Record<string, unknown> = {},
+): GameState =>
+  searchAndDraw(
+    state,
+    'carcosaFindCultist',
+    investigator,
+    (c) => c.kind === 'enemy' && isCultist(c),
+    data,
+  )
 
 /** Puerta cerrada con llave: Lugar al que está unida. */
 const doorOf = (t: { placement: { type: string; location?: LocationId } }) => attachedTo(t)

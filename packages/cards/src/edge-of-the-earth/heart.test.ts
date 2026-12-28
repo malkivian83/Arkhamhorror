@@ -981,3 +981,18 @@ describe('The Heart of Madness', () => {
     },
   )
 })
+
+it('discards every other enemy when the escape begins', () => {
+  let s = start(2)
+  s = dispatch(clean(s), {
+    type: 'SpawnEnemy',
+    card: { ...protoplasmicMass },
+    location: getInvestigator(s, me(s)).location!,
+    engageWith: me(s),
+  })
+  const other = (x: GameState) => Object.values(x.enemies).filter((e) => e.code !== '08679')
+  expect(other(s).length).toBeGreaterThan(0)
+  s = throughSetup(step(s, 'escape', { all: false }))
+  expect(other(s)).toEqual([])
+  expect(s.encounterDiscard.some((c) => c.code === protoplasmicMass.code)).toBe(true)
+})

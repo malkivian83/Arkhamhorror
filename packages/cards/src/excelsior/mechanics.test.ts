@@ -204,3 +204,14 @@ describe('Final', () => {
     expect(game.outcome).toEqual({ type: 'resolution', resolution: 1 })
   })
 })
+
+it('La verdad 5 baraja los descartes en el mazo de Encuentros', () => {
+  const start = actions(newGame())
+  const moved = start.encounterDeck.slice(0, 5)
+  const state = during(
+    start,
+    (s) => ({ ...s, encounterDeck: s.encounterDeck.slice(5), encounterDiscard: moved }),
+    { type: 'ScenarioSpecific', key: 'truth5', data: {} },
+  )
+  expect(settle(state).encounterDiscard).toHaveLength(0)
+})

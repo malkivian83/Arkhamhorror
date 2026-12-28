@@ -536,3 +536,22 @@ function edgeBag(game: GameState): number {
 }
 
 const enemyHealth = (game: GameState, id: string) => enemyMaxHealth(game, game.enemies[id]!)
+
+it('Ascend the Mountain: takes an Expedition asset from another investigator here', () => {
+  let game = ready(
+    start(campaignAt([{ type: 'RecoverExpeditionSupply', supply: '08616' }], 'standard', 2)),
+  )
+  const [a, b] = game.investigators.map((i) => i.id) as [string, string]
+  const placed = Object.values(game.placedAssets ?? {}).find(({ code }) => code === '08616')!
+  game = ready(dispatch(game, { type: 'TakeControlOfPlaced', placed: placed.id, investigator: b }))
+  game = {
+    ...game,
+    activeTurn: a,
+    investigators: game.investigators.map((i) => ({ ...i, actionsRemaining: 3 })),
+  }
+  const held = Object.values(game.assets).find(({ code }) => code === '08616')!
+  const option = availableAbilities(game, a).find(({ key }) => key === `08599:${held.id}`)!
+  expect(availableAbilities(game, b).some(({ key }) => key === `08599:${held.id}`)).toBe(false)
+  game = dispatch(game, ...option.then)
+  expect(game.assets[held.id]!.owner).toBe(a)
+})

@@ -77,7 +77,6 @@ onSpecific('carnevaleRevelerContinue', (s, data) =>
 registerEnemy({
   code: C.cnidathqua,
   fightFromAnywhere: true,
-  assignFirst: { damage: C.innocent, horror: C.innocent },
   forced: (_s, t, self) =>
     t.type === 'afterSkillTest' && t.kind === 'fight' && t.enemy === self.id && !t.succeeded
       ? [specific('carnevaleFindAppendage', { investigator: t.investigator })]

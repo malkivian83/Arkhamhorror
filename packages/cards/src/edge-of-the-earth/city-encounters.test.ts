@@ -211,3 +211,42 @@ describe('City of the Elder Things encounter cards', () => {
     expect(enemyOf(game, '08710').damageTaken).toBe(0)
   })
 })
+
+describe('keys and massive enemies', () => {
+  it.each(['DiscardEnemy', 'RemoveEnemyFromGame'] as const)(
+    'Reawakened Elder Thing leaves its key at its location with %s',
+    (type) => {
+      let game = city()
+      game = {
+        ...game,
+        investigators: game.investigators.map((p) => ({ ...p, keys: ['skull'] as ChaosToken[] })),
+      }
+      const before = game.locations[here(game)]!.keys ?? []
+      game = dispatch(game, {
+        type: 'SpawnEnemy',
+        card: reawakened,
+        location: here(game),
+        engageWith: me(game),
+      })
+      game = dispatch(game, { type, enemy: enemyOf(game, '08643').id })
+      expect(game.locations[here(game)]!.keys).toEqual([...before, 'skull'])
+    },
+  )
+  it('the Elder Thing token makes a ready massive enemy at your location attack', () => {
+    let game = city()
+    game = dispatch(game, {
+      type: 'SpawnEnemy',
+      card: { ...albinoPenguin, code: 'test-massive', keywords: ['massive'], damage: 1, horror: 0 },
+      location: here(game),
+      engageWith: null,
+    })
+    const damage = getInvestigator(game, me(game)).damage
+    const enemy = enemyOf(game, 'test-massive').id
+    game = dispatch(game, {
+      type: 'ScenarioSpecific',
+      key: 'nearestAttack',
+      data: { investigator: me(game), enemy },
+    })
+    expect(getInvestigator(game, me(game)).damage).toBe(damage + 1)
+  })
+})

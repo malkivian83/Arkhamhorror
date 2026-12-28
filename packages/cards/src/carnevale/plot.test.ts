@@ -21,6 +21,22 @@ const selectFlip = (s: ReturnType<typeof game>, code: string) => {
   return choose(s, 'choice.location', { location: s.locations[l]!.name })
 }
 
+it('un ataque de Cnidathqua ajeno al plan 3b deja elegir a quién va el daño', () => {
+  const s = emit(game(), specific('carnevaleBoss'), {
+    type: 'PutAssetIntoPlay',
+    code: C.innocent,
+    investigator: 'a',
+    noSlot: true,
+  })
+  const after = emit(s, {
+    type: 'EnemyAttack',
+    enemy: boss(s).id,
+    investigator: 'a',
+    exhaustAfter: false,
+  })
+  expect(after.pending!.question.choices.length).toBeGreaterThan(1)
+})
+
 // RR "Damage/Horror", assign both kinds before checking asset defeat.
 it('Cnidathqua asigna los 2 daños y 2 horrores al mismo inocente antes de sacrificarlo', () => {
   let s = emit(game(), specific('carnevaleBoss'), {
@@ -30,7 +46,13 @@ it('Cnidathqua asigna los 2 daños y 2 horrores al mismo inocente antes de sacri
     noSlot: true,
   })
   s = settle(
-    emit(s, { type: 'EnemyAttack', enemy: boss(s).id, investigator: 'a', exhaustAfter: false }),
+    emit(s, {
+      type: 'EnemyAttack',
+      enemy: boss(s).id,
+      investigator: 'a',
+      exhaustAfter: false,
+      assignFirst: { damage: C.innocent, horror: C.innocent },
+    }),
   )
   expect(getInvestigator(s, 'a').damage).toBe(0)
   expect(getInvestigator(s, 'a').horror).toBe(1)

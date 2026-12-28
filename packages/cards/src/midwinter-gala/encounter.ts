@@ -350,12 +350,12 @@ function specific(state: GameState, key: string, data: Data): GameState {
         },
       )
     }
-    // Aura seductora: 1 daño; con 3, a la zona de victoria y se rompen todos los hechizos.
+    // Aura seductora: 1 daño; con 4, a la zona de victoria y se rompen todos los hechizos.
     case 'lanternDamage': {
       const { asset } = lantern(state)
       if (!asset) return state
       const damaged = asset.damage + 1
-      if (damaged < 3) {
+      if (damaged < 4) {
         return { ...state, assets: { ...state.assets, [asset.id]: { ...asset, damage: damaged } } }
       }
       const { [asset.id]: _gone, ...assets } = state.assets

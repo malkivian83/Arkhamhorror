@@ -498,3 +498,15 @@ describe('The Unspeakable Oath: resolutions and Interlude II', () => {
     expect(next.log.investigators[first!]!.storyAssets).toContain(CLASP_OF_BLACK_ONYX)
   })
 })
+
+it('Straitjacket: any investigator at the location may discard it (FAQ)', () => {
+  const state = readAll(prep(game(2), [], draw(treacheryOf(CODES.straitjacket))))
+  const discard = (s: GameState, by: string) =>
+    availableAbilities(update(by, { actionsRemaining: 3 })({ ...s, activeTurn: by }), by).some(
+      (a) => a.label === 'ability.discardHidden',
+    )
+  expect([discard(state, 'a'), discard(state, 'b')]).toEqual([true, true])
+  const here = getInvestigator(state, 'a').location!
+  const away = Object.keys(state.locations).find((id) => id !== here)!
+  expect(discard(placeAt(here, away)(state), 'b')).toBe(false)
+})

@@ -1,5 +1,6 @@
 import {
   activeInvestigators,
+  engagedEnemies,
   getInvestigator,
   leadInvestigator,
   push,
@@ -33,7 +34,7 @@ import {
   sameLine,
   type CityVersion,
 } from './city-cards'
-import { cityEncounterStep, dropEnemyKeys, keysAround } from './city-encounter-rules'
+import { cityEncounterStep, keysAround } from './city-encounter-rules'
 import { cityEncounters } from './city-encounters'
 import { interludeBonuses } from './forbidden-peaks'
 import { sledgeAbilities, supplyStep } from './forbidden-peaks-supplies'
@@ -1046,7 +1047,8 @@ function cityStep(state: GameState, key: string, data: Record<string, unknown>):
     }
     case 'nearestAttack': {
       const enemy = state.enemies[String(data.enemy)]
-      return enemy?.engagedWith === investigator
+      // Un enemigo masivo preparado está enfrentado a cada investigador de su Lugar.
+      return enemy && engagedEnemies(state, investigator).some(({ id }) => id === enemy.id)
         ? push(state, { type: 'EnemyAttack', enemy: enemy.id, investigator, exhaustAfter: false })
         : state
     }
@@ -1096,7 +1098,7 @@ function cityStep(state: GameState, key: string, data: Record<string, unknown>):
               label: 'choice.enemy',
               params: { enemy: enemy.name },
               target: { type: 'enemy' as const, id: enemy.id },
-              then: [...dropEnemyKeys(enemy), { type: 'DiscardEnemy', enemy: enemy.id } as Message],
+              then: [{ type: 'DiscardEnemy', enemy: enemy.id } as Message],
             })),
           ...Object.values(state.treacheries)
             .filter(

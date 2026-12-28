@@ -413,19 +413,25 @@ describe('Echoes of the Past: locations', () => {
     expect(behavior().enemyStat!(state, enemyOf(state, CODES.seekerOfCarcosa)!, 'evade')).toBe(1)
   })
 
-  it('Historical Museum: your intellect cannot be modified while investigating it', () => {
-    let state = withRoom(CODES.museumGround)
-    state = during(state, keep, {
-      type: 'BeginSkillTest',
-      investigator: 'a',
-      skill: 'intellect',
-      difficulty: 2,
-      modifier: 3,
-      tags: ['investigate'],
-      kind: { type: 'investigate', location: CODES.museumGround },
-    })
-    expect(skillTestValue(state).total).toBe(3)
-  })
+  it.each([
+    [3, 3],
+    [-2, 1],
+  ])(
+    'Historical Museum (errata v1.1): intellect with %i is %i, it cannot be increased',
+    (modifier, total) => {
+      let state = withRoom(CODES.museumGround)
+      state = during(state, keep, {
+        type: 'BeginSkillTest',
+        investigator: 'a',
+        skill: 'intellect',
+        difficulty: 2,
+        modifier,
+        tags: ['investigate'],
+        kind: { type: 'investigate', location: CODES.museumGround },
+      })
+      expect(skillTestValue(state).total).toBe(total)
+    },
+  )
 
   it('Historical Library: after investigating it successfully, 2 horror for 1 more clue', () => {
     let state = prep(withRoom(CODES.librarySecond, 2), [withBag(0)])
@@ -527,6 +533,8 @@ describe('Echoes of the Past: encounter cards', () => {
     const ledAstray = game().encounterDeck.find((c) => c.code === CODES.ledAstray)!
     state = during(state, keep, draw({ ...ledAstray }))
     expect(labels(state)).toEqual(['choice.enemy', 'choice.placeDoom'])
+    // Solo la otra opción puede hacer avanzar el plan.
+    expect(state.pending!.question.choices[0]!.then.map((m) => m.type)).toEqual(['MoveClues'])
     state = choose(state, 'choice.enemy')
     const seeker = enemyOf(state, CODES.seekerOfCarcosa)!
     expect(seeker.doom).toBe(1)

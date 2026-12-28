@@ -253,8 +253,10 @@ export interface ScenarioBehavior {
   cannotLeave?: (state: GameState, investigator: InvestigatorId) => boolean
   /** Duplica el valor base o los iconos comprometidos de la prueba (Opéra Garnier). */
   skillDoubling?: (state: GameState, test: SkillTest) => { base?: boolean; icons?: boolean }
-  /** La habilidad de la prueba no puede modificarse (Museo histórico al investigar). */
+  /** La habilidad de la prueba no puede modificarse (defensas de la guerra). */
   skillUnmodified?: (state: GameState, test: SkillTest) => boolean
+  /** La habilidad de la prueba no puede aumentarse; las reducciones cuentan (Museo histórico). */
+  skillNotIncreased?: (state: GameState, test: SkillTest) => boolean
   /** El investigador no roba carta en la fase de Mantenimiento (Ashleigh Clarke). */
   skipsUpkeepDraw?: (state: GameState, investigator: InvestigatorId) => boolean
   forced?: (state: GameState, trigger: Trigger) => Message[]

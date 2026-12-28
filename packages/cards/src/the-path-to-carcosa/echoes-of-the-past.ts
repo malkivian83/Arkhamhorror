@@ -629,8 +629,8 @@ registerScenario({
     (RECORD_OFFICES.includes(e.location) ? 1 : 0) +
     // El edicto del Rey (Secta del Signo Amarillo).
     kingsEdictFight(state, e, stat),
-  // Museo histórico: al investigarlo, tu [intellect] no puede modificarse.
-  skillUnmodified: (_state, test) =>
+  // Museo histórico (fe de erratas v1.1): al investigarlo, tu [intellect] no puede aumentar.
+  skillNotIncreased: (_state, test) =>
     test.skill === 'intellect' &&
     test.kind.type === 'investigate' &&
     MUSEUMS.includes(test.kind.location),
@@ -998,7 +998,6 @@ registerTreachery({
                 to: { type: 'enemy', id: e.id },
                 amount: 1,
               },
-              { type: 'CheckAgenda' },
             ]),
           )
         : []

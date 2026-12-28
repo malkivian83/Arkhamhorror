@@ -1144,6 +1144,10 @@ function escape(s: GameState, all: boolean): GameState {
     if (t.holder.startsWith('l:') && t.holder !== 'l:' + GATE)
       next = putSeal(next, t.seal, 'removed')
   const moves: Message[] = [
+    // Los demás enemigos se descartan antes de huir.
+    ...Object.values(s.enemies)
+      .filter((e) => e.code !== '08679')
+      .map((e) => ({ type: 'DiscardEnemy' as const, enemy: e.id })),
     ...activeInvestigators(s).flatMap((i) => [
       { type: 'SpendClues' as const, investigator: i.id, amount: spendableClues(s, i.id) },
       { type: 'MoveTo' as const, investigator: i.id, location: '08682', unpreventable: true },

@@ -48,7 +48,7 @@ import {
   treachery,
 } from '../scenario-helpers'
 import { CARCOSA_CHAOS_BAGS } from './campaign'
-import { ENCOUNTER_SETS, encounterSpecific } from './encounter-sets'
+import { ENCOUNTER_SETS, encounterSpecific, searchAndDraw } from './encounter-sets'
 import { carcosaSpecific, hasNote, markCarcosa, replaceSymbolTokens } from './log'
 import { THE_MAN_IN_THE_PALLID_MASK, theManInThePallidMask } from './the-man-in-the-pallid-mask'
 import { VIPS } from './the-last-king'
@@ -664,7 +664,12 @@ registerScenario({
         ]
     }
     // La salida de allí: al final de la ronda, se descarta el Lugar más alejado de la Puerta.
-    if (trigger.type === 'roundEnds' && actCode(state) === CODES.theWayOut)
+    // Solo con la Puerta en juego (revelada).
+    if (
+      trigger.type === 'roundEnds' &&
+      actCode(state) === CODES.theWayOut &&
+      state.locations[findLocation(state, CODES.theGateToHell) ?? '']?.revealed
+    )
       return [specific('pallidCollapse')]
     // El camino está bloqueado: si El hombre de la máscara pálida es derrotado, avanza.
     if (
@@ -836,27 +841,12 @@ registerScenario({
       case 'pallidFindGhoul': {
         // Busca un Gul o Geist en el mazo de Encuentros y los descartes, y róbalo.
         if (investigator === null) return state
-        const matches = (c: EncounterCard) => c.kind === 'enemy' && ghoulOrGeist(state, c)
-        const inDeck = state.encounterDeck.findIndex(matches)
-        if (inDeck >= 0) {
-          const found = state.encounterDeck[inDeck]!
-          const [encounterDeck, rng] = shuffle(
-            state.encounterDeck.filter((_, n) => n !== inDeck),
-            state.rng,
-          )
-          return push(
-            { ...state, encounterDeck, rng },
-            { type: 'ResolveEncounterCard', investigator, card: found, fromEncounterDeck: true },
-          )
-        }
-        const inDiscard = state.encounterDiscard.findIndex(matches)
-        if (inDiscard < 0) return state
-        return push(
-          {
-            ...state,
-            encounterDiscard: state.encounterDiscard.filter((_, n) => n !== inDiscard),
-          },
-          { type: 'ResolveEncounterCard', investigator, card: state.encounterDiscard[inDiscard]! },
+        return searchAndDraw(
+          state,
+          key,
+          investigator,
+          (c) => c.kind === 'enemy' && ghoulOrGeist(state, c),
+          data,
         )
       }
       case 'pallidCollapse': {
@@ -879,10 +869,7 @@ registerScenario({
         if (!location) return state
         const inside = activeInvestigators(state).filter((i) => i.location === id)
         const enemies = Object.values(state.enemies).filter((e) => e.location === id)
-        const remove: Message[] = [
-          { type: 'RemoveLocation', location: id },
-          { type: 'RevealLocation', location: findLocation(state, CODES.theGateToHell) ?? id },
-        ]
+        const remove: Message[] = [{ type: 'RemoveLocation', location: id }]
         const exits = location.connections.filter((c) => state.locations[c])
         if ((!inside.length && !enemies.length) || !exits.length) return push(state, ...remove)
         const moveAll = (to: LocationId): Message[] => [
@@ -1112,7 +1099,7 @@ for (const code of Object.keys(PLACEMENTS))
             Object.values(state.locations).some((l) => !l.revealed)
               ? [
                   {
-                    key: `${CODES.candlelitTunnels}:sign`,
+                    key: `${CODES.candlelitTunnels}:sign:${self.id}`,
                     label: 'ability.pallid.readSign',
                     actions: 1,
                     provokes: true,
@@ -1197,7 +1184,7 @@ registerEnemy({
     Object.values(state.locations).some((l) => !l.revealed)
       ? [
           {
-            key: `${CODES.catacombsDocent}:parley`,
+            key: `${CODES.catacombsDocent}:parley:${self.id}`,
             label: 'ability.pallid.docent',
             actions: 1,
             provokes: true,

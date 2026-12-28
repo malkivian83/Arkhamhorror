@@ -722,7 +722,7 @@ registerEnemy({
   code: CODES.queensKnight,
   // Forzado: cuando recibe daño, Elokoss recibe 1 daño.
   forced: (state, trigger, self) => {
-    if (trigger.type !== 'afterDealDamage' || trigger.enemy !== self.id) return []
+    if (trigger.type !== 'afterEnemyDamaged' || trigger.enemy !== self.id) return []
     const elokoss = findElokoss(state)
     return elokoss ? [{ type: 'DamageEnemy', enemy: elokoss.id, amount: 1 }] : []
   },

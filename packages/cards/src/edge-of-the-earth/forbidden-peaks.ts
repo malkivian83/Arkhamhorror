@@ -327,19 +327,42 @@ registerAct({
   objectiveMet: () => false,
   abilities: (state, _act, investigator) => {
     const here = getInvestigator(state, investigator).location
-    return Object.values(state.placedAssets ?? {})
-      .filter(
-        ({ placement, code }) =>
-          placement.type === 'location' && placement.location === here && isExpedition(code),
-      )
-      .map((placed) => ({
-        key: `08599:${placed.id}`,
-        label: 'ability.edgeOfTheEarth.peaksTakeSupply',
-        params: { card: placed.name },
-        actions: 1,
-        provokes: true,
-        then: [{ type: 'TakeControlOfPlaced', placed: placed.id, investigator }],
-      }))
+    const option = (id: string, card: string, take: Message) => ({
+      key: `08599:${id}`,
+      label: 'ability.edgeOfTheEarth.peaksTakeSupply',
+      params: { card },
+      actions: 1,
+      provokes: true,
+      then: [take],
+    })
+    return [
+      ...Object.values(state.placedAssets ?? {})
+        .filter(
+          ({ placement, code }) =>
+            placement.type === 'location' && placement.location === here && isExpedition(code),
+        )
+        .map((placed) =>
+          option(placed.id, placed.name, {
+            type: 'TakeControlOfPlaced',
+            placed: placed.id,
+            investigator,
+          }),
+        ),
+      // También los que controla otro investigador de este Lugar.
+      ...Object.values(state.assets)
+        .filter(
+          ({ owner, code }) =>
+            owner !== investigator &&
+            isExpedition(code) &&
+            activeInvestigators(state).some((i) => i.id === owner && i.location === here),
+        )
+        .map((asset) =>
+          option(asset.id, playerCardDef(asset.code)?.name ?? asset.code, {
+            type: 'TransferAssets',
+            transfers: [{ asset: asset.id, to: investigator }],
+          }),
+        ),
+    ]
   },
 })
 

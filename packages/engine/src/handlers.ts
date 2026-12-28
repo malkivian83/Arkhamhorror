@@ -953,11 +953,17 @@ export function handle(state: GameState, message: Message): GameState {
       const doom = agendaBehavior(agenda?.code)?.thresholdDoom?.(state) ?? totalDoom(state)
       // Mystifying Song: during this phase no agenda can advance by its doom threshold.
       const held = state.agendaHeld?.phase === state.phase && state.agendaHeld.round === state.round
-      const met = !!agenda && agenda.doomThreshold !== null && !held && doom >= agenda.doomThreshold
+      const met =
+        !!agenda &&
+        message.only !== 'second' &&
+        agenda.doomThreshold !== null &&
+        !held &&
+        doom >= agenda.doomThreshold
       const second = state.secondAgenda
       const other = second?.agendas[second.index]
       const otherMet =
         !!other &&
+        (message.only ?? 'second') === 'second' &&
         other.doomThreshold !== null &&
         !held &&
         secondAgendaDoom(state) >= other.doomThreshold
@@ -970,11 +976,7 @@ export function handle(state: GameState, message: Message): GameState {
           withinLimit(state, o.key, o.investigator, o.limit),
         )
       )
-        return push(
-          state,
-          { type: 'Forced', trigger: would },
-          { type: 'CheckAgenda', windowResolved: true },
-        )
+        return push(state, { type: 'Forced', trigger: would }, { ...message, windowResolved: true })
       // Planes dobles: si se cumplen ambos umbrales, se elige uno; después se comprueba
       // de nuevo el otro.
       if (met && otherMet) {
@@ -10430,6 +10432,7 @@ export function handle(state: GameState, message: Message): GameState {
             ? { opportunityProvoker: message.opportunityProvoker ?? message.investigator }
             : {}),
           ...(message.interceptedBy ? { interceptedBy: message.interceptedBy } : {}),
+          ...(message.assignFirst ? { assignFirst: message.assignFirst } : {}),
           ...(modifier ? { modifier } : {}),
           enemy: enemy.id,
           investigator: investigator.id,
@@ -12048,8 +12051,8 @@ export function handle(state: GameState, message: Message): GameState {
           // The attacking enemy travels with the damage (Guard Dog, Dimensional Shambler).
           enemy: enemy.id,
           ...(activeEnemyBehavior(enemy)?.attacksDealDirect ? { direct: true } : {}),
-          ...(activeEnemyBehavior(enemy)?.assignFirst
-            ? { assignFirst: activeEnemyBehavior(enemy)!.assignFirst }
+          ...((message.assignFirst ?? activeEnemyBehavior(enemy)?.assignFirst)
+            ? { assignFirst: message.assignFirst ?? activeEnemyBehavior(enemy)!.assignFirst }
             : {}),
         },
         ...elusive,
@@ -19778,6 +19781,16 @@ export function skillTestValue(state: GameState): {
           amount: activeEnemyBehavior(e)?.skillModifier?.(state, e, test) ?? 0,
         }))),
   ].filter((s) => s.amount !== 0)
+  // "Cannot be increased": only what lowers the skill still counts.
+  const reductions = [
+    test.baseModifier,
+    icons,
+    scenario,
+    resolving,
+    addition,
+    ...sources.map((s) => s.amount),
+  ].reduce((sum, n) => sum + Math.min(0, n), 0)
+  const notIncreased = !!scenarioBehavior(state.scenarioId)?.skillNotIncreased?.(state, test)
   return {
     base,
     modifier: test.baseModifier,
@@ -19787,17 +19800,19 @@ export function skillTestValue(state: GameState): {
       passive + assetAuras + auras + scenario + resolving + phaseBonus + effectBonus + addition,
     total: unmodified
       ? base
-      : base +
-        test.baseModifier +
-        icons +
-        passive +
-        assetAuras +
-        auras +
-        scenario +
-        resolving +
-        phaseBonus +
-        effectBonus +
-        addition,
+      : notIncreased
+        ? base + reductions
+        : base +
+          test.baseModifier +
+          icons +
+          passive +
+          assetAuras +
+          auras +
+          scenario +
+          resolving +
+          phaseBonus +
+          effectBonus +
+          addition,
   }
 }
 

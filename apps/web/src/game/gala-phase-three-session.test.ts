@@ -89,7 +89,7 @@ function window(kind: string): GameState {
     return during(
       s,
       (g) => g,
-      put('71046b', { damage: kind === 'lanternBreak' ? 2 : 0 }),
+      put('71046b', { damage: kind === 'lanternBreak' ? 3 : 0 }),
       place('71017', true),
     )
   if (kind === 'spellbind') {
