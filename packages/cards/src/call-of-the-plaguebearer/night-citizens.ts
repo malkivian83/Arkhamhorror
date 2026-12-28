@@ -165,30 +165,30 @@ export const townReactions: NonNullable<ScenarioBehavior['reactions']> = (s, t) 
     ])
   if (key === '78024' && t.type === 'afterSkillTest' && t.kind === 'investigate' && t.succeeded)
     reaction([{ type: 'GainResources', investigator: by, amount: 2 }])
-  if (key === '78026' && t.type === 'afterSkillTest' && t.succeeded && t.margin >= 2)
-    // IV: «una carta que controles» (el propio investigador); II: cualquier investigador aquí.
-    for (const i of activeInvestigators(s).filter(
-      (i) => i.location === here && (here !== row.stable || i.id === by),
-    )) {
-      if (i.damage > 0)
-        out.push({
-          key: `${here}:benefit`,
-          investigator: by,
-          label: 'ability.plaguebearer.night.healDamage',
-          params: { name: i.name },
-          limit: { per: 'round' },
-          then: used([{ type: 'Heal', investigator: i.id, damage: 1, horror: 0 }]),
-        })
-      if (i.horror > 0)
-        out.push({
-          key: `${here}:benefit`,
-          investigator: by,
-          label: 'ability.plaguebearer.night.healHorror',
-          params: { name: i.name },
-          limit: { per: 'round' },
-          then: used([{ type: 'Heal', investigator: i.id, damage: 0, horror: 1 }]),
-        })
+  // «Una carta que controles»: el propio investigador o uno de sus apoyos.
+  if (key === '78026' && t.type === 'afterSkillTest' && t.succeeded && t.margin >= 2) {
+    const i = getInvestigator(s, by)
+    const heal = (name: string, kind: 'damage' | 'horror', then: Message) =>
+      out.push({
+        key: `${here}:benefit`,
+        investigator: by,
+        label: `ability.plaguebearer.night.${kind === 'damage' ? 'healDamage' : 'healHorror'}`,
+        params: { name },
+        limit: { per: 'round' },
+        then: used([then]),
+      })
+    for (const kind of ['damage', 'horror'] as const) {
+      const amount = { damage: kind === 'damage' ? 1 : 0, horror: kind === 'horror' ? 1 : 0 }
+      if (i[kind] > 0) heal(i.name, kind, { type: 'Heal', investigator: by, ...amount })
+      for (const a of Object.values(s.assets))
+        if (a.owner === by && a[kind] > 0)
+          heal(playerCardDef(a.code)?.name ?? a.code, kind, {
+            type: 'HealAsset',
+            asset: a.id,
+            ...amount,
+          })
     }
+  }
   return out
 }
 export { search }

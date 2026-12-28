@@ -199,7 +199,7 @@ export const grinningVictim = enemy({
   health: 1,
   evade: 2,
   damage: 1,
-  horror: 0,
+  horror: 1,
   keywords: ['hunter'],
 })
 export const abhorrentPustule = enemy({

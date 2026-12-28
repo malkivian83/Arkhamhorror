@@ -72,7 +72,7 @@ export const thrall = enemy({
   health: 1,
   evade: 2,
   damage: 0,
-  horror: 0,
+  horror: 1,
   keywords: ['aloof'],
 })
 export const devoted = enemy({

@@ -32,6 +32,7 @@ import { copies, effectTest, endScenario, recordNote } from '../scenario-helpers
 import { plaguebearerChaosBag } from './campaign'
 import { C, ask, bloodInVeins, chooseLocation, damage, lead, on, run, specific } from './helpers'
 import { devoted, thrall, treacheries } from './data'
+import { encounterReactions } from './encounters'
 import { lifeAndDeath } from './noon-data'
 import { D } from './dawn-data'
 import { confrontation, CONFRONTATION } from './confrontation'
@@ -1143,6 +1144,7 @@ registerScenario({
   sequentialEnemyMovement: true,
   specific: (s, key, data) => run(s, key, data),
   abilities: (s, _self, by) => scenarioAbilities(s, by),
+  reactions: encounterReactions,
   // Plaza de la Independencia: no se pueden activar capacidades [action].
   actionAllowed: (s, by, kind) => kind !== 'activate' || at(s, by) !== Z.square,
   // El Lugar del Primero está conectado con la zona de victoria para los Zarcillos.
