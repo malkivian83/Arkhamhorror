@@ -1,0 +1,809 @@
+{
+  "voiceId": "Nh2zY9kknu6z4pZy6FhD",
+  "language": "es",
+  "settings": {
+    "model_id": "eleven_multilingual_v2",
+    "language_code": "es"
+  },
+  "files": [
+    {
+      "code": "10681",
+      "side": "front",
+      "text": "El estudio de Miskatonic se aloja en el Valle de la Cicuta y realiza los preparativos para la expedición de hoy. Cuantos más lugareños se fíen de vosotros, mejor entenderéis la naturaleza de la Isla de la Cicuta.",
+      "file": "10681-front.mp3",
+      "inputHash": "8c730a8459410e291aa1928d2a520449cd4fc949f4edb2bd2d05e5bd02aca03b",
+      "bytes": 237443,
+      "sha256": "6d8ae022002d1780e80bba6e6ee1f143913f702b0872c41a461275e6c73811d6",
+      "credits": 47
+    },
+    {
+      "code": "10681",
+      "side": "back",
+      "text": "Bertie se acerca, completamente sin resuello.\n–La Dra. Marquez solicita su presencia inmediata –os dice entre jadeos, interrumpiendo vuestra conversación–. Y créanme que no le gustará que lleguen tarde lo más mínimo.",
+      "file": "10681-back.mp3",
+      "inputHash": "314861545920667c82c23d7bfa688a70219818ea8ff193719ea8b0dc7ba28b0d",
+      "bytes": 246221,
+      "sha256": "280ae023ed6b9ce8af4185c4faf404067ccbc632a06ef87f772658a9db4eaa1d",
+      "credits": 47
+    },
+    {
+      "code": "10682",
+      "side": "front",
+      "text": "¡El pueblo desborda de emoción! Los niños juegan junto a la carretera llevando máscaras de animales, mientras que otros lugareños cuelgan coloridas flores en aleros y vallas.",
+      "file": "10682-front.mp3",
+      "inputHash": "5aac6ab8466dd69da1dcd25c3e5b1695e4d7bb1176d221cd775449e45d4625e0",
+      "bytes": 186870,
+      "sha256": "0fc179f9d003672fdfc4480dc268c062c7db4f04164d5c1f3b96d2b9f2b744d7",
+      "credits": 38
+    },
+    {
+      "code": "10503",
+      "side": "front",
+      "text": "La vieja mina está llena de maquinaria destartalada y cuenta con una antigua vía de ferrocarril. ¿Qué secretos hay escritos en la roca?",
+      "file": "10503-front.mp3",
+      "inputHash": "92a4b6e6b92421efcb1123ca47b1adf657aa9ef432344063a1ad0dc9b5ba57ea",
+      "bytes": 157195,
+      "sha256": "aa92c31ab7f0182aeb33cf0e21a3fba7a5e99c1c49baeccf3fed986ea7f92a48",
+      "credits": 30
+    },
+    {
+      "code": "10503",
+      "side": "back",
+      "text": "Una viga de madera se comba con un fuerte chasquido y cae sobre vuestros cráneos. El impacto del golpe casi os deja sin sentido. Desde las profundidades de la mina llegan más temblores que hacen vibrar la cueva.",
+      "file": "10503-back.mp3",
+      "inputHash": "b9aa6ed2aba89c9b5b9a3d7d9ecc9a3e519f8529f8d19ff9543d9caf09855173",
+      "bytes": 245385,
+      "sha256": "a09ca4a9903c76dacb156f36de0922632e402d7546dfee86716b93da48dc8ea8",
+      "credits": 46
+    },
+    {
+      "code": "10504",
+      "side": "front",
+      "text": "Ahora sabéis por qué están abandonadas las minas de la Punta Norte. Abominaciones que se retuercen y mineros enajenados merodean por los túneles, hambrientos y en busca de su siguiente comida.",
+      "file": "10504-front.mp3",
+      "inputHash": "741288940e62a281a0e8c560f6cb05ebe4a2abcd791d1825f18d128d72f29b95",
+      "bytes": 244131,
+      "sha256": "fe1ed7a22bc9c3b6a068a7834e464e2e035f4dfd67d1db3c7c6b5727faa84331",
+      "credits": 42
+    },
+    {
+      "code": "10504",
+      "side": "back",
+      "text": "El túnel se derrumba tras la vagoneta y deja al descubierto una caverna repleta de cristales resplandecientes de color violeta. La vagoneta se estrella contra una roca y salís volando por los aires hacia la oscuridad. Mientras el túnel vibra debido a más temblores, tratáis de manteneros por delante del derrumbamiento, aterrados por lo que podría ocurrir si os quedáis atrapados aquí. Pasáis corriendo junto a un cadáver podrido y con la mandíbula desencajada y estáis a punto de vomitar por el hedor. Unos metros más adelante tropezáis con una roca desprendida y os golpeáis la cabeza.\nDespertáis horas más tarde, con la cabeza como un bombo, y deambuláis aturdidos hasta que encontráis una corriente de aire fresco y la seguís para salir de la mina.",
+      "file": "10504-back.mp3",
+      "inputHash": "6185a7aef7726371a0eaa17aab5e0961116243cd9bdb89fde6a26158c3e815a4",
+      "bytes": 838469,
+      "sha256": "4969f33c2dc4672d39c50f8012218876f12c7c785cf42c0ae6031c3abb2d4ab6",
+      "credits": 165
+    },
+    {
+      "code": "10505",
+      "side": "front",
+      "text": "Os dais cuenta de que el siniestro zumbido que flota en el ambiente proviene de las formaciones de cristal, que vibran. Hay algo extraño, pero no sabríais decir el qué…",
+      "file": "10505-front.mp3",
+      "inputHash": "6268ee007ecf14d2e20d76fe4efbbaf8deacad812c57c25e6f422fe4d9643961",
+      "bytes": 189796,
+      "sha256": "8bec353f19df97dc589206a182f2063b755c6a245412a8cd872778c180f66af8",
+      "credits": 37
+    },
+    {
+      "code": "10505",
+      "side": "back",
+      "text": "Un trozo de roca cae del techo y está a punto de golpearos. Empiezan a desprenderse más rocas, lo que os obliga a adentraros más.",
+      "file": "10505-back.mp3",
+      "inputHash": "8b1fd59c6b0c8ddd222f2266b062adc6777fcbfc81ac3fc4195c0e16ac699188",
+      "bytes": 162211,
+      "sha256": "3d7c887a088be0ddd583e06e7551ec31b8427438b85257f14db1c2dce7636c47",
+      "credits": 28
+    },
+    {
+      "code": "10506",
+      "side": "front",
+      "text": "La única forma de salir de las minas de la Punta Norte es atravesando el laberinto de túneles férreos.",
+      "file": "10506-front.mp3",
+      "inputHash": "339be97c992900e11e096e0febb149f4a18dcb276b65476316ca52a1baf7d622",
+      "bytes": 104950,
+      "sha256": "58a12095dd96d01052f45c1e3ef4b42ea824d0a5eb6714e8a729c3a38064b03a",
+      "credits": 22
+    },
+    {
+      "code": "10506",
+      "side": "back",
+      "text": "Saltan chispas de las vías cuando aplicas el freno de la vagoneta hasta que se para.",
+      "file": "10506-back.mp3",
+      "inputHash": "292e65758a637600674caf09c419978f1d26ead75aa19cc39131317e86a48389",
+      "bytes": 83634,
+      "sha256": "9282f00f1991f50759be465540043a86f14edaf30aa80b84f36f4ab7a78f6923",
+      "credits": 18
+    },
+    {
+      "code": "10525",
+      "side": "front",
+      "text": "Vuestros primeros pasos en la vieja mansión vienen acompañados por un fétido olor y una intensa sensación de que os observan. El aire está demasiado quieto y, para ser una casa abandonada, hay una inquietante falta de polvo en los muebles y suelos. Si aquí hace años que no vive nadie, ¿por qué todo da la impresión de haberse movido recientemente?",
+      "file": "10525-front.mp3",
+      "inputHash": "5952a8e4cc1df7cbb607399716dfc5c0c3edce6a779997b197115450255474ab",
+      "bytes": 379967,
+      "sha256": "328b2c1ddc34ec736bd5c37df9b0c96c89ac4c1e5ad1006143109360206542f8",
+      "credits": 76
+    },
+    {
+      "code": "10525",
+      "side": "back",
+      "text": "Cuando oís crujir la madera, os giráis para mirar el pasillo del que veníais. Todo tiene el mismo aspecto que antes, pero no lográis desprenderos de la sensación de que las cosas son sutilmente distintas. Apenas habéis dejado de contener el aliento y reanudado vuestra investigación cuando descubrís que los muebles de la estancia en la que os encontráis se están colocando en su sitio, como niños jugando a las sillas. Un viscoso tentáculo se retira entre un hueco de la madera.\nLos rumores sobre la Casa Cicuta sólo eran verdades a medias. Hay algo viviendo entre sus paredes, pero se trata de algo mucho peor de lo que podríais haberos imaginado.",
+      "file": "10525-back.mp3",
+      "inputHash": "074867343ce3aec5c9e6323b3370b16bdf306b96ff8ae66f667af6b87edac2e6",
+      "bytes": 687585,
+      "sha256": "1f1c72bf8af0c132837fcbcfe8b1be95b9a15a8d0957cac736ef208c2b2e1505",
+      "credits": 143
+    },
+    {
+      "code": "10526",
+      "side": "front",
+      "text": "Lo que invade esta decrépita mansión no es una mera infestación de ratas o de criaturas del bosque. Algo vil habita en la Casa Cicuta. Excava por el suelo, se retuerce entre sus paredes y os observa con ojos invisibles y hambrientos.",
+      "file": "10526-front.mp3",
+      "inputHash": "625e9abbb006c78bb6bf4acf0cbb25768cd074bb8e5a6d4153ae7057f411d312",
+      "bytes": 269208,
+      "sha256": "d9b60bd602d80ac2c09a3c3b9a216d543cd3640c652b860f62d46945188233a8",
+      "credits": 51
+    },
+    {
+      "code": "10526",
+      "side": "back",
+      "text": "La casa gruñe y cruje, como si todavía se estuviera asentando. Veis movimiento por el rabillo del ojo: en el suelo se forman ondas como en el agua mientras algo se mueve bajo las rechinantes tablas viejas.",
+      "file": "10526-back.mp3",
+      "inputHash": "759f65987b4df02b8fc160a10a2d268959718c17f623220fa11d38eb11f01f2c",
+      "bytes": 239533,
+      "sha256": "c5374ae43739ac811be1ddbe49b84c1cd4eeaddc615a1c81defa491bafaca329",
+      "credits": 45
+    },
+    {
+      "code": "10527",
+      "side": "front",
+      "text": "Lo que invade esta decrépita mansión no es una mera infestación de ratas o de criaturas del bosque. Algo vil habita en la Casa Cicuta. Excava por el suelo, se retuerce entre sus paredes y os observa con ojos invisibles y hambrientos.",
+      "file": "10527-front.mp3",
+      "inputHash": "625e9abbb006c78bb6bf4acf0cbb25768cd074bb8e5a6d4153ae7057f411d312",
+      "bytes": 269208,
+      "sha256": "d9b60bd602d80ac2c09a3c3b9a216d543cd3640c652b860f62d46945188233a8",
+      "credits": 0
+    },
+    {
+      "code": "10527",
+      "side": "back",
+      "text": "Una violenta lluvia golpea el tejado de la casa. El cielo del exterior está envuelto en nubes negras, tan sólo iluminado por breves destellos de luz a lo lejos. Se os eriza la piel mientras los gruñidos y crujidos quedan ahogados por el rugido de los truenos y el diluvio que choca contra las ventanas. En ese momento, una brillante luz inunda la sala y un estruendoso chasquido resuena en el piso superior de la casa. Un olor a madera quemada baja por las salas. ¡Un relámpago ha impactado en la casa!",
+      "file": "10527-back.mp3",
+      "inputHash": "1d519401e90a8871201325d37b6d87c4226ceb50c8b66c4f876c201d4917647c",
+      "bytes": 614025,
+      "sha256": "1c9a7c24abadf4869769a61641726847f68388c9dec219808274f02eb6e84a79",
+      "credits": 110
+    },
+    {
+      "code": "10528",
+      "side": "front",
+      "text": "Una de dos: o la casa está viva o la criatura que mora entre sus paredes ha crecido hasta abarcarla por completo. Vuestra única esperanza ahora es asegurar todas las estancias, convertirla en escombros o huir y aseguraros de que nadie vuelve a acercarse jamás a este sitio.",
+      "file": "10528-front.mp3",
+      "inputHash": "c680175ab43891a59be80ef97f54eb9876547bf0dd1ad99d224f098160cdbf42",
+      "bytes": 330230,
+      "sha256": "ec91a6b65c547b2bdc84e454541aa3cca941aed2cc53b610cb0fcad73633f194",
+      "credits": 60
+    },
+    {
+      "code": "10528",
+      "side": "back",
+      "text": "La madera cruje y se astilla mientras las paredes se cierran sobre vosotros. Los muebles se vuelcan, dejando sitio a más de los tentáculos reptantes de la criatura. Se enroscan en torno a vuestras extremidades y os aprisionan contra el suelo mientras el techo baja, deformado y contorsionado. Es un órgano palpitante, un estómago que devora su comida. Madera, sellador y yeso caen sobre vosotros mientras los ruidos de la casa se disuelven en un rechinar ahogado.\nExperimentáis una descarga de adrenalina que os permite zafaros del agarre de la cosa. Con la cabeza palpitándoos, salís a todo correr de la casa mientras sus puertas se abren y cierran como voraces bocas.",
+      "file": "10528-back.mp3",
+      "inputHash": "03f9989e3184b5dbd2ea89cdde9cc8e97e7872383c14070cf919616dcbad9add",
+      "bytes": 793747,
+      "sha256": "7d9e685de266e8ac72e15659b586abc969288c814bda198df6916ea79a685b8f",
+      "credits": 147
+    },
+    {
+      "code": "10530",
+      "side": "front",
+      "text": "Sellar a esta criatura no solucionará nada. Sea cual sea el monstruo que ha invadido la Casa Cicuta, debe ser destruido.",
+      "file": "10530-front.mp3",
+      "inputHash": "39a1d3aa056df1c46bd0dd6366f809367224fa13947c13894b684d8b3aef33d3",
+      "bytes": 138387,
+      "sha256": "36fe64ffa31f26a3fd2324e496ee3fec57d44372e4e757b731b9476465ebf58e",
+      "credits": 26
+    },
+    {
+      "code": "10530",
+      "side": "back",
+      "text": "Huis justo a tiempo mientras lo que queda de la Casa Cicuta se derrumba dejando escombros y ruinas. Entre la nube de tierra y polvo, veis cómo los tentáculos restantes de la criatura se meten en los cimientos y se retiran bajo tierra. Fuera lo que fuera, ya se ha ido.",
+      "file": "10530-back.mp3",
+      "inputHash": "6e5f6c2b749bcbf3b32ff3e65d53ef032de7c88e8fe26d96e928fd4ee1a6bea4",
+      "bytes": 314766,
+      "sha256": "c2e9459ea20b2f38b8ed11e6355d1f5c19f14e08dd3119d8d5308bbc979a2841",
+      "credits": 59
+    },
+    {
+      "code": "10531",
+      "side": "front",
+      "text": "Si queréis sellar la casa para siempre, tendréis que adentraros en el repugnante sepulcro de abajo.",
+      "file": "10531-front.mp3",
+      "inputHash": "09997244d53d6ed3ed3f2a7fa1c5c9390515d21a883d9c74b23b81e68659e89f",
+      "bytes": 107876,
+      "sha256": "2aed524f0018b4133d133c4702176e18a36200764e2a619b98762688d7d67ec7",
+      "credits": 22
+    },
+    {
+      "code": "10531",
+      "side": "back",
+      "text": "La casa se estremece y luego se hace el silencio. Sellar los huecos y recovecos por donde se colaba la criatura por las paredes de la casa parece haberla obligado a retirarse, o quizás a quedar en letargo durante un tiempo. Ojalá no vuelva a aparecer, pero entretanto, el legado de la familia Cicuta sigue en pie. Puede que, con el tiempo, logren encontrar un modo de exterminar a la criatura para siempre.",
+      "file": "10531-back.mp3",
+      "inputHash": "71b918cbf622d3782d0695691dc4144d80539d85cd0791772eddd9492fe1786a",
+      "bytes": 469829,
+      "sha256": "2ba99b6f85b17376fd2fc8a10cb8f1ef3f97e621a51b67206e9e495c0a304b7c",
+      "credits": 89
+    },
+    {
+      "code": "10550",
+      "side": "front",
+      "text": "El seco paisaje está sumido en un silencio perfecto. Un resplandor encantador lo baña todo.",
+      "file": "10550-front.mp3",
+      "inputHash": "6320c8b58ea71770aeb96c44fb2157a6db69cf3b0b48e9f43ec463d38cca66eb",
+      "bytes": 122923,
+      "sha256": "61deecb9c438b7dc6a268e9364d21aff182f8655f21c8cbf48577ed3b3a1bbd8",
+      "credits": 20
+    },
+    {
+      "code": "10550",
+      "side": "back",
+      "text": "Un hedor acre sale de alguna parte de las profundidades. El aire se llena con el correteo de cientos de patas antes de que aparezca un monstruoso insecto. Tiene una piel pálida y translúcida y un par de alas negras marchitas que le cuelgan sin fuerza de la espalda. La criatura se os queda mirando con unos ojos vidriosos y sin emoción mientras agita las antenas para anunciar vuestra presencia.",
+      "file": "10550-back.mp3",
+      "inputHash": "9b3242d67ae70b23b9e1fdb8dbf60b3d0e72c7dfd5dde66685a15ed6c38f0038",
+      "bytes": 428869,
+      "sha256": "b1e5a63564d6e44b2ca70a1a38732865af240e5dac13ffb47112d32ddd323b63",
+      "credits": 87
+    },
+    {
+      "code": "10551",
+      "side": "front",
+      "text": "Los insectos corretean de un lado a otro, alarmados por vuestra presencia.",
+      "file": "10551-front.mp3",
+      "inputHash": "fa6a7a83e31cc3d73d104c8f1c9ca2ba71040a09c3e61572a05df9d1ad69f011",
+      "bytes": 84888,
+      "sha256": "0ca316d5fcab2cb2d3e55f8d672218ce89f963251638333938a2b07d27f083bd",
+      "credits": 16
+    },
+    {
+      "code": "10551",
+      "side": "back",
+      "text": "Un enjambre de insectos cae sobre vosotros y bloquea cualquier posibilidad de huir. Varios de ellos avanzan a toda velocidad con eficiencia casi mecánica y hunden sus probóscides en vuestros torsos. Un agudo dolor os recorre el cuerpo, seguido de un entumecimiento. Los insectos de un blanco lechoso retraen sus negras probóscides, de las que gotea un fluido azul, mientras os empieza a dar vueltas todo. El desmayo llega como una bendición.\nRecuperáis la consciencia horas más tarde, cubiertos de sal, en una seca cámara subterránea. La cabeza os martillea mientras salís tambaleantes de las madrigueras hacia el árido páramo. De las heridas de vuestros costados rezuma un lechoso veneno azul, pero no parece letal…",
+      "file": "10551-back.mp3",
+      "inputHash": "478b5de37c450974ad7bf77586bafa3dd2ebf4831063c54a65f16d5e2586624b",
+      "bytes": 851843,
+      "sha256": "36f048bbe9330c9375c159aac0705e97ebdd10e4976186c6506ceab52dd5670c",
+      "credits": 157
+    },
+    {
+      "code": "10552",
+      "side": "front",
+      "text": "Los insectos corretean de un lado a otro, alarmados por vuestra presencia.",
+      "file": "10552-front.mp3",
+      "inputHash": "fa6a7a83e31cc3d73d104c8f1c9ca2ba71040a09c3e61572a05df9d1ad69f011",
+      "bytes": 84888,
+      "sha256": "0ca316d5fcab2cb2d3e55f8d672218ce89f963251638333938a2b07d27f083bd",
+      "credits": 0
+    },
+    {
+      "code": "10552",
+      "side": "back",
+      "text": "Un enjambre de insectos cae sobre vosotros y bloquea cualquier posibilidad de huir. Varios de ellos avanzan a toda velocidad con eficiencia casi mecánica y hunden sus probóscides en vuestros torsos. Un agudo dolor os recorre el cuerpo, seguido de un entumecimiento. Los insectos de un blanco lechoso retraen sus negras probóscides, de las que gotea un fluido azul, mientras os empieza a dar vueltas todo. El desmayo llega como una bendición.\nRecuperáis la consciencia horas más tarde, cubiertos de sal, en una seca cámara subterránea. La cabeza os martillea mientras salís tambaleantes de las madrigueras hacia el árido páramo. De las heridas de vuestros costados rezuma un lechoso veneno azul, pero no parece letal…",
+      "file": "10552-back.mp3",
+      "inputHash": "478b5de37c450974ad7bf77586bafa3dd2ebf4831063c54a65f16d5e2586624b",
+      "bytes": 851843,
+      "sha256": "36f048bbe9330c9375c159aac0705e97ebdd10e4976186c6506ceab52dd5670c",
+      "credits": 0
+    },
+    {
+      "code": "10553",
+      "side": "front",
+      "text": "El legado de la Cresta Perla es una historia de cierta notoriedad entre los lugareños. Los Perla eran una prominente familia, como los Cicuta y los Atwood, pero desaparecieron tras un curioso incidente en 1906. ¿Qué pudo haber sucedido?",
+      "file": "10553-front.mp3",
+      "inputHash": "bf285a974d2124eb49b58c8eb6fb3f4d63ba79a1c42ad94e9eea843043eb6629",
+      "bytes": 288434,
+      "sha256": "0677234fc5a8c8a7b7442add59b32473dd27fcf08748c699e98b195d9f4343bb",
+      "credits": 52
+    },
+    {
+      "code": "10553",
+      "side": "back",
+      "text": "Encontráis el diario de Susan Perla entre las ruinas de la Finca Perla. En él se relatan los intentos por explorar los túneles que hay bajo la cresta. Los llamaban \"las madrigueras\" debido a su estructura laberíntica. Es posible que parte de la familia Perla desapareciese en los túneles que rodean la zona, pero ¿por qué? Decidís investigarlo.",
+      "file": "10553-back.mp3",
+      "inputHash": "f4004b2eeb2d0053e6cb6605e24365fa13b9c698972eda86eab0950af0f4f784",
+      "bytes": 423017,
+      "sha256": "2979520448d47162eaad5c6f5cedc6cebef85a792f40764364b1066e596a87be",
+      "credits": 76
+    },
+    {
+      "code": "10554",
+      "side": "front",
+      "text": "Es probable que las madrigueras sean la última morada de la familia Perla. Estudiar sus restos podría aportar información sobre lo que sucedió realmente.",
+      "file": "10554-front.mp3",
+      "inputHash": "f49598f38d858148214ae25f6e78cb7c2868b04040e7f3c33c6f6db299acaef0",
+      "bytes": 168898,
+      "sha256": "31a1d33f1efccf5fa3d49e407153063a2769d2d98492865fbf3e70e63f1950d1",
+      "credits": 34
+    },
+    {
+      "code": "10554",
+      "side": "back",
+      "text": "El olor a descomposición y las feromonas de las extrañas criaturas crean un almizcle tan único como terrible. Cuando salís de las cavernas, dejáis en el suelo al último miembro de lo que suponéis que debe de ser la familia Perla. El residuo ácido de sus extrañas costras cristalinas os quema la piel. Simplemente mirar los cuerpos resulta doloroso. Tienen las caras congeladas en un instante de silenciosa agonía. Una intensa presencia invisible llena el aire sobre los cadáveres, aunque no hay movimiento alguno, ni brisa o polvo. Sólo algo que se mueve en el aire. Notáis una fatiga profunda en los huesos.",
+      "file": "10554-back.mp3",
+      "inputHash": "f039cd0749c113f70c8290604d599a735478c0ee6c13ec6a6d2b42473fca8f92",
+      "bytes": 752369,
+      "sha256": "027d67f297daff8e0658a2bb9a6b175b1834208c32d472d666315dc14ac5f006",
+      "credits": 134
+    },
+    {
+      "code": "10570",
+      "side": "front",
+      "text": "Las olas rompen contra la orilla, amenazando con borrar las huellas que llevan hacia las cuevas de marea. Veis un leve atisbo de un tenue resplandor azul en lo profundo de los túneles.",
+      "file": "10570-front.mp3",
+      "inputHash": "26899f590bf984f957688d3c07c8e404685df1e16cf97664e0a676712ba9cfeb",
+      "bytes": 190632,
+      "sha256": "89e567c79b25c9336d024d07efd04494bb8e1fdc15c30e34f46f4e4b12175839",
+      "credits": 40
+    },
+    {
+      "code": "10570",
+      "side": "back",
+      "text": "Un sonido entre un canturreo y un zumbido reverbera en las paredes de los túneles. Una enorme criatura similar a un cangrejo sale de una poza de marea cercana, haciendo oscilar sus antenas en el aire como si os buscara. La cosa se mueve sorprendentemente rápido sobre docenas de patas, y su caparazón está cubierto de afilados percebes y colgajos de diversas algas marinas, incluso podridas. Sea lo que sea, desprende el hedor más fétido y terrible que jamás hayáis olido.",
+      "file": "10570-back.mp3",
+      "inputHash": "2521b7e99b390153b33b43fccbc5778d32126469002ca8893bc9a8f1c6b214b4",
+      "bytes": 553003,
+      "sha256": "3cde83672b39ef6a09ad8f48cd20e2186d0300fa178059f58bdc5df9d871a3b4",
+      "credits": 104
+    },
+    {
+      "code": "10571",
+      "side": "front",
+      "text": "Las paredes de la caverna están vivas con zonas donde han crecido hongos que se mueven y agitan. Y parecen estar siguiéndoos.",
+      "file": "10571-front.mp3",
+      "inputHash": "109e37f07e1f580598f075f5c90aef2da6f67a5754db6bfbacc56b1302b57dfd",
+      "bytes": 144656,
+      "sha256": "c2e3e9f91b04da22043694a4b4e21124a3da200b0a0159f7a86cb42668b4e519",
+      "credits": 27
+    },
+    {
+      "code": "10571",
+      "side": "back",
+      "text": "Os encontráis rodeados en la oscuridad por docenas de formas sombrías que castañetean y emiten sonidos. Lo más inquietante es el musgo que brilla tenuemente y que se extiende por las resbaladizas paredes y techo de la cueva de marea. A medida que las criaturas y el musgo cambiante se acercan a una distancia cada vez más sofocante, perdéis el equilibrio y caéis sobre una gruesa alfombra de musgo. De cerca, podéis ver pequeños brotes y protuberancias espinosas en el musgo que palpitan y se giran hacia vosotros como cientos de bocas diminutas.\nSentís que se os duermen las extremidades, pero alguien os saca del musgo. Helen Peters os arrastra fuera de la cueva mientras maldice entre dientes.",
+      "file": "10571-back.mp3",
+      "inputHash": "4587e8e1e79edb9de2823547fb879df2b3947c8aad49fab3ae6ee90fcd96296b",
+      "bytes": 832617,
+      "sha256": "57b273c5f14a79c270a2b33312020a3757c492de345697156e94769a331297d0",
+      "credits": 153
+    },
+    {
+      "code": "10572",
+      "side": "front",
+      "text": "Elizabeth Peters ha desaparecido en estas cuevas costeras mientras perseguía al perro de la familia. Helen está decidida a traerla de vuelta.",
+      "file": "10572-front.mp3",
+      "inputHash": "8b1aa99117765b72dd8eda46757c5b8d4671b380464c9e1ab36ae2df9c145c8e",
+      "bytes": 163883,
+      "sha256": "c908e9081dca180d792d4035e97a2305b9a1a1dcde54791ea2ca0bed668b57d5",
+      "credits": 31
+    },
+    {
+      "code": "10572",
+      "side": "back",
+      "text": "–Está viva, pero dudo que Bruce lo esté –dice Helen mientras sujeta con fuerza la correa de perro rota. Vais tras ella mientras sigue un rastro de huellas que se adentra en la oscuridad. Cuando se os acostumbra la vista a la falta de luz, veis que las huellas resplandecen con los restos de los hongos bioluminiscentes que cubren los suelos de la caverna.\n–Es por aquí. Prepárense para cualquier cosa –dice Helen. Os armáis de valor y le seguís el paso. A cierta distancia, un movimiento y unos chasquidos inquietantes os dicen que no estáis precisamente solos…",
+      "file": "10572-back.mp3",
+      "inputHash": "0a339aa969f10ec7bb97c542c83f47af057f2a44f1150665a8e4d79c68926024",
+      "bytes": 640774,
+      "sha256": "c005c77531f7cba81f6d2ad701a9dc389fd9a014fa12c304c8d320d59e2ca187",
+      "credits": 123
+    },
+    {
+      "code": "10573",
+      "side": "front",
+      "text": "Las brillantes pisadas de Lizzie llevan a una cámara inexplorada en las profundidades de las cavernas. Gracias a vuestra exploración, ahora sabéis cómo atraer a las voraces criaturas con musgo brillante para que salgan de la oscuridad y se expongan a la luz.",
+      "file": "10573-front.mp3",
+      "inputHash": "61615a05082c2521f2f8043d279a035f661a6e95395a0b41d038f1b0f8398daa",
+      "bytes": 290106,
+      "sha256": "c34a8220e87f35b1c0b682e7104f7d9587415a00c29e1c34810f0567216e1242",
+      "credits": 57
+    },
+    {
+      "code": "10573",
+      "side": "back",
+      "text": "–¡Helen!\nEl agudo grito de Elizabeth rompe el silencio. Una joven de rostro redondo y con la ropa desgarrada sale de la oscuridad cojeando para abrazar a su hermana. El abrazo es interrumpido en pocos instantes por un terrible chillido. Un enorme crustáceo del tamaño de una casa avanza con las pinzas levantadas de modo amenazador. La aceitosa y brillante forma de la cosa está iluminada de verde y azul por el musgo de la caverna, y desprende un olor a marisco podrido.\n–¿Puedes andar? –le pregunta Helen a su hermana. Lizzie niega con la cabeza. Cuando la enorme criatura empieza a acercarse, les decís que huyan. Helen parece dudar un momento, pero luego os lo agradece con un asentimiento y se lleva a su hermana.",
+      "file": "10573-back.mp3",
+      "inputHash": "ca2de35817a4159fb7944ee3c7489effd6b1318095ccc5f37981cbf62e0b00af",
+      "bytes": 848082,
+      "sha256": "c1f98f679b10472df1307f60f7e57cf9663eafcbbd439bc1c6e191a8b3db8424",
+      "credits": 158
+    },
+    {
+      "code": "10574",
+      "side": "front",
+      "text": "La abominación de las profundidades de las cuevas os persigue por los túneles. Sólo podéis esperar conseguirles a Helen y su hermana el tiempo necesario para escapar.",
+      "file": "10574-front.mp3",
+      "inputHash": "79437d51b235e2bbd856d1624f4aa184c3c0c67aeb56fff5de2ba889142ef6ab",
+      "bytes": 183945,
+      "sha256": "4521acf33da1f34d3b5dc836620af00583caa0f29791224c845b01d5bef7be2c",
+      "credits": 36
+    },
+    {
+      "code": "10574",
+      "side": "back",
+      "text": "La enorme abominación se debate y retuerce mientras su descomunal mole se estremece entre estertores de muerte. Por fin, la monstruosidad deja de moverse. Un lechoso fluido azul mana de sus ojos y caparazón y desprende un olor a marisco podrido todavía más terrible. Emprendéis el regreso a Akwan tapándoos boca y nariz.",
+      "file": "10574-back.mp3",
+      "inputHash": "f12fe965627ff88bbad28258faa7fd1b073c412937f9a9a07ddcd55da83aa039",
+      "bytes": 388327,
+      "sha256": "37bb11c51857e46e7eda539f04c849a1f6437bbd4046d4a92cfde331fa888495",
+      "credits": 70
+    },
+    {
+      "code": "10589",
+      "side": "front",
+      "text": "Unos ligeros temblores recorren el terreno móvil. La ciénaga es una fecunda jungla de coloridas flores y vidriosos reflejos aceitosos.",
+      "file": "10589-front.mp3",
+      "inputHash": "6cba29d8539bdea67fe6e055f66e751f495a09bad5cadf62d5fc3a4d00034703",
+      "bytes": 162211,
+      "sha256": "b76168b154c13af7dedee5f57e330279fab1be33f402d2a500f0bed6dab3912e",
+      "credits": 29
+    },
+    {
+      "code": "10589",
+      "side": "back",
+      "text": "Un estruendo ensordecedor resuena por toda la ciénaga, seguido de varias ondas que recorren el paisaje flotante. Sentís un temblor sordo bajo vuestros pies y os ponéis a salvo justo antes de que una horrible monstruosidad surja del suelo. Varias hileras de finos dientes afilados como agujas muerden el aire que ocupabais hace un instante, y unos siniestros tallos con ojos se giran para miraros con hambre.",
+      "file": "10589-back.mp3",
+      "inputHash": "e6bc607fe29b389a442ee7225aaa8db21b9409bae30e699b99d183c19a24d6e1",
+      "bytes": 473590,
+      "sha256": "01c8f79889ec773c85a42d6451ee4777d35c47678a23f1d85ce3ea44b7bba3d3",
+      "credits": 89
+    },
+    {
+      "code": "10590",
+      "side": "front",
+      "text": "¡La ciénaga se agita con olas descomunales!",
+      "file": "10590-front.mp3",
+      "inputHash": "421dc52816164c1a1e2a17635a79eb0c1e524dccb122e35784b980d6dd0f1a9f",
+      "bytes": 51452,
+      "sha256": "8656bf382aa315be983108675b4639f381748fd720f32e4bed87ce5112fb4cc3",
+      "credits": 9
+    },
+    {
+      "code": "10590",
+      "side": "back",
+      "text": "Cuando os apartáis para evitar un tentáculo que intenta agarraros, dos más se enroscan en vuestras piernas y cuello. La ruidosa monstruosidad surge bajo vuestros pies, resbaladiza de icor, y abre sus tremendas fauces. Os debatís salvajemente y arrancáis el tejido musgoso que se acumula en torno a los tentáculos que os sujetan. El repentino movimiento de un brote plateado atrae la atención de la criatura y os suelta para seguir a su nueva presa. Corréis de vuelta a la orilla y os desplomáis al borde del camino.",
+      "file": "10590-back.mp3",
+      "inputHash": "b3fcd53919df61904419ec5e5a77dcea5690925bbd2ba57e079ec0598a29420b",
+      "bytes": 606083,
+      "sha256": "cc81cf30e20b70f5ea0c46f19e2e999f5efa968c883f65a6bebe0892f9141021",
+      "credits": 113
+    },
+    {
+      "code": "10591",
+      "side": "front",
+      "text": "Se supone que esta ciénaga es el origen de la muestra que trajo a la Dra. Marquez a la isla. Os espera una buena tarea.",
+      "file": "10591-front.mp3",
+      "inputHash": "798a9a8608ca7e3f24a89829753f7599457c8a822e006a128e6f3211a1563bf3",
+      "bytes": 121251,
+      "sha256": "eb15abe88c9e46005345e6425d64c8d849a328ecd7b0db178b478088046d0bc6",
+      "credits": 26
+    },
+    {
+      "code": "10591",
+      "side": "back",
+      "text": "Llegáis a un estanque tranquilo y redondo situado en la orilla noreste de la ciénaga. Sobre un montículo de flores silvestres hay una flor alcaloide plateada muy similar a la muestra que trajo a la Dra. Marquez a la Isla de la Cicuta. Al acercaros, la flor se hincha y libera una nube de esporas para luego cerrarse. El aroma de las esporas es agradable, casi como a clavo, pero se va volviendo amargo con el tiempo. De pronto, el montículo de la flor se mueve. Una gran cabeza reptiliana sale del agua y os mira con ojos inteligentes antes de alejarse nadando rápidamente.",
+      "file": "10591-back.mp3",
+      "inputHash": "4aa219e4028d1c4c732b73b1eb3acfdcd73b54e7b0138d0df1fcd92e33ee634e",
+      "bytes": 660836,
+      "sha256": "ff1e90f800b2d5da420b1069e7e4238463279240d7c0e0ba4584a9809bbcc692",
+      "credits": 126
+    },
+    {
+      "code": "10592",
+      "side": "front",
+      "text": "La enorme criatura con flores y similar a una tortuga se está moviendo. Tal vez podáis conducirla a un lugar seguro.",
+      "file": "10592-front.mp3",
+      "inputHash": "7914df9662928e48abcfb230ca0424822828d8baa56ec73d55df66ca99a8c339",
+      "bytes": 130446,
+      "sha256": "3ba708119ba906a07d48e8e23aece60e35ce05e3ed725c2c272b6488ad6f40c4",
+      "credits": 25
+    },
+    {
+      "code": "10606",
+      "side": "front",
+      "text": "En el silencio del bosque vibran los sonidos de criaturas hambrientas y sombras al acecho.",
+      "file": "10606-front.mp3",
+      "inputHash": "af367eff3ab57ad77f73e702b26b5db70edd7ebad3e816ad030e8aec320798f9",
+      "bytes": 100771,
+      "sha256": "9e4c54ee070d2fd7b016a5cf9b8f40f463e6bde74f48b49790ab6c5975ec1e42",
+      "credits": 20
+    },
+    {
+      "code": "10608",
+      "side": "front",
+      "text": "Los árboles se cierran sobre vosotros mientras seguís el rastro de Bertie adentrándoos cada vez más en el bosque.",
+      "file": "10608-front.mp3",
+      "inputHash": "23f443a4c7501ddc8f61d568e65854a4b8370281341cbcb9137a88f00464eeec",
+      "bytes": 120833,
+      "sha256": "04440f1568af1d05811e9c9516e60989e17217400b668cdb3c6ef75865af6d6b",
+      "credits": 25
+    },
+    {
+      "code": "10608",
+      "side": "back",
+      "text": "–¡Atrás! –chilla una voz conocida. Una piña pasa volando cerca de vuestras cabezas y Bertie se asoma desde el hueco de un enorme tronco.\n–¡Son ustedes! –trina, emocionado–. Pensaba que podía darme por muerto, pero ¡han venido!\nSe le ponen los ojos como platos cuando un familiar rugido jadeante resuena por la hondonada.",
+      "file": "10608-back.mp3",
+      "inputHash": "15d466351cf7dbefaab4d215744c08c1ce3abb040219db21239ad376001120b7",
+      "bytes": 391252,
+      "sha256": "bc34de4f937f969e6b316e505b66ec4adf8c90e18125b1d50259d15c46aa963b",
+      "credits": 70
+    },
+    {
+      "code": "10609",
+      "side": "front",
+      "text": "Debéis encontrar el camino de vuelta al Valle de la Cicuta con Bertie.",
+      "file": "10609-front.mp3",
+      "inputHash": "b90e72ac4e5b590c2d2d2329e5b7dadcd1f3c0f8fd0e51a32b9cd9de8b073db1",
+      "bytes": 82798,
+      "sha256": "c7876cf90828395a5ad443df6f58066fd932f22b99793f730a97035697d2aa85",
+      "credits": 15
+    },
+    {
+      "code": "10609",
+      "side": "back",
+      "text": "El bosque se os echa encima, y el aire se llena con el sonido de fauces babeantes y colmillos que rechinan. Un aullido enfermizo sale de entre la maleza, y el sonido familiar de una tos jadeante y seca anuncia la llegada del oso.",
+      "file": "10609-back.mp3",
+      "inputHash": "e0e05832ad0b2c0973976b632a3132ff6769eb4b645a327399dadd37af2a1662",
+      "bytes": 258341,
+      "sha256": "ac06663e6a621b7b158f8bfeb0315ff45fa20dc5a96802cadd132ab187cfdeea",
+      "credits": 50
+    },
+    {
+      "code": "10628",
+      "side": "front",
+      "text": "Vuestra única esperanza es resistir hasta el amanecer.",
+      "file": "10628-front.mp3",
+      "inputHash": "8b0e6e59af85d2eeb94a6a33f473f8289e0b996ed0f8d16bbc7e25935e65a098",
+      "bytes": 70260,
+      "sha256": "75c506b77ca2746e409e53a6f621608a2f0eac0cbdf0ac23fdb1140ecb70c9cd",
+      "credits": 12
+    },
+    {
+      "code": "10628",
+      "side": "back",
+      "text": "Los primeros rayos del amanecer trazan haces de color violeta y carmesí por el cielo, tapando las estrellas. Mientras miráis la llegada del alba, una monstruosidad caída se levanta de un montón de cadáveres mutilados y carga contra vosotros. ¡Apenas tenéis tiempo de reaccionar!",
+      "file": "10628-back.mp3",
+      "inputHash": "b9c58009fec9b72956b171c2b561d062fa25a8165e325977170fb7d0a497e4ef",
+      "bytes": 318527,
+      "sha256": "e5cd9647e9cfc95f052f6b737d754faee90a1c8ddc6306d5ca1604f88f9f9e52",
+      "credits": 61
+    },
+    {
+      "code": "10629",
+      "side": "front",
+      "text": "¡Debéis proteger a los cautivos!",
+      "file": "10629-front.mp3",
+      "inputHash": "768384367db1a29205f1f709fef1fce2782185b936ea63f62f6d2e17ec60dc12",
+      "bytes": 39749,
+      "sha256": "6f7fffc9511a756141b79bf1e99c979498e70de7b7657397065a9887178e1240",
+      "credits": 7
+    },
+    {
+      "code": "10652",
+      "side": "front",
+      "text": "Una silueta ancestral parpadea en un gas espiralado.",
+      "file": "10652-front.mp3",
+      "inputHash": "92f77fccc9c75b532c50b2d3eb8ec7d67f51200fef5fc49ff875bcb9c38863d1",
+      "bytes": 61065,
+      "sha256": "0eda780e83e2c5139477b197889c3f83a25cf24cdb2b288427764ae44ef870e4",
+      "credits": 11
+    },
+    {
+      "code": "10652",
+      "side": "back",
+      "text": "Sentís susurros en vuestras cabezas que hablan un idioma alienígena de chasquidos y zumbidos y una extraña música melódica. Suena familiar. Una vaga silueta surge de la neblina en movimiento y se estira hacia vosotros. No podéis evitar reíros mientras notáis cómo se os vacía la mente. ¿Qué habéis olvidado exactamente? No sería importante.",
+      "file": "10652-back.mp3",
+      "inputHash": "be96e7cbd015e6f01021d6312854963a89bbb3902800758821afebc61d63b3a5",
+      "bytes": 397940,
+      "sha256": "569f4d0fcd6bbbc1d35bfd4d8cc1278a29566ea4344c3607e0f22e7fdbf34320",
+      "credits": 75
+    },
+    {
+      "code": "10653",
+      "side": "front",
+      "text": "Unas siluetas de pesadilla toman forma en la niebla.",
+      "file": "10653-front.mp3",
+      "inputHash": "62dcc2a19903d9b6b3d3a03f6b7b44bbde04dce68f4367627db02f48dae176cc",
+      "bytes": 58139,
+      "sha256": "b856e39070fc98fb9145c2b1b142313938f87317a4b6a09b519ba40ce48d3534",
+      "credits": 11
+    },
+    {
+      "code": "10653",
+      "side": "back",
+      "text": "Brotan vapores del suelo que toman forma en siluetas duras y corpóreas. También surge una irregular forma cristalina mientras avanzáis dando tumbos como en un estupor. Cuanto más tiempo respiráis el aire venenoso que os rodea, más débiles os sentís. Os está chupando la vida y el vigor.",
+      "file": "10653-back.mp3",
+      "inputHash": "fc11b52a2b027856fa9ab560f5e36324a698b7b5c67a4170af3e348f0f1125d2",
+      "bytes": 353218,
+      "sha256": "3b509ea7896fea7f1e25a7f21da072896b0fc9d95c9e057800600fb1165642cf",
+      "credits": 63
+    },
+    {
+      "code": "10654",
+      "side": "front",
+      "text": "Vuestra visión se refracta como un cristal roto.",
+      "file": "10654-front.mp3",
+      "inputHash": "17132f079bc799c9d47c8696311f35875a57a23869fc64f7ea5f206f3b47032b",
+      "bytes": 56885,
+      "sha256": "bc66257c27797bd5157edfd380bc19ceb40b670696fed1756a338afedcfb340d",
+      "credits": 11
+    },
+    {
+      "code": "10655",
+      "side": "front",
+      "text": "¿Por qué Ee aiy htant al uz est oy sO Ña ndo?",
+      "file": "10655-front.mp3",
+      "inputHash": "e87d3f4b4eaa52a53bf2098a06acb3c2f8981e2768865708403ef514ae4f4c13",
+      "bytes": 63572,
+      "sha256": "3d2fcd5ba8f83fecc185566e9084479525b26e040d127f837ade2018ad4ebd6e",
+      "credits": 10
+    },
+    {
+      "code": "10655",
+      "side": "back",
+      "text": "Cuando recuperáis la consciencia, levantáis la vista hacia el cielo estrellado y la luna de color rojo sangre que hay en él. Tal vez logréis encontrar un camino de vuelta a la superficie.",
+      "file": "10655-back.mp3",
+      "inputHash": "c0a55d4ab9e1a2ed949df7a11f0d185acb592e52605d3434f6fa50eb2cbf2bac",
+      "bytes": 198573,
+      "sha256": "fae2d3f72beee8942a50d15e3f4dca8fea209104f458e2251326aef33ddae586",
+      "credits": 41
+    }
+  ],
+  "pending": [
+    {
+      "code": "10654",
+      "side": "back",
+      "text": "Las ondas del aire se detienen y luego empiezan a girar en forma de multitud de rostros, siluetas y formas. Os cuesta respirar, pues algo extrae el aire de vuestros pulmones y lo lleva hacia una columna de luz. El brillo asciende hacia el cielo nocturno como una estrella fugaz al revés, convirtiendo en polvo cuanto os rodea. Los árboles se ajan y secan, y la fauna que intenta huir se vuelve hueso y cenizas. Vuestros cuerpos se subliman, subiendo hacia el cegador brillo junto con todo lo demás que hay en la Isla de la Cicuta.\nHabéis descubierto vuestro sitio en el infinito.",
+      "file": "10654-back.mp3",
+      "inputHash": "ea4a875940a4b5b5f4c0b517e503720fe33eb24f74f218e84b30f2016af34ca5"
+    },
+    {
+      "code": "10656",
+      "side": "front",
+      "text": "¡Debéis encontrar una forma de volver al Valle!",
+      "file": "10656-front.mp3",
+      "inputHash": "9040d3d1cdea3d49dea842aa4c3f8899f2b1f6eec041c5eb019cc627b537996c"
+    },
+    {
+      "code": "10656",
+      "side": "back",
+      "text": "La Dra. Marquez señala una precaria plataforma de roca ascendente que lleva de vuelta a la superficie. Ahora que tenéis un camino claro para salir de la resplandeciente cámara, debéis sopesar qué queréis hacer a continuación.",
+      "file": "10656-back.mp3",
+      "inputHash": "dbdb76dd89ad362ccbf4a4279533fcabe58ee0d34a4f702bd02d2a5bbe7bdf33"
+    },
+    {
+      "code": "10657",
+      "side": "front",
+      "text": "¡La Dra. Marquez necesita vuestra ayuda para salvar el Valle!",
+      "file": "10657-front.mp3",
+      "inputHash": "b38d0cf74dedf00b4da4f740f8f2f4aac3e5b36a705877b47b03e28325850b11"
+    },
+    {
+      "code": "10657",
+      "side": "back",
+      "text": "Os colocáis junto a la Dra. Marquez, en la base de un montículo de cuerpos resecos. Sobre vuestras cabezas, el abismo titila en el frío aire inmóvil. Una difuminada silueta humanoide se estira hacia vosotros mientras el brillo vuelve a resplandecer.\n–No puede ser. Tenemos que desbaratarlo. Darle algo que no pueda \"digerir\" –dice la Dra. Marquez con seriedad. Os entrega su mochila llena de muestras y notas del estudio–. Quiero que se queden con esto.\nCuando le preguntáis el motivo, responde: –Alguien tiene que contarle al Dr. Armitage la historia de este… –Entrecierra los ojos mientras levanta la mirada hacia la iridiscencia parpadeante–. De este color del espacio exterior.",
+      "file": "10657-back.mp3",
+      "inputHash": "16bbfbff81d2d76c2f0e8ceba0ca65d9386fd88fa609765cdfc0331e9ba1e719"
+    },
+    {
+      "code": "10658",
+      "side": "front",
+      "text": "Tendréis que convencer a los enajenados habitantes para que entren en razón… o hacerles entrar en razón a golpes.",
+      "file": "10658-front.mp3",
+      "inputHash": "d287b43980cf0ef557a056e8a09b1740ed05a8d6a75677a1e1b6d24046453f55"
+    },
+    {
+      "code": "10658",
+      "side": "back",
+      "text": "–¡A la camioneta! –grita un habitante mientras indica a un grupo de aturdidos lugareños que se metan en el vehículo. Los supervivientes restantes se apiñan en camionetas y desgastadas motos para recorrer la sinuosa carretera del sur. Cuando pasáis por el ruinoso puerto, una columna de luz pura brota del centro del pueblo, seguida de una nube viscosa y aceitosa. La caravana de supervivientes se acaba de refugiar en el faro del sur cuando una onda expansiva de aire caliente recorre la isla con fuerza huracanada.",
+      "file": "10658-back.mp3",
+      "inputHash": "57580d8b263800022edfdc89d32c7434cc13cd33e2cc5133eca7f10e9014f455"
+    },
+    {
+      "code": "10659",
+      "side": "front",
+      "text": "Vuestra única esperanza de detener esto es quemar esta isla maldita. Quemarla entera.",
+      "file": "10659-front.mp3",
+      "inputHash": "53f7b25e18d78dac3536d4c263911a98771686f2a54345b9170e555326fd99e4"
+    },
+    {
+      "code": "10659",
+      "side": "back",
+      "text": "Los fuegos artificiales salen disparados hacia el cielo mientras el Valle de la Cicuta se ve consumido por las llamas. El zumbido de las luces y las fuertes explosiones casi os distraen del devastador infierno que devora el paisaje. Racimos de fuegos artificiales rojos, amarillos y azules surcan los aires y explotan en el cielo nocturno.\nLa Dra. Marquez y vosotros os unís a los pocos supervivientes restantes en un trayecto hacia la parte sur de la isla para refugiaros en un maltrecho faro. Mientras contempláis el infierno a través de una sucia ventana, un haz de fina luz gris surge del centro del pueblo y luego se apaga. Una pequeña luz fosforescente vuelve a precipitarse hacia las llamas como una estrella fugaz.",
+      "file": "10659-back.mp3",
+      "inputHash": "26561a5d57892b6d1636e0cd9fef587931c5507cefad5e87d0b9a669fff74c62"
+    },
+    {
+      "code": "10660",
+      "side": "front",
+      "text": "¡Debéis huir para salvaros!",
+      "file": "10660-front.mp3",
+      "inputHash": "613ad2b21a96e2ce6e06b4b0f6fe0a3d4e6a524b4e78698aa012815f8fc6fd40"
+    },
+    {
+      "code": "10660",
+      "side": "back",
+      "text": "Seguidos de la Dra. Marquez, reunís a los pocos supervivientes que quedan y os arracimáis en la camioneta azul cielo de Theo. Los lugareños os dan indicaciones mientras recorréis una sinuosa carretera hacia el punto más al sur de la isla. Temblando por la adrenalina, vuestro grupillo de supervivientes se refugia en el maltrecho faro.\nAntes de entrar, os giráis y veis algo que no olvidaréis nunca. Una columna de luz pura surge del Valle, arrastrando la nube viscosa y aceitosa a su paso. Una onda expansiva recorre la isla, y caéis de rodillas, agotados, como si os hubieran arrebatado años de vida en un solo instante. La deslumbrante luz os cautiva mientras asciende por la estratosfera hacia el espacio.",
+      "file": "10660-back.mp3",
+      "inputHash": "343d4a2db61af8058d39a2f6e1b192455e762f4afe37cf66af786183bb9fe1a7"
+    },
+    {
+      "code": "10683",
+      "side": "front",
+      "text": "Unas lóbregas nubes amenazan lluvia mientras los truenos restallan sobre vuestras cabezas. Los lugareños se afanan con los preparativos.",
+      "file": "10683-front.mp3",
+      "inputHash": "05ca35972500abfabb11b191d970a8f92dbbbd93bf7b96cc345710c712e06038"
+    },
+    {
+      "code": "10683",
+      "side": "back",
+      "text": "Os reunís de nuevo en la pensión. La Srta. Olmstead sirve pan de maíz caliente con mantequilla, rábanos asados del tamaño de un puño y un montón de huevos grisáceos. El estómago os gruñe mientras mordisqueáis algunas de vuestras raciones de campo en lugar de comer de esa comida.",
+      "file": "10683-back.mp3",
+      "inputHash": "f55dc23e2d49d04da6a4aa346eeb51025d32fea9986c3d46f9a4cb55eb03a912"
+    },
+    {
+      "code": "10684",
+      "side": "front",
+      "text": "El pueblo continúa con los preparativos con alegre determinación pese al tiempo plomizo.",
+      "file": "10684-front.mp3",
+      "inputHash": "8fa695bd8962b51ee38320237a37774ac02e7cb3af0bc83da9d84b2111daa6fd"
+    },
+    {
+      "code": "10686",
+      "side": "front",
+      "text": "La gente del Valle baila con una energía casi demencial. El ambiente está lleno de música desenfrenada y de un dulce perfume.",
+      "file": "10686-front.mp3",
+      "inputHash": "c5d906b0144fda66b6310697b87ad9c2bc5285612fb9f92e2f03d959abed4651"
+    },
+    {
+      "code": "10687",
+      "side": "front",
+      "text": "Un precioso brillo lo recubre todo y centellea en el aire que os rodea.",
+      "file": "10687-front.mp3",
+      "inputHash": "11ec47a2e24d581a7378d751a6a47f9708bbb05806c2d1908cbaf0b331fbdb83"
+    },
+    {
+      "code": "10688",
+      "side": "front",
+      "text": "Los festejantes danzan con una estrepitosa música mientras otros se atiborran de platos rancios de comida aceitosa. Visitantes y lugareños por igual se desploman debido a ataques de risa mientras que otros se arañan los ojos. Todos y cada uno de ellos exhibe una salvaje sonrisa dichosa.",
+      "file": "10688-front.mp3",
+      "inputHash": "b9603fb4c99e531a80c4dfa8ce4d2bea7b30d11ad4f621fc30b54e038500be64"
+    },
+    {
+      "code": "10688",
+      "side": "back",
+      "text": "En torno a la efigie hay brillantes esporas que iluminan los espejos y bañan el festival de una luminosidad feérica. Al inspirar, sentís que la boca y garganta os vibran con una leve sensación de cosquilleo. Lo último que oís al desmayaros es el sonido de una melodía de flautas y panderetas.",
+      "file": "10688-back.mp3",
+      "inputHash": "11840b4fb776339fee74eeec10c050a98e352c325e791c67e395737152490a73"
+    },
+    {
+      "code": "10689",
+      "side": "front",
+      "text": "Debéis reunir al rebaño de la madre Rachel, quieran o no, y hacer que ocupen su sitio en la mesa.",
+      "file": "10689-front.mp3",
+      "inputHash": "6498a43f793141e70aca19de07791513304dc805973d9843f3fdf0fae3710aec"
+    },
+    {
+      "code": "10689",
+      "side": "back",
+      "text": "–Bien hecho –os dice la madre Rachel. En el cielo bailan luces mientras el último de los habitantes del Valle acude obedientemente a su sitio en la mesa. Algunos os miran con expresiones tristes y verdaderamente traicionadas. Cuando os disponéis a ocupar vuestro sitio en la mesa, la madre Rachel se interpone en vuestro camino.\n–Vuestro sitio no es sentaros con nosotros. Sois invitados de honor –dice con una sonrisa.\nSentís un fuerte golpe en la parte posterior de la cabeza y luego nada.",
+      "file": "10689-back.mp3",
+      "inputHash": "f023e7207010293f9eb52049a1f80875160599210e0d0b0cd1eb050596852209"
+    },
+    {
+      "code": "10607a",
+      "side": "front",
+      "text": "Debe de haber algún rastro o pista de Bertie en este bosque. Esperáis no llegar demasiado tarde.",
+      "file": "10607a-front.mp3",
+      "inputHash": "846c072efac3d2d1e269222c46bb6b001e35addd04626d950780da5dc3b62d88"
+    }
+  ]
+}

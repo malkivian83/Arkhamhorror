@@ -48,6 +48,7 @@ it('connects campaign recordings to their exact narrative face and established v
     carnevale: 'hyKxCTlAqtnW188CgltM',
     dunwich: 'FXn3GKRRt9FCEyTbrkaL',
     plaguebearer: 'z3kTTwYbQrmL7ckdGcJi',
+    'hemlock-vale': 'Nh2zY9kknu6z4pZy6FhD',
   }
   const counts: Record<string, number> = {
     zealot: 27,
@@ -58,6 +59,7 @@ it('connects campaign recordings to their exact narrative face and established v
     carnevale: 10,
     dunwich: 97,
     plaguebearer: 94,
+    'hemlock-vale': 86,
   }
   const recordedFaces = new Set<string>()
   for (const [group, voiceId] of Object.entries(voices)) {

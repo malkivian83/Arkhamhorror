@@ -13,6 +13,7 @@ const groups = {
   carnevale: 'fortuna-narracion.json',
   dunwich: 'dunwich-nico-narracion.json',
   plaguebearer: 'plaguebearer-narracion.json',
+  'hemlock-vale': 'hemlock-vale-narracion.json',
   'edge-of-the-earth': null,
 }
 const edgeCards = JSON.parse(

@@ -30,6 +30,279 @@
     "typeCode": "skill",
     "flavor": "The dreaming mind is as deep as any sea."
   },
+  "10503": {
+    "group": "hemlock-vale",
+    "typeCode": "agenda",
+    "flavor": "The old mine is full of dilapidated machinery and an old rail track. What secrets are written in rock below?",
+    "backFlavor": "A wooden beam buckes with a sharp crack, coming down on your skull. The impact of the blow nearly knocks you out. Further tremors rock the cave from deeper within the mine."
+  },
+  "10504": {
+    "group": "hemlock-vale",
+    "typeCode": "agenda",
+    "flavor": "You now know why North Point Mine was abandoned. Writhing abominations and frenzied miners prowl the tunnels, hungry for their next meal.",
+    "backFlavor": "The tunnel collapses behind the mine cart to expose a cavern filled with glowing violet crystals. The cart crashes into a boulder to send you flying headlong into the dark. As more tremors rock the tunnel, you scramble to keep ahead of the cave-in, terrified of what might happen if you are trapped here. As you sprint past a rotten, slack-jawed corpse, you almost gag from the stench, then trip on a fallen rock and hit your head.\nYou wake up hours later, head pounding, and wonder in a daze until you catch the scent of fresh air and follow it out of the mine."
+  },
+  "10505": {
+    "group": "hemlock-vale",
+    "typeCode": "act",
+    "flavor": "You realize the eerie hum in the air comes from vibrating crystal formations. Something feels strange, though you cannot say what...",
+    "backFlavor": "A chunk of rock falls from the ceiling, narrowly missing you. More rocks come loose, forcing you deeper."
+  },
+  "10506": {
+    "group": "hemlock-vale",
+    "typeCode": "act",
+    "flavor": "The only way out of North Point Mine is through the maze of rail tunnels.",
+    "backFlavor": "Sparks fly off the tracks as you pump the cart brakes until you slow to a stop."
+  },
+  "10525": {
+    "group": "hemlock-vale",
+    "typeCode": "agenda",
+    "flavor": "Your first steps into the old manor come with a fetid odor and an intense feeling of being watched. The air is too still, and for an abandoned house, there is an unsettling lack of dust on the furniture and floors. If nobody has lived here for years, then why does it feel like everything has moved recently?",
+    "backFlavor": "At the sound of creaking wood, you spin to face the hall you came from. Everything looks as it was, and yet you cannot shake the feeling that things are subtly different. Letting out a held breath, you resume your investigation, only to find the furniture in your room settling into place, like children playing a game of musical chairs. A slimy tentacle retreats between a gap in the wood.\nThe rumors regarding Hemlock House were only half right. There is something living within its walls. But it is something far worse than you could have imagined."
+  },
+  "10526": {
+    "group": "hemlock-vale",
+    "typeCode": "agenda",
+    "flavor": "It is no mere infestation of rats or woodland creatures that haunts this decrepit manor. Something vile lives in Hemlock House. It burrows through the floor, writhes within its walls, and watches you with invisible, hungry eyes.",
+    "backFlavor": "The house groans and creaks, as though it is still settling. Movement stirs in the corner of your eye: the floor itself ripples like water as something moves beneath the creaking old boards."
+  },
+  "10527": {
+    "group": "hemlock-vale",
+    "typeCode": "agenda",
+    "flavor": "It is no mere infestation of rats or woodland creatures that haunts this decrepit manor. Something vile lives in Hemlock House. It burrows through the floor, writhes within its walls, and watches you with invisible, hungry eyes.",
+    "backFlavor": "Tumultuous rain pelts the roof of the house. The sky outside is swathed in dark clouds, illuminated only by brief flashes of light in the distance. Your skin crawls as the groans and creaks are muffled by the roar of thunder and the downpour crashing against the windows. Just then, bright light floods the room, and a resounding crack booms from the top floor of the house. The smell of burning wood drifts down into the halls. Lightning has struck the house!"
+  },
+  "10528": {
+    "group": "hemlock-vale",
+    "typeCode": "agenda",
+    "flavor": "Either the house is alive, or the creature within its walls has grown to encompass it entirely. Your only hope now is to either secure all of the rooms, turn this place into rubble, or flee and make sure nobody ever ventures near this place ever again.",
+    "backFlavor": "Wood cracks and splinters as the walls press in around you. Furniture topples, making way for more of the creature's slithering tentacles. They wrap around your limbs and pin you to the floor as the ceiling descends, warped and contorted. It is a pulsating organ, a stomach devouring its meal. Wood, caulk, and plaster enclose you as the house's rumblings dissolve into muffled gnashing.\nYour senses are flooded with a surge of adrenaline, and you shake out of the thing's grip. Head pounding, you sprint out of the house as its doors slam open and shut like hungry mouths."
+  },
+  "10529": {
+    "group": "hemlock-vale",
+    "typeCode": "act"
+  },
+  "10530": {
+    "group": "hemlock-vale",
+    "typeCode": "act",
+    "flavor": "Sealing this creature away won't solve anything. Whatever sort of monster has taken over Hemlock House, it needs to be destroyed.",
+    "backFlavor": "You escape just in time as the last remnant of Hemlock House collapses into rubble and ruin. Through the cloud of dirt and dust, you watch as the creature's remaining tentacles slither into its foundations and retreat underground. Whatever it was, it is gone now."
+  },
+  "10531": {
+    "group": "hemlock-vale",
+    "typeCode": "act",
+    "flavor": "If you want to seal the house for good, you must delve into the loathsome sepulchre below.",
+    "backFlavor": "The house shudders, then stills. Sealing off the crevices and nooks where the creature was breaching through the house's walls seems to have forced it to retreat, or perhaps lay dormant for a while. Hopefully it won't resurface, but in the meantime, the legacy of the Hemlock family still stands. Maybe in time, they can find a way to exterminate the creature for good."
+  },
+  "10550": {
+    "group": "hemlock-vale",
+    "typeCode": "agenda",
+    "flavor": "The dry landscape is perfectly still. A beguiling glow hangs over everything.",
+    "backFlavor": "An acrid stench wafts from somewhere deep below. The skittering of hundreds of legs fills the air before a monstrous insect emerges from underground. It has sickly, translucent skin and a pair of shriveled black wings that hang limply over its back. The creature stares at you with unfeeling beady eyes, waving its antennae to announce your presence."
+  },
+  "10551": {
+    "group": "hemlock-vale",
+    "typeCode": "agenda",
+    "flavor": "The insects scurry to and fro, alarmed by your presence.",
+    "backFlavor": "A swarm of insect soldiers descends upon you, blocking any escape. One of them buries its proboscis in your torso with near-mechanical efficiency. You feel pain, then numbness, then nothing as you pass out.\nYou come to hours later, covered in salt, in a dry cavern. Head pounding, you stagger out of the warrens into the arid heath. The wound in your side oozes a filmy blue poison, but it doesn't seem to be fatal..."
+  },
+  "10552": {
+    "group": "hemlock-vale",
+    "typeCode": "agenda",
+    "flavor": "The insects scurry to and fro, alarmed by your presence.",
+    "backFlavor": "A swarm of insects descends upon you, blocking any escape. One of them darts forward with almost mechanical efficiency, burying a proboscis in your torso. Sharp pain spasms through your body, followed by numbness. The milky white insect retracts a black proboscis dripping blue fluid as your vision begins to swim. Passing out is a mercy.\nYou come to hours later, covered in salt, in a dry chamber underground. Head pounding, you stagger out of the warrens into the arid heath. The wound in your side oozes a filmy blue poison, but it doesn't seem to be fatal..."
+  },
+  "10553": {
+    "group": "hemlock-vale",
+    "typeCode": "act",
+    "flavor": "The legacy of Pearl Ridge is a story of note amongst the locals. The Pearls were a prominent family like the Hemlocks and Atwoods, but the family vanished in a curious incident back in 1906. What could have happened here?",
+    "backFlavor": "Amongst the ruins of the Pearl Estate, you find Susan Pearl's diary. It details attempts to explore tunnels beneath the ridge. They were called \"The Warrens\" due to their mazelike structure. Perhaps some of the Pearl family disappeared in the surrounding tunnels, but why? You resolve to investigate."
+  },
+  "10554": {
+    "group": "hemlock-vale",
+    "typeCode": "act",
+    "flavor": "The Warrens are likely the final resting place of the Pearl family. Studying their remains may shed light on what really happened here.",
+    "backFlavor": "The scent of decay and the strange creatures' pheromones mix to create a uniquely awful musk. Emerging from the caverns, you lay down the last member of what you assume must be the Pearl family. The acidic residue from their strange, crystalline growths burns your skin. The bodies are painful to look at, their faces frozen in silent agony. Some invisible, heavy presence fills the air above the corpses, although there is no motion, no breeze or dust. Only a movement of something in the air. You feel a deep, bone-aching weariness."
+  },
+  "10570": {
+    "group": "hemlock-vale",
+    "typeCode": "agenda",
+    "flavor": "Waves crash on the shoreline, threatening to wipe out a set of footprints that lead into the tidal caverns. You catch the faintest glimpse of a dim, blue glow deep within the tunnels.",
+    "backFlavor": "A whirring, chittering sound echoes off the tunnel walls. A large, crab-like creature emerges from a nearby tidal pool, antennae swaying in the air as if searching for you. The thing moves surprisingly fast on dozens of legs, and its carapace is covered in sharp barnacles and strings of kelp and rotten seaweed. Whatever it is, it emits the most awful, rotten stench you have ever smelled."
+  },
+  "10571": {
+    "group": "hemlock-vale",
+    "typeCode": "agenda",
+    "flavor": "The cavern walls are alive with churning, shifting fungal growths. And they seem to be following you.",
+    "backFlavor": "You find yourself surrounded in the dark by dozens of shadowy forms, clacking and chittering. More unsettling still is the soft glowing moss that spreads across the slick walls and ceiling of the tidal cave. As the creatures and shifting moss press in, suffocatingly close, you lose your balance and fall into a thick carpet of moss. Up close, you see small buds and spiny growths in the moss that palpitate and turn toward you like a hundred tiny mouths.\nAs you feel your limbs go numb, a pair of hands pulls you from the moss. Helen Peters drags you bodily out of the cave, cursing under her breath."
+  },
+  "10572": {
+    "group": "hemlock-vale",
+    "typeCode": "act",
+    "flavor": "Elizabeth Peters has gone missing in these coastal caves, chasing after the family dog. Helen is determined to get her back.",
+    "backFlavor": "\"She's alive. Though I doubt Bruce is,\" Helen says, gripping the torn dog leash in one hand. You follow her as she tracks a set of footprints deeper into the darkness. As your eyes readjust to the low light, you notice the footprints glow with the leavings of the bioluminescent fungus covering the cavern floors.\n\"It's this way. Be ready for anything,\" Helen says. You steel yourself and keep step beside her. Ahead, an unsettling click and whir tell you that you are far from alone..."
+  },
+  "10573": {
+    "group": "hemlock-vale",
+    "typeCode": "act",
+    "flavor": "Lizzie's glowing footprints lead to an unexplored chamber deep in the caverns. Through your exploration, you now know how to lure the ravenous creatures with glowing moss out of the darkness and into the light.",
+    "backFlavor": "\"Helen!\" Elizabeth's shrill, desperate cry cuts through the silence. A young woman with a round face and torn clothes hobbles out of the darkness to embrace her sister. As the pair embrace, their reunion is cut short by a fearsome screech. A massive crustacean the size of a house advances, pincers raised threateningly. The thing's slick, shining form is illuminated in green and blue by the cavern moss, and it emits a smell like rotten shellfish.\n\"Can you walk?\" Helen asks her sister. Lizzie shakes her head. As the massive creature comes closer, you tell the pair to run. Helen looks torn for a moment, then nods in thanks before carrying her sister away."
+  },
+  "10574": {
+    "group": "hemlock-vale",
+    "typeCode": "act",
+    "flavor": "The abomination from the depths of the caves stalks you through the tunnels. You can only hope you can buy Helen and her sister enough time to escape.",
+    "backFlavor": "The towering abomination thrashes and squirms, its massive bulk shuddering in violent death throes. At long last, the monstrosity goes still. A filmy blue fluid leaks from its eyes and carapace, smelling like more awful, rotten shellfish. Covering your nose and mouth, you head back to Akwan."
+  },
+  "10589": {
+    "group": "hemlock-vale",
+    "typeCode": "agenda",
+    "flavor": "Light tremors ripple through the floating landscape. The bog is a fecund jungle of bright flowers and glassy, oily reflections.",
+    "backFlavor": "An ear-splitting roar resounds through the bog, followed by several ripples that roll through the floating landscape. You feel a low tremble below you, and dive to safety just before a horrible monstrosity erupts from below. Rows of thin, needle-sharp teeth gnash at the air where you just were, and ghastly stalks on eyes turn to regard you with hunger."
+  },
+  "10590": {
+    "group": "hemlock-vale",
+    "typeCode": "agenda",
+    "flavor": "The bog rocks with towering waves!",
+    "backFlavor": "As your sidestep to avoid a grasping tendril, two more wrap around your legs and neck. The noisome monstrosity emerges below you, slick with ichor, and opens its wide-angled mouth. You thrash wildly, and tear at the mossy tissue gathered around the tendrils holding you. A sudden movement of a silvery blossom turns the creature's attention away from you, and it drops you to follow its new prey. You spring back to the shoreline and collapse in a dead faint at the edge of the road."
+  },
+  "10591": {
+    "group": "hemlock-vale",
+    "typeCode": "act",
+    "flavor": "The bog is supposedly the origin of the sample that drew Dr. Marquez to the island in the first place. You have your work cut out for you.",
+    "backFlavor": "You come to a round still pond on the northeastern shore of the bog. Atop a mound of wildflowers is a silvery alkaloid blossom very much like the sample that drew Dr. Marquez to Hemlock Isle. When you approach, the blossom swells to release a cloud of spores, then closes. The scent of the spores is pleasant, almost like cloves, but grows bitter the longer it lingers. Suddenly the mound of flowers moves. A large reptilian head rises out of the water and looks at you with intelligent eyes before swiftly swimming away."
+  },
+  "10592": {
+    "group": "hemlock-vale",
+    "typeCode": "act",
+    "flavor": "The large flowering turtle-like creature is on the move. Perhaps you can herd it to safety."
+  },
+  "10606": {
+    "group": "hemlock-vale",
+    "typeCode": "agenda",
+    "flavor": "The silent woods thrum with the sounds of hungry creatures and stalking shadows."
+  },
+  "10608": {
+    "group": "hemlock-vale",
+    "typeCode": "act",
+    "flavor": "The trees close in as you follow Bertie's trail deeper into the forest.",
+    "backFlavor": "\"Stay back!\" squeaks a familiar voice. A pinecone whizzes past your ear. Bertie peers out from a hollow in the massive trunk. \"It's you!\" he chirps excitedly. \"I thought I was done for - but here you are!\" His eyes go wide as a familiar wheezing roar echoes through the hollow."
+  },
+  "10609": {
+    "group": "hemlock-vale",
+    "typeCode": "agenda",
+    "flavor": "With Bertie in tow, you must find your way back to Hemlock Vale.",
+    "backFlavor": "The forest closes in and the sound of slavering jaws and gnashing fangs fills the air. A sickly howl calls out from the underbrush and the familiar sound of a wheezing, hacking cough telegraphs the bear's approach."
+  },
+  "10628": {
+    "group": "hemlock-vale",
+    "typeCode": "agenda",
+    "flavor": "Your only hope is to last until dawn.",
+    "backFlavor": "The first rays of dawn send streaks of violet and crimson across the sky, blotting out the stars. As you face the oncoming dawn, a fallen monstrosity rises from a heap of mangled corpses to charge toward you. You barely have time to react!"
+  },
+  "10629": {
+    "group": "hemlock-vale",
+    "typeCode": "act",
+    "flavor": "You must protect the captives!"
+  },
+  "10652": {
+    "group": "hemlock-vale",
+    "typeCode": "agenda",
+    "flavor": "A hoary shape flickers in spiraling gas.",
+    "backFlavor": "You feel whispers in your head, speaking an alien language of clicks and whirs and strange, lilting music. It sounds familiar. A vague shape emerges from the roiling mist and reaches out to you. As you feel your mind begin to empty, you can't help but laugh. What was it that you forgot, exactly? It must not matter."
+  },
+  "10653": {
+    "group": "hemlock-vale",
+    "typeCode": "agenda",
+    "flavor": "Nightmarish shapes coalesce in the mist.",
+    "backFlavor": "Vapors rise from the ground, coalescing into harsh, corporeal shapes. A jagged, crystalline form juts out of the ground as you stumble forward in a daze. The longer you breathe the poisonous gas around you, the weaker you feel. Your life and vigor are being drained away."
+  },
+  "10654": {
+    "group": "hemlock-vale",
+    "typeCode": "agenda",
+    "flavor": "Your vision refracts like broken glass.",
+    "backFlavor": "The rippling air stops, then churns into myriad faces, shapes, and forms. You struggle to breathe as the air is sucked out of your lungs and drawn into a pillar of light. The brilliance ascends into the night sky like a falling star in reverse, reducing everything around you to dust. Trees wither and desiccate, and fleeing wildlife are turned to bone and ash. Your body sublimates, rising into the blinding brilliance along with everything else on Hemlock Isle.\nYou have learned your place in infinity."
+  },
+  "10655": {
+    "group": "hemlock-vale",
+    "typeCode": "act",
+    "flavor": "Why Ii sii Tso Obr ig htT aml drEa Min G?",
+    "backFlavor": "As you come to your senses, you look up at the starry sky and blood-red moon high up above. You may be able to find a path back up to the surface."
+  },
+  "10656": {
+    "group": "hemlock-vale",
+    "typeCode": "act",
+    "flavor": "You must find a way back to the Vale!",
+    "backFlavor": "Dr. Marquez points up to a precarious shelf of ascending rock that leads back up to the surface. With a clear path out of the shining chamber, you must consider what to do next."
+  },
+  "10657": {
+    "group": "hemlock-vale",
+    "typeCode": "act",
+    "flavor": "Dr. Marquez needs your help to save the Vale!",
+    "backFlavor": "You stand next to Dr. Marquez at the base of a mound of desiccated bodies. Above, the Abyss flickers in the still, cold air. A hazy humanoid shape reaches toward you as the brilliance flares again, blindingly bright. \"It's no good. We need to disrupt it. Feed it something it can't 'digest,'\" Dr. Marquez says soberly. She hands you her satchel filled with survey notes and samples. \"I want you to have this.\" You ask why. \"Someone needs to tell Dr. Armitage the story of this...\" her eyes narrow, staring up at the flickering iridescence. \"...this colour out of space.\""
+  },
+  "10658": {
+    "group": "hemlock-vale",
+    "typeCode": "act",
+    "flavor": "You'll have to either talk sense into the frenzied residents... or knock it out of them.",
+    "backFlavor": "\"Get in the truck!\" A resident waves a crowd of dazed locals onto the vehicle. The remaining survivors pile into trucks and weather-beaten bikes and drive down the winding southern road. As you pass the dilapidated harbor, a pillar of pure light shoots up from the village center followed by an oily, viscous cloud. The train of survivors have just taken refuge in the southern lighthouse when a shockwave of hot air tears across the island with a hurricane force."
+  },
+  "10659": {
+    "group": "hemlock-vale",
+    "typeCode": "act",
+    "flavor": "Your only hope of stopping this thing is to burn this accursed island. All of it.",
+    "backFlavor": "Fireworks shoot up into the sky as Hemlock Vale is consumed in the blaze. The whizzing lights and loud crackles almost distract from the devastating inferno as it devours the landscape. Poms of red, yellow, and blue fireworks launch into the air to explode in the night sky.\nYou and Dr. Marquez join the few remaining survivors on a trek to the island's southern reach to take refuge in a crumbling lighthouse. As you watch the inferno from a smudged window, a thread of thin, gray light shoots up from the village center, then winks out. A small, phosphorescent light plummets back into the blaze like a fallen star."
+  },
+  "10660": {
+    "group": "hemlock-vale",
+    "typeCode": "act",
+    "flavor": "You must escape with your lives!",
+    "backFlavor": "With Dr. Marquez in tow, you gather the few survivors that remain and pile into Theo's sky blue truck. The locals shout directions as you drive south down a winding road to the southernmost point of the island. Shaking from the adrenaline, your small band of survivors takes refuge in the crumbling lighthouse.\nBefore you enter, you turn to see a sight you will never forget. A pillar of pure light shoots up from the Vale, drawing the oily viscous cloud in its wake. A shockwave tears across the island, and you fall to your knees, exhausted, as though years of your life were stolen from you in a single moment. You are transfixed by the dazzling light as it launches up through the stratosphere and into space."
+  },
+  "10681": {
+    "group": "hemlock-vale",
+    "typeCode": "agenda",
+    "flavor": "The Miskatonic Survey is staying in Hemlock Vale and making preparations for today's expedition. The more the locals trust you, the better you will understand the nature of Hemlock Isle.",
+    "backFlavor": "Bertie approaches, absolutely winded. \"Dr. Marquez requests your immediate presence,\" he huffs, butting into your conversation. \"And believe me, she will not like it if you're late at all.\""
+  },
+  "10682": {
+    "group": "hemlock-vale",
+    "typeCode": "act",
+    "flavor": "The village brims with excitement! Children play along the roadside wearing animal masks, while others hang gaudy flowers on eaves and along fences."
+  },
+  "10683": {
+    "group": "hemlock-vale",
+    "typeCode": "agenda",
+    "flavor": "Dreary clouds threaten rain as thunder rumbles overhead. Locals bustle about making preparations.",
+    "backFlavor": "You reconvene back the boarding house. Ms. Olmstead lays out a spread of warm buttered cornbread, roasted radishes the size of your fist, and a pile of grey oily eggs. Your stomach growls as you nibble on some of your field rations rather than partake."
+  },
+  "10684": {
+    "group": "hemlock-vale",
+    "typeCode": "act",
+    "flavor": "The village continues preparations with cheery resolve, despite the dour weather."
+  },
+  "10686": {
+    "group": "hemlock-vale",
+    "typeCode": "agenda",
+    "flavor": "The people of the Vale dance with an almost manic energy. Riotous music and a sweet perfume scent hang in the air."
+  },
+  "10687": {
+    "group": "hemlock-vale",
+    "typeCode": "act",
+    "flavor": "A beautiful sheen hangs over everything, shimmering in the air around you."
+  },
+  "10688": {
+    "group": "hemlock-vale",
+    "typeCode": "agenda",
+    "flavor": "Revelers dance to raucous music while others gorge themselves on rank platters of oily food. Visitors and locals alike collapse in fits of laughter while others claw at their eyes. Each of them wear a wild, gleeful smile.",
+    "backFlavor": "Glowing spores hang in the air around the effigy, lighting up the mirrors and bathing the festival in a faerie glow. You breathe in and feel your mouth and throat buzz with a light, tingling sensation. The last thing you hear as you pass out is the sound of lilting flutes and tambourines."
+  },
+  "10689": {
+    "group": "hemlock-vale",
+    "typeCode": "agenda",
+    "flavor": "You must gather Mother Rachel's flock, willing or not, to their place at the table.",
+    "backFlavor": "\"Well done,\" Mother Rachel says to you. Lights dance in the sky overhead as the last of the Vale residents are led dutifully to their place at the table. Some look at you with rueful expressions, rightfully betrayed. As you move to assume your place at the table, Mother Rachel steps in your way.\n\"It is not your place to sit with us. You are our guest of honor,\" she smiles. You feel a sharp blow to the back of your head, and then nothing."
+  },
   "11004": {
     "group": "investigators",
     "typeCode": "investigator",
@@ -1469,5 +1742,10 @@
     "group": "investigators",
     "typeCode": "treachery",
     "flavor": "We all have wings, but they have not been of any avail to us and if we could tear them off, we would do so.\n - Franz Kafka, \"The Blue Octavo Notebooks\""
+  },
+  "10607a": {
+    "group": "hemlock-vale",
+    "typeCode": "act",
+    "flavor": "There must be some trace or clue of Bertie in these woods. You only hope you aren't already too late."
   }
 }

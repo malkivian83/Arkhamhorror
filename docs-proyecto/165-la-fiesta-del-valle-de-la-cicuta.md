@@ -761,8 +761,19 @@ El 21/11/2026 se grabaron los 60 relatos de las entregas 0–4: 41.071 caractere
 biblioteca por la API. No hay ningún texto ni párrafo repetido. Las frases
 compartidas entre las introducciones de La Casa Cicuta no se empalman, para no
 romper la entonación. Las entregas siguientes se graban con el mismo comando al
-añadir sus textos. Las cartas de plan y acto del Valle no tienen texto de
-ambientación en `hemlock-vale-cards.es.json`.
+añadir sus textos.
+
+### Planes y actos
+
+Su texto narrativo está en `card-narratives.{es,en}.json` (grupo `hemlock-vale`): 86 caras, con
+el español cotejado con las imágenes de las cartas. Se graban con
+`generate-campaign-card-audio.mjs --campaign=hemlock-vale --generate --available --key-stdin`.
+
+- El 28/12/2026 se grabaron 65 caras (3.622 créditos). Quedan 21, unos 5.700 caracteres: casi todo
+  el final de El destino del Valle y los amaneceres del segundo y del último día. Están en `pending` de
+  `evidencias/hemlock-vale-cartas-narracion.json`.
+- Cinco reversos tienen dos textos según una condición o uno que solo se lee a veces (10529, 10592,
+  10629, 10682 y 10686). No admiten un audio único y no se transcriben, como 12170.
 
 ## Expansión de investigadores
 
