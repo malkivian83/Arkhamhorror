@@ -62,6 +62,8 @@
     "unknown": "Not recorded"
   },
   "app": {
+    "screenUnavailable": "That screen could not be opened. There may be a new version, or the connection may have dropped.",
+    "reload": "Reload",
     "title": "Arkham Online",
     "logo": "Arkham Online · LCG",
     "newGame": "New game",
@@ -4447,7 +4449,7 @@
     },
     "save": "Save game",
     "unsaved": "Unsaved changes. They are kept in this tab if you reload.",
-    "guest": "to save games in your library. Meanwhile, the game is kept in this tab if you reload."
+    "guest": "to save games in your library. As a guest, the game is kept if you reload but lost when you close this tab. If you sign in from this same tab, you can save it to your account."
   },
   "offlineCard": {
     "subnames": {
@@ -9595,7 +9597,14 @@
     "useRemote": "Discard my changes and use the server",
     "discardConfirm": "Discard unsaved changes to this item and use the server version?",
     "guestHelp": "Sign in to save decks and campaigns to your account.",
-    "copyName": "{name} (copy)"
+    "copyName": "{name} (copy)",
+    "guestTitle": "You have guest work in this tab",
+    "guestGame": "There is a game started without an account.",
+    "guestDecks": "Decks created without an account: {n}.",
+    "guestOffer": "You can save it to your account; otherwise it is lost when you close the tab.",
+    "guestKeep": "Save to my account",
+    "guestDiscard": "Discard",
+    "guestDiscardConfirm": "Discard the guest game and decks? They cannot be recovered."
   },
   "boons": {
     "title": "Boons",
@@ -9643,6 +9652,15 @@
     "morriganPrompt": "Choose the weakness to exclude"
   },
   "online": {
+    "mine": {
+      "title": "Your tables",
+      "gathering": "Gathering the group",
+      "players": "Players: {count}",
+      "away": "You left; you can come back",
+      "updated": "Last activity: {date}",
+      "open": "Return to the table",
+      "failed": "Your tables could not be loaded."
+    },
     "room": {
       "title": "Lobby",
       "leaveGame": "Leave the game",

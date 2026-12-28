@@ -35,6 +35,9 @@ it.skipIf(!process.env.MYSQL_TEST_URL)(
       )
       expect(results.filter((r) => r.status === 'fulfilled')).toHaveLength(1)
       expect((await new LobbyService(connection.db).get(lobby.id, owner)).members).toHaveLength(4)
+      const [mine] = await service.mine('a')
+      expect(mine).toMatchObject({ id: lobby.id, owner: false, members: 4, scenarioId: null })
+      expect(Math.abs(mine!.updatedAt - Date.now())).toBeLessThan(60_000)
     } finally {
       await connection.db.exec('DELETE FROM users WHERE id = ?', [owner])
     }

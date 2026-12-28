@@ -62,6 +62,8 @@
     "unknown": "Sin registro"
   },
   "app": {
+    "screenUnavailable": "No se ha podido abrir esa pantalla. Puede haber una versión nueva o haberse cortado la conexión.",
+    "reload": "Recargar",
     "title": "Arkham Online",
     "logo": "Arkham Online · LCG",
     "newGame": "Nueva partida",
@@ -4447,7 +4449,7 @@
     },
     "save": "Guardar partida",
     "unsaved": "Cambios sin guardar. Se conservan en esta pestaña si recargas.",
-    "guest": "para guardar partidas en tu biblioteca. Mientras tanto, la partida se conserva en esta pestaña si recargas."
+    "guest": "para guardar partidas en tu biblioteca. Si no entras, la partida se conserva al recargar, pero se pierde al cerrar esta pestaña. Al iniciar sesión en esta misma pestaña podrás guardarla en tu cuenta."
   },
   "offlineCard": {
     "subnames": {
@@ -9595,7 +9597,14 @@
     "useRemote": "Descartar mis cambios y usar el servidor",
     "discardConfirm": "¿Descartar los cambios sin guardar de este elemento y usar la versión del servidor?",
     "guestHelp": "Inicia sesión para guardar tus mazos y campañas en tu cuenta.",
-    "copyName": "{name} (copia)"
+    "copyName": "{name} (copia)",
+    "guestTitle": "Tienes trabajo de invitado en esta pestaña",
+    "guestGame": "Hay una partida empezada sin cuenta.",
+    "guestDecks": "Mazos creados sin cuenta: {n}.",
+    "guestOffer": "Puedes guardarlo en tu cuenta; si no, se perderá al cerrar la pestaña.",
+    "guestKeep": "Guardar en mi cuenta",
+    "guestDiscard": "Descartar",
+    "guestDiscardConfirm": "¿Descartar la partida y los mazos de invitado? No se podrán recuperar."
   },
   "boons": {
     "title": "Bendiciones",
@@ -9643,6 +9652,15 @@
     "morriganPrompt": "Elige la debilidad que quieres excluir"
   },
   "online": {
+    "mine": {
+      "title": "Tus mesas",
+      "gathering": "Reuniendo al grupo",
+      "players": "Jugadores: {count}",
+      "away": "La dejaste; puedes volver",
+      "updated": "Última actividad: {date}",
+      "open": "Volver a la mesa",
+      "failed": "No se han podido cargar tus mesas."
+    },
     "room": {
       "title": "Sala",
       "leaveGame": "Dejar la partida",

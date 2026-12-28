@@ -27,8 +27,19 @@ function memory() {
         return args.filter((id) => !deleted.has(id)).map((id) => ({ id }))
       if (sql.includes('COUNT(*)'))
         return [{ count: lobbies.filter((l) => l.owner === args[0]).length }]
-      if (sql.includes('JSON_CONTAINS'))
-        return lobbies.filter((l) => l.owner === args[0] || l.members.includes(args[1]!))
+      if (sql.includes('JSON_CONTAINS')) {
+        const mine = lobbies.filter((l) => l.owner === args[0] || l.members.includes(args[1]!))
+        if (!sql.includes('ORDER BY updated_at')) return mine
+        return mine.map((l) => ({
+          id: l.id,
+          owner_id: l.owner,
+          campaign: l.campaignId ?? null,
+          scenario: l.game?.scenarioId ?? null,
+          members: JSON.stringify(l.members),
+          absent: l.absent ? JSON.stringify(l.absent) : null,
+          updated: 1000,
+        }))
+      }
       return data.has(args[0]!) ? [{ payload: data.get(args[0]!) }] : []
     },
     exec: async (sql: string, args: string[]) => {
@@ -1465,6 +1476,36 @@ describe('rules updates and lobby lifecycle (doc 100, S3 and S4)', () => {
       members: ['friend'],
     })
     expect((await service.get(guest.id, 'friend')).members).toEqual(['friend'])
+  })
+
+  it('lists only the tables of the player, with their game and absence', async () => {
+    const { db, data } = memory(),
+      service = new LobbyService(db)
+    let shared = await service.create('host')
+    const invite = await service.invite(shared.id, 'host')
+    shared = await service.join(shared.id, 'friend', invite.token)
+    await service.create('stranger')
+    expect(await service.mine('friend')).toEqual([
+      {
+        id: shared.id,
+        owner: false,
+        members: 2,
+        campaignId: 'brethren-of-ash',
+        scenarioId: null,
+        away: false,
+        updatedAt: 1_000_000,
+      },
+    ])
+    const stored = JSON.parse(data.get(shared.id)!) as Lobby
+    data.set(
+      shared.id,
+      JSON.stringify({ ...stored, game: { scenarioId: 'spreading-flames' }, absent: ['friend'] }),
+    )
+    expect(await service.mine('friend')).toMatchObject([
+      { scenarioId: 'spreading-flames', away: true },
+    ])
+    expect(await service.mine('host')).toMatchObject([{ owner: true, away: false }])
+    expect(await service.mine('nobody')).toEqual([])
   })
 
   it('limits the lobbies a player owns', async () => {

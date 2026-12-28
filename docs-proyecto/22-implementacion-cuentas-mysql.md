@@ -7,7 +7,7 @@ Fecha: 19 de octubre de 2026. Continúa el [informe de diseño](21-cuentas-y-gua
 - Registro abierto, verificación de correo, reenvío, acceso y recuperación de contraseña.
 - Google mediante OpenID Connect y vinculación explícita a cuentas existentes.
 - Sesiones revocables con cookie HttpOnly, CSRF, comprobación de origen y límites de peticiones.
-- Invitado sin cuenta: su partida se copia en `sessionStorage` de la pestaña, así que sobrevive a recargar pero no a cerrarla. Sin importación de datos antiguos.
+- Invitado sin cuenta: su partida se copia en `sessionStorage` de la pestaña, así que sobrevive a recargar pero no a cerrarla. Si inicia sesión en esa misma pestaña, la biblioteca le ofrece guardar en su cuenta la partida y los mazos. Sin importación de datos antiguos.
 - Mazos y recompensas privados, múltiples campañas, nombre, archivo, exportación y eliminación.
 - Guardados completos con historial y lecturas pendientes; cinco revisiones recuperables como otra aventura.
 - Guardado automático solo en el servidor. Estado de trabajo y reintentos idempotentes solo en memoria, con conflictos explícitos.
@@ -29,7 +29,7 @@ El motor sigue en el navegador. El servidor valida estructura, contenido y versi
 
 Una tabla `documents` distingue `deck`, `campaign` y `rewards`, evitando tres implementaciones de persistencia. Cada documento tiene propietario, UUID y revisión. Las operaciones idempotentes y las revisiones históricas se confirman en la misma transacción InnoDB.
 
-El cliente envía el identificador de cuenta esperado. Si otra pestaña cambia la cookie de usuario, el servidor rechaza el acceso hasta recargar. La cuenta se obtiene siempre del servidor; no se recuerda un perfil para acceder sin conexión. Al arrancar se eliminan los guardados antiguos del navegador (localStorage, identificador de pestaña e IndexedDB). No hay botón de sincronización ni importación de invitado. Al recargar, la pestaña reabre la aventura que tenía abierta con los cambios que aún no hubiera confirmado el servidor, salvo que el servidor ya tenga una revisión posterior (por ejemplo, de otro dispositivo), que entonces gana. Al cerrar la pestaña se pierde lo no confirmado; las preferencias visuales y la cookie de sesión siguen disponibles.
+El cliente envía el identificador de cuenta esperado. Si otra pestaña cambia la cookie de usuario, el servidor rechaza el acceso hasta recargar. La cuenta se obtiene siempre del servidor; no se recuerda un perfil para acceder sin conexión. Al arrancar se eliminan los guardados antiguos del navegador (localStorage, identificador de pestaña e IndexedDB). No hay botón de sincronización. El trabajo de invitado no se importa solo: la biblioteca lo ofrece y la copia de la pestaña se borra cuando el servidor lo confirma o al descartarla. Al arrancar se esperan los mazos y la aventura abierta; las demás campañas se descargan después. Al recargar, la pestaña reabre la aventura que tenía abierta con los cambios que aún no hubiera confirmado el servidor, salvo que el servidor ya tenga una revisión posterior (por ejemplo, de otro dispositivo), que entonces gana. Al cerrar la pestaña se pierde lo no confirmado; las preferencias visuales y la cookie de sesión siguen disponibles.
 
 ## Desarrollo local
 

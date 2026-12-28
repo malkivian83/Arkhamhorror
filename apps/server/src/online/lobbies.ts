@@ -35,6 +35,7 @@ import type {
   OnlineGame,
   OnlineGameUnchanged,
   OnlineLobby,
+  OnlineLobbySummary,
   OnlineProgressCommand,
 } from '@lcg/shared'
 import { gameView } from './game'
@@ -228,6 +229,42 @@ export class LobbyService {
     const lobby = await this.read(this.db, id)
     requireValue(lobby.members.includes(user), 'not_member', 403)
     return lobbyView(lobby)
+  }
+  /** The player's tables, newest first: without it, losing the link meant losing the table. */
+  async mine(user: string): Promise<OnlineLobbySummary[]> {
+    const rows = await this.db.rows<{
+      id: string
+      owner_id: string
+      campaign: string | null
+      scenario: string | null
+      members: string | string[]
+      absent: string | string[] | null
+      updated: number
+    }>(
+      // Only the listed fields: the payload holds whole games.
+      `SELECT id, owner_id,
+              JSON_UNQUOTE(JSON_EXTRACT(payload, '$.campaignId')) AS campaign,
+              JSON_UNQUOTE(JSON_EXTRACT(payload, '$.game.scenarioId')) AS scenario,
+              JSON_EXTRACT(payload, '$.members') AS members,
+              JSON_EXTRACT(payload, '$.absent') AS absent,
+              UNIX_TIMESTAMP(updated_at) AS updated
+       FROM online_lobbies
+       WHERE owner_id = ? OR JSON_CONTAINS(JSON_EXTRACT(payload, '$.members'), JSON_QUOTE(?))
+       ORDER BY updated_at DESC
+       LIMIT 50`,
+      [user, user],
+    )
+    const list = (value: string | string[] | null): string[] =>
+      typeof value === 'string' ? (JSON.parse(value) as string[]) : (value ?? [])
+    return rows.map((row) => ({
+      id: row.id,
+      owner: row.owner_id === user,
+      members: list(row.members).length,
+      campaignId: row.campaign ?? 'brethren-of-ash',
+      scenarioId: row.scenario,
+      away: list(row.absent).includes(user),
+      updatedAt: Number(row.updated) * 1000,
+    }))
   }
   /** `since`: the revision the client already shows; if still current, no view is built. */
   async game(id: string, user: string): Promise<OnlineGame>
@@ -1031,6 +1068,9 @@ export function onlineLobbies(
     { schema: { params } },
     async (req) => service.close(req.params.id, (await auth.requireUser(req)).id),
   )
+  app.get('/api/online/lobbies', {}, async (req) => ({
+    lobbies: await service.mine((await auth.requireUser(req)).id),
+  }))
   app.post('/api/online/lobbies', {}, async (req) =>
     service.create((await auth.requireUser(req)).id),
   )

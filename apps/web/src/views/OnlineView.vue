@@ -10,7 +10,7 @@ import {
   supportsChapterTwoEncounters,
   type EncounterSetVariant,
 } from '@lcg/cards'
-import type { OnlineDeck, OnlineLobby } from '@lcg/shared'
+import type { OnlineDeck, OnlineLobby, OnlineLobbySummary } from '@lcg/shared'
 import { account, api } from '../account/api'
 import { useDecksStore } from '../stores/decks'
 import { lobbyClient } from '../online/lobby'
@@ -95,6 +95,23 @@ async function refresh() {
     }
   }
 }
+/** Tables this account belongs to, to return to them without the link. */
+const tables = ref<OnlineLobbySummary[]>([]),
+  tablesFailed = ref(false)
+async function loadTables() {
+  const user = account.value.user?.id
+  tables.value = []
+  tablesFailed.value = false
+  if (id.value || !user) return
+  try {
+    const { lobbies } = await api<{ lobbies: OnlineLobbySummary[] }>('/online/lobbies')
+    if (user === account.value.user?.id && !id.value) tables.value = lobbies
+  } catch {
+    tablesFailed.value = true
+  }
+}
+const tableStatus = (table: OnlineLobbySummary) =>
+  table.scenarioId ? t(`campaign.scenario.${table.scenarioId}`) : t('online.mine.gathering')
 async function create() {
   const created = await run('', 'POST')
   if (created) await router.push(`/online/${created.id}`)
@@ -188,6 +205,7 @@ watch(
     copied.value = false
     invitation.value = new URLSearchParams(route.hash.slice(1)).get('invite') ?? ''
     void refresh()
+    void loadTables()
   },
   { immediate: true },
 )
@@ -246,7 +264,38 @@ onBeforeUnmount(() => {
           </ol>
         </section>
 
-        <form v-else-if="!lobby" class="online-card ui-panel" @submit.prevent="join">
+        <section
+          v-if="!id && (tables.length || tablesFailed)"
+          class="my-tables"
+          aria-labelledby="my-tables-title"
+        >
+          <h2 id="my-tables-title">{{ t('online.mine.title') }}</h2>
+          <p v-if="tablesFailed" role="alert">
+            {{ t('online.mine.failed') }}
+            <button type="button" @click="loadTables">{{ t('online.refresh') }}</button>
+          </p>
+          <ul>
+            <li v-for="table in tables" :key="table.id" class="ui-panel">
+              <div>
+                <strong>{{ t(`campaign.names.${table.campaignId}`) }}</strong>
+                <span
+                  >{{ tableStatus(table) }} ·
+                  {{ t('online.mine.players', { count: table.members }) }}
+                  <template v-if="table.owner">· {{ t('online.lobby.host') }}</template>
+                  <template v-if="table.away">· {{ t('online.mine.away') }}</template></span
+                >
+                <span>{{
+                  t('online.mine.updated', { date: new Date(table.updatedAt).toLocaleString() })
+                }}</span>
+              </div>
+              <SiteAction :to="`/online/${table.id}`" icon="→" variant="secondary">{{
+                t('online.mine.open')
+              }}</SiteAction>
+            </li>
+          </ul>
+        </section>
+
+        <form v-if="id && !lobby" class="online-card ui-panel" @submit.prevent="join">
           <h2>{{ t('online.lobby.joinTitle') }}</h2>
           <p>{{ t('online.lobby.joinHelp') }}</p>
           <label class="field"
@@ -626,6 +675,36 @@ button.quiet {
   font-size: 1.0625rem;
 }
 .intro-steps li span:last-child > span {
+  color: var(--site-muted);
+}
+
+/* Mesas propias: volver a ellas sin guardar el enlace. */
+.my-tables {
+  display: grid;
+  gap: 16px;
+  margin-top: 40px;
+}
+.my-tables ul {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.my-tables li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 16px 18px;
+}
+.my-tables li > div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.my-tables li span {
   color: var(--site-muted);
 }
 

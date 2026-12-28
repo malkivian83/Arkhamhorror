@@ -14,6 +14,12 @@ class MemoryStorage {
   removeItem(key: string) {
     this.data.delete(key)
   }
+  get length() {
+    return this.data.size
+  }
+  key(index: number) {
+    return [...this.data.keys()][index] ?? null
+  }
 }
 let storage: MemoryStorage, tabStorage: MemoryStorage
 let library: typeof import('./library'),
@@ -331,6 +337,7 @@ describe('guardado online de la biblioteca', () => {
     vi.resetModules()
     disconnect = false
     await boot()
+    await library.refreshLibrary()
     expect(library.documents.value.map((d) => d.name)).toEqual(['Saved online'])
     expect(storage.data.size).toBe(0)
     expect(tabStorage.data.size).toBe(0)
@@ -437,5 +444,56 @@ describe('guardado online de la biblioteca', () => {
     await library.saveGame(JSON.stringify(game()))
     await library.flush()
     expect(remote.size).toBe(2)
+  })
+  it('al arrancar no espera a las demás campañas, solo a los mazos y la aventura abierta', async () => {
+    const deck = { id: 'd1', name: 'Deck', investigator: '01001', cards: ['01016'] }
+    await library.saveDocument('deck', 'Deck', deck)
+    for (let n = 0; n < 4; n++) await library.saveDocument('campaign', `Other ${n}`, game())
+    await library.saveGame(JSON.stringify(game()))
+    await library.flush()
+    const kinds = new Map([...remote.values()].map((d) => [d.id, d.kind]))
+    const open = JSON.parse([...tabStorage.data.values()][0]!).id as string
+    const plain = fetch
+    const release: (() => void)[] = []
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string, options: RequestInit) => {
+        const id = url.split('/').at(-1)!
+        if (options.method === 'GET' && kinds.get(id) === 'campaign' && id !== open)
+          await new Promise<void>((resolve) => release.push(resolve))
+        return plain(url, options)
+      }),
+    )
+    vi.resetModules()
+    await boot()
+    expect(library.documents.value.map((d) => d.id)).toContain(open)
+    expect(library.documents.value).toHaveLength(2)
+    expect(JSON.parse(scoped.accountStorage.getItem('lcg:decks')!)).toHaveLength(1)
+    // Las cuatro se piden a la vez; la biblioteca las espera sin volver a pedirlas.
+    expect(release).toHaveLength(4)
+    const complete = library.refreshLibrary()
+    release.forEach((resolve) => resolve())
+    await complete
+    expect(library.documents.value).toHaveLength(6)
+    expect(release).toHaveLength(4)
+  })
+  it('ofrece a la cuenta el trabajo de invitado y lo olvida al guardarlo', async () => {
+    const deck = { id: 'g1', name: 'Guest deck', investigator: '01001', cards: ['01016'] }
+    tabStorage.setItem('lcg:guest:lcg:decks', JSON.stringify([deck]))
+    tabStorage.setItem('lcg:guest:lcg:session:v1', JSON.stringify(game()))
+    library.findGuestWork()
+    expect(library.guestWork.value).toEqual({ game: true, decks: 1 })
+    disconnect = true
+    expect(await library.adoptGuest()).toBe(false)
+    expect(library.guestWork.value).not.toBeNull()
+    expect(tabStorage.getItem('lcg:guest:lcg:decks')).not.toBeNull()
+    // Reintentar no duplica nada.
+    disconnect = false
+    expect(await library.adoptGuest()).toBe(true)
+    expect([...remote.values()].map((d) => d.kind).sort()).toEqual(['campaign', 'deck'])
+    expect(library.guestWork.value).toBeNull()
+    expect(tabStorage.getItem('lcg:guest:lcg:decks')).toBeNull()
+    library.findGuestWork()
+    expect(library.guestWork.value).toBeNull()
   })
 })

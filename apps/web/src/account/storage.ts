@@ -14,6 +14,11 @@ export function tabStorage<T>(action: (storage: Storage) => T): T | undefined {
     return undefined
   }
 }
+/** What a guest left in this tab: it survives signing in, so the account can keep it. */
+export const guestValue = (key: string) =>
+  tabStorage((storage) => storage.getItem(GUEST_PREFIX + key)) ?? null
+export const discardGuest = () =>
+  tabStorage((storage) => guestKeys(storage).forEach((key) => storage.removeItem(key)))
 function guestKeys(storage: Storage) {
   const keys: string[] = []
   for (let index = 0; index < storage.length; index++) {

@@ -5,8 +5,12 @@ import { useRouter } from 'vue-router'
 import { account, ApiError } from '../account/api'
 import {
   activateCampaign,
+  adoptGuest,
+  dismissGuest,
   documents,
   editMetadata,
+  findGuestWork,
+  guestWork,
   refreshLibrary,
   resolveConflict,
   syncError,
@@ -53,7 +57,15 @@ const progressById = computed(
   () => new Map(campaigns.value.map((d) => [d.id, progress(d.payload)] as const)),
 )
 const confirm = (message: string) => window.confirm(message)
+async function keepGuest() {
+  if (!(await adoptGuest())) throw new ApiError(syncError.value || 'network', 0)
+  useDecksStore().reload()
+}
+function dropGuest() {
+  if (confirm(t('library.guestDiscardConfirm'))) dismissGuest()
+}
 onMounted(() => {
+  findGuestWork()
   if (account.value.user)
     void run(async () => {
       await refreshLibrary()
@@ -101,6 +113,20 @@ async function rename(id: string, current: string) {
       <p v-if="error || syncError" class="error" role="alert">
         {{ t(`account.errors.${error || syncError}`) }}
       </p>
+      <div v-if="guestWork" class="conflict">
+        <h2>{{ t('library.guestTitle') }}</h2>
+        <p>
+          {{ guestWork.game ? t('library.guestGame') : '' }}
+          {{ guestWork.decks ? t('library.guestDecks', { n: guestWork.decks }) : '' }}
+          {{ t('library.guestOffer') }}
+        </p>
+        <button type="button" :disabled="busy" @click="run(keepGuest)">
+          {{ t('library.guestKeep') }}
+        </button>
+        <button type="button" :disabled="busy" @click="dropGuest">
+          {{ t('library.guestDiscard') }}
+        </button>
+      </div>
       <div v-for="conflict in conflicts" :key="conflict.id" class="conflict">
         <h2>{{ t('library.conflictTitle') }}: {{ conflict.name }}</h2>
         <p>{{ t('library.conflictHelp') }}</p>
@@ -135,7 +161,7 @@ async function rename(id: string, current: string) {
           ><input v-model="showArchived" type="checkbox" /> {{ t('library.showArchived') }}</label
         >
       </div>
-      <div v-if="!campaigns.length" class="empty">
+      <div v-if="!campaigns.length && !busy" class="empty">
         <img src="/local-assets/home/icon-campaign.webp" alt="" width="48" height="48" />
         <p>{{ t('library.empty') }}</p>
       </div>

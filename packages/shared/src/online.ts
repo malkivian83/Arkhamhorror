@@ -4,6 +4,19 @@ export interface OnlineDeck {
   cards: string[]
   startingTrauma?: { physical: number; mental: number }
 }
+/** One of the player's own tables, as listed on the online page. */
+export interface OnlineLobbySummary {
+  id: string
+  owner: boolean
+  members: number
+  campaignId: string
+  /** The open scenario; null while the group is still gathering. */
+  scenarioId: string | null
+  /** The player left this started game and can come back to it. */
+  away: boolean
+  updatedAt: number
+}
+
 export interface OnlineLobby {
   id: string
   owner: string

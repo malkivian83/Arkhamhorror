@@ -46,5 +46,19 @@ export async function serveWeb(app: FastifyInstance, root: string) {
       },
       (_request, reply) => reply.sendFile('index.html'),
     )
+  // Reloading an open deck (its id is chosen by the client).
+  app.get(
+    '/decks/:id',
+    {
+      schema: {
+        params: {
+          type: 'object',
+          required: ['id'],
+          properties: { id: { type: 'string', pattern: '^[\\w-]{1,100}$' } },
+        },
+      },
+    },
+    (_request, reply) => reply.sendFile('index.html'),
+  )
   app.setNotFoundHandler((_request, reply) => reply.code(404).send({ code: 'not_found' }))
 }

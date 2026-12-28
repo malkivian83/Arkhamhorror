@@ -30,6 +30,7 @@ it('sirve las rutas de Vue y los recursos públicos sin exponer archivos privado
     '/game',
     '/campaign',
     '/decks',
+    '/decks/12345678-1234-4234-8234-123456789abc',
     '/online',
     '/online/12345678-1234-4234-8234-123456789abc',
     '/online/12345678-1234-4234-8234-123456789abc/play',

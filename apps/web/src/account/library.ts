@@ -3,7 +3,7 @@ import type { CloudDocument, CloudMetadata, DocumentKind, DocumentWrite } from '
 import { canonical, openSession, SESSION_KEY } from '@lcg/saves'
 import type { DeckList } from '@lcg/cards'
 import { account, api, ApiError, recoverAccountSession } from './api'
-import { accountStorage, onLocalChange, tabStorage } from './storage'
+import { accountStorage, discardGuest, guestValue, onLocalChange, tabStorage } from './storage'
 
 export interface LibraryDocument extends CloudDocument {
   dirty: boolean
@@ -259,34 +259,77 @@ export async function editMetadata(
   }
   return !!wasActive
 }
+/** Documents downloaded at once: one by one, a long library delayed every start. */
+const PARALLEL_DOWNLOADS = 6
+/** The rest of the library, still arriving after the start (see `initializeLibrary`). */
+let remaining: Promise<void> = Promise.resolve()
 export async function refreshLibrary(initial = false) {
+  await remaining
   const list = await api<{ documents: CloudMetadata[] }>('/library')
-  for (const remote of list.documents) {
-    const local = records.get(remote.id)
-    if (local?.dirty || local?.operation || local?.conflict) continue
-    if (local && local.revision === remote.revision) continue
-    if (!initial && local && activeId() === remote.id) {
-      local.conflict = true
-      syncStatus.value = 'conflict'
-      continue
-    }
-    if (remote.deleted) {
-      if (local) {
-        Object.assign(local, remote)
-      }
-      continue
-    }
-    const doc = await api<CloudDocument>(`/library/${remote.id}`)
-    const latest = records.get(doc.id)
-    if (latest?.dirty || latest?.operation || latest?.conflict) continue
-    const record: LibraryDocument = {
-      ...doc,
-      dirty: false,
-      operation: null,
-      conflict: false,
-    }
-    records.set(doc.id, record)
+  await download(list.documents, initial)
+  settleLibrary()
+}
+/** Decks and the open adventure are needed to start; other campaigns arrive meanwhile. */
+async function startLibrary() {
+  const list = await api<{ documents: CloudMetadata[] }>('/library')
+  const open = tabStorage((storage) => {
+    const raw = storage.getItem(tabKey())
+    return raw ? (JSON.parse(raw) as TabAdventure).id : null
+  })
+  const needed = (d: CloudMetadata) => d.kind !== 'campaign' || d.id === open
+  await download(list.documents.filter(needed), true)
+  settleLibrary()
+  const others = list.documents.filter((d) => !needed(d))
+  if (!others.length) return
+  remaining = download(others, true)
+    .then(refresh)
+    .catch((error: unknown) => {
+      // Opening the library asks for whatever is missing again.
+      if (stopped) return
+      syncStatus.value = 'offline'
+      syncError.value = error instanceof ApiError ? error.code : 'internal'
+    })
+}
+async function download(list: CloudMetadata[], initial: boolean) {
+  const queue = [...list]
+  let failed = false
+  const worker = async () => {
+    for (let next = queue.shift(); next && !failed && !stopped; next = queue.shift())
+      await receive(next, initial).catch((error) => {
+        failed = true
+        throw error
+      })
   }
+  await Promise.all(Array.from({ length: PARALLEL_DOWNLOADS }, worker))
+}
+async function receive(remote: CloudMetadata, initial: boolean) {
+  const local = records.get(remote.id)
+  if (local?.dirty || local?.operation || local?.conflict) return
+  if (local && local.revision === remote.revision) return
+  if (!initial && local && activeId() === remote.id) {
+    local.conflict = true
+    syncStatus.value = 'conflict'
+    return
+  }
+  if (remote.deleted) {
+    if (local) {
+      Object.assign(local, remote)
+    }
+    return
+  }
+  const doc = await api<CloudDocument>(`/library/${remote.id}`)
+  if (stopped) return
+  const latest = records.get(doc.id)
+  if (latest?.dirty || latest?.operation || latest?.conflict) return
+  const record: LibraryDocument = {
+    ...doc,
+    dirty: false,
+    operation: null,
+    conflict: false,
+  }
+  records.set(doc.id, record)
+}
+function settleLibrary() {
   loaded = true
   syncError.value = ''
   if ([...records.values()].some((d) => d.conflict)) syncStatus.value = 'conflict'
@@ -421,9 +464,7 @@ export async function initializeLibrary() {
     })
   })
   try {
-    await refreshLibrary(true)
-    syncStatus.value = 'saved'
-    syncError.value = ''
+    await startLibrary()
     reopenAdventure()
   } catch (error) {
     syncStatus.value = 'offline'
@@ -436,9 +477,59 @@ export async function stopLibrary() {
   unsubscribe?.()
   unsubscribe = undefined
   await flushing
+  await remaining
+  remaining = Promise.resolve()
   newAdventure()
   loaded = false
   records.clear()
   accountStorage.clear()
   refresh()
+}
+
+/** A guest's game and decks still kept in this tab, offered to the account that signs in. */
+export const guestWork = shallowRef<{ game: boolean; decks: number } | null>(null)
+function readGuest() {
+  const decks = JSON.parse(guestValue('lcg:decks') ?? '[]') as DeckList[]
+  const raw = guestValue(SESSION_KEY)
+  const game = raw ? openSession(raw).data : null
+  return { decks, game: game && !isEmpty(game) ? game : null }
+}
+export function findGuestWork() {
+  guestWork.value = null
+  if (!account.value.user) return
+  try {
+    const { decks, game } = readGuest()
+    if (game || decks.length) guestWork.value = { game: !!game, decks: decks.length }
+  } catch {
+    // Unreadable in this version: there is nothing to offer.
+  }
+}
+/** One id per tab, so retrying after a failed save cannot duplicate the adventure. */
+const guestGameId = crypto.randomUUID()
+/** Copies the guest's work into the account; the tab copy goes only once the server has it. */
+export async function adoptGuest(): Promise<boolean> {
+  const { decks, game } = readGuest()
+  const ids: string[] = []
+  if (game) {
+    const name = game.campaign?.id ?? game.state!.scenarioId
+    ids.push((await saveDocument('campaign', name, game, guestGameId))!)
+  }
+  for (const deck of decks) {
+    const same = [...records.values()].find(
+      (d) => d.kind === 'deck' && !d.deleted && (d.payload as DeckList).id === deck.id,
+    )
+    ids.push(same?.id ?? (await saveDocument('deck', deck.name, deck))!)
+  }
+  restoreWorkingDecks()
+  // A write already under way does not include these documents: go round again.
+  await flush()
+  await flush()
+  if (ids.some((id) => !records.get(id) || records.get(id)!.dirty || records.get(id)!.operation))
+    return false
+  dismissGuest()
+  return true
+}
+export function dismissGuest() {
+  discardGuest()
+  guestWork.value = null
 }
