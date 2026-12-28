@@ -1760,7 +1760,7 @@
     "subname": "Sacando mercancía",
     "typeCode": "location",
     "traits": "Defendido",
-    "text": "[fast] Gasta cualquier cantidad de recursos: Busca entre las X primeras cartas de tu mazo un Apoyo y ponlo en juego. X es dos veces el número de recursos que gastaste. Baraja tu mazo. Límite de una vez por ronda.\nSi no es el Acto 1, este Lugar obtiene: “[free] Gasta 2 pistas [per_investigator]: Dale la vuelta a este Lugar y resuelve su texto de historia.”",
+    "text": "[action] Gasta cualquier cantidad de recursos: Busca entre las X primeras cartas de tu mazo un Apoyo y ponlo en juego. X es dos veces el número de recursos que gastaste. Baraja tu mazo. Límite de una vez por ronda.\nSi no es el Acto 1, este Lugar obtiene: “[free] Gasta 2 pistas [per_investigator]: Dale la vuelta a este Lugar y resuelve su texto de historia.”",
     "backName": "Cosas útiles",
     "backText": "El investigador que dio la vuelta a esta carta elige una:\n– Cada investigador puede devolver cualquier número de Apoyos de su zona de juego a la mano. Cada investigador puede jugar cualquier número de Apoyos de su mano sin pagar su coste de recursos.\n– Da la vuelta a cualquier número de Lugares que no sean Defendido.\n– Coloca una ficha de horror en un Lugar.\nDa la vuelta a esta carta y coloca una ficha de horror sobre ella.",
     "backFlavor": "“Mientras estabas fuera, el hombre más raro del mundo vino a la tienda. Delgado, con una perilla extraña. Dijo que tenía algo para ti, este amuleto. Dijo que lo necesitarías cuando se acercara el momento.” Davy mira por la ventana hacia la carnicería que se cierne sobre la ciudad.\n“Creo que el momento ha llegado”."
@@ -1780,7 +1780,7 @@
     "subname": "Amigos para siempre",
     "typeCode": "location",
     "traits": "Defendido",
-    "text": "[fast]: Busca en tu mazo un Apoyo Aliado y añádelo a tu mano. Baraja tu mazo. Límite de una vez por ronda.\nSi no es el Acto 1, este Lugar obtiene: “[free] Gasta 2 pistas [per_investigator]: Dale la vuelta a este Lugar y resuelve su texto de historia.”",
+    "text": "[action]: Busca en tu mazo un Apoyo Aliado y añádelo a tu mano. Baraja tu mazo. Límite de una vez por ronda.\nSi no es el Acto 1, este Lugar obtiene: “[free] Gasta 2 pistas [per_investigator]: Dale la vuelta a este Lugar y resuelve su texto de historia.”",
     "backName": "Intervención divina",
     "backText": "El investigador que dio la vuelta a esta carta elige una:\n– Cada investigador puede buscar en la colección un Apoyo Aliado de nivel 0-3 y lo pone en juego bajo su control.\n– Da la vuelta a cualquier número de Lugares que no sean Defendido.\n– Coloca una ficha de horror en un Lugar.\nDa la vuelta a esta carta y coloca una ficha de horror sobre ella.",
     "backFlavor": "“Se que piensas que tal vez sea una vieja chocha loca. Pero hay poder en la oración. Los milagros ocurren.” Ma Matheson abre una puerta y ves una cara que no creías que fueras a volver a ver. “Los designios del Señor son inescrutables, cariño.”"
@@ -1810,7 +1810,7 @@
     "subname": "El fin de los días",
     "typeCode": "location",
     "traits": "Defendido",
-    "text": "[fast]: Roba la carta superior del mazo de encuentros. Después, busca en tu mazo un Apoyo Hechizo o Reliquia y ponlo en juego. Baraja tu mazo. Límite de una vez por ronda.\nSi no es el Acto 1, este Lugar obtiene: “[free] Gasta 2 pistas [per_investigator]: Dale la vuelta a este Lugar y resuelve su texto de historia.”",
+    "text": "[action]: Roba la carta superior del mazo de encuentros. Después, busca en tu mazo un Apoyo Hechizo o Reliquia y ponlo en juego. Baraja tu mazo. Límite de una vez por ronda.\nSi no es el Acto 1, este Lugar obtiene: “[free] Gasta 2 pistas [per_investigator]: Dale la vuelta a este Lugar y resuelve su texto de historia.”",
     "backName": "Deseos del corazón",
     "backText": "El investigador que dio la vuelta a esta carta elige una:\n– Cada investigador puede buscar en la colección un Apoyo que no sea Aliado de nivel 0-3 y lo pone en juego bajo su control.\n– Da la vuelta a cualquier número de Lugares que no sean Defendido.\n– Coloca una ficha de horror en un Lugar.\nDa la vuelta a esta carta y coloca una ficha de horror sobre ella.",
     "backFlavor": "La figura de Miriam se eleva en el aire, la energía crepita entre sus manos y el suelo. “Que cosa más curiosa, nuestros cuerpos frágiles. Sin embargo, el poder que tenemos está ahí, a nuestro alcance... ¿Es esto lo que deseas, mortal? Sólo necesitas imaginar lo que deseas, y yo lo traeré desde este mundo o desde el siguiente."

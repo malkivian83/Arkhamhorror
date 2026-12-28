@@ -630,7 +630,9 @@
       "loyalistsMove": "Move Greyson’s Loyalists to {location}",
       "flame": "Spend {amount} clues as a group: bargain with Cthugha",
       "king": "Spend {amount} clues as a group: bargain with the King",
-      "oneOfMany": "Flip the location of One of Many"
+      "oneOfMany": "Flip the location of One of Many",
+      "docks": "River Docks: {card} gains [wild]",
+      "docksDraw": "River Docks: draw 1 card"
     }
   },
   "prompt": {

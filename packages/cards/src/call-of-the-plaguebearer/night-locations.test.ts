@@ -199,3 +199,33 @@ it('Hibb (Listo para ayudar) cancela un ataque de oportunidad al agotarse', () =
   expect(me(s).damage).toBe(0)
   expect(Object.values(s.assets).find((a) => a.code === N.hibbs)?.exhausted).toBe(true)
 })
+it('los Muelles dejan robar 1 carta al terminar la prueba, una vez por ronda', () => {
+  let s = patch(located('78029'), { hand: ['01089', '01089'], deck: ['01088', '01088', '01088'] })
+  const test = (state: GameState) => {
+    let x = dispatch({ ...state, pending: null, queue: [] }, {
+      type: 'BeginSkillTest',
+      investigator: 'a',
+      skill: 'willpower',
+      difficulty: 0,
+      kind: { type: 'effect', source: 'test', onSuccess: [], onFail: [], onFailEach: [] },
+    } as Message)
+    x = choose(x, 'choice.commit')
+    let drawn = false
+    for (let n = 0; n < 20 && x.pending; n++) {
+      const labels = x.pending.question.choices.map((c) => c.label)
+      const label = [
+        'ability.plaguebearer.midnight.docksDraw',
+        'choice.revealToken',
+        'choice.applyResults',
+      ].find((l) => labels.includes(l))
+      if (!label) break
+      drawn ||= label.endsWith('docksDraw')
+      x = choose(x, label)
+    }
+    return { x, drawn }
+  }
+  const once = test(s)
+  s = once.x
+  expect(once.drawn).toBe(true)
+  expect(test(s).drawn).toBe(false)
+})

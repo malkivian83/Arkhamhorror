@@ -239,28 +239,10 @@ registerPlayerCard({
   code: R.coverage,
   canPlay: (s, by) => ownTurn(s, by),
   play: (_s, by) => [
-    specific('allied.coverage', { investigator: by }),
+    { type: 'GrantEventPerk', investigator: by, discount: 1, draw: 1 },
     { type: 'DrawCards', investigator: by, amount: 1 },
   ],
 })
-on('allied.coverage', (s, d) => ({
-  ...s,
-  scenarioMeta: { ...s.scenarioMeta, [`allied:coverage:${d.investigator}`]: s.round },
-}))
-const covered = (s: GameState, by: string) => s.scenarioMeta?.[`allied:coverage:${by}`] === s.round
-/** Ganchos de escenario de Cobertura total (escenarios V–VIII). */
-export const alliedCostModifier = (s: GameState, by: string, code: string) =>
-  covered(s, by) && playerCardDef(code)?.type === 'event' ? -1 : 0
-export const alliedForced = (
-  s: GameState,
-  t: { type: string; investigator?: string; code?: string },
-): Message[] =>
-  t.type === 'afterEventPlayed' &&
-  t.investigator &&
-  t.code !== R.coverage &&
-  covered(s, t.investigator)
-    ? [{ type: 'DrawCards', investigator: t.investigator, amount: 1 }]
-    : []
 // Trato hecho: el primer Apoyo de cada ronda cuesta 1 menos; [action] retirarlo para poner un Apoyo.
 registerPlayerCard({
   code: R.handshake,

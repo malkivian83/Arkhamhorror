@@ -630,7 +630,9 @@
       "loyalistsMove": "Mover los Leales de Greyson a {location}",
       "flame": "Gastar {amount} pistas como grupo: pactar con Cthugha",
       "king": "Gastar {amount} pistas como grupo: pactar con el Rey",
-      "oneOfMany": "Dar la vuelta al Lugar de Uno de muchos"
+      "oneOfMany": "Dar la vuelta al Lugar de Uno de muchos",
+      "docks": "Muelles: {card} gana [wild]",
+      "docksDraw": "Muelles: robar 1 carta"
     }
   },
   "prompt": {

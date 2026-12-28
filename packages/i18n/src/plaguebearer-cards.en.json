@@ -1760,7 +1760,7 @@
     "subname": "Everything Must Go",
     "typeCode": "location",
     "traits": "Rallied.",
-    "text": "[fast] Spend any number of resources: Search the top X cards of your deck for an asset and put it into play, where X is twice the number of resources you spent. Shuffle your deck. (Limit once per round.)\nWhile it is not act 1, this location gains: “[free] Spend 2 [per_investigator] clues: Flip this location and resolve its story text.”",
+    "text": "[action] Spend any number of resources: Search the top X cards of your deck for an asset and put it into play, where X is twice the number of resources you spent. Shuffle your deck. (Limit once per round.)\nWhile it is not act 1, this location gains: “[free] Spend 2 [per_investigator] clues: Flip this location and resolve its story text.”",
     "backName": "Needful Things",
     "backText": "The investigator who flipped this card chooses one:\n– Each investigator may return any number of assets in play to their hand. Each investigator may play any number of assets from their hand at no cost.\n– Flip any number of non-Rallied locations.\n– Place a horror token on a location.\nFlip this card over and place a horror token on it.",
     "backFlavor": "“While you were out, the oddest man dropped by. Thin, pointy little beard. Said he had something for you - this amulet. Said you’d need it when the time was right.” Davy looks out the window at the increasing carnage all over town.\n“Now seems like the right time.”"
@@ -1780,7 +1780,7 @@
     "subname": "Friends to the End",
     "typeCode": "location",
     "traits": "Rallied.",
-    "text": "[fast]: Search your deck for an Ally asset and add it to your hand. Shuffle your deck. (Limit once per round.)\nWhile it is not act 1, this location gains: “[free] Spend 2 [per_investigator] clues: Flip this location and resolve its story text.”",
+    "text": "[action]: Search your deck for an Ally asset and add it to your hand. Shuffle your deck. (Limit once per round.)\nWhile it is not act 1, this location gains: “[free] Spend 2 [per_investigator] clues: Flip this location and resolve its story text.”",
     "backName": "Divine Intervention",
     "backText": "The investigator who flipped this card chooses one:\n– Each investigator may search the collection for a level 0-3 Ally asset and put it into play under their control.\n– Flip any number of non-Rallied locations.\n– Place a horror token on a location.\nFlip this card over and place a horror token on it.",
     "backFlavor": "“I know you think I’m a doddering old fool. But there is power in prayer. Miracles can occur.” Ma Matheson opens the door to reveal a face you never thought you’d see again. “The Lord works in mysterious ways, dearie.”"
@@ -1810,7 +1810,7 @@
     "subname": "The End of Days",
     "typeCode": "location",
     "traits": "Rallied.",
-    "text": "[fast]: Draw the top card of the encounter deck. Then, search your deck for a Spell or Relic asset and put it into play. Shuffle your deck. (Limit once per round.)\nWhile it is not act 1, this location gains: “[free] Spend 2 [per_investigator] clues: Flip this location and resolve its story text.”",
+    "text": "[action]: Draw the top card of the encounter deck. Then, search your deck for a Spell or Relic asset and put it into play. Shuffle your deck. (Limit once per round.)\nWhile it is not act 1, this location gains: “[free] Spend 2 [per_investigator] clues: Flip this location and resolve its story text.”",
     "backName": "Heart’s Desire",
     "backText": "The investigator who flipped this card chooses one:\n– Each investigator may search the collection for a level 0-3 non-Ally asset and put it into play under their control.\n– Flip any number of non-Rallied locations.\n– Place a horror token on a location.\nFlip this card over and place a horror token on it.",
     "backFlavor": "Miriam’s form rises through the air, energy crackling between her hands and the ground. “Such a strange thing, our fragile forms. Yet the power we hold sway over… What is your wish, mortal? You need merely envision what you desire, and I will summon it from your world or the next.”"
