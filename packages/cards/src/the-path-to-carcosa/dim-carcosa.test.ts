@@ -6,6 +6,7 @@ import {
   allPlayerCardDefs,
   playerCardBehavior,
   playableCards,
+  playerCardDef,
   scenarioBehavior,
   type Difficulty,
   type EncounterCard,
@@ -411,6 +412,83 @@ describe('Dim Carcosa: acts and Hastur', () => {
     expect(king.outcome).toEqual({ type: 'resolution', resolution: 2 })
   })
 
+  it.each([
+    ['Lord of Carcosa', hasturLordOfCarcosa, 9, 3],
+    ['the Tattered King', hasturTatteredKing, 8, 1],
+    ['the King in Yellow', null, 8, 2],
+  ] as const)('%s falls on learning the secret with enough damage', (_name, card, amount, end) => {
+    const special = (key: string, data: Record<string, number> = {}): Message => ({
+      type: 'ScenarioSpecific',
+      key,
+      data,
+    })
+    const wounded = (agenda: number, mods: Mod[] = []) => {
+      let state = card ? withHastur(game(), card) : prep(game(), [], special('dimKingEnters'))
+      state = prep(state, [
+        atAct(2),
+        atAgenda(agenda),
+        placeAt(CODES.palaceOfTheKing),
+        noClues(CODES.palaceOfTheKing),
+        ...mods,
+      ])
+      return readAll(
+        prep(
+          state,
+          [],
+          card
+            ? { type: 'DamageEnemy', enemy: enemyOf(state, card.code)!.id, amount }
+            : special('dimKingDamage', { amount }),
+        ),
+      )
+    }
+    const alive = wounded(2)
+    expect(alive.outcome).toBeNull()
+    expect(hasturDamage(alive)).toBe(amount)
+    expect(readAll(flip(alive)).outcome).toEqual({ type: 'resolution', resolution: end })
+    // Con el secreto ya conocido, cae al llegar el plan 3.
+    expect(wounded(1, [meta('carcosa:knowTheSecret')]).outcome).toEqual({
+      type: 'resolution',
+      resolution: end,
+    })
+  })
+
+  it('act 1 must advance as soon as the clues are collected', () => {
+    let state = game()
+    const home = CODES.shoresOfHali
+    state = readAll(
+      prep(state, [update('a', { clues: 1 })], {
+        type: 'DiscoverClues',
+        investigator: 'a',
+        location: home,
+        amount: 1,
+      }),
+    )
+    expect(state.actIndex).toBe(1)
+    expect(getInvestigator(state, 'a').clues).toBe(0)
+    expect(man(state)).toBeDefined()
+    const short = readAll(
+      prep(game(), [], { type: 'DiscoverClues', investigator: 'a', location: home, amount: 1 }),
+    )
+    expect(short.actIndex).toBe(0)
+    expect(getInvestigator(short, 'a').clues).toBe(1)
+  })
+
+  it('the Pallid Mask cannot leave play', () => {
+    let state = prep(game(), [], {
+      type: 'PutAssetIntoPlay',
+      investigator: 'a',
+      code: CODES.thePallidMask,
+    })
+    const mask = Object.values(state.assets).find((a) => a.code === CODES.thePallidMask)!
+    state = prep(
+      state,
+      [],
+      { type: 'DiscardAsset', asset: mask.id },
+      { type: 'RemoveAssetFromGame', asset: mask.id },
+    )
+    expect(state.assets[mask.id]).toBeDefined()
+  })
+
   it('agenda 1 back: test to snap out of it, or take horror, or faint (+1 doom)', () => {
     let state = prep(game(), [], { type: 'AdvanceAgenda' })
     expect(labels(state)).toEqual([
@@ -494,6 +572,53 @@ describe('Dim Carcosa: flipping locations (act 3)', () => {
     expect(copy).not.toBe(ruins)
     expect(getInvestigator(state, 'a').location).toBe(copy)
     expect(state.locations[copy]!.clues).toBe(1)
+  })
+
+  it('a replaced location keeps the cards attached to it', () => {
+    const seed = [1, 2, 3, 4, 5, 6, 7, 8].find(
+      (n) => ofKind(game(1, { seed: n }), 'Ruins of Carcosa') !== CODES.ruinsCoffin,
+    )!
+    let state = act3(game(1, { seed }))
+    const ruins = ofKind(state, 'Ruins of Carcosa')
+    // Skeleton Key, vinculada al Lugar; otro apoyo colocado y un evento vinculado.
+    state = prep(state, [placeAt(ruins), noClues(ruins)], {
+      type: 'PutAssetIntoPlay',
+      investigator: 'a',
+      code: '02270',
+    })
+    const key = Object.values(state.assets).find((a) => a.code === '02270')!.id
+    state = prep(
+      state,
+      [
+        (s) => ({
+          ...s,
+          locationAttachments: {
+            barricade: {
+              id: 'barricade',
+              code: '01038',
+              owner: 'a',
+              location: ruins,
+              exhausted: false,
+            },
+          },
+        }),
+      ],
+      { type: 'AttachAssetToLocation', asset: key, location: ruins },
+      {
+        type: 'PlaceAsset',
+        code: '02059',
+        name: 'Placed',
+        placement: { type: 'location', location: ruins },
+      },
+    )
+    state = readAll(flip(state))
+    const copy = ofKind(state, 'Ruins of Carcosa')
+    expect(copy).not.toBe(ruins)
+    expect(state.assets[key]!.atLocation).toBe(copy)
+    expect(state.locationAttachments!.barricade!.location).toBe(copy)
+    expect(Object.values(state.placedAssets!).map((a) => a.placement)).toEqual([
+      { type: 'location', location: copy },
+    ])
   })
 
   it('The Fall: refuse (can flip again) or push her (2 horror, 2 damage per investigator)', () => {
@@ -649,6 +774,17 @@ describe('Dim Carcosa: chaos tokens, locations and encounter cards', () => {
     )
     none = readAll(none)
     expect(getInvestigator(none, 'a').horror).toBe(3)
+    // Los apoyos de historia en juego también se pueden descartar.
+    const story = '01117'
+    expect(playerCardDef(story)!.story).toBe(true)
+    const held = prep(
+      prep(game(), [], { type: 'PutAssetIntoPlay', investigator: 'a', code: story }),
+      [update('a', { horror: 1, hand: [] })],
+      draw(treacheryOf(CODES.realmOfMadness)),
+    )
+    // Única opción: se descarta sin preguntar y no se recibe horror.
+    expect(getInvestigator(readAll(held), 'a').horror).toBe(1)
+    expect(Object.values(readAll(held).assets).some((a) => a.code === story)).toBe(false)
   })
 
   it('The Final Act: 2 doom with no remaining sanity', () => {
