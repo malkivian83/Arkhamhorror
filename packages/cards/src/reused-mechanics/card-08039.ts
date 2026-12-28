@@ -12,9 +12,10 @@ import { continuation } from '../dunwich-pilot/effects'
 
 // RR: Investigate, "up to", Put into Play. Unearth the Ancients (2): choose up to 2 Seeker
 // assets in hand (copies count separately); the difficulty is their combined printed cost. A
-// success puts them into play one at a time instead of discovering clues; each Relic draws 1.
+// success discovers the usual clue and puts them into play one at a time; each Relic draws 1.
+// (Only the level 0 version, 04024, replaces the clues.)
 const code = '08039'
-const spec: BasicEvent = { action: 'investigate', replaceClue: true }
+const spec: BasicEvent = { action: 'investigate' }
 const seekerAssets = (state: GameState, investigator: InvestigatorId, taken: CardCode[] = []) => {
   const hand = [...getInvestigator(state, investigator).hand]
   for (const c of taken) hand.splice(hand.indexOf(c), 1)

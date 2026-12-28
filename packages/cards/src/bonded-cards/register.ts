@@ -163,11 +163,13 @@ function melodyHeal(s: GameState, by: InvestigatorId, left: number, shuffle: boo
 function riteDiscard(s: GameState, by: InvestigatorId, left: number, shuffle: boolean): Message[] {
   const end = shuffle ? [shuffleBack(by, RITE)] : []
   const me = getInvestigator(s, by)
-  if (!left || !me.hand.length) return end
+  // RR Weakness: a weakness cannot be chosen when discarding from hand.
+  const cards = [...new Set(me.hand)].filter((card) => !playerCardDef(card)?.weakness)
+  if (!left || !cards.length) return end
   return ask(
     by,
     [
-      ...[...new Set(me.hand)].map((card) => ({
+      ...cards.map((card) => ({
         label: 'choice.discard',
         params: { card: cardName(card) },
         then: [

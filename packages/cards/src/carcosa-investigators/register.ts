@@ -18,7 +18,11 @@ import {
   cardName,
   mayParticipate,
 } from '../advanced-tests/common'
-const charged = (c: string) => ['charge', 'charges'].includes(playerCardDef(c)?.uses?.type ?? '')
+/** Printed "Uses (charges)": cards that only receive charges by their effects do not count. */
+const charged = (c: string) => {
+  const uses = playerCardDef(c)?.uses
+  return !!uses && !uses.unprinted && ['charge', 'charges'].includes(uses.type)
+}
 const own = (s: GameState, by: string) => Object.values(s.assets).filter((a) => a.owner === by)
 const chargeChoices = (s: GameState, by: string) =>
   own(s, by)

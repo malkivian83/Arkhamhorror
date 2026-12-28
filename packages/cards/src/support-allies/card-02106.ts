@@ -4,7 +4,7 @@ import { cardName, damageEnemyHere, enemiesHere } from './register'
 // at your location. When he is defeated, deal 2 damage to an enemy at your location.
 registerPlayerCard({
   code: '02106',
-  soaksForOthers: true,
+  soaksAtLocation: true,
   skillModifier: (_s, _self, test) => (test.skill === 'willpower' ? 1 : 0),
   reactions: (s, trigger, self) =>
     trigger.type !== 'assetDefeated' ||

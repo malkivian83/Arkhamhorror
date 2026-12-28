@@ -35,7 +35,8 @@ registerAdvancedCard({
   abilities: (s, a) => {
     const here = getInvestigator(s, a.owner).location
     const target = a.atLocation ?? here
-    return target === null || !s.locations[target]
+    // Se une a tu Lugar o se retira de tu Lugar: unida a otro, no se puede tocar.
+    return target === null || target !== here || !s.locations[target]
       ? []
       : [
           {

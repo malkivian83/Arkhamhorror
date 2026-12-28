@@ -1678,7 +1678,7 @@ export function deckOptionAllows(option: DeckOption, card: PlayerCardDef): boole
     (!option.traits ||
       card.traits.some((t) => option.traits!.includes(t)) ||
       !!option.codes?.includes(card.code)) &&
-    (!option.uses || card.uses?.type === option.uses)
+    (!option.uses || (card.uses?.type === option.uses && !card.uses.unprinted))
   )
 }
 

@@ -53,7 +53,7 @@
     "xp": 4,
     "icons": { "willpower": 1, "combat": 1 },
     "slots": ["hand", "arcane"],
-    "uses": { "count": 0, "type": "charge" },
+    "uses": { "count": 0, "type": "charge", "unprinted": true },
     "bonded": [{ "code": "10036", "count": 1 }]
   },
   {
