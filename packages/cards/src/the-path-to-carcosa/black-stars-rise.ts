@@ -50,7 +50,7 @@ import {
   treachery,
 } from '../scenario-helpers'
 import { CARCOSA_CHAOS_BAGS } from './campaign'
-import { ENCOUNTER_SETS, encounterSpecific, SETS } from './encounter-sets'
+import { ENCOUNTER_SETS, encounterSpecific, searchAndDraw, SETS } from './encounter-sets'
 import { carcosaSpecific, hasNote, markCarcosa, replaceSymbolTokens } from './log'
 import { VIPS } from './the-last-king'
 
@@ -535,27 +535,6 @@ function leadChooses(state: GameState, prompt: string, choices: Choice[]): Messa
   return [{ type: 'Ask', investigator: lead.id, question: { kind: 'chooseOne', prompt, choices } }]
 }
 
-/** Busca un enemigo en el mazo de Encuentros (y si no, en los descartes) y lo roba. */
-function findAndDraw(
-  state: GameState,
-  investigator: InvestigatorId,
-  matches: (c: EncounterCard) => boolean,
-): GameState {
-  const inDeck = state.encounterDeck.findIndex(matches)
-  if (inDeck >= 0) {
-    const found = state.encounterDeck[inDeck]!
-    const [encounterDeck, rng] = shuffle(
-      state.encounterDeck.filter((_, n) => n !== inDeck),
-      state.rng,
-    )
-    return push(
-      { ...state, encounterDeck, rng },
-      { type: 'ResolveEncounterCard', investigator, card: found, fromEncounterDeck: true },
-    )
-  }
-  return drawFromDiscard(state, investigator, matches)
-}
-
 /** Roba la carta superior de los descartes de Encuentros que cumpla la condición. */
 function drawFromDiscard(
   state: GameState,
@@ -824,7 +803,7 @@ registerScenario({
         return push({ ...state, rng }, ...messages)
       }
       case 'bsrFindByakhee':
-        return investigator ? findAndDraw(state, investigator, byakhee) : state
+        return investigator ? searchAndDraw(state, key, investigator, byakhee, data) : state
       case 'bsrMostDoom': {
         // 1 perdición en el plan con más perdición (si empatan, se elige).
         const agendas = agendasInPlay(state)
@@ -988,7 +967,7 @@ function clueAbility(letter: 'a' | 'c') {
             from: activeInvestigators(state).map((i) => i.id),
           } as Message,
           { type: 'PlaceDoom', amount: 1, agenda: mine.deck } as Message,
-          { type: 'CheckAgenda' } as Message,
+          { type: 'CheckAgenda', only: mine.deck } as Message,
           ...activeInvestigators(state).map((i): Message =>
             letter === 'a'
               ? { type: 'GainResources', investigator: i.id, amount: 2 }

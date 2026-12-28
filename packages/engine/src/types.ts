@@ -2344,6 +2344,7 @@ type MessageBody =
       exhaustAfter: boolean
       /** Another investigator takes all damage and horror from this attack (Retribution). */
       damageTo?: InvestigatorId
+      assignFirst?: Partial<Record<'damage' | 'horror', string>>
       redirectDamage?: { target: EnemyId; investigator: InvestigatorId; card: CardCode }
     }
   | {
@@ -2391,6 +2392,8 @@ type MessageBody =
       investigator: InvestigatorId
       exhaustAfter: boolean
       evenIfExhausted?: boolean
+      /** Daño y horror de este ataque que van primero a esos apoyos (Carnevale, plan 3b). */
+      assignFirst?: Partial<Record<'damage' | 'horror', string>>
     }
   /** Fase de enemigos: el investigador elige en qué orden le atacan los que quedan. */
   /** `attacked`: enemies that already attacked this investigator in this step. */
@@ -2471,7 +2474,8 @@ type MessageBody =
    */
   | { type: 'PlaceDoom'; doomWindowResolved?: boolean; amount: number; agenda?: AgendaDeck }
   /** `windowResolved`: the "agenda would advance" reactions were offered (Mystifying Song). */
-  | { type: 'CheckAgenda'; windowResolved?: boolean }
+  /** `only`: solo ese plan puede avanzar (Surgen estrellas negras). */
+  | { type: 'CheckAgenda'; windowResolved?: boolean; only?: AgendaDeck }
   /** Avanza el plan en curso del segundo mazo de Plan. */
   | { type: 'AdvanceSecondAgenda' }
   | { type: 'SecondAgendaAdvanced'; from?: CardCode }

@@ -1259,9 +1259,9 @@ registerTreachery({
             placement: { type: 'threatArea', investigator },
           },
         ],
-  // [action] [action]: descarta la Camisa de fuerza.
-  abilities: (_state, self, investigator) =>
-    self.placement.type === 'threatArea' && self.placement.investigator === investigator
+  // [action] [action]: descarta la Camisa de fuerza (FAQ: cualquier investigador del Lugar).
+  abilities: (_state, self) =>
+    self.placement.type === 'threatArea'
       ? [
           {
             key: `${self.id}:discard`,

@@ -178,6 +178,7 @@ registerAgenda({
           investigator: i.id,
           exhaustAfter: false,
           evenIfExhausted: true,
+          assignFirst: { damage: C.innocent, horror: C.innocent },
         }))
       : []
   },

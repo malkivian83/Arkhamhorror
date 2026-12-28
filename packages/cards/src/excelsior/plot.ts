@@ -313,6 +313,7 @@ onSpecific('truth5', (state) =>
     remember('policeOnYourSide'),
     takeMonroe(state),
     specific('removeOfficers'),
+    specific('shuffleDiscardIntoEncounter'),
     specific('truth7'),
   ),
 )

@@ -500,8 +500,18 @@ export function restoreEnemyTexts(state: GameState, message: Message['type']): G
 }
 
 export function removeEnemy(state: GameState, id: EnemyId): GameState {
-  const { [id]: _removed, ...rest } = state.enemies
-  return { ...state, enemies: rest }
+  const { [id]: removed, ...rest } = state.enemies
+  const next = { ...state, enemies: rest }
+  const location = removed && state.locations[removed.location]
+  if (!location || !removed.keys?.length) return next
+  // RR Keys: las llaves de un enemigo que deja el juego quedan en su Lugar.
+  return {
+    ...next,
+    locations: {
+      ...state.locations,
+      [location.id]: { ...location, keys: [...(location.keys ?? []), ...removed.keys] },
+    },
+  }
 }
 
 export function activeInvestigators(state: GameState): Investigator[] {
