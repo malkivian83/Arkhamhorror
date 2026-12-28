@@ -1,0 +1,1 @@
+export{t as default}from"./GameView-CLG3JLO5.js";

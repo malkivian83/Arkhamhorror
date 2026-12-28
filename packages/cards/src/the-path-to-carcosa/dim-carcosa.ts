@@ -9,7 +9,9 @@
  */
 import {
   activeInvestigators,
+  canAdvanceAct,
   effectiveVitals,
+  enemyMaxHealth,
   getInvestigator,
   leadInvestigator,
   nextInt,
@@ -34,6 +36,7 @@ import {
   type LocationCard,
   type LocationId,
   type Message,
+  type PlacedAsset,
   type ScenarioDefinition,
   type ScenarioOutcome,
 } from '@lcg/engine'
@@ -335,7 +338,11 @@ registerPlayerCards([
     story: true,
   },
 ])
-registerPlayerCard({ code: CODES.thePallidMask, ownerVitals: { sanity: -2 } })
+registerPlayerCard({
+  code: CODES.thePallidMask,
+  ownerVitals: { sanity: -2 },
+  cannotLeavePlay: () => true,
+})
 
 type Version = 1 | 2 | 3
 const ACT2_CODES: string[] = [CODES.searchV1, CODES.searchV2, CODES.searchV3]
@@ -412,7 +419,7 @@ export function dimCarcosa({
         name: 'In Lost Carcosa',
         clueThreshold: 2,
         cluesPerInvestigator: true,
-        advanceTiming: 'anytime',
+        advanceTiming: 'objective',
       },
       act2(version === 'choose' ? 2 : version),
       {
@@ -740,7 +747,11 @@ function storyEffect(
       ]
     case '03331b':
       // El final de Hastur: "conocéis el secreto".
-      return [setMeta(KNOW_SECRET, 1), ...flipped(state, location, true)]
+      return [
+        setMeta(KNOW_SECRET, 1),
+        ...flipped(state, location, true),
+        specific('dimCheckDefeat'),
+      ]
   }
   return []
 }
@@ -987,22 +998,32 @@ registerScenario({
         const king = kingInYellow(state)
         if (!king) return state
         const total = (king.damage ?? 0) + Number(data.amount)
-        const next: GameState = {
-          ...state,
-          stories: { ...state.stories, [king.code]: { ...king, damage: total } },
-        }
-        if (total >= (king.health ?? Infinity) && canDefeatHastur(state))
-          return push(
-            {
-              ...next,
-              stories: Object.fromEntries(
-                Object.entries(next.stories ?? {}).filter(([code]) => code !== king.code),
-              ),
-              scenarioMeta: { ...next.scenarioMeta, [DEFEATED]: king.code },
-            },
-            { type: 'CheckActObjective' },
-          )
-        return push(next, specific('dimCheckAgenda'))
+        return push(
+          { ...state, stories: { ...state.stories, [king.code]: { ...king, damage: total } } },
+          specific('dimCheckDefeat'),
+          specific('dimCheckAgenda'),
+        )
+      }
+      case 'dimCheckDefeat': {
+        // También al dejar de ser indestructible (secreto o plan 3) con daño suficiente.
+        if (!canDefeatHastur(state)) return state
+        const enemy = hasturEnemy(state)
+        if (enemy)
+          return enemy.damageTaken >= enemyMaxHealth(state, enemy)
+            ? push(state, { type: 'DefeatEnemy', enemy: enemy.id })
+            : state
+        const king = kingInYellow(state)
+        if (!king || (king.damage ?? 0) < (king.health ?? Infinity)) return state
+        return push(
+          {
+            ...state,
+            stories: Object.fromEntries(
+              Object.entries(state.stories ?? {}).filter(([code]) => code !== king.code),
+            ),
+            scenarioMeta: { ...state.scenarioMeta, [DEFEATED]: king.code },
+          },
+          { type: 'CheckActObjective' },
+        )
       }
       case 'dimKingExhaust':
       case 'dimKingReady': {
@@ -1176,10 +1197,28 @@ registerScenario({
         const [n, rng] = nextInt(state.rng, options.length)
         const id = options[n]!
         const copy = state.setAsideLocations[id]!
+        const moved = <T extends { placement: PlacedAsset['placement'] }>(p: T): T =>
+          p.placement.type === 'location' && p.placement.location === old
+            ? { ...p, placement: { ...p.placement, location: id } }
+            : p
+        const mapped = <T>(all: Record<string, T>, move: (item: T) => T) =>
+          Object.fromEntries(Object.entries(all).map(([key, item]) => [key, move(item)]))
         return push(
           {
             ...state,
             rng,
+            // Los apoyos y demás cartas vinculadas pasan a la nueva copia.
+            assets: mapped(state.assets, (a) =>
+              a.atLocation === old ? { ...a, atLocation: id } : a,
+            ),
+            ...(state.placedAssets ? { placedAssets: mapped(state.placedAssets, moved) } : {}),
+            ...(state.locationAttachments
+              ? {
+                  locationAttachments: mapped(state.locationAttachments, (a) =>
+                    a.location === old ? { ...a, location: id } : a,
+                  ),
+                }
+              : {}),
             setAsideLocations: {
               ...state.setAsideLocations,
               [id]: { ...copy, ...(current.position ? { position: current.position } : {}) },
@@ -1233,8 +1272,7 @@ registerScenario({
           return def && !def.weakness
         })
         const assets = Object.values(state.assets).filter(
-          (a) =>
-            a.owner === investigator && !stuckInPlay(state, a) && !playerCardDef(a.code)?.story,
+          (a) => a.owner === investigator && !stuckInPlay(state, a),
         )
         if (remaining <= 0 || (!hand.length && !assets.length))
           return discarded ? state : push(state, damage(investigator, 0, 2))
@@ -1305,6 +1343,8 @@ registerAgenda({
       : []),
     specific('dimShuffleDiscard'),
   ],
+  // Hastur ya puede ser derrotado si se conoce el secreto.
+  afterAdvance: () => [specific('dimCheckDefeat')],
 })
 
 registerAgenda({
@@ -1327,6 +1367,11 @@ const man = (state: GameState) =>
 
 registerAct({
   code: CODES.inLostCarcosa,
+  // Objetivo obligatorio: al reunir las pistas se gastan y se avanza de inmediato.
+  objectiveRequiresClues: true,
+  objectiveMet: (state) => canAdvanceAct(state),
+  forced: (_state, trigger) =>
+    trigger.type === 'afterDiscoverClues' ? [{ type: 'CheckActObjective' }] : [],
   // Reverso: El hombre de la máscara pálida aparece en el palacio del Rey.
   onAdvance: (state) => {
     const card = state.setAside.find((c) => c.code === THE_MAN_IN_THE_PALLID_MASK)
