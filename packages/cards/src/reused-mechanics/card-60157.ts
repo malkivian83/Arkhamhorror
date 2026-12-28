@@ -5,7 +5,7 @@ import { reaction } from '../core-2026/cards'
 // location.
 registerPlayerCard({
   code: '60157',
-  soaksForOthers: true,
+  soaksAtLocation: true,
   reactions: (_s, trigger, self) =>
     trigger.type === 'assetDefeated' && trigger.asset.id === self.id
       ? [

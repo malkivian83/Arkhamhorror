@@ -693,7 +693,8 @@ export interface PlayerCardDef {
   sanity?: number
   /** Palabra clave "Rápido": se juega sin gastar acción. */
   fast?: boolean
-  uses?: { count: number; type: string }
+  /** `unprinted`: gets them by its effects, without "Uses (type)" (Eyes of Valusia). */
+  uses?: { count: number; type: string; unprinted?: boolean }
   /** "Máximo 1 comprometida por prueba de habilidad". */
   commitLimit?: number
   weakness?: string

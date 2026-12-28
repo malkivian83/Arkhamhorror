@@ -82,7 +82,7 @@ export function registerSupport(code: string): void {
               },
             ],
       onTokenRevealed: (_s, t, a) =>
-        typeof t === 'string' && t !== 'elderSign'
+        ['skull', 'cultist', 'tablet', 'elderThing', 'autoFail'].includes(String(t))
           ? [{ type: 'TakeDamage', investigator: a.owner, damage: 1, horror: 0 }]
           : [],
     })

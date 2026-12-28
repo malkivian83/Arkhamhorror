@@ -203,6 +203,9 @@ describe('The Skeleton Key', () => {
     expect(s.assets['04270']!.atLocation).toBe(at)
     expect(shroudOf(s, at)).toBe(1)
     s = patch({ location: other(s).id, actionsRemaining: 3 })(clear(saved(s)))
+    // «If it is already attached to your location»: desde otro Lugar no se puede retirar.
+    expect(ability(s, ':key')).toBeUndefined()
+    s = patch({ location: at })(s)
     expect(ability(s, ':key')!.label).toBe('ability.detachKey')
     s = finish(use(s, ':key'))
     expect(shroudOf(s, at)).toBe(4)

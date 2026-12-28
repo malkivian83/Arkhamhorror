@@ -54,7 +54,8 @@ it('allows Bob 5 level 0 Rogue cards and any number of upgraded ones', () => {
 })
 it('gives Alessandra every card with a Parley effect, whatever its class', () => {
   const pool = cardPool('10009').map((c) => c.code)
-  for (const c of ['04105', '60265', '60160', '10114']) expect(pool).toContain(c)
+  for (const c of ['04105', '60265', '60160', '10114', '09101', '11088', '12035', '60173', '60277'])
+    expect(pool).toContain(c)
   for (const c of ['01036', '01018']) expect(pool).not.toContain(c)
 })
 

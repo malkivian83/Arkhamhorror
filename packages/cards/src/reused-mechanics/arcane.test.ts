@@ -38,7 +38,8 @@ describe('08039: Unearth the Ancients (2)', () => {
     expect(Object.values(s.assets).map((a) => a.code)).toEqual(
       expect.arrayContaining(['01030', '01031']),
     )
-    expect(me(s).clues).toBe(0)
+    // Unlike level 0 (04024), it does not replace the discovered clue.
+    expect(me(s).clues).toBe(1)
   })
   it('may stop after one asset and is not playable without Seeker assets', () => {
     let s = during(

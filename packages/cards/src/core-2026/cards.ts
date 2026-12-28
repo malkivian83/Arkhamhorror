@@ -803,7 +803,9 @@ registerPlayerCard({
 // Adams, Padre Mateo), y lo que se sella es la ficha física revelada.
 registerPlayerCard({
   code: code(64),
-  canPlay: (state) => state.chaosBag.length > 0 && !state.skillTest,
+  // «Play during any [fast] window»: también durante una prueba y en turnos ajenos.
+  playInAnyFastWindow: true,
+  canPlay: (state) => state.chaosBag.length > 0,
   play: (_state, investigator) => [
     {
       type: 'RevealTokenOutsideTest',
@@ -842,7 +844,7 @@ registerPlayerCard({
   },
 })
 
-// Will of the Cosmos: pon 1 perdición en tu investigador; descubre 1 pista en tu
+// Will of the Cosmos: pon 1 perdición en una carta de jugador que controles; descubre 1 pista en tu
 // localización y 1 en otra localización revelada.
 registerPlayerCard({
   code: code(66),
@@ -851,8 +853,33 @@ registerPlayerCard({
     const others = Object.values(state.locations).filter(
       (l) => l.id !== here && l.revealed && l.clues > 0,
     )
+    const own = Object.values(state.assets).filter((a) => a.owner === investigator)
+    const onInvestigator: Message = { type: 'PlaceDoomOnInvestigator', investigator, amount: 1 }
     return [
-      { type: 'PlaceDoomOnInvestigator', investigator, amount: 1 },
+      own.length
+        ? {
+            type: 'Ask',
+            investigator,
+            question: {
+              kind: 'chooseOne',
+              prompt: 'prompt.cosmosDoom',
+              choices: [
+                {
+                  label: 'choice.investigator',
+                  params: { name: getInvestigator(state, investigator).name },
+                  target: { type: 'investigator', id: investigator },
+                  then: [onInvestigator],
+                },
+                ...own.map((a) => ({
+                  label: 'choice.asset',
+                  params: { asset: playerCardDef(a.code)?.name ?? a.code },
+                  target: { type: 'asset' as const, id: a.id },
+                  then: [{ type: 'PlaceDoomOnAsset', asset: a.id, amount: 1 } as Message],
+                })),
+              ],
+            },
+          }
+        : onInvestigator,
       { type: 'DiscoverClues', investigator, amount: 1 },
       ...(others.length
         ? [

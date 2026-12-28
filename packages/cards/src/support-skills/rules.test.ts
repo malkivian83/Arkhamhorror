@@ -209,7 +209,8 @@ it.each(['03032', '52007'])(
       expect(b.onTokenRevealed!(s, token, a)).toEqual([
         { type: 'TakeDamage', investigator: 'a', damage: 1, horror: 0 },
       ])
-    expect(b.onTokenRevealed!(s, 'elderSign', a)).toEqual([])
+    for (const token of ['elderSign', 'bless', 'curse', 'frost'] as const)
+      expect(b.onTokenRevealed!(s, token, a)).toEqual([])
     expect(b.onTokenRevealed!(s, -2, a)).toEqual([])
     expect(b.abilities!(s, { ...a, uses: 0 }, 'a')).toEqual([])
   },

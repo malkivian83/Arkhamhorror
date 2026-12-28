@@ -182,7 +182,7 @@ describe('60158: Service Revolver', () => {
 describe('60157: Rookie Cop', () => {
   // RR: Damage assignment; Reactions.
   it('may soak for others and discovers a clue when defeated', () => {
-    expect(playerCardBehavior('60157')!.soaksForOthers).toBe(true)
+    expect(playerCardBehavior('60157')!.soaksAtLocation).toBe(true)
     let s = during(game(), (s) => withAsset(s, '60157'), {
       type: 'DamageAsset',
       asset: '60157',

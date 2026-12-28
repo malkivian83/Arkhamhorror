@@ -728,6 +728,7 @@
     "placeMostInvestigators": "{card} attaches to the location with the most investigators and there is a tie: choose where to put it.",
     "placeMostClues": "{card} attaches to the location with the most clues (without another {card}) and there is a tie: choose where to put it.",
     "cardMoveTo": "{card}: choose the location you move to.",
+    "cosmosDoom": "Choose the card to place 1 doom on",
     "cardDiscoverElsewhere": "{card}: choose another revealed location to discover 1 clue at.",
     "assignDamageFrom": "Assign 1 damage from {source}",
     "assignHorrorFrom": "Assign 1 horror from {source}",

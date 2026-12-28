@@ -160,12 +160,11 @@ registerTreachery({
   },
 })
 
-// Overzealous: roba la carta superior del mazo de encuentros; gana oleada (se roba otra).
+// Overzealous: roba la carta superior del mazo de encuentros; esa carta gana oleada.
 registerTreachery({
   code: code(100),
   revelation: (_state, investigator) => [
-    { type: 'DrawEncounterCard', investigator },
-    { type: 'DrawEncounterCard', investigator },
+    { type: 'DrawEncounterCard', investigator, gainsSurge: true },
   ],
 })
 

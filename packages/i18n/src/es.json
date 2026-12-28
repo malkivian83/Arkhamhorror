@@ -728,6 +728,7 @@
     "placeMostInvestigators": "{card} se une al Lugar con más investigadores y hay empate: elige en qué Lugar la pones.",
     "placeMostClues": "{card} se une al Lugar con más pistas (sin otra {card}) y hay empate: elige en qué Lugar la pones.",
     "cardMoveTo": "{card}: elige a qué Lugar te mueves.",
+    "cosmosDoom": "Elige la carta en la que pones 1 perdición",
     "cardDiscoverElsewhere": "{card}: elige otro Lugar revelado en el que descubres 1 pista.",
     "assignDamageFrom": "Asigna 1 daño de {source}",
     "assignHorrorFrom": "Asigna 1 horror de {source}",

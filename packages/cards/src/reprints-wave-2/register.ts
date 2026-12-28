@@ -23,6 +23,7 @@ const portable = new Set([
   'play',
   'effect',
   'canPlay',
+  'playInAnyFastWindow',
   'handReactions',
   'reactions',
   'onTokenRevealed',
