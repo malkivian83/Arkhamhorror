@@ -166,6 +166,18 @@ describe('Trasnochadores: preparación y reglas', () => {
     expect(s.campaignLog?.investigators.a?.physicalTrauma).toBe(1)
     expect(s.campaignLog?.notes).toContain('plaguebearerContained')
   })
+  it('el plan final lleva a la R2 si alguien se retiró', () => {
+    let s = game()
+    s = {
+      ...s,
+      investigators: [
+        ...s.investigators,
+        { ...s.investigators[0]!, id: 'b', eliminated: true, resigned: true },
+      ],
+    }
+    s = emit({ ...s, agendaIndex: 2 }, { type: 'AdvanceAgenda' })
+    expect(s.outcome).toEqual({ type: 'resolution', resolution: 2 })
+  })
   it.each([2, 3])('resolución %i guarda notas y experiencia de victoria', (n) => {
     let s = game()
     s = {

@@ -92,9 +92,9 @@ for (const code of spreadingCodes)
             (
               {
                 [N.cackling]: 'agility',
-                [N.echoing]: 'willpower',
-                [N.hissing]: 'combat',
-                [N.whispering]: 'intellect',
+                [N.echoing]: 'combat',
+                [N.hissing]: 'intellect',
+                [N.whispering]: 'willpower',
               } as const
             )[code],
             3,

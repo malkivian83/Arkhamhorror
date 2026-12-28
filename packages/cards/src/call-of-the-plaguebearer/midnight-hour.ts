@@ -366,16 +366,28 @@ on('midnight.flip', (s, d) => {
   if (s.agendaIndex >= 1 && horrorOn(s, id) > 0 && d.force !== 1) return s
   if (side === 'rallied')
     return push(s, specific('midnight.rallyStory', { location: id, by: String(d.by ?? lead(s)) }))
-  // Uno de muchos cancela la vuelta de su Lugar.
+  // Uno de muchos cancela siempre la vuelta de su Lugar, también al derrotar su cara de enemigo:
+  // al retirar sus fichas, ese enemigo sigue en juego sin daño.
   const one = Object.values(s.enemies).find((e) => e.code === M.oneOfMany && e.location === id)
-  if (one && d.force !== 1)
+  const held = one && locationEnemy(s, id)
+  if (one)
     return push(
-      withLocation(setMeta(s, `locationDamage:${id}`, 0), id, (x) => ({
-        ...x,
-        clues: 0,
-        doom: 0,
-        horror: 0,
-      })),
+      withLocation(
+        setMeta(
+          held
+            ? { ...s, enemies: { ...s.enemies, [held.id]: { ...held, damageTaken: 0, doom: 0 } } }
+            : s,
+          `locationDamage:${id}`,
+          0,
+        ),
+        id,
+        (x) => ({
+          ...x,
+          clues: 0,
+          doom: 0,
+          horror: 0,
+        }),
+      ),
       ...activeInvestigators(s)
         .filter((i) => i.location === id)
         .map((i) => damage(i.id, 0, 1)),
@@ -1478,7 +1490,7 @@ registerTreachery({
 registerTreachery({
   code: M.fear,
   revelation: (_s, by, self) => [
-    effectTest(by, M.fear, 'willpower', 3, {
+    effectTest(by, M.fear, 'agility', 3, {
       onFail: [
         {
           type: 'PlaceTreachery',
@@ -1526,9 +1538,9 @@ on('midnight.growing', (s, d) => {
         ],
       },
       {
-        label: 'choice.plaguebearer.midnight.growingCombat',
+        label: 'choice.plaguebearer.midnight.growingAgility',
         params: { amount: e.fight },
-        then: [effectTest(by, M.growing, 'combat', e.fight, { onFail: attack })],
+        then: [effectTest(by, M.growing, 'agility', e.fight, { onFail: attack })],
       },
     ],
     'prompt.plaguebearer.midnight.growing',

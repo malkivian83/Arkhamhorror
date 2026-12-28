@@ -15,8 +15,7 @@ import { search } from './night-citizens'
 
 /**
  * Lugares sanos del II y su versión Segura de Cantos fúnebres (IV): mismas capacidades,
- * sin colocar al ciudadano. En el IV el Colmado es una acción y cada uso de una capacidad
- * avisa al acto 2a (`chorus.stableUsed`).
+ * sin colocar al ciudadano. En el IV cada uso de una capacidad avisa al acto 2a (`chorus.stableUsed`).
  */
 for (const row of TOWN)
   for (const code of [row.id, row.stable]) {
@@ -43,8 +42,8 @@ for (const row of TOWN)
             key: '78025:search',
             label: 'ability.plaguebearer.night.store',
             params: { amount: n + 1 },
-            actions: stable ? 1 : 0,
-            provokes: stable,
+            actions: 1,
+            provokes: true,
             limit,
             costs: [{ type: 'SpendResources' as const, investigator: by, amount: n + 1 }],
             then: used([specific('night.storeSearch', { investigator: by, amount: n + 1 })]),
@@ -103,8 +102,8 @@ for (const row of TOWN)
             return used([
               { type: 'SetScenarioMeta', key: `night:docks:${t.by}`, value: s.round },
               specific('night.docks', { investigator: t.by }),
-              // IV: la carta asignada gana además [wild] (+1 a la prueba).
-              ...(stable ? [{ type: 'BoostSkillTest' as const, amount: 1 }] : []),
+              // La carta asignada gana además [wild] (+1 a la prueba).
+              { type: 'BoostSkillTest', amount: 1 },
             ])
         }
         return []

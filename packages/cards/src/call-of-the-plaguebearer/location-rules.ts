@@ -31,44 +31,48 @@ on('plaguebearer.omega', (s, d) =>
 )
 registerLocation({
   code: L.alpha,
-  abilities: (s, self, by) => [
-    {
-      key: `${L.alpha}:fire`,
-      label: 'ability.plaguebearer.fire',
-      actions: 1,
-      provokes: true,
-      actionKind: 'investigate',
-      limit: { per: 'game', group: true },
-      then: [
-        {
-          type: 'BeginSkillTest',
-          investigator: by,
-          skill: 'combat',
-          difficulty: shroudOf(s, self.id),
-          tags: ['investigate'],
-          kind: {
-            type: 'investigate',
-            location: self.id,
-            onSuccess: [
+  // «Límite de un éxito por partida»: fallar no lo gasta.
+  abilities: (s, self, by) =>
+    s.scenarioMeta?.plaguebearerFire
+      ? []
+      : [
+          {
+            key: `${L.alpha}:fire`,
+            label: 'ability.plaguebearer.fire',
+            actions: 1,
+            provokes: true,
+            actionKind: 'investigate',
+            then: [
               {
-                type: 'SearchDeck',
+                type: 'BeginSkillTest',
                 investigator: by,
-                top: 9,
-                traits: [],
-                cardType: 'event',
-                anyCard: true,
-                anyType: true,
-                to: 'hand',
-                drawFound: true,
-                optional: true,
+                skill: 'combat',
+                difficulty: shroudOf(s, self.id),
+                tags: ['investigate'],
+                kind: {
+                  type: 'investigate',
+                  location: self.id,
+                  onSuccess: [
+                    {
+                      type: 'SearchDeck',
+                      investigator: by,
+                      top: 9,
+                      traits: [],
+                      cardType: 'event',
+                      anyCard: true,
+                      anyType: true,
+                      to: 'hand',
+                      drawFound: true,
+                      optional: true,
+                    },
+                    { type: 'SetScenarioMeta', key: 'plaguebearerFire', value: 1 },
+                    { type: 'RecordNote', note: 'plaguebearerFire', value: by },
+                  ],
+                },
               },
-              { type: 'RecordNote', note: 'plaguebearerFire', value: by },
             ],
           },
-        },
-      ],
-    },
-  ],
+        ],
 })
 registerLocation({
   code: L.stairs,

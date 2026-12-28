@@ -267,3 +267,19 @@ describe('Muerte al amanecer', () => {
     expect(getInvestigator(s, 'a').horror).toBeGreaterThan(before)
   })
 })
+
+it.each(['dead-by-dawn', 'death-at-sundown'])(
+  'el Explosivo improvisado permite terminar el turno para superar la prueba en %s',
+  (id) => {
+    const s = {
+      ...dawnGame(),
+      skillTest: { kind: { type: 'effect', source: C.evidence } },
+    } as unknown as GameState
+    const options = scenarioBehavior(id)!.reactions!(s, {
+      type: 'whenRevealChaosToken',
+      investigator: 'a',
+      token: 'skull',
+    } as never)
+    expect(options.map((o) => o.label)).toContain('ability.plaguebearer.evidenceAuto')
+  },
+)

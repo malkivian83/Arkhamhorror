@@ -936,7 +936,7 @@
       "finestHour": "Exiliar a la Agente Greyson y dar la vuelta a la carta",
       "defeat": "Derrotar a {enemy}",
       "growingWill": "Prueba de [willpower] ({amount})",
-      "growingCombat": "Prueba de [combat] ({amount})",
+      "growingAgility": "Prueba de [agility] ({amount})",
       "damageEnemy": "Infligir 1 punto de daño a {enemy}",
       "discover": "Descubrir 1 pista en {location}",
       "heart": "Mover {amount} de daño a {card}",

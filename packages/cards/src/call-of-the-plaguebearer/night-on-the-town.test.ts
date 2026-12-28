@@ -1,4 +1,5 @@
 import {
+  treacheryBehavior,
   availableAbilities,
   applyInput,
   dispatch,
@@ -327,6 +328,17 @@ describe('Noche en la ciudad', () => {
       if (code === N.whispering) expect(me(s).horror - before.horror).toBe(2)
     },
   )
+  it.each([
+    [N.cackling, 'agility'],
+    [N.echoing, 'combat'],
+    [N.hissing, 'intellect'],
+    [N.whispering, 'willpower'],
+  ])('dispersar %s usa %s', (code, skill) => {
+    const s = finish(draw(nightGame(), code))
+    const t = Object.values(s.treacheries).find((t) => t.code === code)!
+    const test = treacheryBehavior(code)!.abilities!(s, t, 'a')[0]!.then[0]
+    expect(test).toMatchObject({ type: 'BeginSkillTest', skill, difficulty: 3 })
+  })
   it('dispersar el miasma permite tomar una pista o descartar la carta tras acertar', () => {
     let s = finish(draw(nightGame(), N.cackling))
     const t = Object.values(s.treacheries).find((t) => t.code === N.cackling)!

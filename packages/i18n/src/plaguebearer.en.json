@@ -936,7 +936,7 @@
       "finestHour": "Exile Agent Greyson and flip the card",
       "defeat": "Defeat {enemy}",
       "growingWill": "Test [willpower] ({amount})",
-      "growingCombat": "Test [combat] ({amount})",
+      "growingAgility": "Test [agility] ({amount})",
       "damageEnemy": "Deal 1 damage to {enemy}",
       "discover": "Discover 1 clue at {location}",
       "heart": "Move {amount} damage to {card}",

@@ -6,6 +6,7 @@ import {
   dispatch,
   emptyCampaignLog,
   scenarioBehavior,
+  treacheryBehavior,
   type CampaignLog,
   type GameState,
   type Message,
@@ -486,5 +487,49 @@ describe('La hora bruja · resoluciones y epílogo', () => {
   it('la R1 de El Plaguero no anota campaignWon', () => {
     void availableAbilities
     expect(MIDNIGHT.boundAnew).toBe('plaguebearerBoundAnew')
+  })
+})
+
+describe('La hora bruja · encuentros', () => {
+  it('Uno de muchos cancela también la vuelta de un Lugar enemigo derrotado', () => {
+    let { s } = midnightGame(['plaguebearerTown78026Site'])
+    s = run(s, specific('midnight.flip', { location: ADV.normal }))
+    // Sin Herbert West, que podría sustituir la derrota.
+    s = {
+      ...s,
+      assets: Object.fromEntries(Object.entries(s.assets).filter(([, a]) => a.code !== D.west)),
+    }
+    const e = enemyAt(s, ADV.normal)!
+    s = { ...s, enemies: { ...s.enemies, [e.id]: { ...e, damageTaken: 1 } } }
+    s = run(s, { type: 'SpawnSetAsideEnemy', code: M.oneOfMany, location: ADV.normal })
+    const one = Object.values(s.enemies).find((x) => x.code === M.oneOfMany)!
+    expect(one.location).toBe(ADV.normal)
+    s = run(s, { type: 'DefeatEnemy', enemy: e.id, by: 'a' })
+    expect(sideOf(s, ADV.normal)).toBe('enemy')
+    expect(s.enemies[e.id]).toMatchObject({ damageTaken: 0 })
+    s = drain(run(s, { type: 'DefeatEnemy', enemy: one.id }))
+    s = run(s, { type: 'DefeatEnemy', enemy: e.id, by: 'a' })
+    expect(sideOf(s, ADV.normal)).toBe('stable')
+  })
+  it('Teme a la vida que se retuerce se resiste con agilidad', () => {
+    const { s } = midnightGame()
+    const behavior = treacheryBehavior(M.fear)!
+    expect(behavior.revelation(s, 'a', { id: 'x' } as never)[0]).toMatchObject({
+      skill: 'agility',
+      difficulty: 3,
+    })
+  })
+  it('Destrucción creciente permite voluntad contra velo o agilidad contra combate', () => {
+    let { s } = midnightGame(['plaguebearerTown78026Site'])
+    s = run(s, specific('midnight.flip', { location: ADV.normal }))
+    s = dispatch(
+      { ...s, pending: null, queue: [] },
+      specific('midnight.growing', { investigator: 'a', location: ADV.normal }),
+    )
+    s = choose(s, 'choice.plaguebearer.midnight.growingAgility')
+    expect(s.skillTest).toMatchObject({
+      skill: 'agility',
+      difficulty: enemyAt(s, ADV.normal)!.fight,
+    })
   })
 })

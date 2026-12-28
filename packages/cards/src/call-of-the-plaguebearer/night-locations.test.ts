@@ -229,3 +229,42 @@ it('los Muelles dejan robar 1 carta al terminar la prueba, una vez por ronda', (
   expect(once.drawn).toBe(true)
   expect(test(s).drawn).toBe(false)
 })
+
+it('Motel Hibb cura una carta que controles: también un apoyo, nunca a otra persona', () => {
+  let s = nightGame(2)
+  s = emit(
+    s,
+    { type: 'RevealLocation', location: '78026' },
+    { type: 'PutAssetIntoPlay', investigator: 'a', code: N.hibbs },
+  )
+  const id = Object.values(s.assets).find((a) => a.code === N.hibbs)!.id
+  s = {
+    ...s,
+    assets: { ...s.assets, [id]: { ...s.assets[id]!, damage: 1 } },
+    investigators: s.investigators.map((i) => ({
+      ...i,
+      location: '78026',
+      horror: i.id === 'b' ? 1 : 0,
+    })),
+  }
+  s = react(s, {
+    type: 'afterSkillTest',
+    investigator: 'a',
+    kind: 'investigate',
+    succeeded: true,
+    margin: 2,
+  })
+  const labels = s.pending!.question.choices.map((c) => c.label)
+  expect(labels.filter((l) => l.includes('night.heal'))).toEqual([
+    'ability.plaguebearer.night.healDamage',
+  ])
+  s = settle(choose(s, 'ability.plaguebearer.night.healDamage'))
+  expect(s.assets[id]!.damage).toBe(0)
+})
+it('el Colmado cuesta una acción', () => {
+  const s = patch(located('78025'), { resources: 2 })
+  const store = availableAbilities(s, 'a').filter(
+    (a) => a.label === 'ability.plaguebearer.night.store',
+  )
+  expect(store.map((a) => a.actions)).toEqual([1, 1])
+})

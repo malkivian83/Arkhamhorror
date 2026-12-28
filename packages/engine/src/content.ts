@@ -320,6 +320,13 @@ export interface TreacheryBehavior {
   blanksAssetTrait?: string
   /** Deja en blanco el texto de un apoyo concreto (Confianza rota, vinculada a un Aliado). */
   blanksAsset?: (state: GameState, self: Treachery, asset: Asset) => boolean
+  /** Additional cost to trigger an ability on the asset it is attached to (Whispers of Power). */
+  attachedAbilityCost?: (
+    state: GameState,
+    self: Treachery,
+    asset: Asset,
+    by: InvestigatorId,
+  ) => Message[]
   blocksPlayTrait?: string
   beforeDamage?: (
     state: GameState,
@@ -1607,13 +1614,51 @@ export function assetOwnerVitals(
   return typeof value === 'function' ? value(state, asset) : (value ?? {})
 }
 
+/** Adds the additional costs of attached treacheries to every triggered ability of the asset. */
+function withAttachedCosts(
+  state: GameState,
+  asset: Asset,
+  behavior: PlayerCardBehavior | undefined,
+): PlayerCardBehavior | undefined {
+  const sources = Object.values(state.treacheries).filter(
+    (t) => activeTreacheryBehavior(state, t)?.attachedAbilityCost,
+  )
+  if (!behavior || !sources.length) return behavior
+  const cost = (by: InvestigatorId) =>
+    sources.flatMap(
+      (t) => activeTreacheryBehavior(state, t)?.attachedAbilityCost?.(state, t, asset, by) ?? [],
+    )
+  // After its printed costs, so they are still paid first.
+  const charged = (o: ReactionOption): ReactionOption => {
+    let paid = 0
+    while (o.then[paid]?.type === 'ExhaustAsset' || o.then[paid]?.type === 'SpendUses') paid++
+    return {
+      ...o,
+      then: [...o.then.slice(0, paid), ...cost(o.investigator), ...o.then.slice(paid)],
+    }
+  }
+  const { abilities, fastOptions, reactions } = behavior
+  return {
+    ...behavior,
+    ...(abilities
+      ? {
+          abilities: (s, a, by) =>
+            abilities(s, a, by).map((o) => ({ ...o, costs: [...(o.costs ?? []), ...cost(by)] })),
+        }
+      : {}),
+    ...(fastOptions ? { fastOptions: (s, a) => fastOptions(s, a).map(charged) } : {}),
+    ...(reactions ? { reactions: (s, t, a) => reactions(s, t, a).map(charged) } : {}),
+  }
+}
+
 export function assetBehavior(state: GameState, asset: Asset): PlayerCardBehavior | undefined {
   const traits = assetTraits(asset)
   const blank = Object.values(state.treacheries).some(
     (t) =>
-      t.placement.type === 'threatArea' &&
-      t.placement.investigator === asset.owner &&
-      traits.includes(activeTreacheryBehavior(state, t)?.blanksAssetTrait ?? '\u0000'),
+      (t.placement.type === 'threatArea' &&
+        t.placement.investigator === asset.owner &&
+        traits.includes(activeTreacheryBehavior(state, t)?.blanksAssetTrait ?? '\u0000')) ||
+      activeTreacheryBehavior(state, t)?.blanksAsset?.(state, t, asset),
   )
   const parent = asset.attachedTo ? state.assets[asset.attachedTo] : undefined
   const parentBlank = parent && assetBehavior(state, parent)?.blanksAttachedAsset
@@ -1627,7 +1672,7 @@ export function assetBehavior(state: GameState, asset: Asset): PlayerCardBehavio
         ...(printed.fastOptions ? { fastOptions: printed.fastOptions } : {}),
       }
     )
-  const behavior = blank || parentBlank ? undefined : printed
+  const behavior = withAttachedCosts(state, asset, blank || parentBlank ? undefined : printed)
   if (!behavior || !playerCardDef(asset.code)?.uses) return behavior
   const lent = usesLenders(state, asset).reduce((n, l) => n + l.uses, 0)
   if (!lent) return behavior

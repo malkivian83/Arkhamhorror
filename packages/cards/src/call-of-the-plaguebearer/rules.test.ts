@@ -8,8 +8,10 @@ import {
 import { choose, testInvestigator, throughSetup, withBag } from '@lcg/engine/testing'
 import { describe, expect, it } from 'vitest'
 import { C, specific } from './helpers'
-import { first, panicked, supplicant, treacheries, troubleshooter } from './data'
+import { E, elites } from './chorus-data'
+import { first, panicked, supplicant, thrall, treacheries, troubleshooter } from './data'
 import { L } from './locations'
+import { grinningVictim } from './night-data'
 import { lateRisers } from './scenario'
 import { emit, game, settle } from './testing'
 
@@ -429,5 +431,37 @@ describe('Trasnochadores: efectos de cartas y finales favorables', () => {
     const asset = Object.values(s.assets).find((a) => a.code === C.briefcase)!
     s = emit(s, { type: 'DiscardAsset', asset: asset.id })
     expect(s.campaignLog?.investigators.c?.storyAssets).not.toContain(C.briefcase)
+  })
+})
+
+describe('Lab Alfa', () => {
+  const fire = (s: GameState) =>
+    availableAbilities(s, 'a').find((a) => a.label === 'ability.plaguebearer.fire')
+  it.each([
+    [-8, true],
+    [1, false],
+  ])('con una ficha %i, la capacidad sigue disponible: %s', (token, still) => {
+    let s = open(game())
+    s = emit(s, specific('plaguebearer.initBarricade', { location: L.alpha, amount: 0 }), {
+      type: 'MoveTo',
+      investigator: 'a',
+      location: L.alpha,
+    })
+    s = withBag(token)(patch(s, { skills: { willpower: 3, intellect: 0, combat: 5, agility: 3 } }))
+    s = emit(s, { type: 'UseAbility', investigator: 'a', ...fire(s)! })
+    for (let n = 0; n < 8 && s.pending; n++)
+      s = settle(choose(s, s.pending.question.choices.at(-1)!.label))
+    expect(!!fire(patch(s, { actionsRemaining: 3 }))).toBe(still)
+  })
+})
+describe('valores impresos en inglés', () => {
+  it('Esclavo sin mente, Víctima sonriente y La cosa del agua', () => {
+    expect(thrall).toMatchObject({ damage: 0, horror: 1 })
+    expect(grinningVictim).toMatchObject({ damage: 1, horror: 1 })
+    expect(elites.find((e) => e.code === E.thing)).toMatchObject({
+      fight: 4,
+      health: 4,
+      evade: 4,
+    })
   })
 })

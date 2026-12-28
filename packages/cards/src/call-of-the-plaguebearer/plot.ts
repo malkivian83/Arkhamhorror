@@ -196,7 +196,8 @@ registerAgenda({
       physical: 1,
       investigator: i.id,
     })),
-    { type: 'EndScenario', outcome: { type: 'resolution', resolution: 1 } },
+    // Quedan derrotados sin llegar a una resolución: R2 si alguien se retiró, R1 si no.
+    { type: 'EndScenario', outcome: { type: 'noResolution' } },
   ],
 })
 function atOmega(s: GameState): Message[] {

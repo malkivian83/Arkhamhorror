@@ -32,6 +32,7 @@ import { copies, effectTest, endScenario, recordNote } from '../scenario-helpers
 import { PLAGUEBEARER_CHAOS_BAGS } from './campaign'
 import { C, ask, damage, lead, on, run, specific } from './helpers'
 import { panicked, troubleshooter, treacheries } from './data'
+import { encounterReactions } from './encounters'
 import { N } from './night-data'
 import { CURIOSITY } from './friends-in-low-places'
 import { deadOrAlive } from './dead-or-alive'
@@ -927,7 +928,7 @@ registerScenario({
   simultaneousAssetAssignment: true,
   sequentialEnemyMovement: true,
   specific: (s, key, data) => run(s, key, data),
-  reactions: (s, t) => locationReactions(s, t),
+  reactions: (s, t) => [...locationReactions(s, t), ...encounterReactions(s, t)],
   canEnter: (s, _by, _from, to) =>
     to !== P.lab || Object.values(s.locations).filter((l) => (l.resources ?? 0) > 0).length >= 3,
   cannotLeave: (s, by) => {

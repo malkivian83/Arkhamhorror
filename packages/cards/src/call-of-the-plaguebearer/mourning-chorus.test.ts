@@ -1,7 +1,9 @@
 import {
   applyInput,
+  assetBehavior,
   availableAbilities,
   createGame,
+  dispatch,
   emptyCampaignLog,
   scenarioBehavior,
   type CampaignLog,
@@ -9,7 +11,8 @@ import {
 } from '@lcg/engine'
 import { choose, testInvestigator, throughSetup } from '@lcg/engine/testing'
 import { describe, expect, it } from 'vitest'
-import { FALLEN, K, RING } from './chorus-data'
+import { E, FALLEN, K, RING, T, elites, fallenTreacheries } from './chorus-data'
+import { specific } from './helpers'
 import { arkhamStatus, mourningChorus } from './mourning-chorus'
 import { TOWN } from './night-data'
 import { emit, settle } from './testing'
@@ -234,5 +237,109 @@ describe('Cantos fúnebres', () => {
       s = settle(applyInput(s, { investigator: s.pending.investigator, choice: 0 }))
     expect(s.locations[ma]!.resources).toBe(3)
     expect(s.scenarioDecks?.chorusRallied).toEqual(['78027'])
+  })
+})
+
+describe('Cantos fúnebres · cartas de Arkham caído', () => {
+  const FLASHLIGHT = '01087'
+  const BEAT_COP = '01018'
+  const withAsset = (code: string) => {
+    const s = emit(chorusGame(), { type: 'PutAssetIntoPlay', investigator: 'a', code })
+    return { s, id: Object.values(s.assets).find((a) => a.code === code)!.id }
+  }
+  const attached = (s: GameState, code: string, asset: string, copies = 1): GameState => {
+    const card = fallenTreacheries.find((c) => c.code === code)!
+    const ids = Array.from({ length: copies }, (_, n) => `${code}:${n}`)
+    return {
+      ...s,
+      treacheries: {
+        ...s.treacheries,
+        ...Object.fromEntries(
+          ids.map((id) => [
+            id,
+            { ...card, id, placement: { type: 'threatArea' as const, investigator: 'a' } },
+          ]),
+        ),
+      },
+      scenarioMeta: {
+        ...s.scenarioMeta,
+        ...Object.fromEntries(ids.map((id) => [`chorus:on:${id}`, asset])),
+      },
+    }
+  }
+  it('Susurros de poder cobra 1 horror por copia al usar el apoyo, y devolverlo las descarta todas', () => {
+    const start = withAsset(FLASHLIGHT)
+    expect(start.s.treacheries).toEqual({})
+    const s = attached(start.s, T.whispers, start.id, 2)
+    const horror = (label: (l: string) => boolean) =>
+      availableAbilities(s, 'a')
+        .find((a) => label(a.label))!
+        .costs!.filter((c) => c.type === 'TakeDamage' && c.horror === 1).length
+    const own = assetBehavior(s, s.assets[start.id]!)!.abilities!(s, s.assets[start.id]!, 'a')
+    expect(own.length).toBeGreaterThan(0)
+    expect(own[0]!.costs!.filter((c) => c.type === 'TakeDamage')).toHaveLength(2)
+    expect(horror((l) => l.endsWith('chorus.whispers'))).toBe(2)
+    const back = availableAbilities(s, 'a').find((a) => a.label.endsWith('chorus.whispers'))!
+    let end = emit(s, { type: 'UseAbility', investigator: 'a', ...back })
+    for (let n = 0; n < 5 && end.pending && end.assets[start.id]; n++)
+      end = settle(applyInput(end, { investigator: end.pending.investigator, choice: 0 }))
+    expect(end.investigators[0]!.horror).toBe(2)
+    expect(end.investigators[0]!.hand).toContain(FLASHLIGHT)
+    expect(Object.values(end.treacheries).filter((t) => t.code === T.whispers)).toHaveLength(0)
+  })
+  it('Confianza rota deja en blanco al Aliado vinculado y solo a él', () => {
+    const start = withAsset(BEAT_COP)
+    const asset = start.s.assets[start.id]!
+    expect(assetBehavior(start.s, asset)).toBeDefined()
+    expect(assetBehavior(attached(start.s, T.brokenTrust, start.id), asset)).toBeUndefined()
+    expect(assetBehavior(attached(start.s, T.brokenTrust, 'otro'), asset)).toBeDefined()
+  })
+  it.each([
+    ['sobrevive', 0],
+    ['es derrotado', 1],
+  ])('Ma Matheson exilia para la campaña al Aliado que %s', (_name, damaged) => {
+    const start = withAsset(BEAT_COP)
+    const s = emit(
+      {
+        ...start.s,
+        assets: {
+          ...start.s.assets,
+          [start.id]: { ...start.s.assets[start.id]!, damage: damaged },
+        },
+      },
+      {
+        type: 'SpawnEnemy',
+        card: elites.find((e) => e.code === E.ma)!,
+        location: start.s.investigators[0]!.location!,
+        engageWith: 'a',
+      },
+    )
+    const ma = Object.values(s.enemies).find((e) => e.code === E.ma)!
+    let end = dispatch(
+      { ...s, pending: null, queue: [] },
+      { type: 'EnemyAttack', enemy: ma.id, investigator: 'a', exhaustAfter: false },
+    )
+    for (
+      let n = 0;
+      n < 12 && end.pending && end.pending.question.prompt !== 'prompt.chooseAction';
+      n++
+    ) {
+      const choices = end.pending.question.choices
+      const ally = choices.findIndex((c) => c.target?.type === 'asset' && c.target.id === start.id)
+      end = applyInput(end, { investigator: end.pending.investigator, choice: Math.max(0, ally) })
+    }
+    expect(end.assets[start.id]).toBeUndefined()
+    expect(end.investigators[0]!.discard).not.toContain(BEAT_COP)
+    expect(end.exiled).toEqual([{ investigator: 'a', code: BEAT_COP }])
+  })
+  it('el Ritual ominoso manda a los enemigos descartados a la pila de la Procesión', () => {
+    let s = chorusGame()
+    s = emit(s, specific('chorus.grow'))
+    const gone = procession(s).filter((e) => !e.traits?.includes('Elite'))
+    expect(gone.length).toBeGreaterThan(0)
+    const before = s.encounterDiscard.length
+    s = emit(s, specific('chorus.ritual'))
+    expect(s.encounterDiscard).toHaveLength(before)
+    expect(s.scenarioDecks!.chorusDiscard).toEqual(expect.arrayContaining(gone.map((e) => e.code)))
   })
 })

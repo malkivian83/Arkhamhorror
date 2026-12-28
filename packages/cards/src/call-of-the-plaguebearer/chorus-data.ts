@@ -158,9 +158,9 @@ export const elites: EnemyCard[] = [
     {
       code: E.thing,
       name: 'The Thing in the Water',
-      fight: 3,
+      fight: 4,
       health: 4,
-      evade: 3,
+      evade: 4,
       damage: 1,
       horror: 2,
       keywords: ['massive', 'hunter'],

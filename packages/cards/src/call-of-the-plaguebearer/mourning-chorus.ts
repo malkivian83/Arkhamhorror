@@ -429,7 +429,11 @@ on('chorus.ritual', (s) => {
   return push(
     s,
     ...(p ? [{ type: 'PlaceDoomOnEnemy' as const, enemy: p.id, amount: 1 }] : []),
-    ...gone.map((e): Message => ({ type: 'DiscardEnemy', enemy: e.id })),
+    // A la pila de descartes de la Procesión, no a la de encuentros.
+    ...gone.flatMap((e): Message[] => [
+      { type: 'DiscardEnemy', enemy: e.id },
+      specific('chorus.leave', { enemy: e.id, code: e.code }),
+    ]),
     ...(spot
       ? [
           { type: 'SpawnSetAsideEnemy' as const, code: devoted.code, location: spot },
@@ -589,6 +593,35 @@ on('chorus.vp', (s, d) => {
     'prompt.plaguebearer.chorus.vicePresident',
   )
 })
+/** Exilia un apoyo en juego, o su carta ya descartada, y lo quita de los apoyos de historia. */
+const exile = (a: { owner: string; code: string }, asset = ''): Message =>
+  specific('chorus.exile', { investigator: a.owner, code: a.code, asset })
+on('chorus.exile', (s, d) => {
+  const by = String(d.investigator),
+    code = String(d.code)
+  const record = s.campaignLog?.investigators[by]
+  const at = record?.storyAssets.indexOf(code) ?? -1
+  return push(
+    record && at >= 0
+      ? {
+          ...s,
+          campaignLog: {
+            ...s.campaignLog!,
+            investigators: {
+              ...s.campaignLog!.investigators,
+              [by]: { ...record, storyAssets: record.storyAssets.filter((_, n) => n !== at) },
+            },
+          },
+        }
+      : s,
+    {
+      type: 'ExileCard',
+      investigator: by,
+      code,
+      ...(d.asset ? { asset: String(d.asset) } : {}),
+    },
+  )
+})
 // Ma Matheson: exilia los Aliados que reciban daño u horror de su ataque.
 registerEnemy({
   code: E.ma,
@@ -598,7 +631,7 @@ registerEnemy({
       key: 'chorusMa',
       value: JSON.stringify(
         Object.values(s.assets)
-          .filter((a) => a.owner === by && playerCardDef(a.code)?.slots?.includes('ally'))
+          .filter((a) => a.owner === by && playerCardDef(a.code)?.traits.includes('Ally'))
           .map((a) => [a.id, a.damage + a.horror]),
       ),
     },
@@ -963,8 +996,14 @@ registerTreachery({
       : []
   },
 })
+const whispersOn = (s: GameState, asset: string) =>
+  Object.values(s.treacheries).filter(
+    (t) => t.code === T.whispers && attachedAsset(s, t.id)?.id === asset,
+  )
 registerTreachery({
   code: T.whispers,
+  attachedAbilityCost: (s, self, asset, by) =>
+    attachedAsset(s, self.id)?.id === asset.id ? [damage(by, 0, 1)] : [],
   revelation: (s, by, self) => {
     const options = ownedAssets(s, by)
       .filter((a) => !playerCardDef(a.code)?.slots?.includes('ally'))
@@ -980,8 +1019,13 @@ registerTreachery({
             label: 'ability.plaguebearer.chorus.whispers',
             actions: 1,
             provokes: true,
+            // La capacidad la gana el apoyo: también paga el coste adicional de cada copia.
+            costs: whispersOn(s, a.id).map(() => damage(by, 0, 1)),
             then: [
-              { type: 'DiscardTreachery', treachery: self.id },
+              ...whispersOn(s, a.id).map((t): Message => ({
+                type: 'DiscardTreachery',
+                treachery: t.id,
+              })),
               { type: 'ReturnAssetToHand', asset: a.id },
             ],
           },
@@ -1141,15 +1185,26 @@ export function fallenEliteForced(
         { type: 'EnemyAttack', enemy: henry.id, investigator: t.investigator, exhaustAfter: false },
       ]
   }
+  // Ma Matheson: los Aliados que derrota su ataque ya están descartados; se exilian desde allí.
+  if (
+    t.type === 'assetDefeated' &&
+    (JSON.parse(String(s.scenarioMeta?.chorusMa ?? '[]')) as [string, number][]).some(
+      ([id]) => id === t.asset.id,
+    )
+  )
+    return [exile(t.asset)]
   if (t.type === 'afterEnemyAttack') {
     const e = s.enemies[t.enemy]
     if (e?.code === E.vicePresident)
       return [{ type: 'SetScenarioMeta', key: 'chorusVpReduce', value: 0 }]
     if (e?.code === E.ma) {
       const before = JSON.parse(String(s.scenarioMeta?.chorusMa ?? '[]')) as [string, number][]
-      return before
-        .filter(([id, n]) => s.assets[id] && s.assets[id]!.damage + s.assets[id]!.horror > n)
-        .map(([id]): Message => ({ type: 'RemoveAssetFromGame', asset: id }))
+      return [
+        ...before
+          .filter(([id, n]) => s.assets[id] && s.assets[id]!.damage + s.assets[id]!.horror > n)
+          .map(([id]) => exile(s.assets[id]!, id)),
+        { type: 'SetScenarioMeta', key: 'chorusMa', value: '[]' },
+      ]
     }
   }
   // La Cosa del agua: como coste adicional, asigna todas las cartas de habilidad elegibles.
