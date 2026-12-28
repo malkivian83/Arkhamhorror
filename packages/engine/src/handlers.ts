@@ -97,6 +97,7 @@ import {
   withoutBarredParleys,
   immuneToPlayerCards,
   withinLimit,
+  eventPerks,
   nextAssetDiscounts,
   uniqueAssetInPlay,
 } from './actions'
@@ -5746,6 +5747,7 @@ export function handle(state: GameState, message: Message): GameState {
       state = { ...state, eventResolutions: [...(state.eventResolutions ?? []), message.code] }
       const after: Message[] =
         playerCardBehavior(message.code)?.afterEventPlayWindow ||
+        scenarioBehavior(state.scenarioId)?.observesEventPlay ||
         Object.values(state.assets).some(
           (a) => a.owner === investigator.id && assetBehavior(state, a)?.observesEventPlay,
         )
@@ -5755,6 +5757,7 @@ export function handle(state: GameState, message: Message): GameState {
                 trigger: {
                   type: 'afterEventPlayed',
                   investigator: investigator.id,
+                  location: investigator.location,
                   code: message.code,
                 },
               },
@@ -5768,7 +5771,7 @@ export function handle(state: GameState, message: Message): GameState {
       )
       after.unshift({ type: 'EndEventResolution', code: message.code })
       if (cancelled) return push(state, ...cancelled, ...after)
-      const effect =
+      const printedEffect =
         message.effect ??
         playerCardBehavior(message.code)?.play?.(
           state,
@@ -5779,6 +5782,15 @@ export function handle(state: GameState, message: Message): GameState {
           message.variant,
         ) ??
         []
+      // Full Coverage: "each event you play gains 'Draw 1 card.'"
+      const effect: Message[] = [
+        ...printedEffect,
+        ...eventPerks(state, investigator.id, message.code).map((perk): Message => ({
+          type: 'DrawCards',
+          investigator: investigator.id,
+          amount: perk.draw,
+        })),
+      ]
       if (message.skillBonus) {
         const [id, next] = newId(state, 'play-bonus-')
         return push(
@@ -6938,6 +6950,7 @@ export function handle(state: GameState, message: Message): GameState {
       if (!canCommitFrom(state, investigator.id, message.code, iconZone, message.byEffect, message))
         return state
       const trackCopy =
+        !!scenarioBehavior(state.scenarioId)?.observesCommitCopies ||
         state.investigators.some((i) => !i.eliminated && frontBehavior(i)?.observesCommitCopies) ||
         playerCardBehavior(message.code)?.observesCommitCopies ||
         Object.values(state.assets).some(
@@ -12533,6 +12546,19 @@ export function handle(state: GameState, message: Message): GameState {
         { name: owner.name, card: playerCardDef(code)?.name ?? code },
       )
     }
+    case 'GrantEventPerk':
+      return {
+        ...state,
+        eventPerks: [
+          ...(state.eventPerks ?? []).filter((p) => p.round === state.round),
+          {
+            investigator: message.investigator,
+            round: state.round,
+            discount: message.discount,
+            draw: message.draw,
+          },
+        ],
+      }
     case 'DiscountNextAsset':
       return {
         ...state,
@@ -15129,9 +15155,14 @@ export function handle(state: GameState, message: Message): GameState {
         const def = playerCardDef(code)
         if (message.title && def?.name !== message.title) return false
         if (message.cardType && def?.type !== message.cardType) return false
-        if (message.anyCard) return !!def && (!def.weakness || !!message.includeWeaknesses)
-        if (!def || (!message.anyType && def.type !== 'asset')) return false
-        if (!def.traits.some((t) => message.traits.includes(t))) return false
+        if (!def) return false
+        if (message.anyCard) {
+          if (def.weakness && !message.includeWeaknesses) return false
+          if (message.to !== 'put') return true
+        } else {
+          if (!message.anyType && def.type !== 'asset') return false
+          if (!def.traits.some((t) => message.traits.includes(t))) return false
+        }
         if (message.to === 'play') {
           if (def.type !== 'asset') return false
           const cost = Math.max(0, (def.cost ?? 0) - (message.discount ?? 0))

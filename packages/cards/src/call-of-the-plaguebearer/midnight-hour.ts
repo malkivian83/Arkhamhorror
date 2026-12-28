@@ -34,6 +34,8 @@ import { plaguebearerChaosBag } from './campaign'
 import { C, ask, bloodInVeins, damage, lead, on, registerZones, run, specific } from './helpers'
 import { devoted, supplicant, thrall, treacheries } from './data'
 import { TOWN } from './night-data'
+import { search } from './night-citizens'
+import './night-locations'
 import { D } from './dawn-data'
 import { V, lifeAndDeath } from './noon-data'
 import { CONFRONTATION } from './confrontation'
@@ -343,6 +345,17 @@ const withLocation = (
   id: string,
   f: (l: GameState['locations'][string]) => GameState['locations'][string],
 ) => (s.locations[id] ? { ...s, locations: { ...s.locations, [id]: f(s.locations[id]!) } } : s)
+/**
+ * El Reactivo y El Doctor: «cuando un Lugar Miasma fuese a darse la vuelta», quien controla allí
+ * el Maletín sospechoso o a Herbert West. El horror se coloca tras la vuelta para no bloquearla.
+ */
+const experiment = (s: GameState, id: string): string | undefined => {
+  const code =
+    act(s) === M.acts.reagent ? C.briefcase : act(s) === M.acts.doctor ? D.west : undefined
+  return code
+    ? Object.values(s.assets).find((a) => a.code === code && at(s, a.owner) === id)?.owner
+    : undefined
+}
 /** Da la vuelta a un Lugar (de su cara Segura/Atado a la de enemigo o al revés). */
 on('midnight.flip', (s, d) => {
   const id = String(d.location),
@@ -409,6 +422,9 @@ on('midnight.flip', (s, d) => {
     next,
     ...(e ? [{ type: 'RemoveEnemyFromGame' as const, enemy: e.id }] : []),
     ...hurt,
+    ...(experiment(s, id)
+      ? [specific('midnight.purify', { location: id, by: experiment(s, id)! })]
+      : []),
     ...(town ? [specific('midnight.stableBenefit', { location: id })] : []),
   )
 })
@@ -444,7 +460,7 @@ function locationDefeated(s: GameState, e: Enemy): Message[] {
       )
       .map((t): Message => ({ type: 'DiscardTreachery', treachery: t.id })),
     ...(act(s) === M.acts.stunt && meta(s, BINDING) === 1
-      ? [specific('midnight.purify', { location: id, by, cost: 1 })]
+      ? [specific('midnight.purify', { location: id, by })]
       : []),
   ]
 }
@@ -708,6 +724,147 @@ on('midnight.placeHorror', (s, d) =>
   ),
 )
 
+/** Acciones impresas de los Lugares Protegidos (Colmado, Pensión de Ma y Vieja tienda de Magia). */
+function ralliedAbilities(s: GameState, by: string, here: string): AbilityOption[] {
+  const action = {
+    key: `midnight:rallied:${here}`,
+    actions: 1,
+    provokes: true,
+    limit: { per: 'round' as const },
+  }
+  switch (sideOf(s, here) === 'rallied' ? townOf(here)?.row : undefined) {
+    case '78025':
+      return Array.from({ length: getInvestigator(s, by).resources }, (_, n) => ({
+        ...action,
+        label: 'ability.plaguebearer.night.store',
+        params: { amount: n + 1 },
+        costs: [{ type: 'SpendResources' as const, investigator: by, amount: n + 1 }],
+        then: [search(by, [], 'put', 2 * (n + 1))],
+      }))
+    case '78027':
+      return [
+        {
+          ...action,
+          label: 'ability.plaguebearer.night.boarding',
+          then: [search(by, ['Ally'], 'hand')],
+        },
+      ]
+    case '78030':
+      return [
+        {
+          ...action,
+          label: 'ability.plaguebearer.night.shop',
+          then: [
+            { type: 'DrawEncounterCard', investigator: by },
+            search(by, ['Spell', 'Relic'], 'put'),
+          ],
+        },
+      ]
+    default:
+      return []
+  }
+}
+/** Reacciones impresas de los otros cinco Lugares Protegidos. */
+const ralliedReactions: NonNullable<ScenarioBehavior['reactions']> = (s, t) => {
+  const by =
+    t.type === 'afterCommit'
+      ? t.by
+      : t.type === 'afterEventPlayed' || t.type === 'afterSkillTest' || t.type === 'afterCardsDrawn'
+        ? t.investigator
+        : undefined
+  const here = by ? at(s, by) : null
+  if (!by || !here || sideOf(s, here) !== 'rallied') return []
+  const reaction = (
+    then: Message[],
+    label = 'night.benefit',
+    params?: ReactionOption['params'],
+  ) => ({
+    key: `midnight:rallied:${here}`,
+    investigator: by,
+    label: `ability.plaguebearer.${label}`,
+    ...(params ? { params } : {}),
+    limit: { per: 'round' as const },
+    then,
+  })
+  switch (townOf(here)?.row) {
+    case '78023':
+      return t.type === 'afterEventPlayed' && t.location === here
+        ? [
+            reaction([
+              { type: 'DrawCards', investigator: by, amount: 1 },
+              { type: 'GainResources', investigator: by, amount: 1 },
+            ]),
+          ]
+        : []
+    case '78024':
+      return t.type === 'afterSkillTest' && t.kind === 'investigate' && t.succeeded
+        ? [reaction([{ type: 'GainResources', investigator: by, amount: 2 }])]
+        : []
+    case '78026': {
+      if (t.type !== 'afterSkillTest' || !t.succeeded || t.margin < 2) return []
+      const heal = (
+        name: string,
+        hurt: { damage: number; horror: number },
+        to: (damage: number, horror: number) => Message,
+      ) => [
+        ...(hurt.damage > 0 ? [reaction([to(1, 0)], 'night.healDamage', { name })] : []),
+        ...(hurt.horror > 0 ? [reaction([to(0, 1)], 'night.healHorror', { name })] : []),
+      ]
+      const i = getInvestigator(s, by)
+      return [
+        ...heal(i.name, i, (damage, horror) => ({
+          type: 'Heal',
+          investigator: by,
+          damage,
+          horror,
+        })),
+        ...Object.values(s.assets)
+          .filter((a) => a.owner === by)
+          .flatMap((a) =>
+            heal(playerCardDef(a.code)?.name ?? a.code, a, (damage, horror) => ({
+              type: 'HealAsset',
+              asset: a.id,
+              damage,
+              horror,
+              healer: by,
+            })),
+          ),
+      ]
+    }
+    case '78028':
+      // Paso de robar cartas del mantenimiento; el límite evita que reaccione a su propio robo.
+      return t.type === 'afterCardsDrawn' &&
+        s.phase === 'upkeep' &&
+        getInvestigator(s, by).hand.length >= 5
+        ? [reaction([{ type: 'DrawCards', investigator: by, amount: 1 }])]
+        : []
+    case '78029': {
+      if (t.type !== 'afterCommit' || at(s, t.tester) !== here) return []
+      const mine = s.skillTest?.committed.filter((c) => c.by === by) ?? []
+      const cards =
+        t.commitId !== undefined
+          ? mine.filter((c) => c.id === t.commitId)
+          : mine.slice(-(t.groupSize ?? 1))
+      return cards.flatMap((c) =>
+        c.id !== undefined && playerCardDef(c.code)?.type === 'skill'
+          ? [
+              reaction(
+                [
+                  { type: 'AddCommittedIcon', commitId: c.id, icon: 'wild' },
+                  specific('night.docks', { investigator: by }),
+                ],
+                'midnight.docks',
+                { card: playerCardDef(c.code)!.name },
+              ),
+            ]
+          : [],
+      )
+    }
+    default:
+      return []
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Capacidades del escenario
 // ---------------------------------------------------------------------------
@@ -715,7 +872,7 @@ on('midnight.placeHorror', (s, d) =>
 function scenarioAbilities(s: GameState, by: string): AbilityOption[] {
   const here = at(s, by)
   if (!here) return []
-  const out: AbilityOption[] = []
+  const out: AbilityOption[] = ralliedAbilities(s, by, here)
   // Lugar Protegido: si no es el acto 1, [free] gasta 2 [per_investigator] pistas.
   if (sideOf(s, here) === 'rallied' && act(s) !== M.acts.death && horrorOn(s, here) === 0) {
     const cost = 2 * players(s)
@@ -1709,6 +1866,9 @@ registerScenario({
   sequentialEnemyMovement: true,
   specific: (s, key, data) => run(s, key, data),
   abilities: (s, _self, by) => scenarioAbilities(s, by),
+  observesEventPlay: true,
+  observesCommitCopies: true,
+  reactions: ralliedReactions,
   connections: (s, l) => {
     // Cráter: conectado con cada Lugar Seguro; Cuna: con cada Lugar con horror (y viceversa).
     const crater = s.locations[M.crater]

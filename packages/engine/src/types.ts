@@ -1294,6 +1294,8 @@ type MessageBody =
   | { type: 'DrawInvestigatorBeneath'; investigator: InvestigatorId; index: number }
   | { type: 'RemoveRandomBeneath'; investigator: InvestigatorId; otherwise: Message[] }
   | { type: 'AddCommittedIcon'; commitId: number; icon: SkillIcon }
+  /** For the remainder of the round, their events cost less and gain "Draw N cards". */
+  | { type: 'GrantEventPerk'; investigator: InvestigatorId; discount: number; draw: number }
   | { type: 'GameBegins' }
   | { type: 'AdjustPendingEnemyDamage'; enemy: EnemyId; amount: number }
   | { type: 'ReducePendingDamage'; investigator: InvestigatorId; damage: number; horror: number }
@@ -3386,6 +3388,8 @@ export type Trigger =
       type: 'afterEventPlayed'
       investigator: InvestigatorId
       code: CardCode
+      /** Where the investigator was when playing it. */
+      location?: LocationId | null
       /** Zone holding the resolved physical card, only while a replaying asset observes it. */
       resting?: 'discard' | 'deck'
     }
@@ -3814,6 +3818,8 @@ export interface GameState {
   market?: { code: CardCode; owner: InvestigatorId }[]
   /** The next asset with the trait played where that investigator is costs less (Charles Ross). */
   nextAssetDiscounts?: { investigator: InvestigatorId; trait: string; amount: number }[]
+  /** For that round, each event the investigator plays costs less and also draws (Full Coverage). */
+  eventPerks?: { investigator: InvestigatorId; round: number; discount: number; draw: number }[]
   /** Enemies out of play until the round ends, with everything attached to them. */
   setAsideEnemies?: {
     location: LocationId

@@ -1441,6 +1441,13 @@ export function nextAssetDiscounts(state: GameState, id: InvestigatorId, code: C
       )
 }
 
+/** Round-lasting effects on every event an investigator plays (Full Coverage). */
+export function eventPerks(state: GameState, id: InvestigatorId, code: CardCode) {
+  return playerCardDef(code)?.type !== 'event'
+    ? []
+    : (state.eventPerks ?? []).filter((p) => p.investigator === id && p.round === state.round)
+}
+
 export function cardCost(
   state: GameState,
   id: InvestigatorId,
@@ -1475,7 +1482,9 @@ export function cardCost(
     cardOfRole(code, investigator.role)
       ? role.amount
       : 0
-  const announced = nextAssetDiscounts(state, id, code).reduce((n, d) => n + d.amount, 0)
+  const announced =
+    nextAssetDiscounts(state, id, code).reduce((n, d) => n + d.amount, 0) +
+    eventPerks(state, id, code).reduce((n, p) => n + p.discount, 0)
   const controlled = Object.values(state.assets).filter((a) => a.owner === id)
   const passive = controlled.reduce(
     (n, a) => n + (assetBehavior(state, a)?.playedCardCostModifier?.(state, a, code) ?? 0),

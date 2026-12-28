@@ -139,18 +139,7 @@ on('night.library', (s, d) => {
   return i.hand.length >= 5 ? push(s, { type: 'DrawCards', investigator: i.id, amount: 1 }) : s
 })
 export const townReactions: NonNullable<ScenarioBehavior['reactions']> = (s, t) => {
-  if (t.type !== 'afterSkillTest' && t.type !== 'afterPlayCard' && t.type !== 'skillTestEnded')
-    return []
-  if (t.type === 'skillTestEnded')
-    return activeInvestigators(s)
-      .filter((i) => s.skillTest?.tags?.includes(`night:docks:${i.id}`))
-      .map((i) => ({
-        key: '78029:benefit',
-        investigator: i.id,
-        label: 'ability.plaguebearer.night.benefit',
-        limit: { per: 'round' },
-        then: [{ type: 'DrawCards', investigator: i.id, amount: 1 }],
-      }))
+  if (t.type !== 'afterSkillTest' && t.type !== 'afterPlayCard') return []
   const by = t.investigator,
     here = getInvestigator(s, by).location
   if (!here || !s.locations[here]?.revealed) return []

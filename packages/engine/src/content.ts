@@ -192,6 +192,10 @@ export interface ScenarioBehavior {
   eventPlayed?: (state: GameState, investigator: InvestigatorId, code: CardCode) => Message[] | null
   /** Acciones de cada investigador en su turno (Declan Pearce: 1 menos). */
   actionsModifier?: (state: GameState, investigator: InvestigatorId) => number
+  /** Its locations react after an event resolves (Rallied Arkham Advertiser). */
+  observesEventPlay?: boolean
+  /** Its locations change one committed copy (Rallied River Docks). */
+  observesCommitCopies?: boolean
   /** Cambio del coste en recursos de las cartas de la mano del investigador (Cabina de luces). */
   cardCostModifier?: (state: GameState, investigator: InvestigatorId, code: CardCode) => number
   /** Cuántas cartas cuenta cada carta Oculta de su mano para el tamaño de mano (Bastidores). */

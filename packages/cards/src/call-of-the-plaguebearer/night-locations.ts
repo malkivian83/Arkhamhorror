@@ -94,12 +94,14 @@ for (const row of TOWN)
           row.id === '78029' &&
           self.revealed &&
           t.type === 'afterCommit' &&
-          getInvestigator(s, t.by).location === self.id
+          getInvestigator(s, t.by).location === self.id &&
+          s.scenarioMeta?.[`night:docks:${t.by}`] !== s.round
         ) {
           const card =
             s.skillTest?.committed.find((c) => c.id === t.commitId) ?? s.skillTest?.committed.at(-1)
           if (card && playerCardDef(card.code)?.type === 'skill')
             return used([
+              { type: 'SetScenarioMeta', key: `night:docks:${t.by}`, value: s.round },
               specific('night.docks', { investigator: t.by }),
               // IV: la carta asignada gana además [wild] (+1 a la prueba).
               ...(stable ? [{ type: 'BoostSkillTest' as const, amount: 1 }] : []),
@@ -109,13 +111,31 @@ for (const row of TOWN)
       },
     })
   }
+// «Después de que termine esta prueba de habilidad, puedes robar 1 carta».
 on('night.docks', (s, d) =>
   s.skillTest
     ? {
         ...s,
         skillTest: {
           ...s.skillTest,
-          tags: [...(s.skillTest.tags ?? []), `night:docks:${d.investigator}`],
+          afterEnd: [
+            ...(s.skillTest.afterEnd ?? []),
+            {
+              type: 'Ask',
+              investigator: String(d.investigator),
+              question: {
+                kind: 'chooseOne',
+                prompt: 'prompt.reaction',
+                choices: [
+                  {
+                    label: 'ability.plaguebearer.midnight.docksDraw',
+                    then: [{ type: 'DrawCards', investigator: String(d.investigator), amount: 1 }],
+                  },
+                  { label: 'choice.skip', then: [] },
+                ],
+              },
+            },
+          ],
         },
       }
     : s,
