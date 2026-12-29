@@ -49,6 +49,7 @@ import { hemlockValeChaosBag } from './chaos-bag'
 import {
   crystalParasite,
   crystalParasiteFight,
+  removeDiscarded,
   daySetDeck,
   empyreanNight,
   empyreanTest,
@@ -994,7 +995,7 @@ registerScenario({
 // Mensajes propios del escenario
 // ---------------------------------------------------------------------------
 
-const withMeta = (state: GameState, values: Record<string, number>): GameState => ({
+const withMeta = (state: GameState, values: Record<string, number | string>): GameState => ({
   ...state,
   scenarioMeta: { ...state.scenarioMeta, ...values },
 })
@@ -1043,29 +1044,46 @@ function warrens(state: GameState): GameState {
 function drawBeneath(state: GameState, investigator: InvestigatorId, location: LocationId) {
   const [card, ...rest] = state.locations[location]?.beneath ?? []
   if (!card) return state
-  let drawn: EncounterCard = card
-  if (card.kind === 'location') {
-    const position = emptyAdjacentPositions(state, location)[0]
-    if (position) drawn = { ...card, position }
-  }
-  return push(updateBeneath(state, location, rest), {
+  const next = updateBeneath(state, location, rest)
+  const resolve = (drawn: EncounterCard): Message => ({
     type: 'ResolveEncounterCard',
     investigator,
     card: drawn,
   })
+  const positions = card.kind === 'location' ? emptyAdjacentPositions(state, location) : []
+  if (card.kind !== 'location' || !positions.length) return push(next, resolve(card))
+  // «Adyacente al Lugar del que se robó»: quien la roba elige el espacio.
+  return push(
+    next,
+    ask(
+      investigator,
+      'prompt.hemlockVale.locationPosition',
+      positions.map((position) => ({
+        label: 'choice.hemlockVale.gridPosition',
+        params: { column: position[0], row: position[1] },
+        then: [resolve({ ...card, position })],
+      })),
+    ),
+  )
 }
 
 /** Códices Ω, Ψ y Φ: unos Restos apartados y las 2 cartas superiores, en un montón. */
 function lairStack(state: GameState, location: LocationId, codex: string): GameState {
   const next = meta(state, 'remainsDealt')
-  const code = REMAINS[next]
+  // Los tres Restos se barajaron en la preparación: se coge uno al azar de los apartados.
+  const taken = String(state.scenarioMeta?.remainsTaken ?? '')
+  const pool = REMAINS.slice(taken ? 0 : next).filter((c) => !taken.split(',').includes(c))
+  const [pick, picked] = pool.length ? nextInt(state.rng, pool.length) : [0, state.rng]
+  const code = pool[pick]
   const top = state.encounterDeck.slice(0, 2)
-  const [stack, rng] = shuffle([...(code ? [remainsCard(code)] : []), ...top], state.rng)
+  const [stack, rng] = shuffle([...(code ? [remainsCard(code)] : []), ...top], picked)
   return push(
     updateBeneath(
       withMeta(
         { ...state, rng, encounterDeck: state.encounterDeck.slice(2) },
-        code ? { remainsDealt: next + 1 } : {},
+        code
+          ? { remainsDealt: next + 1, remainsTaken: [...(taken ? [taken] : []), code].join(',') }
+          : {},
       ),
       location,
       [...(state.locations[location]?.beneath ?? []), ...stack],
@@ -1268,6 +1286,8 @@ export function heathSpecific(
 ): GameState {
   const investigator = String(data.investigator ?? '')
   switch (key) {
+    case 'removeDiscarded':
+      return removeDiscarded(state, String(data.code))
     case 'warrens':
       return warrens(state)
     case 'dealBeneath': {

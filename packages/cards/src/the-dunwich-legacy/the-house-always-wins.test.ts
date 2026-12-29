@@ -408,7 +408,7 @@ describe('Clover Club encounters and story allies', () => {
   })
   it('Lupine Thrall uses all farthest locations, including occupied ones', () => {
     const s = game()
-    expect(enemyBehavior(H.lupine)!.spawn!(s, 'a').sort()).toEqual([H.bar, H.cardroom].sort())
+    expect(enemyBehavior(H.lupine)!.spawn!(s, 'a')!.sort()).toEqual([H.bar, H.cardroom].sort())
   })
   it.each([
     ['01016', 2],

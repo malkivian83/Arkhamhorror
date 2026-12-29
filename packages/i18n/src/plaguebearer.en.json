@@ -10,7 +10,7 @@
     "death-at-sundown": "Death at Sundown",
     "the-midnight-hour": "The Midnight Hour"
   },
-  "description": "Fanmade campaign by Walker Graves. The first scenario, Late Risers, is playable; later scenarios are pending.",
+  "description": "Fanmade campaign by Walker Graves. All nine scenarios are playable.",
   "story": {
     "introTitle": "Late Risers",
     "intro": "After your stay in St. Mary’s Hospital, you awaken in a morgue beneath a mysterious facility. Green gas seeps under a barricaded door. Your possessions lie nearby. Find a way out.\nCampaign by Walker Graves (Dr Jack Science); Spanish translation by Los Archivos de Arkham.",
@@ -32,7 +32,7 @@
       "introTitle": "Night on the Town",
       "intro": "7:21 PM\n\nHibbs stares as you wolf down a plate of greasy breakfast food. The burly man takes a moment, then speaks:\n\n“It started about three days back. These strange fogs started rolling through town. Arkham being what it is, most people just assumed something had gone wrong at a factory downriver and went about their business. But then folks started getting sick. Gave folks weird rashes, some sort of disgusting skin thing. Folks by then were starting to get a bit wary, but business kept up.\n\nThen, yesterday, Doc Pickman wandered into Providence Square with a deer’s head fused to his neck. Both heads were screaming. Government types showed up to put a stop to it, but the word was out. By the time we realized the mists were spreading from folks who were badly infected, the suits had already let a lot of troops get too close. Now there’s a bunch of those things wandering around town. Attacking people. And even more of that terrible miasma.\n\nThe word on the street is to hole up somewhere safe tonight. Lots of folks practically live here at my roadhouse, so I thought I’d open up and let ’em gather. Honestly, though, I’m worried how much we’ll be able to defend the place.” Hibbs quiets for a beat, thinking.\n\n“You seem like hardy people, friend. If you’re really concerned about the monsters, best thing you can do is help get folks safe. Arkham’s full of places where people might be holing up. If you could round people up and help to shore up some safe havens… well, tomorrow, I’m sure there’ll be plenty of folks happy to help you figure out your memory lapse.”",
       "setupTitle": "Setup · Night on the Town",
-      "setup": "Gather Night on the Town, the eight Fallen Arkham locations and three Grinning Victims, Haze of Miasma, Ancient Evils and only three Hunting Shadows from The Midnight Masks. Set story assets aside. Put Hibbs Roadhouse, General Store, Orne Library and Bank of Arkham into play, plus one random location from Docks/Advertiser and one from Boarding House/Magick Shoppe (Spanish guide). Start at Hibbs Roadhouse and put four fixed clues on each of the six locations. One of the other two locations is infected at random.\n\nDefend uses the citizen’s numeric value without committed cards or player-card increases, except for Hibbs’s printed permission. Investigators at the testing investigator’s location may place their clues on that location to reduce the difficulty.",
+      "setup": "Gather Night on the Town, the eight Fallen Arkham locations and three Grinning Victims, Haze of Miasma, Ancient Evils and only three Hunting Shadows from The Midnight Masks. Set story assets aside. Put Hibbs Roadhouse, General Store, Orne Library and Bank of Arkham into play, plus your choice of Docks or Advertiser and your choice of Boarding House or Magick Shoppe. Start at Hibbs Roadhouse and put four fixed clues on each of the six locations. One of the other two locations is infected at random.\n\nDefend uses the citizen’s numeric value without committed cards or player-card increases, except for Hibbs’s printed permission. Investigators at the testing investigator’s location may place their clues on that location to reduce the difficulty.",
       "resolution1Title": "Resolution 1",
       "resolution1": "Things are getting bad out there. You had hoped that your experiences in the facility were exceptional, but it seems as though all of Arkham is swiftly moving in the same direction. It’s possible that no matter what action you take to keep people safe, it won’t be enough against the spreading tide of miasmic corruption.\n\nUnless, of course, you can cut it off at the source. Find where this evil spreads from and stop it. The strange disease-ridden monster that appeared by the general store leaves you thinking — perhaps there’s something around there that serves as the source of it all…",
       "resolution2Title": "Resolution 2",
@@ -636,6 +636,9 @@
     }
   },
   "prompt": {
+    "night": {
+      "pair": "Choose which of these locations enters play"
+    },
     "omega": "Lab Omega: damage or Terror?",
     "another": "Resist the Miasma",
     "delta": "Open the hidden passage?",
@@ -656,6 +659,7 @@
       "west": "Who adds Herbert West to their deck?"
     },
     "chorus": {
+      "attach": "Choose the asset it attaches to",
       "bankrupture": "Bankrupture: how many resources do you spend?",
       "boneDry": "Bone Dry: choose",
       "hibbs": "Hibbs: choose",

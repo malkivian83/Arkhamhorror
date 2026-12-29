@@ -30,7 +30,18 @@ import {
 import { AGENTS_OF_YOG } from '../the-dunwich-legacy/remaining-encounters'
 import { copies, effectTest, endScenario, recordNote } from '../scenario-helpers'
 import { PLAGUEBEARER_CHAOS_BAGS } from './campaign'
-import { C, ask, bloodInVeins, chooseLocation, damage, lead, on, run, specific } from './helpers'
+import {
+  C,
+  ask,
+  bloodInVeins,
+  chooseLocation,
+  damage,
+  lead,
+  on,
+  run,
+  specific,
+  tenuousLeaves,
+} from './helpers'
 import { panicked, supplicant, treacheries, troubleshooter } from './data'
 import { D } from './dawn-data'
 import { historyLesson } from './history-lesson'
@@ -1512,6 +1523,7 @@ registerScenario({
   simultaneousAssetAssignment: true,
   sequentialEnemyMovement: true,
   specific: (s, key, data) => run(s, key, data),
+  assetLeavesPlay: tenuousLeaves,
   enemyWouldBeDefeated: westInstead,
   connections: noonConnections,
   canEnter: noonCanEnter,

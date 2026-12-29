@@ -20,6 +20,7 @@ import {
   movable,
   RAIL,
   railsOf,
+  wildRides,
 } from './written-in-rock-act2'
 
 const players = ['a', 'b']
@@ -325,5 +326,19 @@ describe('Escrito en la roca: Puente, Bestia y los Atwood', () => {
     const used = ability.then.reduce((s, m) => dispatch(s, m), table as GameState)
     expect(used.enemies.beast!.exhausted).toBe(true)
     expect(dispatch(used, { type: 'ReadyAll' }).enemies.beast!.exhausted).toBe(true)
+  })
+})
+
+describe('Escrito en la roca: Trayecto salvaje', () => {
+  it('se resuelven todas las copias en juego, no solo la primera', () => {
+    const ride = (id: string, investigator: string) => ({
+      id,
+      code: RAIL.wildRide,
+      placement: { type: 'threatArea', investigator },
+    })
+    const s = { ...actTwo(), treacheries: { x: ride('x', 'a'), y: ride('y', 'b') } }
+    const messages = wildRides(s as never)
+    expect(messages.filter((m) => m.type === 'DiscardTreachery')).toHaveLength(2)
+    expect(messages.flatMap((m) => (m.type === 'Ask' ? [m.investigator] : []))).toEqual(['a', 'b'])
   })
 })

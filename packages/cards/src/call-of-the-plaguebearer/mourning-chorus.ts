@@ -1,4 +1,5 @@
 import {
+  type Asset,
   activeInvestigators,
   distancesFrom,
   getInvestigator,
@@ -672,9 +673,30 @@ registerTreachery({
       ? [{ type: 'DrawEncounterCard', investigator: t.by }]
       : [],
 })
+/** One option resolves at once; with several, that investigator chooses. */
+const pickOne = <T>(
+  by: string,
+  prompt: string,
+  options: T[],
+  label: (option: T) => { label: string; params: Record<string, string> },
+  then: (option: T) => Message,
+): Message[] =>
+  options.length <= 1
+    ? options.map(then)
+    : [
+        {
+          type: 'Ask',
+          investigator: by,
+          question: {
+            kind: 'chooseOne',
+            prompt,
+            choices: options.map((o) => ({ ...label(o), then: [then(o)] })),
+          },
+        },
+      ]
 registerTreachery({
   code: K.coral,
-  revelation: (s, _by, self) => {
+  revelation: (s, by, self) => {
     const taken = new Set(
       Object.values(s.treacheries)
         .filter((t) => t.code === K.coral && t.placement.type === 'location')
@@ -682,16 +704,17 @@ registerTreachery({
     )
     const options = Object.values(s.locations).filter((l) => !taken.has(l.id))
     const most = Math.max(-1, ...options.map((l) => l.clues))
-    const target = options.find((l) => l.clues === most)
-    return target
-      ? [
-          {
-            type: 'PlaceTreachery',
-            treachery: self.id,
-            placement: { type: 'location', location: target.id },
-          },
-        ]
-      : []
+    return pickOne(
+      by,
+      'prompt.chooseLocation',
+      options.filter((l) => l.clues === most),
+      (l) => ({ label: 'choice.location', params: { location: l.name } }),
+      (l) => ({
+        type: 'PlaceTreachery',
+        treachery: self.id,
+        placement: { type: 'location', location: l.id },
+      }),
+    )
   },
   forced: (s, t, self) => {
     if (self.placement.type !== 'location') return []
@@ -866,6 +889,12 @@ registerTreachery({
     ]
   },
 })
+/** Committing one or more skill cards to the same test is a single trigger. */
+const firstSkillCommit = (s: GameState, by: string, group: number) => {
+  const mine = (s.skillTest?.committed ?? []).filter((c) => c.by === by)
+  const isSkill = (c: { code: string }) => playerCardDef(c.code)?.type === 'skill'
+  return !mine.slice(0, -group).some(isSkill) && mine.slice(-group).some(isSkill)
+}
 registerTreachery({
   code: T.worked,
   revelation: (_s, by, self) => [
@@ -875,7 +904,7 @@ registerTreachery({
     t.type === 'afterCommit' &&
     self.placement.type === 'threatArea' &&
     t.by === self.placement.investigator &&
-    playerCardDef(s.skillTest?.committed.at(-1)?.code ?? '')?.type === 'skill'
+    firstSkillCommit(s, t.by, t.groupSize ?? 1)
       ? [specific('chorus.worked', { investigator: t.by })]
       : [],
   abilities: (s, self, by) =>
@@ -932,6 +961,14 @@ on('chorus.attach', (s, d) => {
     },
   )
 })
+const pickAsset = (by: string, assets: Asset[], treachery: string): Message[] =>
+  pickOne(
+    by,
+    'prompt.plaguebearer.chorus.attach',
+    assets,
+    (a) => ({ label: 'choice.card', params: { card: playerCardDef(a.code)?.name ?? a.code } }),
+    (a) => attachTo(treachery, a.id),
+  )
 const attachedAsset = (s: GameState, id: string) => {
   const asset = s.scenarioMeta?.[`chorus:on:${id}`]
   return asset ? s.assets[String(asset)] : undefined
@@ -941,7 +978,7 @@ registerTreachery({
   revelation: (s, by, self) => {
     const options = ownedAssets(s, by).filter((a) => !isPermanentAsset(a.code))
     return options.length
-      ? [attachTo(self.id, options[0]!.id)]
+      ? pickAsset(by, options, self.id)
       : [{ type: 'DrawEncounterCard', investigator: by }]
   },
   abilities: (s, self, by) =>
@@ -973,7 +1010,7 @@ registerTreachery({
   revelation: (s, by, self) => {
     const allies = ownedAssets(s, by).filter((a) => playerCardDef(a.code)?.slots?.includes('ally'))
     return allies.length
-      ? [attachTo(self.id, allies[0]!.id)]
+      ? pickAsset(by, allies, self.id)
       : [{ type: 'DrawEncounterCard', investigator: by }]
   },
   blanksAsset: (s, self, asset) => attachedAsset(s, self.id)?.id === asset.id,

@@ -1291,7 +1291,9 @@ registerScenario({
             },
           ]
         : []),
-      ...(marquez?.owner === by && !meta(state, 'codex:theta')
+      ...(marquez?.owner === by &&
+      trigger.location === here(state, by) &&
+      !meta(state, 'codex:theta')
         ? [
             {
               key: 'night:theta',

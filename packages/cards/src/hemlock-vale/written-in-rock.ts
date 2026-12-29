@@ -34,6 +34,7 @@ import { hemlockValeChaosBag } from './chaos-bag'
 import {
   crystalParasite,
   crystalParasiteFight,
+  removeDiscarded,
   daySetDeck,
   empyreanNight,
   empyreanTest,
@@ -170,7 +171,7 @@ for (const id of [ROCK.dryBurrow]) {
 registerLocation({
   code: ROCK.alkalineForest,
   // Obligado: después de revelarlo, 1 de horror directo o descarta 2 cartas al azar.
-  forced: (_state, trigger, self) =>
+  forced: (state, trigger, self) =>
     trigger.type === 'afterRevealLocation' && trigger.location === self.id && trigger.investigator
       ? [
           ask(trigger.investigator, 'prompt.chooseEffect', [
@@ -186,12 +187,20 @@ registerLocation({
                 },
               ],
             },
-            {
-              label: 'choice.hemlockVale.discardRandomTwo',
-              then: [
-                { type: 'DiscardRandomFromHand', investigator: trigger.investigator, amount: 2 },
-              ],
-            },
+            ...(getInvestigator(state, trigger.investigator).hand.length
+              ? [
+                  {
+                    label: 'choice.hemlockVale.discardRandomTwo',
+                    then: [
+                      {
+                        type: 'DiscardRandomFromHand',
+                        investigator: trigger.investigator,
+                        amount: 2,
+                      } as Message,
+                    ],
+                  },
+                ]
+              : []),
           ]),
         ]
       : [],
@@ -567,14 +576,8 @@ registerScenario({
             Object.entries(state.locations).map(([id, l]) => [id, { ...l, resources: 1 }]),
           ),
         }
-      case 'removeDiscarded': {
-        const index = state.encounterDiscard.map((c) => c.code).lastIndexOf(String(data.code))
-        if (index < 0) return state
-        return {
-          ...state,
-          encounterDiscard: state.encounterDiscard.filter((_, i) => i !== index),
-        }
-      }
+      case 'removeDiscarded':
+        return removeDiscarded(state, String(data.code))
       case 'empyreanNight':
         return push(state, ...empyreanNight(state, String(data.investigator)))
       case 'empyreanTest':

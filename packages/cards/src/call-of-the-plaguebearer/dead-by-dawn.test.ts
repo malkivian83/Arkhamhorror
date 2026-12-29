@@ -1,4 +1,5 @@
 import {
+  agendaBehavior,
   applyInput,
   availableAbilities,
   dispatch,
@@ -283,3 +284,37 @@ it.each(['dead-by-dawn', 'death-at-sundown'])(
     expect(options.map((o) => o.label)).toContain('ability.plaguebearer.evidenceAuto')
   },
 )
+
+describe('Muerte al amanecer: capacidades propias y Alianzas frágiles', () => {
+  it('en Vuelve a por más, La fuerza de la carne sigue curando a su enemigo', () => {
+    const base = advanceFirstAct(dawnGame())
+    const target = Object.values(base.enemies).find((e) => e.traits?.includes('Re-Animated'))!
+    const s = {
+      ...base,
+      enemies: { ...base.enemies, [target.id]: { ...target, damageTaken: 3 } },
+      treacheries: {
+        f: {
+          id: 'f',
+          code: D.flesh,
+          name: 'x',
+          placement: { type: 'enemy', enemy: target.id },
+        },
+      },
+    } as unknown as GameState
+    const self = {} as never
+    const ends = agendaBehavior(D.backForMore)!.forced!(s, { type: 'roundEnds' }, self)
+    expect(ends).toEqual([{ type: 'HealEnemy', enemy: target.id, amount: 1 }])
+  })
+  it('el apoyo de Alianzas frágiles se retira de la partida en vez de descartarse', () => {
+    let s = emit(dawnGame(), {
+      type: 'PutAssetIntoPlay',
+      investigator: 'a',
+      code: N.hibbs,
+      noSlot: true,
+    })
+    const asset = Object.values(s.assets).find((a) => a.code === N.hibbs)!
+    s = emit(s, { type: 'DiscardAsset', asset: asset.id })
+    expect(s.assets[asset.id]).toBeUndefined()
+    expect(getInvestigator(s, 'a').discard).not.toContain(N.hibbs)
+  })
+})

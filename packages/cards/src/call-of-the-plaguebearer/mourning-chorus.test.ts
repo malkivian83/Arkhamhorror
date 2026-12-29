@@ -6,6 +6,7 @@ import {
   dispatch,
   emptyCampaignLog,
   scenarioBehavior,
+  treacheryBehavior,
   type CampaignLog,
   type GameState,
 } from '@lcg/engine'
@@ -342,4 +343,33 @@ describe('Cantos fúnebres · cartas de Arkham caído', () => {
     expect(s.encounterDiscard).toHaveLength(before)
     expect(s.scenarioDecks!.chorusDiscard).toEqual(expect.arrayContaining(gone.map((e) => e.code)))
   })
+})
+
+it('Trabajo excesivo se activa una vez aunque se asignen varias habilidades', () => {
+  const s = chorusGame()
+  const fires = (committed: string[], groupSize = 1) =>
+    treacheryBehavior(T.worked)!.forced!(
+      {
+        ...s,
+        skillTest: { committed: committed.map((code) => ({ code, by: 'a' })) },
+      } as never,
+      { type: 'afterCommit', by: 'a', tester: 'a', groupSize },
+      { id: 'w', code: T.worked, placement: { type: 'threatArea', investigator: 'a' } } as never,
+    ).length
+  expect(fires(['01089'])).toBe(1)
+  expect(fires(['01089', '01090'])).toBe(0)
+  expect(fires(['01089', '01090'], 2)).toBe(1)
+  expect(fires(['01086'])).toBe(0)
+})
+it('Miasma coral: si hay empate a pistas, se elige el Lugar', () => {
+  const s = chorusGame()
+  const tied = {
+    ...s,
+    treacheries: {},
+    locations: Object.fromEntries(
+      Object.entries(s.locations).map(([id, l]) => [id, { ...l, clues: 1 }]),
+    ),
+  }
+  const [message] = treacheryBehavior(K.coral)!.revelation!(tied, 'a', { id: 'c' } as never)!
+  expect(message).toMatchObject({ type: 'Ask', investigator: 'a' })
 })

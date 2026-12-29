@@ -357,6 +357,8 @@ export interface TreacheryBehavior {
    * hecho?). `null` si no puede pagarlo.
    */
   parleyCost?: (state: GameState, investigator: InvestigatorId) => Message[] | null
+  /** In play next to the agenda: additional actions each investigator spends to parley. */
+  parleyActions?: number
   /** Habilidades forzadas mientras está en juego. */
   forced?: (state: GameState, trigger: Trigger, self: Treachery) => Message[]
   abilities?: AbilitiesFn<Treachery>
@@ -502,7 +504,7 @@ export interface EnemyBehavior {
    * Instrucción de aparición variable ("Lugar más cercano con…"): localizaciones
    * posibles para el investigador que lo roba. Vacío: no puede aparecer y se descarta.
    */
-  spawn?: (state: GameState, investigator: InvestigatorId) => LocationId[]
+  spawn?: (state: GameState, investigator: InvestigatorId) => LocationId[] | null
   /** Gana Oleada (Clientas del hotel con el Director en juego). */
   surge?: (state: GameState) => boolean
   /** Cuando fuese a recibir daño: el daño que recibe en realidad y efectos añadidos. */
@@ -511,6 +513,8 @@ export interface EnemyBehavior {
     self: Enemy,
     amount: number,
     source: DamageSource,
+    /** Investigator who deals the damage, if any. */
+    by?: InvestigatorId,
   ) => { amount: number; then?: Message[] }
   /** Los investigadores de su Lugar no pueden descubrir ni tomar el control de pistas. */
   blocksCluesHere?: boolean

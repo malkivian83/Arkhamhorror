@@ -30,6 +30,7 @@ import { VALE, valeDayLocations } from './vale-locations'
 import {
   codexKey,
   codexResolved,
+  registerCodexGate,
   DAY_ONE_SCENARIOS,
   keepAsset,
   moveAnywhere,
@@ -381,6 +382,8 @@ function dawnCodex(state: GameState, n: number, investigator: InvestigatorId): M
           xp(),
         ]
       return [
+        // Después solo puede volver a activarlo quien esté «realizando un recado».
+        setMeta('tadsVisited', 1),
         ...read(state, 'tads'),
         ...(getInvestigator(state, investigator).resources >= 3
           ? [
@@ -467,8 +470,20 @@ export function removeStoryAsset(
   if (!log || !record) return state
   const index = record.storyAssets.indexOf(code)
   if (index < 0) return state
-  return {
+  const without = (cards: string[]) => {
+    const at = cards.indexOf(code)
+    return at < 0 ? cards : cards.filter((_, n) => n !== at)
+  }
+  const owned = Object.values(state.assets).find((a) => a.owner === investigator && a.code === code)
+  // La copia sale también de la partida en curso, esté donde esté.
+  const zone = (['deck', 'hand', 'discard'] as const).find((z) =>
+    getInvestigator(state, investigator)[z].includes(code),
+  )
+  const next: GameState = {
     ...state,
+    investigators: state.investigators.map((i) =>
+      i.id === investigator && !owned && zone ? { ...i, [zone]: without(i[zone]) } : i,
+    ),
     campaignLog: {
       ...log,
       investigators: {
@@ -480,6 +495,7 @@ export function removeStoryAsset(
       },
     },
   }
+  return owned ? push(next, { type: 'RemoveAssetFromGame', asset: owned.id }) : next
 }
 
 /** Escenarios de exploración sin tachar para el Día 2. */
@@ -532,6 +548,12 @@ registerAct({ code: DAWN.dawnOfTheSecondDay })
 const actInPlay = (state: GameState) => state.acts[state.actIndex]?.code === DAWN.dawnOfTheSecondDay
 const agendaInPlay = (state: GameState) =>
   state.agendas[state.agendaIndex]?.code === DAWN.darkClouds
+
+registerCodexGate(
+  DAWN_SECOND_DAY,
+  (state, n, investigator) =>
+    n !== 14 || !meta(state, 'tadsVisited') || !!meta(state, `errand:${investigator}`),
+)
 
 registerScenario({
   id: DAWN_SECOND_DAY,

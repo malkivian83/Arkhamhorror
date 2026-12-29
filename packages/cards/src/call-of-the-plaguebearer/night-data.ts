@@ -60,7 +60,7 @@ export const TOWN = [
     stable: '78091',
     ruin: '78278',
     npc: '78034',
-    name: 'Hibbs Roadhouse',
+    name: 'Hibb’s Roadhouse',
     shroud: 3,
     symbol: 'diamond',
     connects: ['triangle', 'plus', 'squiggle', 'heart'],
@@ -157,7 +157,12 @@ export const nightTreacheries = [
   ...spreadingCodes.map((code, index) =>
     treachery({
       code,
-      name: ['Cackling Miasma', 'Echoing Miasma', 'Hissing Miasma', 'Whispering Miasma'][index]!,
+      name: [
+        'Spreading Miasma (Cackling)',
+        'Spreading Miasma (Echoing)',
+        'Spreading Miasma (Hissing)',
+        'Spreading Miasma (Chanting)',
+      ][index]!,
       traits: ['Miasma'],
       keywords: [],
     }),
@@ -204,7 +209,7 @@ export const grinningVictim = enemy({
 })
 export const abhorrentPustule = enemy({
   code: N.pustule,
-  name: 'Abhorrent Pustule',
+  name: 'Hateful Pustule',
   traits: ['Monster', 'Infected', 'Elite'],
   fight: 3,
   health: 4,

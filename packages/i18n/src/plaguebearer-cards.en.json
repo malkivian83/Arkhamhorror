@@ -2,44 +2,50 @@
   "78001": {
     "name": "Late Risers",
     "typeCode": "scenario",
-    "text": "[skull]: −X, your distance to Lab Omega\n[cultist]: −3; on success you may remove a barricade from a connected location\n[tablet]: −2; on failure move one location toward Lab Omega.",
-    "backText": "[skull]: −X, twice your distance to Lab Omega\n[cultist]: −6; on success you may remove a barricade from a connected location\n[tablet]: −3; after this test ends, move one location toward Lab Omega."
+    "text": "[skull]: –X. X is your distance from Lab Omega. (Lab Omega is 0, Morgue is 1…)\n[cultist]: –3. If you succeed, you may remove a barricade from an adjacent location.\n[tablet]: –2. If you fail, move one location towards Lab Omega.",
+    "backText": "[skull]: –X. X is twice your distance from Lab Omega. (Lab Omega is 0, Morgue is 2…)\n[cultist]: –6. If you succeed, you may remove a barricade from an adjacent location.\n[tablet]: –3. After this test resolves, move one location towards Lab Omega."
   },
   "78002": {
     "name": "Blocked In",
     "typeCode": "agenda",
-    "text": "At round end, at Lab Omega discard each Terror in your threat area and take 1 horror for each.",
-    "backText": "Discard all Mindless Thralls in play. If Lab Omega is unrevealed, remove its barricades and reveal it. Shuffle the encounter discard and set-aside Agency Troubleshooters into the encounter deck. Each investigator tests willpower (3); on failure move to Lab Omega."
+    "text": "Forced – At the end of the round, if you are at Lab Omega: Discard each Terror in your threat area and take 1 horror for each card discarded this way.",
+    "backText": "Discard each copy of Mindless Thrall from play.\nIf Lab Omega is unrevealed, discard all barricades from it and reveal it.\nShuffle each set-aside Agency Troubleshooter into the encounter deck, along with the encounter discard pile.\nIn player order, each investigator tests [willpower] (3). Each investigator who fails moves directly to Lab Omega.",
+    "backName": "Momentary Lapse"
   },
   "78003": {
     "name": "Frantic Search",
     "typeCode": "agenda",
-    "text": "At round end, at Lab Omega discard each Terror in your threat area and take 1 horror for each.",
-    "backText": "Discard all Mindless Thralls in play. Search the encounter deck and discard for an Agency Troubleshooter and a Mindless Thrall; spawn them at The Tunnel and Lab Omega respectively. Each investigator tests willpower (3); on failure move to Lab Omega."
+    "text": "Forced – At the end of the round, if you are at Lab Omega: Discard each Terror in your threat area and take 1 horror for each card discarded this way.",
+    "backText": "Discard each copy of Mindless Thrall from play.\nSearch the encounter deck and discard pile for a copy of Agency Troubleshooter and Mindless Thrall. Spawn the Mindless Thrall at Lab Omega and the Agency Troubleshooter at The Tunnel.\nIn player order, each investigator tests [willpower] (3). Each investigator who fails moves directly to Lab Omega.",
+    "backName": "Foes on Both Sides"
   },
   "78004": {
     "name": "There’s No Way Out",
     "typeCode": "agenda",
-    "text": "At round end, at Lab Omega discard each Terror in your threat area and take 1 horror for each.",
-    "backText": "Each undefeated investigator suffers 1 physical trauma. Resolve resolution 1."
+    "text": "Forced – At the end of the round, if you are at Lab Omega: Discard each Terror in your threat area and take 1 horror for each card discarded this way.",
+    "backText": "Each undefeated investigator is defeated and suffers one physical trauma.",
+    "backName": "Overwhelming Vapors"
   },
   "78005": {
     "name": "No Better Ideas",
     "typeCode": "act",
-    "text": "You cannot enter locations with barricades. [action]: investigators here spend up to 2 clues to remove that many barricades from a connected location. Objective: enter Lab Omega.",
-    "backText": "Put Central Lobby, Lab Alpha, Lab Delta and The Tunnel into play with their printed barricades. Shuffle the set-aside Twisted Supplicants into the encounter deck."
+    "text": "Investigators may not enter locations with any Barricades on them.\n[action]: Spend up to two clues from investigators at your location. Remove that many barricades from an adjacent location.\nObjective – When an investigator enters Lab Omega, advance.",
+    "backText": "Put the set-aside Central Lobby, Lab Alpha, Lab Delta, and The Tunnel locations into play. Place barricades on each of these locations up to their barricade value. (Note: These locations have differing amounts of barricades)\nShuffle each set-aside Twisted Supplicant into the encounter deck.",
+    "backName": "Emerald Haze"
   },
   "78006": {
-    "name": "Climb the Barricades",
+    "name": "Bring Down The Mountain",
     "typeCode": "act",
-    "text": "You cannot enter locations with barricades. [action]: investigators here spend up to 2 clues to remove that many barricades from a connected location. Objective: enter The Tunnel.",
-    "backText": "Put Narrow Stair into play. Spawn First Among Many at the Morgue and Greyson at The Tunnel. If you entered from Torn Hallway, Greyson enters exhausted; otherwise record that you triggered the facility alarm."
+    "text": "Investigators may not enter locations with any Barricades on them.\n[action]: Spend up to two clues from investigators at your location. Remove that many barricades from an adjacent location.\nObjective – When an investigator enters The Tunnel, advance.",
+    "backText": "If The Tunnel was entered from the Ripped Hallway:\nSpawn the set-aside First Among Many in the Morgue.\nSpawn the set-aside Agent Greyson in The Tunnel, exhausted.\nPut the set-aside Narrow Stair into play, unrevealed.\nIf The Tunnel was entered from the Central Lobby:\nRecord in your Campaign Guide that you tripped the Facility alarms.\nSpawn the set-aside First Among Many in the Morgue.\nSpawn the set-aside Agent Greyson in The Tunnel.\nPut the set-aside Narrow Stair into play, unrevealed.",
+    "backName": "The Last Line of Defense"
   },
   "78007": {
     "name": "Scylla and Charybdis",
     "typeCode": "act",
-    "text": "You cannot enter locations with barricades. [action]: investigators here spend up to 2 clues to remove that many barricades from a connected location. Objective: advance when an Elite enemy enters the victory display.",
-    "backText": "If Greyson is in the victory display, resolve resolution 2. Otherwise resolve resolution 3."
+    "text": "Investigators may not enter locations with any Barricades on them.\n[action]: Spend up to two clues from investigators at your location. Remove that many barricades from an adjacent location.\nObjective – After an Elite enemy is placed in the victory display, immediately advance.",
+    "backText": "If Agent Greyson is in the Victory Display: (→R2)\nOtherwise: (→R3)",
+    "backName": "Violent Escape"
   },
   "78008": {
     "name": "Morgue",
@@ -51,213 +57,268 @@
   "78009": {
     "name": "Lab Omega",
     "typeCode": "location",
-    "text": "Miasma. Barricade (1 per investigator). At the start of your turn here, take 1 damage or discard until a Terror treachery and draw it. Victory 1."
+    "text": "Forced – At the start of your turn, if you are in Lab Omega: Either take 1 damage, or discard cards from the top of the encounter deck until a Terror treachery is discarded, then draw that card.\nVictory 1.",
+    "traits": "Miasma. Agency. Omega"
   },
   "78010": {
     "name": "Central Lobby",
     "typeCode": "location",
-    "text": "Enemies here get −1 fight and −1 evade, to a minimum of 1."
+    "text": "Each enemy at this location gets -1 fight and -1 evade (to a minimum of 1).",
+    "traits": "Agency"
   },
   "78011": {
     "name": "Lab Alpha",
     "typeCode": "location",
-    "text": "Barricade (1 per investigator). [action]: Investigate with combat instead of intellect. On success search the top 9 cards of your deck for an event and draw it; remember that you put out a fire. Group limit once per game. Victory 1."
+    "text": "[action]: Investigate. This investigation uses [combat] instead of [intellect]. If you succeed, search the top 9 cards of your deck for an event and draw it. Remember that you have “put out a fire” (Group limit one success per game).\nVictory 1.",
+    "traits": "Agency. Alpha"
   },
   "78012": {
     "name": "Lab Delta",
     "typeCode": "location",
-    "text": "Barricade (1 per investigator). When you investigate, you may increase shroud by 4 for this investigation. On success, investigators here may spend 3 clues per investigator to put Torn Hallway into play. Victory 1."
+    "text": "[reaction] When you investigate this location: Increase its shroud level by 4. If you succeed, investigators at this location may spend 3[per_investigator] clues, as a group, to put the set-aside Ripped Hallway location into play.\nVictory 1.",
+    "traits": "Agency. Delta"
   },
   "78013": {
     "name": "The Tunnel",
     "typeCode": "location",
-    "text": "Safe. Barricade (3 per investigator). After you evade an enemy here, if there are no ready enemies here, you may immediately move to a connected location."
+    "text": "[reaction] After you evade an enemy at The Tunnel, if there are no ready enemies at The Tunnel: You may immediately move to a connected location.",
+    "traits": "Stable. Agency"
   },
   "78014": {
     "name": "Narrow Stair",
     "typeCode": "location",
-    "text": "If there are no clues here, gain: [action], return all your clues to the pool: Resign. Victory 2."
+    "text": "While there are no clues on Narrow Stair, it gains “[action] Return all clues you control to the token bank: Resign. You throw open the hatch to god knows where.”\nVictory 2.",
+    "traits": "Agency"
   },
   "78015": {
-    "name": "Torn Hallway",
+    "name": "Ripped Hallway",
     "typeCode": "location",
-    "text": "[action], spend 1 clue: Remove up to 3 barricades from The Tunnel. [action][action]: Take control of the set-aside Suspicious Briefcase. Victory 1."
+    "text": "[action] Spend 1 clue: Remove up to three Barricades from The Tunnel.\n[action][action]: Take control of the set-aside “Suspicious Briefcase” asset.\nVictory 1.",
+    "traits": "Agency"
   },
   "78016": {
     "name": "Agent Greyson",
     "typeCode": "enemy",
-    "text": "Alert. Retaliate. [action]: Parley, test intellect (4); on success automatically evade Greyson. While ready, investigators and enemies at her location cannot move or be moved. Victory 2."
+    "text": "Alert. Retaliate.\n[action]: Parley. Test [intellect] (4) to plead with Agent Greyson. If you succeed, automatically evade Agent Greyson.\nWhile Agent Greyson is ready, investigators and enemies at her location cannot move or be moved.\nVictory 2.",
+    "subname": "Hold the Line",
+    "traits": "Humanoid. Agency. Elite"
   },
   "78017": {
     "name": "Suspicious Briefcase",
     "typeCode": "asset",
-    "text": "[free], exhaust and reveal a chaos token: Gain 3 resources. If skull, cultist or tablet, flip and resolve the story. Forced: exile this if it would leave play or you are defeated.",
-    "backText": "Record that this investigator imbibed a cardinal reagent. Set the briefcase aside; another investigator who has not imbibed a reagent may take it and put it into play."
+    "text": "[free] Exhaust Suspicious Briefcase and reveal a random token from the chaos bag: Gain 3 Resources. If you revealed a [skull], [cultist], or [tablet], flip this card over and resolve its story text.\nForced – If Suspicious Briefcase would leave play or you would be defeated: Exile Suspicious Briefcase.",
+    "backText": "Record that this investigator imbibed a cardinal reagent. Set the briefcase aside; another investigator who has not imbibed a reagent may take it and put it into play.",
+    "traits": "Item. Tool"
   },
   "78018": {
     "name": "First Among Many",
     "typeCode": "enemy",
-    "text": "Hunter. Massive. Prey: most Terror treacheries. After you deal damage to this enemy while you are at a Miasma location, take 1 horror. Victory 2."
+    "text": "Hunter. Massive.\nPrey – Most Terror treacheries.\nForced – After you deal damage to First Among Many, if you are at a Miasma location: take one horror.\nVictory 2.",
+    "subname": "Two Heads Are Better",
+    "traits": "Humanoid. Infected. Monster. Elite"
   },
   "78019": {
     "name": "Night on the Town",
     "typeCode": "scenario",
-    "text": "[skull]: −X. X is the number of locations with Survivors.\n[cultist]: −4. If you succeed, draw 1 card and gain 1 resource.\n[tablet]: −3. If you fail, draw the topmost Miasma treachery in the encounter discard pile.",
-    "backText": "[skull]: −X. X is the number of locations with Ruins or Survivors.\n[cultist]: −6. If you succeed, draw 1 card and gain 1 resource.\n[tablet]: −3. Draw the topmost Miasma treachery in the encounter discard pile."
+    "text": "[skull]: -X. X is the number of locations with Survivors.\n[cultist]: -4. If you succeed, draw 1 card and gain 1 resource.\n[tablet]: -3. If you fail, draw the topmost Miasma treachery from the discard pile.",
+    "backText": "[skull]: -X. X is the number of locations with a Ruin or Survivors.\n[cultist]: -6. If you succeed, draw 1 card and gain 1 resource.\n[tablet]: -3. Draw the topmost Miasma treachery from the discard pile."
   },
   "78020": {
     "name": "Spreading Uncertainty",
     "typeCode": "agenda",
-    "text": "At the end of the round, at each location with no tokens, reveal it and resolve its Human story as if flipped by the agenda. At each location with attached Miasma, move a clue from the location onto that card.",
-    "backText": "Spawn Abhorrent Pustule at the General Store."
+    "text": "Forced – At the end of the round, for each location:\n◆ If there are no tokens on that location, reveal that location (if unrevealed). Then, flip the Human story asset at that location and resolve its story text.\n◆ If there is a copy of Spreading Miasma attached to that location, move one clue from that location to that Spreading Miasma.\n(Reminder - Clues are tokens.)",
+    "backText": "Spawn Hateful Pustule at the General Store."
   },
   "78021": {
     "name": "Spreading Corruption",
     "typeCode": "agenda",
-    "text": "At the end of the round, at each location with no tokens, reveal it and resolve its Human story as if flipped by the agenda. At each location with attached Miasma, move a clue from the location onto that card.",
-    "backText": "Each investigator is defeated and suffers 1 physical trauma."
+    "text": "Forced – At the end of the round, for each location:\n◆ If there are no tokens on that location, reveal that location (if unrevealed). Then, flip the Human story asset at that location and resolve its story text.\n◆ If there is a copy of Spreading Miasma attached to that location, move one clue from that location to that Spreading Miasma.",
+    "backText": "Each investigator is defeated and takes 1 physical trauma.",
+    "backName": "Choke Point"
   },
   "78022": {
     "name": "Community Service",
     "typeCode": "act",
-    "text": "When an investigator initiates a Defend test at your location, you may place X of your clues on your location to reduce its difficulty by X. [action], if your location has Survivors: Resign. Objective: at the end of the round, advance if each location has Survivors or is a Ruin.",
-    "backText": "All investigators automatically resign."
+    "text": "[reaction] When an investigator at your location initiates a Defend test, place X of your clues on your location: Reduce the difficulty of that test by X.\n[action] If you are at a location with Survivors: Resign. You’ve done all you can.\nObjective – Defend as many locations as you can. At the end of the round, if each location has a Ruin or Survivors, advance.",
+    "backText": "Each investigator automatically resigns.",
+    "backName": "Hunker Down"
   },
   "78023": {
     "name": "Arkham Advertiser",
     "typeCode": "location",
-    "text": "When revealed, put Doyle Jeffries here. After playing an event here, you may draw 1 card and gain 1 resource. Limit once per round.",
-    "backText": "Unrevealed location. Enter it to reveal its other side."
+    "text": "Forced – After Arkham Advertiser is revealed: Put the set-aside Doyle Jeffries asset into play at this location.\n[reaction] After you play an event at this location: Draw 1 card and gain 1 resource. (Limit once per round.)",
+    "backText": "Unrevealed location. Enter it to reveal its other side.",
+    "subname": "Current Events"
   },
   "78024": {
     "name": "Bank of Arkham",
     "typeCode": "location",
-    "text": "When revealed, put The Vice President here. After successfully investigating here, you may gain 2 resources. Limit once per round.",
-    "backText": "Unrevealed location. Enter it to reveal its other side."
+    "text": "Forced – After Bank of Arkham is revealed: Put the set-aside Vice President asset into play at this location.\n[reaction] After you successfully investigate this location: Gain 2 resources. (Limit once per round.)",
+    "backText": "Unrevealed location. Enter it to reveal its other side.",
+    "subname": "Investing in Our Future"
   },
   "78025": {
     "name": "General Store",
     "typeCode": "location",
-    "text": "When revealed, put The Loving Couple here. [free], spend X resources: search the top 2X cards of your deck for an asset and put it into play. Shuffle. Limit once per round.",
-    "backText": "Unrevealed location. Enter it to reveal its other side."
+    "text": "Forced – After General Store is revealed: Put the set-aside Loving Couple asset into play at this location.\n[free] Spend any number of resources: Search the top X cards of your deck for an asset and put it into play, where X is twice the number of resources you spent. Shuffle your deck. (Limit once per round.)",
+    "backText": "Unrevealed location. Enter it to reveal its other side.",
+    "subname": "Anything and Everything"
   },
   "78026": {
-    "name": "Hibbs Roadhouse",
+    "name": "Hibb’s Roadhouse",
     "typeCode": "location",
-    "text": "When revealed, put Hibbs here. After succeeding by 2 or more here, you may heal 1 damage or 1 horror from an investigator here. Limit once per round.",
-    "backText": "Unrevealed location. Enter it to reveal its other side."
+    "text": "Forced – After Hibb’s Roadhouse is revealed: Put the set-aside Hibbs (Easy Speaker) asset into play at this location.\n[reaction] After you succeed at a skill test by 2 or more at this location: Heal 1 damage or 1 horror from an investigator at this location. (Limit once per round.)",
+    "backText": "Unrevealed location. Enter it to reveal its other side.",
+    "subname": "Spirits and Success"
   },
   "78027": {
     "name": "Ma’s Boarding House",
     "typeCode": "location",
-    "text": "When revealed, put Ma Matheson here. [action]: search your deck for an Ally and add it to your hand. Shuffle. Limit once per round.",
-    "backText": "Unrevealed location. Enter it to reveal its other side."
+    "text": "Forced – After Ma’s Boarding House is revealed: Put the set-aside Ma Matheson asset into play at this location.\n[action]: Search your deck for an Ally asset and add it to your hand. Shuffle your deck. (Limit once per round.)",
+    "backText": "Unrevealed location. Enter it to reveal its other side.",
+    "subname": "Friendly Lodgings"
   },
   "78028": {
     "name": "Orne Library",
     "typeCode": "location",
-    "text": "When revealed, put Henry Armitage here. After drawing cards during upkeep, if you have 5 or more cards in hand, draw 1 card.",
-    "backText": "Unrevealed location. Enter it to reveal its other side."
+    "text": "Forced – After Orne Library is revealed: Put the set-aside Henry Armitage asset into play at this location.\n[reaction] After the draw cards step of upkeep, if you have 5 or more cards in hand: Draw 1 card.",
+    "backText": "Unrevealed location. Enter it to reveal its other side.",
+    "subname": "Repository of Knowledge"
   },
   "78029": {
     "name": "River Docks",
     "typeCode": "location",
-    "text": "When revealed, put Abner Weems here. An eligible skill committed here gains: after this test ends, you may draw 1 card. Limit once per round.",
-    "backText": "Unrevealed location. Enter it to reveal its other side."
+    "text": "Forced – After River Docks is revealed: Put the set-aside Abner Weems asset into play at this location.\n[reaction] When you commit an eligible skill card to a skill test at this location: It gains [wild] and the text: “After this test ends, you may draw 1 card.” (Limit once per round.)",
+    "backText": "Unrevealed location. Enter it to reveal its other side.",
+    "subname": "Skilled Labor"
   },
   "78030": {
     "name": "Ye Olde Magick Shoppe",
     "typeCode": "location",
-    "text": "When revealed, put Miriam Beecher here. [action]: draw the top encounter card, then search your deck for a Spell or Relic and put it into play. Shuffle. Limit once per round.",
-    "backText": "Unrevealed location. Enter it to reveal its other side."
+    "text": "Forced – After Ye Olde Magick Shoppe is revealed: Put the set-aside Miriam Beecher asset into play at this location.\n[action]: Draw the top card of the encounter deck. Then, search your deck for a Spell or Relic asset and put it into play. Shuffle your deck. (Limit once per round.)",
+    "backText": "Unrevealed location. Enter it to reveal its other side.",
+    "subname": "Power at a Price"
   },
   "78031": {
     "name": "Abner Weems",
     "typeCode": "asset",
-    "text": "[action] Defend: number of skill cards in your discard pile (1 + 2 per investigator).",
-    "backText": "If defended, place Survivors at its location and add this card to the victory display (Victory 1). If flipped by the agenda, replace its location with its Ruin, discard attached cards and move investigators and enemies there."
+    "text": "[action]: Defend. Number of skills in your discard pile (1+2[per_investigator]). If you succeed, flip this card and resolve its story text.",
+    "backText": "If you flipped this card through its “Defend” effect: Place one resource on River Docks as “Survivors.” Place this card in the victory display.\nIf you flipped this card through the agenda: Remove the River Docks location from play (if it is in play) and discard any attachments. Put the set aside “River Docks: Painful Labors” into play, moving any investigators and enemies from the previous location to the new one. Place one horror on River Docks as a “Ruin.” Remove this card from the game.\nVictory 1.",
+    "subname": "Drunkard of the Docks",
+    "traits": "Arkham. Human",
+    "backName": "Pay Day"
   },
   "78032": {
     "name": "Doyle Jeffries",
     "typeCode": "asset",
-    "text": "[action] Defend: number of events in your discard pile (1 + 2 per investigator).",
-    "backText": "If defended, place Survivors at its location and add this card to the victory display (Victory 1). If flipped by the agenda, replace its location with its Ruin, discard attached cards and move investigators and enemies there."
+    "text": "[action]: Defend. Number of events in your discard pile (1+2[per_investigator]). If you succeed, flip this card and resolve its story text.",
+    "backText": "If you flipped this card through its “Defend” effect: Place one resource on Arkham Advertiser as “Survivors.” Place this card in the victory display.\nIf you flipped this card through the agenda: Remove the Arkham Advertiser location from play (if it is in play) and discard any attachments. Put the set aside “Arkham Advertiser: No Good News” into play, moving any investigators and enemies from the previous location to the new one. Place one horror on Arkham Advertiser as a “Ruin.” Remove this card from the game.\nVictory 1.",
+    "subname": "Vox Populi",
+    "traits": "Arkham. Human",
+    "backName": "Making Headlines"
   },
   "78033": {
     "name": "Henry Armitage",
     "typeCode": "asset",
-    "text": "[action] Defend: number of cards in your hand (4 + 2 per investigator).",
-    "backText": "If defended, place Survivors at its location and add this card to the victory display (Victory 1). If flipped by the agenda, replace its location with its Ruin, discard attached cards and move investigators and enemies there."
+    "text": "[action]: Defend. Number of cards in your hand (4+2[per_investigator]). If you succeed, flip this card and resolve its story text.",
+    "backText": "If you flipped this card through its “Defend” effect: Place one resource on Orne Library as “Survivors.” Place this card in the victory display.\nIf you flipped this card through the agenda: Remove the Orne Library location from play (if it is in play) and discard any attachments. Put the set aside “Orne Library: Where Knowledge Goes to Die” into play, moving any investigators and enemies from the previous location to the new one. Place one horror on Orne Library as a “Ruin.” Remove this card from the game.\nVictory 1.",
+    "subname": "Professor of the Esoteric",
+    "traits": "Arkham. Miskatonic. Human",
+    "backName": "Stranger than Fiction"
   },
   "78034": {
     "name": "Hibbs",
     "typeCode": "asset",
-    "text": "[action] Defend: any skill (4). You may commit cards and use effects that increase your skill value.",
-    "backText": "If defended, place Survivors at its location and add this card to the victory display (Victory 1). If flipped by the agenda, replace its location with its Ruin, discard attached cards and move investigators and enemies there."
+    "text": "[action]: Defend. Any skill (4). You may commit cards and use abilities on player cards that boost your skill value on this check. If you succeed, flip this card and resolve its story text.",
+    "backText": "If you flipped this card through its “Defend” effect: Place one resource on Hibb’s Roadhouse as “Survivors.” Place this card in the victory display.\nIf you flipped this card through the agenda: Remove the Hibb’s Roadhouse location from play (if it is in play) and discard any attachments. Put the set aside “Hibb’s Roadhouse: Pick your Poison” into play, moving any investigators and enemies from the previous location to the new one. Place one horror on Hibb’s Roadhouse as a “Ruin.” Remove this card from the game.\nVictory 1.",
+    "subname": "Easy Speaker",
+    "traits": "Arkham. Human. Agency",
+    "backName": "Closing Time"
   },
   "78035": {
     "name": "Ma Matheson",
     "typeCode": "asset",
-    "text": "[action] Defend: highest cost of an Ally you control (3 + 1 per investigator).",
-    "backText": "If defended, place Survivors at its location and add this card to the victory display (Victory 1). If flipped by the agenda, replace its location with its Ruin, discard attached cards and move investigators and enemies there."
+    "text": "[action]: Defend. Cost of the highest cost Ally asset you control (3+1[per_investigator]). If you succeed, flip this card and resolve its story text.",
+    "backText": "If you flipped this card through its “Defend” effect: Place one resource on Ma’s Boarding House as “Survivors.” Place this card in the victory display.\nIf you flipped this card through the agenda: Remove the Ma’s Boarding House location from play (if it is in play) and discard any attachments. Put the set aside “Ma’s Boarding House: With Friends Like These” into play, moving any investigators and enemies from the previous location to the new one. Place one horror on Ma’s Boarding House as a “Ruin.” Remove this card from the game.\nVictory 1.",
+    "subname": "Faithful Spinster",
+    "traits": "Arkham. Human",
+    "backName": "Checking Out"
   },
   "78036": {
     "name": "Miriam Beecher",
     "typeCode": "asset",
-    "text": "[action] Defend: highest cost of a non-Ally asset you control (3 + 1 per investigator).",
-    "backText": "If defended, place Survivors at its location and add this card to the victory display (Victory 1). If flipped by the agenda, replace its location with its Ruin, discard attached cards and move investigators and enemies there."
+    "text": "[action]: Defend. Cost of the highest cost non-Ally asset you control (3+1[per_investigator]). If you succeed, flip this card and resolve its story text.",
+    "backText": "If you flipped this card through its “Defend” effect: Place one resource on Ye Olde Magick Shoppe as “Survivors.” Place this card in the victory display.\nIf you flipped this card through the agenda: Remove the Ye Olde Magick Shoppe location from play (if it is in play) and discard any attachments. Put the set aside “Ye Olde Magick Shoppe: Corrupting Influence” into play, moving any investigators and enemies from the previous location to the new one. Place one horror on Ye Olde Magick Shoppe as a “Ruin.” Remove this card from the game.\nVictory 1.",
+    "subname": "Sorceress of Arkham",
+    "traits": "Arkham. Human. Sorcerer",
+    "backName": "Powerful Magic"
   },
   "78037": {
     "name": "The Loving Couple",
     "typeCode": "asset",
-    "text": "[action] Defend: number of assets you control (4 + 1 per investigator).",
-    "backText": "If defended, place Survivors at its location and add this card to the victory display (Victory 1). If flipped by the agenda, replace its location with its Ruin, discard attached cards and move investigators and enemies there."
+    "text": "[action]: Defend. Number of assets you control (4+1[per_investigator]). If you succeed, flip this card and resolve its story text.",
+    "backText": "If you flipped this card through its “Defend” effect: Place one resource on General Store as “Survivors.” Place this card in the victory display.\nIf you flipped this card through the agenda: Remove the General Store location from play (if it is in play) and discard any attachments. Put the set aside “General Store: No Purchase” into play, moving any investigators and enemies from the previous location to the new one. Place one horror on General Store as a “Ruin.” Remove this card from the game.\nVictory 1.",
+    "subname": "The Schoffners",
+    "traits": "Arkham. Human",
+    "backName": "Closing Up Shop"
   },
   "78038": {
     "name": "The Vice President",
     "typeCode": "asset",
-    "text": "[action] Defend: number of resources in your pool (8 + 2 per investigator).",
-    "backText": "If defended, place Survivors at its location and add this card to the victory display (Victory 1). If flipped by the agenda, replace its location with its Ruin, discard attached cards and move investigators and enemies there."
+    "text": "[action]: Defend. Number of resources in pool (8+2[per_investigator]). If you succeed, flip this card and resolve its story text.",
+    "backText": "If you flipped this card through its “Defend” effect: Place one resource on Bank of Arkham as “Survivors.” Place this card in the victory display.\nIf you flipped this card through the agenda: Remove the Bank of Arkham location from play (if it is in play) and discard any attachments. Put the set aside “Bank Of Arkham: The Root of All Evil” into play, moving any investigators and enemies from the previous location to the new one. Place one horror on Bank of Arkham as a “Ruin.” Remove this card from the game.\nVictory 1.",
+    "subname": "Foreman of the First National",
+    "traits": "Arkham. Human",
+    "backName": "Return on Investments"
   },
   "78039": {
     "name": "Hibbs",
     "typeCode": "asset",
-    "text": "You get +1 willpower and +1 agility. When an investigator here would be attacked by an attack of opportunity, exhaust Hibbs to cancel it."
+    "text": "You get +1 [willpower] and +1 [agility].\n[reaction] When an investigator at your location would take an attack of opportunity, exhaust Hibbs: Cancel that attack.",
+    "subname": "Here to Help",
+    "traits": "Ally. Agency"
   },
   "78040": {
-    "name": "Cackling Miasma",
+    "name": "Spreading Miasma (Cackling)",
     "typeCode": "treachery",
-    "text": "Attach to the farthest location with clues and no attached Miasma. At the start of your turn there, lose or take 1 damage for each clue on this card. [action]: test [[agility]] (3). On success take 1 of its clues or discard this card."
+    "text": "Revelation – Attach to the furthest location with clues and no Spreading Miasmas attached.\nForced – After you start your turn at attached location: Take 1 damage for each clue on Spreading Miasma (Cackling).\n[action]: Test [agility] (3). If you succeed, either take control of a clue from Spreading Miasma (Cackling) or discard Spreading Miasma (Cackling).",
+    "traits": "Miasma"
   },
   "78041": {
-    "name": "Echoing Miasma",
+    "name": "Spreading Miasma (Echoing)",
     "typeCode": "treachery",
-    "text": "Attach to the farthest location with clues and no attached Miasma. At the start of your turn there, lose or take 1 resource for each clue on this card. [action]: test [[willpower]] (3). On success take 1 of its clues or discard this card."
+    "text": "Revelation – Attach to the furthest location with clues and no Spreading Miasmas attached.\nForced – After you start your turn at attached location: Lose 1 resource for each clue on Spreading Miasma (Echoing).\n[action]: Test [willpower] (3). If you succeed, either take control of a clue from Spreading Miasma (Echoing) or discard Spreading Miasma (Echoing).",
+    "traits": "Miasma"
   },
   "78042": {
     "name": "Gaseous Ghoul",
     "typeCode": "enemy",
-    "text": "Hunter. Retaliate. After engaging or attacking you, move 1 of your clues onto it. After defeating it, take its clues."
+    "text": "Hunter. Retaliate.\nForced – After Gaseous Ghoul engages or attacks you: Move 1 of your clues to Gaseous Ghoul.\nForced – When you defeat Gaseous Ghoul: Take control of all of its clues.",
+    "traits": "Monster. Infected"
   },
   "78043": {
-    "name": "Hissing Miasma",
+    "name": "Spreading Miasma (Hissing)",
     "typeCode": "treachery",
-    "text": "Attach to the farthest location with clues and no attached Miasma. At the start of your turn there, lose or take 1 card from your hand for each clue on this card. [action]: test [[combat]] (3). On success take 1 of its clues or discard this card."
+    "text": "Revelation – Attach to the furthest location with clues and no Spreading Miasmas attached.\nForced – After you start your turn at attached location: Discard 1 card from your hand for each clue on Spreading Miasma (Hissing).\n[action]: Test [combat] (3). If you succeed, either take control of a clue from Spreading Miasma (Hissing) or discard Spreading Miasma (Hissing).",
+    "traits": "Miasma"
   },
   "78044": {
     "name": "Infectious Outburst",
     "typeCode": "treachery",
-    "text": "If no Miasma has clues on it, search the encounter deck and discard for one, draw it, then shuffle the deck. Otherwise remove a clue from each Miasma in play."
+    "text": "Revelation – If there are no clues on any copies of Spreading Miasma, search the encounter deck and discard pile for a Spreading Miasma and draw it (shuffle the encounter deck). Otherwise, remove one clue from each copy of Spreading Miasma from the game.",
+    "traits": "Miasma. Hex"
   },
   "78045": {
     "name": "Walking Contagion",
     "typeCode": "enemy",
-    "text": "Spawn at the farthest location without Survivors or Ruins. At the end of the round, move a clue from its location onto it. After defeating it, take its clues."
+    "text": "Spawn – Location without a resource or horror furthest from you.\nForced – At the end of the round: Move 1 clue from Walking Contagion’s location to Walking Contagion.\nForced – When you defeat Walking Contagion: Take control of all of its clues.",
+    "traits": "Monster. Infected"
   },
   "78046": {
-    "name": "Whispering Miasma",
+    "name": "Spreading Miasma (Chanting)",
     "typeCode": "treachery",
-    "text": "Attach to the farthest location with clues and no attached Miasma. At the start of your turn there, lose or take 1 horror for each clue on this card. [action]: test [[intellect]] (3). On success take 1 of its clues or discard this card."
+    "text": "Revelation – Attach to the furthest location with clues and no Spreading Miasmas attached.\nForced – After you start your turn at attached location: Take 1 horror for each clue on Spreading Miasma (Chanting).\n[action]: Test [intellect] (3). If you succeed, either take control of a clue from Spreading Miasma (Chanting) or discard Spreading Miasma (Chanting).",
+    "traits": "Miasma"
   },
   "78047": {
     "name": "Dead By Dawn",
@@ -1918,22 +1979,26 @@
   "78250": {
     "name": "Agency Troubleshooter",
     "typeCode": "enemy",
-    "text": "Hunter. Retaliate. After attacking during the enemy phase, disengage this enemy and move one location away from the nearest Safe location."
+    "text": "Hunter. Retaliate.\nForced – After Agency Troubleshooter attacks you during the enemy phase: Disengage from Agency Troubleshooter and move your investigator one location away from the nearest Stable location.",
+    "traits": "Humanoid. Agency"
   },
   "78251": {
     "name": "Jury-Rigged Incendiary",
     "typeCode": "treachery",
-    "text": "Attach to your location. Before an investigator leaves, discard this and deal 3 damage to every investigator and enemy here. [action]: Test agility (3); on success discard this. After revealing a token, you may end your turn to ignore that token and automatically succeed."
+    "text": "Revelation – Attach Jury-Rigged Incendiary to your location. Attached location gains: “Forced – When an investigator would leave this location: Discard Jury-Rigged Incendiary and deal 3 damage to each investigator and each enemy at this location.\n[action]: Test [agility] (3). After you reveal a token, you may immediately end your turn to ignore that token and automatically succeed. If you succeed, discard Jury-Rigged Incendiary.”",
+    "traits": "Trap"
   },
   "78252": {
     "name": "Panicked Agent",
     "typeCode": "enemy",
-    "text": "Alert. After making an attack of opportunity, deal 1 damage to every investigator at this location, then automatically evade this enemy."
+    "text": "Alert.\nForced – After Panicked Agent makes an attack of opportunity against you: Deal 1 damage to each investigator at Panicked Agent’s location. Then, automatically evade Panicked Agent.",
+    "traits": "Humanoid. Agency"
   },
   "78253": {
     "name": "Suppressing Fire",
     "typeCode": "treachery",
-    "text": "Revelation: Test agility (4). On failure, move one location away from the nearest Safe location. If you fail by 2 or more, take 2 damage."
+    "text": "Revelation – Test [agility] (4). If you fail, move one location away from the nearest Stable location. If you fail by 2 or more, take 2 damage.",
+    "traits": "Hazard"
   },
   "78254": {
     "name": "Fire Vampire",
@@ -1950,17 +2015,20 @@
   "78256": {
     "name": "Idle Hands",
     "typeCode": "treachery",
-    "text": "Put this in your threat area. During your turn, take 2 damage and discard this as a free ability to gain 1 action. At the end of your turn, take 1 horror."
+    "text": "Revelation – Put Idle Hands into play in your threat area.\n[free] If Idle Hands is in your threat area, during your turn, take 2 damage and discard Idle Hands: You may take an additional action this turn.\nForced – At the end of your turn: Take 1 horror.",
+    "traits": "Terror"
   },
   "78257": {
     "name": "Twisted Supplicant",
     "typeCode": "enemy",
-    "text": "Hunter. Prey: most Terror treacheries. Attacks deal +1 damage and +1 horror if you have a Terror treachery in your threat area."
+    "text": "Hunter.\nPrey – Most Terror treacheries.\nForced – When Twisted Supplicant attacks you, if you have a Terror card in your threat area: It gets +1 damage and +1 horror for this attack.",
+    "traits": "Monster. Infected"
   },
   "78258": {
     "name": "Under Your Skin",
     "typeCode": "treachery",
-    "text": "Put this in your threat area. After you successfully investigate or fight, discard 1 random card from hand. [action][action]: Discard this."
+    "text": "Revelation – Put Under Your Skin into play in your threat area.\nForced – After you successfully fight or investigate: Discard a card from your hand at random.\n[action][action]: Discard Under Your Skin.",
+    "traits": "Terror"
   },
   "78259": {
     "name": "Bad News",
@@ -2081,65 +2149,84 @@
   "78275": {
     "name": "Arkham Advertiser",
     "typeCode": "location",
-    "text": "At the start of your turn here, reveal an event from your hand or discard. Take X damage and/or horror in total, where X is its cost. If it costs 0, remove it from the game.",
-    "backText": "Unrevealed location. Enter it to reveal its other side."
+    "text": "Forced – After you start your turn at this location: Reveal an event from your hand or discard pile. Take any combination of X total damage and horror, where X is the event’s cost. If X is 0, remove the revealed event from the game.",
+    "backText": "Unrevealed location. Enter it to reveal its other side.",
+    "subname": "No Good News",
+    "traits": "Miasma"
   },
   "78276": {
     "name": "Bank of Arkham",
     "typeCode": "location",
-    "text": "At the start of your turn here, lose half your resources, rounded up.",
-    "backText": "Unrevealed location. Enter it to reveal its other side."
+    "text": "Forced – After you start your turn at this location: Lose half your resources, rounded up.",
+    "backText": "Unrevealed location. Enter it to reveal its other side.",
+    "subname": "The Root of All Evil",
+    "traits": "Miasma"
   },
   "78277": {
     "name": "General Store",
     "typeCode": "location",
-    "text": "At the start of your turn here, discard an asset you control; two if you control 5 or more.",
-    "backText": "Unrevealed location. Enter it to reveal its other side."
+    "text": "Forced – After you start your turn at this location: Discard an asset you control (2 assets instead, if you control 5 or more assets.)",
+    "backText": "Unrevealed location. Enter it to reveal its other side.",
+    "subname": "No Purchase",
+    "traits": "Miasma"
   },
   "78278": {
-    "name": "Hibbs Roadhouse",
+    "name": "Hibb’s Roadhouse",
     "typeCode": "location",
-    "text": "At the start of your turn here, choose your highest skill and reduce it to 1 for the rest of the phase.",
-    "backText": "Unrevealed location. Enter it to reveal its other side."
+    "text": "Forced – After you start your turn at this location: Choose your highest skill value. For the remainder of this phase, set that skill’s base value to 1.",
+    "backText": "Unrevealed location. Enter it to reveal its other side.",
+    "subname": "Pick Your Poison",
+    "traits": "Miasma"
   },
   "78279": {
     "name": "Ma’s Boarding House",
     "typeCode": "location",
-    "text": "At the start of your turn here, take damage or horror equal to the total health or sanity of your highest-cost Ally. You cannot choose a zero value.",
-    "backText": "Unrevealed location. Enter it to reveal its other side."
+    "text": "Forced – After you start your turn at this location: Take damage or horror equal to the total health or sanity of the highest cost Ally asset you control. You cannot choose a null value in this way.",
+    "backText": "Unrevealed location. Enter it to reveal its other side.",
+    "subname": "With Friends Like These",
+    "traits": "Miasma"
   },
   "78280": {
     "name": "Orne Library",
     "typeCode": "location",
-    "text": "At the start of your turn here, discard down to 3 cards in hand.",
-    "backText": "Unrevealed location. Enter it to reveal its other side."
+    "text": "Forced – After you start your turn at this location: Discard cards until you have 3 or less cards in hand.",
+    "backText": "Unrevealed location. Enter it to reveal its other side.",
+    "subname": "Where Knowledge Goes To Die",
+    "traits": "Miasma"
   },
   "78281": {
     "name": "River Docks",
     "typeCode": "location",
-    "text": "At the start of your turn here, reveal a skill from your hand. Discard it or take horror equal to its icons.",
-    "backText": "Unrevealed location. Enter it to reveal its other side."
+    "text": "Forced – After you start your turn at this location: Reveal a skill card from your hand. You must either discard it, or take horror equal to the number of skill icons on it.",
+    "backText": "Unrevealed location. Enter it to reveal its other side.",
+    "subname": "Painful Labors",
+    "traits": "Miasma"
   },
   "78282": {
     "name": "Ye Olde Magick Shoppe",
     "typeCode": "location",
-    "text": "At the start of your turn here, draw an encounter card or discard your highest-cost non-Ally asset.",
-    "backText": "Unrevealed location. Enter it to reveal its other side."
+    "text": "Forced – After you start your turn at this location: You must either draw the top card of the encounter deck or discard the highest costed non-Ally asset you control from play.",
+    "backText": "Unrevealed location. Enter it to reveal its other side.",
+    "subname": "Corrupting Influence",
+    "traits": "Miasma"
   },
   "78283": {
     "name": "Grinning Victim",
     "typeCode": "enemy",
-    "text": "Hunter. After engaging you, lose an action. If you cannot, it attacks you."
+    "text": "Hunter.\nForced – After Grinning Victim engages you: Lose one action. If you cannot, Grinning Victim attacks you.",
+    "traits": "Humanoid. Infected"
   },
   "78284": {
     "name": "Driving Urge",
     "typeCode": "treachery",
-    "text": "Revelation: Test willpower (4). On failure, move one location toward the nearest Miasma location. If you fail by 2 or more, take 2 horror."
+    "text": "Revelation – Test [willpower] (4). If you fail, move one location towards the nearest Miasma location. If you fail by 2 or more, take 2 horror.",
+    "traits": "Madness"
   },
   "78285": {
     "name": "Not Yourself",
     "typeCode": "treachery",
-    "text": "Put this in your threat area. Each time you move, lose 1 resource. At turn end, test willpower (3); on success discard this. At a Miasma location you may take 1 horror to automatically succeed."
+    "text": "Revelation – Put Not Yourself into play in your threat area.\nEach time your investigator moves, lose 1 resource.\nForced – At the end of your turn: Test [willpower] (3). If you are at a Miasma location, you may take 1 horror to automatically succeed. If you succeed, discard Not Yourself.",
+    "traits": "Terror"
   },
   "78286": {
     "name": "Call of the Grave",
@@ -2158,12 +2245,14 @@
   "78288": {
     "name": "Mindless Thrall",
     "typeCode": "enemy",
-    "text": "Aloof. Patrol (nearest Miasma location). At the end of the enemy phase, if at a Miasma location, place 1 doom on this enemy."
+    "text": "Aloof. Patrol (Nearest Miasma Location).\nForced – At the end of the enemy phase, if Mindless Thrall is at a Miasma Location: Place one doom on Mindless Thrall.",
+    "traits": "Humanoid. Infected"
   },
   "78289": {
     "name": "Worshipful Thrall",
     "typeCode": "enemy",
-    "text": "Aloof. Patrol (nearest Miasma location). After the hunter movement step, if at a Miasma location, search the encounter deck and discard for a Mindless Thrall and spawn it here. Victory 1."
+    "text": "Aloof. Patrol (Nearest Miasma Location).\nForced – After the ‘hunter enemies move’ step of the enemy phase, if Worshipful Thrall is at a Miasma location: Search the encounter deck and discard for a Mindless Thrall and spawn it at Worshipful Thrall’s location.\nVictory 1.",
+    "traits": "Humanoid. Infected"
   },
   "78290": {
     "name": "Heed the Call",
@@ -2184,9 +2273,11 @@
     "text": "Attached card does not take up any slots, and gains: “Forced – When the game ends or this card would leave play: Remove this card and Tenuous Allies from the game.”"
   },
   "78020b": {
-    "name": "Abhorrent Pustule",
+    "name": "Hateful Pustule",
     "typeCode": "enemy",
-    "text": "Massive. Hunter. After taking 2 or more damage from one source, return a clue from the nearest location without Survivors or Ruins to the pool. Victory 2."
+    "text": "Spawn – General Store.\nMassive. Hunter.\nForced – After Hateful Pustule takes 2 or more damage from a single source: Return a clue from the nearest location without a resource or a horror on it to the token bank.\nVictory 2.",
+    "subname": "Plague-Born, Plague Borne",
+    "traits": "Monster. Infected. Elite"
   },
   "78054b": {
     "name": "Back for More",

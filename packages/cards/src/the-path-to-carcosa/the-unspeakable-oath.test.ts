@@ -215,12 +215,11 @@ describe('The Unspeakable Oath: locations', () => {
 
   it('Yard: +1 shroud for each horror while investigating it', () => {
     const state = game()
-    const test = {
-      investigator: 'a',
-      kind: { type: 'investigate', location: CODES.yard },
-    } as Parameters<NonNullable<ReturnType<typeof behavior>['skillModifier']>>[1]
-    const scared = prep(state, [update('a', { horror: 2 })])
-    expect(behavior().skillModifier!(scared, test)).toBe(-2)
+    const scared = {
+      ...prep(state, [update('a', { horror: 2 })]),
+      skillTest: { investigator: 'a', kind: { type: 'investigate', location: CODES.yard } },
+    } as unknown as ReturnType<typeof game>
+    expect(behavior().shroudModifier!(scared, scared.locations[CODES.yard]!)).toBe(2)
   })
 
   it('Asylum Halls (03169): Lunatic enemies there get +1 horror', () => {

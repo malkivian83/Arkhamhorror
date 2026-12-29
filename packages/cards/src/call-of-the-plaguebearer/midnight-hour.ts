@@ -31,7 +31,18 @@ import {
 import { basicWeaknessesFor } from '../decks'
 import { copies, effectTest, endScenario, recordNote } from '../scenario-helpers'
 import { plaguebearerChaosBag } from './campaign'
-import { C, ask, bloodInVeins, damage, lead, on, registerZones, run, specific } from './helpers'
+import {
+  C,
+  ask,
+  bloodInVeins,
+  damage,
+  lead,
+  on,
+  registerZones,
+  run,
+  specific,
+  tenuousLeaves,
+} from './helpers'
 import { devoted, supplicant, thrall, treacheries } from './data'
 import { TOWN } from './night-data'
 import { search } from './night-citizens'
@@ -521,15 +532,8 @@ on('midnight.stableBenefit', (s, d) => {
         break
       case '78026':
         for (const skill of ['willpower', 'intellect', 'combat', 'agility'] as SkillType[])
-          out.push({
-            type: 'UntilPhaseSkillBonus',
-            investigator: i.id,
-            skill,
-            amount: 1,
-            code: id,
-            phase: s.phase,
-            round: s.round,
-          })
+          // Until the end of the round, whatever the phase in which the location flips.
+          out.push({ type: 'RoundSkillBonus', investigator: i.id, skill, amount: 1, code: id })
         break
       case '78027':
         out.push(specific('midnight.recover', { investigator: i.id, kind: 'ally' }))
@@ -1899,6 +1903,7 @@ registerScenario({
       ? true
       : null,
   canEnemyEngage: (s, e) => !(e.code === M.baalshandor && act(s) === M.acts.life),
+  assetLeavesPlay: tenuousLeaves,
   enemyWouldBeDefeated: (s, e) => {
     const west = westInstead(s, e)
     if (west) return west

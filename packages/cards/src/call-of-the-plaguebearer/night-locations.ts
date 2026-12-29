@@ -202,7 +202,8 @@ on('night.ruinedTurn', (s, d) => {
               type: 'UntilPhaseSkillBonus',
               investigator: by,
               skill,
-              amount: 1 - maximum,
+              // It is the printed (base) value that becomes 1: other modifiers still apply.
+              amount: 1 - getInvestigator(s, by).skills[skill],
               code: id,
               phase: s.phase,
               round: s.round,

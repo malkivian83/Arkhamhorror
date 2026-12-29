@@ -1,4 +1,11 @@
-import { createGame, dispatch, emptyCampaignLog, newValley, type GameState } from '@lcg/engine'
+import {
+  createGame,
+  dispatch,
+  emptyCampaignLog,
+  newValley,
+  scenarioBehavior,
+  type GameState,
+} from '@lcg/engine'
 import { choose, testInvestigator, throughSetup } from '@lcg/engine/testing'
 import { describe, expect, it } from 'vitest'
 import { HEATH } from './silent-heath'
@@ -400,5 +407,18 @@ describe('La hondonada retorcida: persecución, Lugares y final', () => {
     const moved = run(lantern)
     expect(moved.investigators[0]!.location).toBe(there.id)
     expect(moved.scenarioMeta?.[`ignoreReveal:${there.id}`]).toBe(0)
+  })
+})
+
+describe('La hondonada retorcida: Híbrido acechante', () => {
+  it('solo tiene por presa a quien lleva el Farol encendido', () => {
+    const prey = (state: GameState) =>
+      scenarioBehavior(TWISTED_HOLLOW)!.enemyPrey!(state, stalkingHybrid as never)
+    const game = quiet(settle(start(['a', 'b'])))
+    expect(prey(game)).toEqual({
+      type: 'onlyInvestigators',
+      investigators: [litLantern(game)!.owner],
+    })
+    expect(prey({ ...game, assets: {} })).toEqual({ type: 'onlyInvestigators', investigators: [] })
   })
 })

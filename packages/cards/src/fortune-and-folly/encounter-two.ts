@@ -95,9 +95,10 @@ for (const code of PART_TWO_CODES.fortunesShield)
   registerEnemy({
     code,
     patrol: (state, self) => patrolTarget(state, self),
-    // Cuando le fueras a infligir daño: comprueba 1 icono; si es ♥, se cancela 1 de ese daño.
-    damageTaken: (state, _self, amount) => {
-      if (amount <= 0) return { amount }
+    // Cuando un investigador le fuera a infligir daño: comprueba 1 icono; si es ♥, se cancela
+    // 1 de ese daño.
+    damageTaken: (state, _self, amount, _source, by) => {
+      if (amount <= 0 || !by) return { amount }
       const icon = peekIcon(state)
       return {
         amount: icon?.suit === '♥' ? amount - 1 : amount,

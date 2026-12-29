@@ -90,7 +90,7 @@ for (const visit of [1, 2, 3] as const) {
           actions: 0,
           provokes: false,
           then: [
-            { type: 'TakeDamage', investigator, damage: 0, horror: 1, direct: true, source: code },
+            { type: 'TakeDamage', investigator, damage: 0, horror: 1, source: code },
             { type: 'MoveTo', investigator, location: PRISON_OF_MEMORIES },
           ],
         },

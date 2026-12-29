@@ -1,4 +1,5 @@
 import {
+  availableAbilities,
   createGame,
   dispatch,
   emptyCampaignLog,
@@ -7,7 +8,7 @@ import {
   scenarioBehavior,
   type GameState,
 } from '@lcg/engine'
-import { choose, testInvestigator, throughSetup } from '@lcg/engine/testing'
+import { choose, ghoul, testInvestigator, throughSetup } from '@lcg/engine/testing'
 import { describe, expect, it } from 'vitest'
 import {
   cavernsDeck,
@@ -58,7 +59,7 @@ const settle = (state: GameState): GameState => {
 }
 const cavernAt = (state: GameState, x: number, y: number) =>
   Object.values(state.locations).find((l) => l.position?.[0] === x && l.position[1] === y)
-const spawn = (state: GameState, card = crustaceanLight, location = SISTER.akwan) =>
+const spawn = (state: GameState, card = crustaceanLight, location: string = SISTER.akwan) =>
   run(dispatch(state, { type: 'SpawnEnemy', card, location, engageWith: null }))
 const hybrid = (state: GameState) =>
   Object.values(state.enemies).find(
@@ -267,5 +268,45 @@ describe('La hermana perdida: resoluciones', () => {
     expect(game.campaignLog?.valley?.residents.gideonMizrah.notes).toContain(
       'gideonFoundHisTreasure',
     )
+  })
+})
+
+describe('La hermana perdida: actos 2 y 3', () => {
+  const lure = (act: string, clues: number[]) => {
+    let game = settle(start())
+    const connected = game.locations[SISTER.akwan]!.connections[0]!
+    game = spawn(quiet(game), ghoul, connected)
+    return availableAbilities(
+      {
+        ...game,
+        actIndex: game.acts.findIndex((a) => a.code === act),
+        activeTurn: 'a',
+        phase: 'investigation',
+        locations: {
+          ...game.locations,
+          [connected]: { ...game.locations[connected]!, revealed: false },
+        },
+        investigators: game.investigators.map((i, n) => ({
+          ...i,
+          clues: clues[n]!,
+          actionsRemaining: 3,
+        })),
+      },
+      'a',
+    ).some((a) => a.key === 'sister:lure')
+  }
+  it('el señuelo lo paga solo quien lo activa, en los dos actos', () => {
+    for (const act of [SISTER.onTheTrail, SISTER.faceToCarapace]) {
+      expect(lure(act, [2, 0]), act).toBe(true)
+      expect(lure(act, [1, 1]), act).toBe(false)
+    }
+  })
+  it('se elige en qué espacio adyacente entra la Cueva fúngica', () => {
+    const asked = dispatch(quiet(settle(start())), {
+      type: 'ScenarioSpecific',
+      key: 'fungalCaveAt',
+      data: { location: SISTER.akwan, column: 6, row: 5 },
+    })
+    expect(run(asked).locations[SISTER.fungalCave]!.position).toEqual([6, 5])
   })
 })

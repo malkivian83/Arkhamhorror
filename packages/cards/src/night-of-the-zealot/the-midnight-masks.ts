@@ -537,8 +537,9 @@ for (const [code, ,] of rawRooms)
 
 registerEnemy({
   code: ghoulPriest.code,
-  spawn: (s, _i) =>
+  // No Spawn instruction of its own: outside Your House it engages whoever draws it.
+  spawn: (s) =>
     s.scenarioId === MIDNIGHT && s.locations[midnightLocation(s, '01124')]
       ? [midnightLocation(s, '01124')]
-      : [getInvestigator(s, _i).location!],
+      : null,
 })

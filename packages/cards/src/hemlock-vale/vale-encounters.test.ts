@@ -159,3 +159,32 @@ it('Fulgor empíreo de día descarta 2 cartas aunque la mano haya cambiado', () 
     '"type":"ChooseDiscardFromHand","investigator":"a","amount":2',
   )
 })
+
+describe('Encuentros del Valle: costes y opciones', () => {
+  it('cada Desecación en juego cobra 1 daño por carta jugada', () => {
+    const copy = (id: string) => ({
+      id,
+      code: VALE_CODES.desiccation,
+      name: 'Desiccation',
+      placement: { type: 'agenda' as const },
+    })
+    const game = { ...start(), treacheries: { x: copy('x'), y: copy('y') } } as unknown as GameState
+    const played = run(
+      dispatch(game, {
+        type: 'Forced',
+        trigger: { type: 'afterPlayCard', investigator: 'a', code: '01086' } as never,
+      }),
+    )
+    expect(played.investigators[0]!.damage - game.investigators[0]!.damage).toBe(2)
+  })
+  it('Mutaciones extrañas no deja descartar con la mano vacía', () => {
+    const game = start()
+    const send = (hand: string[]) =>
+      dispatch(
+        { ...game, investigators: game.investigators.map((i) => ({ ...i, hand })) },
+        { type: 'ScenarioSpecific', key: 'strangeMutations', data: { investigator: 'a' } },
+      )
+    expect(run(send([])).investigators[0]!.horror).toBe(game.investigators[0]!.horror + 2)
+    expect(send(['01088']).pending?.question.choices).toHaveLength(2)
+  })
+})

@@ -1,4 +1,5 @@
 import {
+  availableAbilities,
   createGame,
   dispatch,
   emptyCampaignLog,
@@ -154,5 +155,59 @@ describe('Alba del segundo día: cartas de historia', () => {
       data: { investigator: 'a', traits: 'Weapon', assetsOnly: false },
     })
     expect(ask.pending?.question.choices.some((c) => c.params?.card)).toBe(true)
+  })
+})
+
+describe('Alba del segundo día: códices 14 y 16', () => {
+  const offered = (state: GameState, by: string) =>
+    availableAbilities(
+      {
+        ...quiet(state),
+        activeTurn: by,
+        phase: 'investigation',
+        locations: {
+          ...state.locations,
+          [VALE.tadsGeneralStore]: { ...state.locations[VALE.tadsGeneralStore]!, revealed: true },
+        },
+        investigators: state.investigators.map((i) => ({
+          ...i,
+          location: VALE.tadsGeneralStore,
+          actionsRemaining: 3,
+        })),
+      },
+      by,
+    ).some((a) => a.key === `${VALE.tadsGeneralStore}:codex`)
+  it('tras resolver el 14 solo lo reactiva quien hace el recado', () => {
+    const before = quiet(run(start()))
+    expect(offered(before, 'a')).toBe(true)
+    const after = codex(before, 14)
+    expect(offered(after, 'a')).toBe(false)
+    expect(offered(after, 'b')).toBe(false)
+    const errand = { ...after, scenarioMeta: { ...after.scenarioMeta, 'errand:b': 1 } }
+    expect(offered(errand, 'b')).toBe(true)
+  })
+  it('el apoyo regalado sale del registro y también de la partida', () => {
+    const base = quiet(start())
+    const log = base.campaignLog!
+    const game: GameState = {
+      ...base,
+      investigators: base.investigators.map((i) =>
+        i.id === 'a' ? { ...i, deck: [WORRY_ROCK, ...i.deck] } : i,
+      ),
+      campaignLog: {
+        ...log,
+        investigators: {
+          ...log.investigators,
+          a: { ...log.investigators.a!, storyAssets: [WORRY_ROCK] },
+        },
+      },
+    }
+    const next = dispatch(game, {
+      type: 'ScenarioSpecific',
+      key: 'removeStoryAsset',
+      data: { investigator: 'a', code: WORRY_ROCK },
+    })
+    expect(next.campaignLog!.investigators.a!.storyAssets).toEqual([])
+    expect(next.investigators[0]!.deck).not.toContain(WORRY_ROCK)
   })
 })

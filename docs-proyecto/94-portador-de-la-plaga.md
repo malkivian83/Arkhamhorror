@@ -400,7 +400,7 @@ Hay que comprobar si las cartas ES ya las incorporan; si no, aplicarlas:
 | Greyson, acto 2b (I)      | Desde Vestíbulo aparece preparada; desde Pasillo, agotada | Ambas ramas dicen agotada. Se aplica EN. |
 | Maletín, historia 017b (I) | Exilia el Maletín antes de ofrecerlo a otro investigador | Lo aparta fuera del juego. Se aplica ES; el nuevo dueño lo añade a su mazo inmediatamente. |
 | Mazo reanimado (III)      | Se aparta la carta superior                   | Se apartan las dos superiores                                 |
-| Lugares del II            | Se elige entre Muelles / Advertiser y entre Pensión / Tienda | Ambos al azar                                  |
+| Lugares del II            | Se elige entre Muelles / Advertiser y entre Pensión / Tienda | Ambos al azar. Se aplica EN.                  |
 | Preparación del III       | Solo aparta West y Primero de muchos          | Aparta además las cuatro cartas de West y debilidades; suministra Apoyo de la Agencia |
 | Leales de Greyson (VIII)  | Sin lugar ni controlador                      | En el Motel Hibb, sin controlador                             |
 | Secreto del Motel         | «you know» / «learned» (incoherente)          | Unificado                                                     |

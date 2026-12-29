@@ -236,17 +236,7 @@ registerTreachery({
     return [
       effectTest(investigator, 'Strange Mutations', 'willpower', Math.max(0, 5 - horror), {
         onFail: [
-          ask(investigator, 'prompt.chooseEffect', [
-            {
-              label: 'choice.hemlockVale.takeHorror',
-              params: { n: 2 },
-              then: [{ type: 'TakeDamage', investigator, damage: 0, horror: 2 }],
-            },
-            {
-              label: 'choice.hemlockVale.discardRandomTwo',
-              then: [{ type: 'DiscardRandomFromHand', investigator, amount: 2 }],
-            },
-          ]),
+          { type: 'ScenarioSpecific', key: 'strangeMutations', data: { investigator } } as Message,
         ],
       }),
     ]
@@ -364,14 +354,9 @@ registerTreachery({
   ],
   forced: (state, trigger, self) => {
     if (self.placement.type !== 'agenda') return []
-    if (trigger.type === 'afterPlayCard') {
-      const first = Object.values(state.treacheries).find(
-        (other) => other.code === VALE_CODES.desiccation && other.placement.type === 'agenda',
-      )
-      return first?.id === self.id
-        ? [{ type: 'TakeDamage', investigator: trigger.investigator, damage: 1, horror: 0 }]
-        : []
-    }
+    // Cada copia en juego añade su propio coste.
+    if (trigger.type === 'afterPlayCard')
+      return [{ type: 'TakeDamage', investigator: trigger.investigator, damage: 1, horror: 0 }]
     if (trigger.type !== 'roundEnds' || state.scenarioMeta?.['vale:desiccation'] === state.round)
       return []
     return [
@@ -497,6 +482,28 @@ export function valeSpecific(
   data: Record<string, string | number | boolean>,
 ): GameState | null {
   switch (key) {
+    case 'strangeMutations': {
+      const investigator = String(data.investigator)
+      return push(
+        state,
+        ask(investigator, 'prompt.chooseEffect', [
+          {
+            label: 'choice.hemlockVale.takeHorror',
+            params: { n: 2 },
+            then: [{ type: 'TakeDamage', investigator, damage: 0, horror: 2 }],
+          },
+          // Con la mano vacía no se puede elegir descartar.
+          ...(getInvestigator(state, investigator).hand.length
+            ? [
+                {
+                  label: 'choice.hemlockVale.discardRandomTwo',
+                  then: [{ type: 'DiscardRandomFromHand', investigator, amount: 2 } as Message],
+                },
+              ]
+            : []),
+        ]),
+      )
+    }
     case 'drawMutated': {
       const isMutated = (c: EncounterCard) => c.kind === 'enemy' && !!c.traits?.includes('Mutated')
       const inDeck = state.encounterDeck.findIndex(isMutated)

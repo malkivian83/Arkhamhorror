@@ -394,3 +394,14 @@ describe('Noche en la ciudad', () => {
     },
   )
 })
+
+it('los jugadores eligen un Lugar de cada par en la preparación', () => {
+  const s = nightGame()
+  const [a, b] = s.locations['78029'] ? ['78029', '78023'] : ['78023', '78029']
+  const asked = emit({ ...s, pending: null, queue: [] }, specific('night.pair', { a: a!, b: b! }))
+  const swap = asked.pending!.question.choices[1]!
+  const next = choose(asked, swap.label, swap.params)
+  expect(next.locations[b!]).toBeDefined()
+  expect(next.locations[a!]).toBeUndefined()
+  expect(next.setAsideLocations[a!]).toBeDefined()
+})

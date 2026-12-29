@@ -44,7 +44,7 @@ export const lateRisersLocations = (): LocationCard[] =>
     location(L.delta, 'Lab Delta', 2, 2, 'triangle', ['moon', 'squiggle', 'doubleSlash'], 1),
     location(L.tunnel, 'The Tunnel', 3, 0, 'plus', ['tee', 'doubleSlash', 'squiggle']),
     location(L.stairs, 'Narrow Stair', 1, 3, 'tee', ['plus'], 2),
-    location(L.hallway, 'Torn Hallway', 4, 1, 'doubleSlash', ['triangle', 'plus'], 1),
+    location(L.hallway, 'Ripped Hallway', 4, 1, 'doubleSlash', ['triangle', 'plus'], 1),
   ].map((l, index) => ({
     ...l,
     position: (

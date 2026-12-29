@@ -1101,6 +1101,7 @@ registerScenario({
       return []
     const marquez = controlledAsset(state, HEATH.drRosaMarquez)
     if (!marquez || marquez.owner !== trigger.investigator) return []
+    if (trigger.location !== getInvestigator(state, trigger.investigator).location) return []
     return [
       {
         key: 'depths:theta',

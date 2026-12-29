@@ -39,7 +39,6 @@ export function nightOnTheTown({
     docks ? '78029' : '78023',
     boarding ? '78027' : '78030',
   ]
-  const missing = TOWN.filter((row) => !selected.includes(row.id))
   const locations = townLocations()
   return {
     id: NIGHT_ON_THE_TOWN,
@@ -76,7 +75,10 @@ export function nightOnTheTown({
     chaosBag: [...PLAGUEBEARER_CHAOS_BAGS[difficulty]],
     tokenValues: { skull: 0, cultist: -4, tablet: -3, elderThing: 0 },
     setup: [
-      specific('night.setup', { lost: missing[lost]!.id }),
+      // Guide p. 4: the players choose one location of each pair (the seed only orders them).
+      specific('night.pair', docks ? { a: '78029', b: '78023' } : { a: '78023', b: '78029' }),
+      specific('night.pair', boarding ? { a: '78027', b: '78030' } : { a: '78030', b: '78027' }),
+      specific('night.setup', { lost }),
       specific('night.briefcaseChoice'),
     ],
   }

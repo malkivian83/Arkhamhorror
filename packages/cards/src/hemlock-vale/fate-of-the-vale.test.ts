@@ -501,3 +501,11 @@ describe('Lugares de Noche y códice', () => {
     expect(again.locations[chapel]!.clues).toBe(0)
   })
 })
+
+describe('El destino del Valle: ¡Fuego! robado en la Pensión', () => {
+  it('v.III: gana Oleada si es la primera carta de la ronda robada allí', () => {
+    const at = NIGHT_VALE.boardingHouse
+    const game = put(reach(start(), FATE.fateV3), at)
+    expect(key(game, 'burn', { location: at }).scenarioMeta?.boardingSurge).toBe(game.round)
+  })
+})

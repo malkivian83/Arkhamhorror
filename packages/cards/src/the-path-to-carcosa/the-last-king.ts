@@ -57,7 +57,6 @@ import {
   hastursGiftFight,
   isLunatic,
   mostRemainingHealth,
-  nextToAgendaCount,
 } from './encounter-sets'
 import { carcosaSpecific, markCarcosa, replaceSymbolTokens } from './log'
 
@@ -432,8 +431,7 @@ for (const vip of VIPS) {
         key: `${self.id}:parley`,
         label: 'ability.lastKing.parley',
         params: { card: self.name },
-        // Un público difícil: 1 acción adicional por cada copia en juego.
-        actions: vip.actions + nextToAgendaCount(state, CODES.toughCrowd),
+        actions: vip.actions,
         provokes: false,
         parley: true,
         target: { type: 'placed', id: self.id },
@@ -1034,6 +1032,7 @@ registerTreachery({
 registerTreachery({
   code: CODES.toughCrowd,
   // Junto al mazo de Plan: negociar cuesta 1 acción adicional. Se descarta al final de la ronda.
+  parleyActions: 1,
   revelation: (_state, _investigator, self) => [
     { type: 'PlaceTreachery', treachery: self.id, placement: { type: 'agenda' } },
   ],

@@ -123,7 +123,7 @@ describe('El páramo silencioso: las madrigueras', () => {
     const [x, y] = chamber.position!
     expect(Math.abs(x - 1) + Math.abs(y - 1)).toBe(1)
     expect(chamber.beneath).toHaveLength(3)
-    expect(chamber.beneath!.filter((c) => c.code === HEATH.remainsChild)).toHaveLength(1)
+    expect(chamber.beneath!.filter((c) => c.name === 'Crystal Remains')).toHaveLength(1)
     expect(drawn.scenarioMeta?.remainsDealt).toBe(1)
   })
 })
@@ -279,5 +279,47 @@ describe('El páramo silencioso: resoluciones', () => {
     const none = resolve(0)
     expect(notes(none)).not.toContain('hemlockValeMadamePearlsDiaryRecovered')
     expect(none.campaignLog?.valley?.areasSurveyed).toContain('pearlRidge')
+  })
+})
+
+describe('El páramo silencioso: decisiones y Plaga cromática', () => {
+  it('quien roba una Guarida elige el espacio adyacente en el que entra', () => {
+    const game = withBeneath(warrens(quiet(start())), HEATH.pearlEstateRuins, [saltChamber])
+    const asked = dispatch(quiet(game), {
+      type: 'ScenarioSpecific',
+      key: 'drawBeneath',
+      data: { investigator: 'a', location: HEATH.pearlEstateRuins },
+    })
+    expect(asked.pending?.question.prompt).toBe('prompt.hemlockVale.locationPosition')
+    const option = asked.pending!.question.choices.at(-1)!
+    const placed = run(choose(asked, option.label, option.params))
+    const chamber = Object.values(placed.locations).find((l) => l.id.startsWith(HEATH.saltChamber))!
+    expect(chamber.position).toEqual([option.params!.column, option.params!.row])
+  })
+
+  it('los tres montones reciben Restos distintos, en un orden que depende del azar', () => {
+    const taken = (rng: number) => {
+      let game: GameState = { ...quiet(start()), rng }
+      for (let n = 0; n < 3; n++)
+        game = send(quiet(game), 'lairCodex', {
+          location: HEATH.pearlEstateRuins,
+          codex: 'codexOmega',
+        })
+      return String(game.scenarioMeta?.remainsTaken).split(',')
+    }
+    const orders = [1, 2, 3, 4, 5, 6, 7, 8].map(taken)
+    expect(orders.every((o) => new Set(o).size === 3)).toBe(true)
+    expect(new Set(orders.map((o) => o.join())).size).toBeGreaterThan(1)
+  })
+
+  it('una Plaga cromática completa se retira de la partida', () => {
+    const blight = {
+      kind: 'treachery',
+      code: '10722',
+      name: 'Chroma Blight',
+      keywords: [],
+    } as const
+    const game: GameState = { ...quiet(start()), encounterDiscard: [{ ...blight, keywords: [] }] }
+    expect(send(game, 'removeDiscarded', { code: '10722' }).encounterDiscard).toEqual([])
   })
 })

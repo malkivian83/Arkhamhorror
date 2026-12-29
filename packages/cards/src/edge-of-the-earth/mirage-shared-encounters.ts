@@ -51,7 +51,7 @@ registerEnemy({
 export const madnessWithin = treachery({
   code: '08688',
   name: 'The Madness Within',
-  traits: ['Terror'],
+  traits: ['Curse'],
   keywords: [],
 })
 registerTreachery({
@@ -100,7 +100,7 @@ registerTreachery({
 export const nebulousMiasma = treachery({
   code: '08707',
   name: 'Nebulous Miasma',
-  traits: ['Hazard'],
+  traits: ['Curse', 'Hazard'],
   keywords: [],
 })
 registerTreachery({
@@ -202,7 +202,7 @@ registerTreachery({
 export const miasmaticTorment = treachery({
   code: '08706',
   name: 'Miasmatic Torment',
-  traits: ['Hazard'],
+  traits: ['Curse'],
   keywords: [],
 })
 

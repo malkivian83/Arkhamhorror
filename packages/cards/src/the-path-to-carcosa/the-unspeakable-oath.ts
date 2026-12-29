@@ -707,11 +707,20 @@ registerScenario({
     (stat === 'fight' && e.code === constance.code && e.exhausted ? 3 : 0),
   // Pasillos (ala oeste, 03169): los Lunáticos de aquí tienen +1 de horror.
   enemyHorrorModifier: (_state, e) => (e.location === CODES.westernWingB && isLunatic(e) ? 1 : 0),
-  // Patio: al investigarlo, +1 velo por cada horror que tengas.
-  skillModifier: (state, test) =>
-    test.kind.type === 'investigate' && test.kind.location === CODES.yard
-      ? -getInvestigator(state, test.investigator).horror
-      : 0,
+  // Patio: +1 velo por cada horror de quien lo investiga (al fijar la dificultad, quien juega
+  // su turno allí). Es velo, no un modificador de la habilidad: se le restan los reductores.
+  shroudModifier: (state, location) => {
+    if (location.id !== CODES.yard) return 0
+    const test = state.skillTest
+    const testing =
+      test?.kind.type === 'investigate' && test.kind.location === CODES.yard
+        ? test.investigator
+        : undefined
+    const investigator = state.investigators.find((i) =>
+      testing ? i.id === testing : i.id === state.activeTurn && i.location === CODES.yard,
+    )
+    return investigator?.horror ?? 0
+  },
   // Cocina, Jardín y Pasillo del sótano, sin revelar: no se puede entrar (acto 1).
   // Celdas sin revelar: entrar cuesta 1 pista.
   canEnter: (state, investigator, _from, to) => {

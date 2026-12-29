@@ -39,7 +39,12 @@ registerEnemy({
     if (!lower || levelOf(state, self.location) === 0) return []
     return state.investigators
       .filter(({ location, eliminated }) => !eliminated && location === self.location)
-      .map(({ id }): Message => ({ type: 'MoveTo', investigator: id, location: lower }))
+      .map(({ id }): Message => ({
+        type: 'MoveTo',
+        investigator: id,
+        location: lower,
+        encounterEffect: true,
+      }))
   },
 })
 registerEnemy({
@@ -57,8 +62,7 @@ registerEnemy({
 registerEnemy({
   code: GUARDIAN,
   // Forced – When you deal damage to it: discard 1 card from your deck per point dealt.
-  damageTaken: (state, _self, amount) => {
-    const investigator = state.skillTest?.investigator
+  damageTaken: (_state, _self, amount, _source, investigator) => {
     return {
       amount,
       then: investigator && amount > 0 ? [scenario('mill', { investigator, amount })] : [],

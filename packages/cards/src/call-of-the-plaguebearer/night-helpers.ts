@@ -6,8 +6,8 @@ import {
   type Message,
   type SkillTest,
 } from '@lcg/engine'
-import { NPCS, TOWN, spreadingCodes } from './night-data'
-import { on, specific } from './helpers'
+import { NPCS, TOWN, spreadingCodes, townLocations } from './night-data'
+import { lead, on, specific } from './helpers'
 
 export const isDefend = (test: SkillTest | null | undefined) =>
   !!test?.tags?.includes('plaguebearer:defend')
@@ -151,6 +151,33 @@ on('night.recordTown', (s, d) =>
         },
       },
 )
+/** `a` is already in play; choosing `b` swaps them. */
+on('night.pair', (s, d) => {
+  const [a, b] = [String(d.a), String(d.b)]
+  if (!s.interactive || !s.locations[a] || !s.setAsideLocations[b]) return s
+  return push(s, {
+    type: 'Ask',
+    investigator: lead(s),
+    question: {
+      kind: 'chooseOne',
+      prompt: 'prompt.plaguebearer.night.pair',
+      choices: [a, b].map((id) => ({
+        label: 'choice.location',
+        params: { location: (s.locations[id] ?? s.setAsideLocations[id]!).name },
+        then: id === a ? [] : [specific('night.swap', { a, b })],
+      })),
+    },
+  })
+})
+on('night.swap', (s, d) => {
+  const [a, b] = [String(d.a), String(d.b)]
+  const card = townLocations().find((l) => l.id === a)!
+  return push(
+    { ...s, setAsideLocations: { ...s.setAsideLocations, [a]: card } },
+    { type: 'RemoveLocation', location: a },
+    { type: 'PutLocationIntoPlay', location: b },
+  )
+})
 on('night.setup', (s, d) =>
   push(
     s,
@@ -159,6 +186,9 @@ on('night.setup', (s, d) =>
       location,
       amount: 4,
     })),
-    specific('night.ruin', { location: String(d.lost) }),
+    specific('night.ruin', {
+      // One of the two locations not in play, at random.
+      location: TOWN.filter((row) => !s.locations[row.id])[Number(d.lost)]!.id,
+    }),
   ),
 )

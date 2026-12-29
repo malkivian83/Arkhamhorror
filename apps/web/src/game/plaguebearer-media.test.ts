@@ -34,12 +34,12 @@ it.each(['en', 'es'])('publica cartas y fichas del caos con presentación %s', (
   const name = cards.find((c) => c.code === '78251')?.name
   expect(name).toBe(locale === 'es' ? 'Destruyendo pruebas' : 'Jury-Rigged Incendiary')
   expect(cards.find((c) => c.code === '78017')?.text).toContain(
-    locale === 'es' ? '3 recursos' : '3 resources',
+    locale === 'es' ? '3 recursos' : '3 Resources',
   )
   const t = (key: string) => key
   expect(
     chaosHelp({ scenarioId: 'late-risers', difficulty: 'hard' }, 'cultist', locale, t),
-  ).toContain('−6')
+  ).toContain(locale === 'es' ? '−6' : '–6')
   expect(
     chaosHelp({ scenarioId: 'dead-by-dawn', difficulty: 'hard' }, 'cultist', locale, t),
   ).toContain(locale === 'es' ? '–5' : '-5')

@@ -174,7 +174,7 @@ registerTreachery({
   code: '08712',
   revelation: nearby,
   forced: (state, trigger, self) =>
-    trigger.type === 'afterDiscoverClues' &&
+    (trigger.type === 'afterDiscoverClues' || trigger.type === 'afterTakeControlOfClues') &&
     self.placement.type === 'location' &&
     trigger.location === self.placement.location
       ? [
