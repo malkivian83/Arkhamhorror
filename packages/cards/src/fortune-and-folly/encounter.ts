@@ -15,7 +15,7 @@ import {
   type Message,
 } from '@lcg/engine'
 import { effectTest } from '../scenario-helpers'
-import { adjustAlarmMessage, halfAlarm } from './check'
+import { adjustAlarmMessage, alarmOf, halfAlarm } from './check'
 import {
   AVARICE,
   CODES,
@@ -285,10 +285,15 @@ for (const code of GAZES)
                     },
                   ],
                 },
-                {
-                  label: 'choice.fof.raiseAlarm',
-                  then: [adjustAlarmMessage(investigator, 1)],
-                },
+                // At level 10 the alarm cannot be raised: only the damage can be chosen.
+                ...(alarmOf(state, investigator) < 10
+                  ? [
+                      {
+                        label: 'choice.fof.raiseAlarm',
+                        then: [adjustAlarmMessage(investigator, 1)],
+                      },
+                    ]
+                  : []),
               ],
             },
           },

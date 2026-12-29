@@ -138,6 +138,8 @@ export function playableCards(
     if (behavior?.onlyFromDiscard && !investigator.discard.includes(code)) return false
     if (def.type === 'event' && !behavior?.play) return false
     if (behavior?.parley && !parleyCosts(state, id)) return false
+    if (behavior?.parley && !fast && investigator.actionsRemaining <= parleyActionTax(state))
+      return false
     if (minimumPlayCost(state, id, code) > spendableFor(state, id, code)) return false
     return playConditionsMet(state, id, code)
   })
@@ -1185,9 +1187,9 @@ function printedAbilities(state: GameState, id: InvestigatorId): AbilityOption[]
       return {
         ...a,
         actions:
-          a.actions > 0 && action
+          (a.actions > 0 && action
             ? a.actions + actionCost(state, id, action) - 1 + elsewhere
-            : a.actions,
+            : a.actions) + (a.parley ? parleyActionTax(state) : 0),
       }
     })
     .filter(
@@ -1283,6 +1285,13 @@ export function parleyCosts(state: GameState, id: InvestigatorId): Message[] | n
     costs.push(...messages)
   }
   return costs
+}
+
+/** Additional actions to parley from cards next to the agenda (Tough Crowd). */
+export function parleyActionTax(state: GameState): number {
+  return Object.values(state.treacheries)
+    .filter((t) => t.placement.type === 'agenda')
+    .reduce((n, t) => n + (activeTreacheryBehavior(state, t)?.parleyActions ?? 0), 0)
 }
 
 /** Las acciones que no provocan ataques de oportunidad. */

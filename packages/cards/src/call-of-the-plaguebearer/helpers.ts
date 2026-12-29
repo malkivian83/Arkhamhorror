@@ -9,6 +9,7 @@ import {
   type Choice,
   type GameState,
   type Message,
+  type ScenarioBehavior,
 } from '@lcg/engine'
 import { L } from './locations'
 
@@ -229,3 +230,7 @@ on('plaguebearer.hidden', (s, d) => {
  */
 export const bloodInVeins = (s: GameState) =>
   !!s.campaignLog?.notes.includes('plaguebearerBloodInVeins')
+
+/** Tenuous Allies: the attached asset (it takes up no slots) is removed from the game instead. */
+export const tenuousLeaves: NonNullable<ScenarioBehavior['assetLeavesPlay']> = (_s, asset) =>
+  asset.noSlot ? [{ type: 'RemoveAssetFromGame', asset: asset.id }] : null

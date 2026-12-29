@@ -228,10 +228,18 @@ export function commonSpecific(
           kind: 'chooseOne',
           prompt: 'prompt.fof.elderThing',
           choices: [
-            {
-              label: 'choice.fof.autoSucceed',
-              then: [adjustAlarmMessage(investigator, 1), { type: 'ForceSkillTestSuccess' }],
-            },
+            // At level 10 the alarm cannot be raised, so this cost cannot be paid.
+            ...(alarmOf(state, investigator) < 10
+              ? [
+                  {
+                    label: 'choice.fof.autoSucceed',
+                    then: [
+                      adjustAlarmMessage(investigator, 1),
+                      { type: 'ForceSkillTestSuccess' as const },
+                    ],
+                  },
+                ]
+              : []),
             { label: 'choice.skip', then: [] },
           ],
         },

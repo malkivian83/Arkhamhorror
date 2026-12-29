@@ -1311,14 +1311,31 @@ function houseCodex(state: GameState, n: number, investigator: InvestigatorId): 
   return []
 }
 
+/** El Día 2, con William o Judith ya bajo control, solo sirve para que discutan juntos. */
+function houseCodexUseful(state: GameState, n: number): boolean {
+  const resident =
+    n === RESIDENTS.williamHemlock.codex
+      ? 'williamHemlock'
+      : n === RESIDENTS.judithPark.codex
+        ? 'judithPark'
+        : undefined
+  if (!resident || valleyTime(state.campaignLog)?.day !== 2) return true
+  const william = residentLocation(state, 'williamHemlock')
+  return (
+    takeControl(state, resident, '').length > 0 ||
+    (william !== null && william === residentLocation(state, 'judithPark'))
+  )
+}
+
 // Tras leer el códice 4 el Día 1 sin la muñeca, solo puede volver a activarlo quien
 // controle a la Pequeña Sylvie.
 registerCodexGate(
   HEMLOCK_HOUSE,
   (state, n, investigator) =>
-    n !== RESIDENTS.williamHemlock.codex ||
-    !meta(state, 'sylvieFree') ||
-    controls(state, investigator, HOUSE.littleSylvie),
+    houseCodexUseful(state, n) &&
+    (n !== RESIDENTS.williamHemlock.codex ||
+      !meta(state, 'sylvieFree') ||
+      controls(state, investigator, HOUSE.littleSylvie)),
 )
 
 /** Habitantes de día (p. 15); los tachados no entran en juego. */

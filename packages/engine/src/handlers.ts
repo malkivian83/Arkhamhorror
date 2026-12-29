@@ -73,6 +73,7 @@ import {
   fastAbilitiesBlocked,
   leavingBlocked,
   moveBlocked,
+  parleyActionTax,
   parleyCosts,
   playBlocked,
   treacheryBlocksPlay,
@@ -1356,9 +1357,10 @@ export function handle(state: GameState, message: Message): GameState {
               'surge',
             )
           : []
-      if (behavior?.spawn) {
+      const spawnAt = behavior?.spawn?.(state, investigator.id)
+      if (spawnAt) {
         // Instrucción de aparición variable: si no hay sitio, se descarta; con empate, decide el jefe.
-        const places = behavior.spawn(state, investigator.id).filter((l) => state.locations[l])
+        const places = spawnAt.filter((l) => state.locations[l])
         const spawn = (location: LocationId): Message => ({
           type: 'SpawnEnemy',
           card,
@@ -2427,6 +2429,15 @@ export function handle(state: GameState, message: Message): GameState {
         return push(
           paid,
           ...(parley ? (parleyCosts(state, investigator.id) ?? []) : []),
+          ...(parley && parleyActionTax(state)
+            ? [
+                {
+                  type: 'LoseActions' as const,
+                  investigator: investigator.id,
+                  amount: parleyActionTax(state),
+                },
+              ]
+            : []),
           {
             type: 'PlayCard',
             investigator: investigator.id,
@@ -12161,6 +12172,7 @@ export function handle(state: GameState, message: Message): GameState {
         enemy,
         message.amount + extra,
         message.source ?? {},
+        message.by,
       )
       const amount = Math.max(0, taken?.amount ?? message.amount + extra)
       if (amount > 0 && extra)
@@ -15916,7 +15928,7 @@ export function handle(state: GameState, message: Message): GameState {
       if (enemy) {
         if (investigator.location === null)
           return toOwnerDiscard(named, investigator.id, message.code)
-        const customSpawn = activeEnemyBehavior(enemy)?.spawn?.(state, investigator.id)
+        const customSpawn = activeEnemyBehavior(enemy)?.spawn?.(state, investigator.id) ?? undefined
         if (customSpawn !== undefined || enemy.spawnFarthestEmpty) {
           const distances = distancesFrom(state, investigator.location)
           const empty = Object.values(state.locations).filter(

@@ -13,6 +13,7 @@ import {
 } from '@lcg/engine'
 import {
   adjustAlarmMessage,
+  alarmOf,
   changeIcon,
   CHECKED,
   checkedIcons,
@@ -233,15 +234,20 @@ function grifterQuestion(state: GameState, investigator: InvestigatorId): Messag
       investigator,
       'prompt.fof.grifter',
       [
-        {
-          label: 'choice.fof.grifterChange',
-          params: { count: changes },
-          then: [
-            exhaust,
-            adjustAlarmMessage(investigator, 1),
-            specific('fofGrifterPick', { investigator, remaining: changes, first: true }),
-          ],
-        },
+        // At level 10 the alarm cannot be raised, so this cost cannot be paid.
+        ...(alarmOf(state, investigator) < 10
+          ? [
+              {
+                label: 'choice.fof.grifterChange',
+                params: { count: changes },
+                then: [
+                  exhaust,
+                  adjustAlarmMessage(investigator, 1),
+                  specific('fofGrifterPick', { investigator, remaining: changes, first: true }),
+                ],
+              },
+            ]
+          : []),
         {
           label: 'choice.fof.grifterCalm',
           then: [exhaust, adjustAlarmMessage(investigator, -1)],

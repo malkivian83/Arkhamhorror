@@ -633,7 +633,9 @@ registerScenario({
     if (trigger.type === 'afterDiscoverClues' && trigger.last && !lambsInPlay(state)) {
       const by = trigger.investigator
       const marquez = Object.values(state.assets).find((a) => a.code === HEATH.drRosaMarquez)
-      return marquez?.owner === by && !state.scenarioMeta?.['codex:theta']
+      return marquez?.owner === by &&
+        trigger.location === getInvestigator(state, by).location &&
+        !state.scenarioMeta?.['codex:theta']
         ? [
             {
               key: 'feast:theta',

@@ -1118,7 +1118,8 @@ function escape(s: GameState, all: boolean): GameState {
       ],
     }
   }
-  locations[GATE] = { ...locations[GATE]!, connections: ['08682'] }
+  // In the escape the locations form a row: the Gate goes to the left of the first one.
+  locations[GATE] = { ...locations[GATE]!, position: [0, 6], connections: ['08682'] }
   next = {
     ...next,
     locations,

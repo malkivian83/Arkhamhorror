@@ -749,9 +749,12 @@ registerEnemy({
   forced: (state, trigger, self) =>
     trigger.type === 'afterEnemyAttack' && trigger.enemy === self.id
       ? activeInvestigators(state)
-          .filter((i) => i.id !== trigger.investigator && i.location === self.location)
+          .filter((i) => i.location === self.location)
           .flatMap((i): Message[] => [
-            { type: 'TakeDamage', investigator: i.id, damage: 1, horror: 0 },
+            // A ti no, pero a los Habitantes que controlas sí.
+            ...(i.id === trigger.investigator
+              ? []
+              : [{ type: 'TakeDamage', investigator: i.id, damage: 1, horror: 0 } as Message]),
             ...residentsOf(state, i.id).map((asset): Message => ({
               type: 'DamageAsset',
               asset,
@@ -838,11 +841,12 @@ registerTreachery({
 
 /** Viaje salvaje en una zona de amenaza: al moverse la Vagoneta, el dueño elige. */
 export function wildRides(state: GameState): Message[] {
-  const ride = Object.values(state.treacheries).find(
-    (t) => t.code === RAIL.wildRide && t.placement.type === 'threatArea',
+  // Cada copia en juego se resuelve por separado.
+  const rides = Object.values(state.treacheries).flatMap((t) =>
+    t.code === RAIL.wildRide && t.placement.type === 'threatArea'
+      ? [{ id: t.id, owner: t.placement.investigator }]
+      : [],
   )
-  if (!ride || ride.placement.type !== 'threatArea') return []
-  const owner = ride.placement.investigator
   const hurt = activeInvestigators(state).flatMap((i): Message[] => [
     { type: 'TakeDamage', investigator: i.id, damage: 1, horror: 1, direct: true },
     ...Object.values(state.assets)
@@ -854,8 +858,8 @@ export function wildRides(state: GameState): Message[] {
       )
       .map((a): Message => ({ type: 'DamageAsset', asset: a.id, damage: 1, horror: 1 })),
   ])
-  return [
-    { type: 'DiscardTreachery', treachery: ride.id },
+  return rides.flatMap(({ id, owner }): Message[] => [
+    { type: 'DiscardTreachery', treachery: id },
     ask(owner, 'prompt.chooseEffect', [
       {
         label: 'choice.hemlockVale.wildRideMove',
@@ -863,7 +867,7 @@ export function wildRides(state: GameState): Message[] {
       },
       { label: 'choice.hemlockVale.wildRideHurt', then: hurt },
     ]),
-  ]
+  ])
 }
 
 /**

@@ -1191,7 +1191,8 @@ registerScenario({
   enemyPrey: (state, e) => {
     if (e.code !== HOLLOW.stalkingHybrid) return undefined
     const owner = litLantern(state)?.owner
-    return owner ? ({ type: 'investigator', investigator: owner } as never) : undefined
+    // Presa «solo»: sin Farol encendido bajo control, no persigue ni se enfrenta a nadie.
+    return { type: 'onlyInvestigators', investigators: owner ? [owner] : [] }
   },
   // Bosque y Micónidos: modificadores que dependen de la hora y de la maleza.
   enemyStat: (state, e, stat) => (stat === 'fight' ? valeEnemyFight(state, e) : 0),
@@ -1272,7 +1273,12 @@ registerScenario({
     }
     // Dra. Marquez: tras descubrir la última pista de tu Lugar, códice Θ.
     const marquez = Object.values(state.assets).find((a) => a.code === HEATH.drRosaMarquez)
-    if (trigger.last && marquez?.owner === trigger.investigator && !meta(state, 'codex:theta'))
+    if (
+      trigger.last &&
+      marquez?.owner === trigger.investigator &&
+      trigger.location === getInvestigator(state, trigger.investigator).location &&
+      !meta(state, 'codex:theta')
+    )
       return [
         {
           key: 'hollow:theta',
@@ -1537,7 +1543,16 @@ export function hollowSpecific(
           {
             label: 'choice.hemlockVale.takeHorror',
             params: { n: 1 },
-            then: [{ type: 'TakeDamage', investigator, damage: 0, horror: 1 }],
+            // «No se puede cancelar»: sin la ventana de las cartas que lo evitan.
+            then: [
+              {
+                type: 'TakeDamage',
+                investigator,
+                damage: 0,
+                horror: 1,
+                damageWindowResolved: true,
+              },
+            ],
           },
           ...(options.length && here
             ? [

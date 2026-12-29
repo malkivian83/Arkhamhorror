@@ -214,7 +214,8 @@ export const specterOfDeath: EnemyCard = enemy({
 export const catacombsDocent: EnemyCard = enemy({
   code: CODES.catacombsDocent,
   name: 'Catacombs Docent',
-  traits: ['Humanoid', 'Lunatic'],
+  // Errata: Possessed instead of Lunatic.
+  traits: ['Humanoid', 'Possessed'],
   fight: 3,
   health: 2,
   evade: 2,
@@ -753,7 +754,8 @@ registerScenario({
         // Forzado al revelarse: pone en juego Catacumbas en los sitios libres indicados.
         const from = String(data.location)
         const placement = PLACEMENTS[printedCode(from)]
-        if (!placement) return state
+        // The starting location is revealed before the Catacombs deck exists: nothing to place yet.
+        if (!placement || !state.scenarioDecks?.[DECK]?.length) return state
         const spots = freeSpots(state, from, placement.dirs)
         if (!placement.one)
           return spots.reduce(
@@ -1187,7 +1189,7 @@ registerEnemy({
             key: `${CODES.catacombsDocent}:parley:${self.id}`,
             label: 'ability.pallid.docent',
             actions: 1,
-            provokes: true,
+            provokes: false,
             parley: true,
             limit: { per: 'game', group: true },
             target: { type: 'enemy', id: self.id },

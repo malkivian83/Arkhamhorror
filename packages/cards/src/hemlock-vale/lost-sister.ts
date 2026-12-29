@@ -48,6 +48,7 @@ import { hemlockValeChaosBag } from './chaos-bag'
 import {
   crystalParasite,
   crystalParasiteFight,
+  removeDiscarded,
   daySetDeck,
   horrorsInTheRockDeck,
 } from './rock-encounters'
@@ -1006,16 +1007,16 @@ registerAct({
 })
 
 /** [acción] de los actos 2 y 3: Enemigo de un Lugar Oscuro conectado se mueve a tu Lugar. */
-function lureAbility(state: GameState, investigator: InvestigatorId, groupWide: boolean) {
+function lureAbility(state: GameState, investigator: InvestigatorId) {
   const here = getInvestigator(state, investigator).location
   if (here === null) return []
   const connected = state.locations[here]?.connections ?? []
   const enemies = Object.values(state.enemies).filter(
     (e) => connected.includes(e.location) && isDark(state, e.location),
   )
-  const cost = groupWide
-    ? groupCost(state, null)
-    : getInvestigator(state, investigator).clues >= players(state)
+  // La carta no dice «en grupo»: paga solo quien la activa.
+  const cost =
+    getInvestigator(state, investigator).clues >= players(state)
       ? [{ type: 'SpendClues', investigator, amount: players(state) } as Message]
       : null
   if (!enemies.length || !cost) return []
@@ -1037,7 +1038,7 @@ function lureAbility(state: GameState, investigator: InvestigatorId, groupWide: 
 
 registerAct({
   code: SISTER.onTheTrail,
-  abilities: (state, _self, investigator) => lureAbility(state, investigator, true),
+  abilities: (state, _self, investigator) => lureAbility(state, investigator),
   // Objetivo: cuando un investigador entra en la Cueva fúngica, avanza de inmediato.
   forced: (state, trigger) =>
     trigger.type === 'afterMove' &&
@@ -1060,7 +1061,7 @@ registerAct({
 
 registerAct({
   code: SISTER.faceToCarapace,
-  abilities: (state, _self, investigator) => lureAbility(state, investigator, false),
+  abilities: (state, _self, investigator) => lureAbility(state, investigator),
   // Objetivo: si el Híbrido límulo es derrotado, avanza de inmediato (→R1).
   forced: (_state, trigger) =>
     trigger.type === 'enemyDefeated' && isLimulus(trigger.enemy.code)
@@ -1452,8 +1453,32 @@ function placeFungalCave(state: GameState): GameState {
   )
 }
 
-function fungalCaveAt(state: GameState, location: LocationId): GameState {
-  const [position] = emptyAdjacentPositions(state, location)
+function fungalCaveAt(
+  state: GameState,
+  location: LocationId,
+  chosen?: [number, number],
+): GameState {
+  const positions = emptyAdjacentPositions(state, location)
+  if (!chosen && positions.length > 1)
+    return push(
+      state,
+      ask(
+        lead(state),
+        'prompt.hemlockVale.locationPosition',
+        positions.map(([column, row]) => ({
+          label: 'choice.hemlockVale.gridPosition',
+          params: { column, row },
+          then: [
+            {
+              type: 'ScenarioSpecific',
+              key: 'fungalCaveAt',
+              data: { location, column, row },
+            } as Message,
+          ],
+        })),
+      ),
+    )
+  const position = chosen ?? positions[0]
   if (!position) return state
   const occupied = (p: [number, number]) =>
     Object.values(state.locations).some((l) => l.position?.[0] === p[0] && l.position[1] === p[1])
@@ -1500,10 +1525,16 @@ export function sisterSpecific(
       return placeCavern(state, String(data.location))
     case 'giveControl':
       return push(state, ...giveControl(state, String(data.code)))
+    case 'removeDiscarded':
+      return removeDiscarded(state, String(data.code))
     case 'fungalCave':
       return placeFungalCave(state)
     case 'fungalCaveAt':
-      return fungalCaveAt(state, String(data.location))
+      return fungalCaveAt(
+        state,
+        String(data.location),
+        data.column === undefined ? undefined : [Number(data.column), Number(data.row)],
+      )
     case 'agendaTwoDoom':
       return push(state, { type: 'PlaceDoom', amount: dayOf(state) })
     case 'spawnCrustacean': {

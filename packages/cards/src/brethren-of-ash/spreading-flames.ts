@@ -68,6 +68,7 @@ registerPlayerCards([
     slots: ['ally'],
     health: 3,
     sanity: 3,
+    icons: { willpower: 1, intellect: 1, wild: 1 },
   },
 ])
 // +1 [willpower] y +1 [intellect]; la primera acción de cada turno de su portador no
@@ -1007,7 +1008,7 @@ registerLocation({
   // Rápida, en tu turno, con 1 o 2 investigadores: moverse a una conexión (límite de grupo 1 por ronda).
   abilities: (state, self, investigator) => {
     const count = activeInvestigators(state).length
-    if (count < 1 || count > 2) return []
+    if (count < 1 || count > 2 || state.activeTurn !== investigator) return []
     return self.connections
       .filter((l) => state.locations[l])
       .map((l) => ({

@@ -1,4 +1,5 @@
 import {
+  cardCost,
   expeditionPartners,
   getInvestigator,
   playerCardBehavior,
@@ -81,7 +82,7 @@ registerPlayerCard({
     const location = here(state, investigator)
     if (!location || self.exhausted || self.uses < 1) return []
     const targets = [location, ...(state.locations[location]?.connections ?? [])].filter(
-      (id) => state.locations[id]?.revealed,
+      (id) => state.locations[id],
     )
     const blast = (target: string): Message[] => [
       ...Object.values(state.enemies)
@@ -255,7 +256,11 @@ export function sledgeAbilities(state: GameState, investigator: InvestigatorId):
   const resources = getInvestigator(state, investigator).resources
   return sledgeCards(state).flatMap(({ owner, code }, index) => {
     const def = playerCardDef(code)
-    if (!def || (def.type !== 'asset' && def.type !== 'event') || (def.cost ?? 0) > resources)
+    if (
+      !def ||
+      (def.type !== 'asset' && def.type !== 'event') ||
+      cardCost(state, investigator, code, 0, 0, 'hand') > resources
+    )
       return []
     return [
       {

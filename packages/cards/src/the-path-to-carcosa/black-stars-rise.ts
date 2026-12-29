@@ -50,7 +50,13 @@ import {
   treachery,
 } from '../scenario-helpers'
 import { CARCOSA_CHAOS_BAGS } from './campaign'
-import { ENCOUNTER_SETS, encounterSpecific, searchAndDraw, SETS } from './encounter-sets'
+import {
+  ENCOUNTER_SETS,
+  encounterSpecific,
+  loseAction,
+  searchAndDraw,
+  SETS,
+} from './encounter-sets'
 import { carcosaSpecific, hasNote, markCarcosa, replaceSymbolTokens } from './log'
 import { VIPS } from './the-last-king'
 
@@ -822,10 +828,11 @@ registerScenario({
         const me = getInvestigator(state, investigator)
         const choices: Choice[] = []
         if (omens) {
-          if (me.actionsRemaining > 0)
+          if (state.activeTurn !== investigator || me.actionsRemaining > 0)
             choices.push({
               label: 'choice.bsr.loseAction',
-              then: [{ type: 'LoseActions', investigator, amount: 1 }],
+              // Outside your turn, the action is lost in your next one.
+              then: [loseAction(state, investigator)],
             })
           if (state.encounterDiscard.some(omen))
             choices.push({

@@ -113,6 +113,7 @@ const SHAMBLER_TURN = 'fof:shamblerTurn'
 const LAST_ACTION = 'fof:lastAction'
 const ENTANGLED = 'fof:entangled'
 const CART = 'fof:cart:'
+const SET_ASIDE = 'fof:setAsideStash:'
 const PACKAGE_ASSET = 'fof:packageAsset'
 const VENT_OPEN = 'fofVentOpen'
 
@@ -337,6 +338,24 @@ function fofSpecificTwo(
   switch (key) {
     case 'fofHypnosisFailed':
       return push(...nearestExtradimensional(state, investigator))
+    case 'fofSetAsideStash': {
+      // Before drawing the opening hand: the recorded stashed cards leave the deck.
+      const me = getInvestigator(state, investigator)
+      const deck = [...me.deck]
+      const stashed = String(state.campaignLog?.values[`${STASH}${investigator}`] ?? '')
+        .split(',')
+        .filter((code) => {
+          const at = code ? deck.indexOf(code) : -1
+          if (at >= 0) deck.splice(at, 1)
+          return at >= 0
+        })
+      if (!stashed.length) return state
+      return {
+        ...state,
+        investigators: state.investigators.map((i) => (i.id === investigator ? { ...i, deck } : i)),
+        scenarioMeta: { ...state.scenarioMeta, [`${SET_ASIDE}${investigator}`]: stashed.join(',') },
+      }
+    }
     case 'fofSetupTwo': {
       // Nivel de alarma, Roles y escondite anotados; pistas del manantial.
       const log = state.campaignLog
@@ -356,22 +375,15 @@ function fofSpecificTwo(
             code,
           })),
         )
-        // Escondido: las cartas pasan del mazo a la mano inicial.
-        for (const code of String(log?.values[`${STASH}${i.id}`] ?? '')
-          .split(',')
-          .filter(Boolean)) {
-          const me = next.investigators.find((x) => x.id === i.id)!
-          const at = me.deck.indexOf(code)
-          if (at < 0) continue
-          next = {
-            ...next,
-            investigators: next.investigators.map((x) =>
-              x.id === i.id
-                ? { ...x, deck: x.deck.filter((_, n) => n !== at), hand: [...x.hand, code] }
-                : x,
-            ),
-          }
+        // Escondido: las cartas apartadas antes de robar pasan a la mano tras el mulligan.
+        const stashed = metaList(state, `${SET_ASIDE}${i.id}`)
+        next = {
+          ...next,
+          investigators: next.investigators.map((x) =>
+            x.id === i.id ? { ...x, hand: [...x.hand, ...stashed] } : x,
+          ),
         }
+        meta[`${SET_ASIDE}${i.id}`] = ''
       }
       const missing = state.investigators.findIndex((i) => !meta[`${ROLE}${i.id}`])
       next = setStoryClues(
@@ -655,9 +667,15 @@ function fofSpecificTwo(
       const card =
         fromDeck >= 0 ? state.encounterDeck[fromDeck] : state.encounterDiscard[fromDiscard]
       if (!card || card.kind !== 'enemy') return state
+      // RR Search: the deck is shuffled after searching it.
+      const [searched, rng] = shuffle(
+        state.encounterDeck.filter((_, n) => n !== fromDeck),
+        state.rng,
+      )
       return {
         ...state,
-        encounterDeck: state.encounterDeck.filter((_, n) => n !== fromDeck),
+        encounterDeck: searched,
+        rng,
         encounterDiscard:
           fromDeck >= 0
             ? state.encounterDiscard
@@ -726,7 +744,7 @@ function fofSpecificTwo(
               params: { card: code },
               then: [specific('fofPackageChosen', { investigator, code })],
             })),
-            { label: 'choice.skip', then: [] },
+            { label: 'choice.skip', then: [{ type: 'ShuffleDeck' as const, investigator }] },
           ],
         },
       })
@@ -741,6 +759,7 @@ function fofSpecificTwo(
           return at < 0 ? i : { ...i, deck: i.deck.filter((_, n) => n !== at) }
         }),
         scenarioMeta: { ...state.scenarioMeta, [PACKAGE_ASSET]: code },
+        queue: [{ type: 'ShuffleDeck', investigator }, ...state.queue],
       }
     }
     case 'fofCartProtect': {
@@ -749,11 +768,7 @@ function fofSpecificTwo(
         ...state,
         scenarioMeta: {
           ...state.scenarioMeta,
-          ...Object.fromEntries(
-            Object.values(state.enemies)
-              .filter((e) => e.location === here)
-              .map((e) => [`${CART}${e.id}:${investigator}`, state.round]),
-          ),
+          [`${CART}${investigator}`]: `${state.round}:${here}`,
         },
       }
     }
@@ -893,7 +908,8 @@ registerScenario({
       ? { type: 'investigator', investigator: bearer(state)! }
       : undefined,
   canEnemyEngage: (state, enemy, investigator) =>
-    state.scenarioMeta?.[`${CART}${enemy.id}:${investigator}`] !== state.round,
+    // Any enemy at the protected location, including those that enter it later this round.
+    state.scenarioMeta?.[`${CART}${investigator}`] !== `${state.round}:${enemy.location}`,
   enemyKeyword: (state, enemy, keyword) => {
     const exit = state.acts[state.actIndex]?.code === CODES.theExit
     // La salida: los Casino pierden Indiferente y ganan Cazador.
@@ -1086,6 +1102,8 @@ registerScenario({
     return options
   },
   forced: (state, trigger) => {
+    if (trigger.type === 'beforeOpeningHand')
+      return [specific('fofSetAsideStash', { investigator: trigger.investigator })]
     const tracked = trackResources(state, trigger)
     if (trigger.type === 'turnBegins')
       return [
@@ -1131,15 +1149,40 @@ registerScenario({
     trigger.succeeded &&
     trigger.margin >= 2 &&
     trigger.location === CODES.countingRoom
-      ? [
-          {
-            key: `${CODES.countingRoom}:resources`,
+      ? // Its additional costs apply to every ability of the location, not only to [action] ones.
+        locationAbility(state, CODES.countingRoom, trigger.investigator, {
+          key: `${CODES.countingRoom}:resources`,
+          label: 'ability.fof.countingRoom',
+          actions: 0,
+          provokes: false,
+          then: [],
+        })
+          .filter(
+            ({ actions }) =>
+              actions === 0 ||
+              (state.activeTurn === trigger.investigator &&
+                getInvestigator(state, trigger.investigator).actionsRemaining >= actions),
+          )
+          .map(({ key, label, params, actions, costs }) => ({
+            key,
             investigator: trigger.investigator,
-            label: 'ability.fof.countingRoom',
-            limit: { per: 'turn' },
-            then: [{ type: 'GainResources', investigator: trigger.investigator, amount: 2 }],
-          },
-        ]
+            label,
+            ...(params ? { params } : {}),
+            limit: { per: 'turn' as const },
+            then: [
+              ...(actions > 0
+                ? [
+                    {
+                      type: 'LoseActions' as const,
+                      investigator: trigger.investigator,
+                      amount: actions,
+                    },
+                  ]
+                : []),
+              ...(costs ?? []),
+              { type: 'GainResources' as const, investigator: trigger.investigator, amount: 2 },
+            ],
+          }))
       : [],
   specific: fofSpecificTwo,
 })

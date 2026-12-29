@@ -355,6 +355,27 @@ function restore(state: GameState, id: InvestigatorId): GameState {
   )
 }
 
+/** Oleada que gana una carta de encuentro al robarla en el Lugar de `by`. */
+function drawSurge(state: GameState, by: InvestigatorId, kind: string) {
+  const at = getInvestigator(state, by).location
+  // Pensión (Noche): la primera carta de cada ronda robada allí gana Oleada.
+  const boarding = at === NIGHT_VALE.boardingHouse && meta(state, 'boardingSurge') !== state.round
+  // River Hawthorne (Enemigo): la primera Traición robada en su Lugar cada ronda, también.
+  const river =
+    kind === 'treachery' &&
+    meta(state, 'riverSurge') !== state.round &&
+    Object.values(state.enemies).some(
+      (e) => e.code === enemySide('riverHawthorne') && e.location === at,
+    )
+  return {
+    meta: {
+      ...(boarding ? { boardingSurge: state.round } : {}),
+      ...(river ? { riverSurge: state.round } : {}),
+    },
+    gains: boarding || river ? { gainsSurge: true } : {},
+  }
+}
+
 function drawAbyssCard(state: GameState, by: InvestigatorId, card: string): GameState {
   const [kind, a = '', b = ''] = card.split(':')
   const drawer = getInvestigator(state, by)
@@ -363,28 +384,13 @@ function drawAbyssCard(state: GameState, by: InvestigatorId, card: string): Game
       const found = ENCOUNTER.get(a)
       if (!found) return state
       if (drawer.eliminated) return onTop(state, [card])
-      // Pensión (Noche): la primera carta de cada ronda robada allí gana Oleada.
-      const boarding =
-        drawer.location === NIGHT_VALE.boardingHouse && meta(state, 'boardingSurge') !== state.round
-      // River Hawthorne (Enemigo): la primera Traición robada en su Lugar cada ronda, también.
-      const river =
-        found.kind === 'treachery' &&
-        meta(state, 'riverSurge') !== state.round &&
-        Object.values(state.enemies).some(
-          (e) => e.code === enemySide('riverHawthorne') && e.location === drawer.location,
-        )
-      return push(
-        withMeta(state, {
-          ...(boarding ? { boardingSurge: state.round } : {}),
-          ...(river ? { riverSurge: state.round } : {}),
-        }),
-        {
-          type: 'ResolveEncounterCard',
-          investigator: by,
-          card: { ...found },
-          ...(boarding || river ? { gainsSurge: true } : {}),
-        },
-      )
+      const surge = drawSurge(state, by, found.kind)
+      return push(withMeta(state, surge.meta), {
+        type: 'ResolveEncounterCard',
+        investigator: by,
+        card: { ...found },
+        ...surge.gains,
+      })
     }
     case 'p': {
       const owner = state.investigators.find((i) => i.id === a)
@@ -1583,7 +1589,7 @@ registerScenario({
     if (trigger.type === 'afterDiscoverClues' && trigger.last && !meta(state, 'codex:theta')) {
       const by = trigger.investigator
       const marquez = Object.values(state.assets).find((a) => a.code === HEATH.drRosaMarquez)
-      if (marquez?.owner !== by) return []
+      if (marquez?.owner !== by || trigger.location !== here(state, by)) return []
       return [
         {
           key: 'fate:theta',
@@ -1923,14 +1929,16 @@ export function fateSpecific(
       const at = state.setAside.findIndex((c) => c.code === VALE_CODES.fire)
       const card = state.setAside[at]
       const spot = state.locations[location]
+      // Pensión (Noche) y River: la carta robada puede ganar Oleada, venga de donde venga.
+      const surge = card ? drawSurge(state, investigator, card.kind) : undefined
       return card && spot
         ? push(
             {
-              ...state,
+              ...withMeta(state, surge!.meta),
               setAside: state.setAside.filter((_, n) => n !== at),
               locations: { ...state.locations, [location]: { ...spot, resources: 0 } },
             },
-            { type: 'ResolveEncounterCard', investigator, card },
+            { type: 'ResolveEncounterCard', investigator, card, ...surge!.gains },
           )
         : state
     }

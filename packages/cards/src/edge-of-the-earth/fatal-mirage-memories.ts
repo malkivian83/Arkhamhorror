@@ -83,7 +83,7 @@ const memories = [
     note: 'edgeOfTheEarthEllsworthConfrontedHisDemons',
     card: enemy({
       code: '08582',
-      name: 'Memory of an Alien Transformation',
+      name: 'Memory of an Alien Translation',
       fight: 3,
       health: 4,
       evade: 5,

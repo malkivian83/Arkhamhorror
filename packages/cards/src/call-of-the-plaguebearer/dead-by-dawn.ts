@@ -30,7 +30,7 @@ import {
 import { ENCOUNTER_SETS } from '../the-path-to-carcosa/encounter-sets'
 import { copies, effectTest, endScenario, recordNote } from '../scenario-helpers'
 import { PLAGUEBEARER_CHAOS_BAGS } from './campaign'
-import { C, ask, damage, lead, on, run, specific } from './helpers'
+import { C, ask, damage, lead, on, run, specific, tenuousLeaves } from './helpers'
 import { panicked, troubleshooter, treacheries } from './data'
 import { encounterReactions } from './encounters'
 import { N } from './night-data'
@@ -243,15 +243,16 @@ on('dawn.spawnAside', (s) => {
     { type: 'SpawnSetAsideEnemy', code: card.code, location: card.spawnAt! },
   )
 })
-const heal = (s: GameState): Message[] =>
+/** `base`: what the agenda heals; Ichabod and Strength of Flesh heal by themselves. */
+const heal = (s: GameState, base = 1): Message[] =>
   reanimatedEnemies(s).flatMap((e): Message[] => {
     const extra =
       (e.code === `${D.ichabod}b` ? 1 : 0) +
       Object.values(s.treacheries).filter(
         (t) => t.code === D.flesh && t.placement.type === 'enemy' && t.placement.enemy === e.id,
       ).length
-    return e.damageTaken > 0
-      ? [{ type: 'HealEnemy', enemy: e.id, amount: Math.min(e.damageTaken, 1 + extra) }]
+    return e.damageTaken > 0 && base + extra > 0
+      ? [{ type: 'HealEnemy', enemy: e.id, amount: Math.min(e.damageTaken, base + extra) }]
       : []
   })
 const nearest = (s: GameState, by: string, ok: (e: Enemy) => boolean, far = false) => {
@@ -315,9 +316,11 @@ registerAgenda({
   code: D.backForMore,
   skipsMythosDoom: false,
   forced: (s, t) =>
-    t.type === 'afterDoomPlaced' && s.scenarioMeta?.dawnBackForMore === 1
-      ? [specific('dawn.hunters')]
-      : [],
+    t.type === 'roundEnds'
+      ? heal(s, 0)
+      : t.type === 'afterDoomPlaced' && s.scenarioMeta?.dawnBackForMore === 1
+        ? [specific('dawn.hunters')]
+        : [],
 })
 on('dawn.hunters', (s) => {
   const first = Object.values(s.enemies).find((e) => e.code === D.first)
@@ -944,6 +947,7 @@ registerScenario({
       ? { type: 'investigator', investigator: (leadInvestigator(s) ?? s.investigators[0]!).id }
       : undefined,
   // No pueden ser derrotados: solo el objetivo del acto 1 y Herbert West intervienen.
+  assetLeavesPlay: tenuousLeaves,
   enemyWouldBeDefeated: (s, e) =>
     reanimated(e) && !fronts.includes(e.code) ? [] : westInstead(s, e),
   enemyStat: (s, e, stat) =>

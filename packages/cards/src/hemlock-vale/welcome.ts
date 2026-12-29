@@ -102,7 +102,7 @@ export function registerCodexGate(
 export const codexKey = (n: number, investigator?: InvestigatorId) =>
   investigator ? `codex:${n}:${investigator}` : `codex:${n}`
 export const codexResolved = (state: GameState, n: number, investigator?: InvestigatorId) =>
-  !!state.scenarioMeta?.[codexKey(n, investigator)]
+  !!state.scenarioMeta?.[codexKey(n, investigator)] || !!state.scenarioMeta?.[codexKey(n)]
 
 const day = (state: GameState) => valleyTime(state.campaignLog)?.day ?? 1
 
@@ -600,7 +600,9 @@ export function keepAsset(
     (asset) =>
       asset.owner === investigator &&
       !playerCardBehavior(asset.code)?.permanent &&
-      !playerCardDef(asset.code)?.story,
+      // Un Apoyo de historia solo se conserva si ya forma parte de tu mazo.
+      (!playerCardDef(asset.code)?.story ||
+        !!state.campaignLog?.investigators[investigator]?.storyAssets.includes(asset.code)),
   )
   if (!candidates.length) return record()
   return ask(investigator, 'prompt.hemlockVale.keepAsset', [

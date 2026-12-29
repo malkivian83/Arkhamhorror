@@ -38,7 +38,7 @@ export function lateRisers({
     })),
     acts: C.acts.map((code, index) => ({
       code,
-      name: ['No Better Ideas', 'Climb the Barricades', 'Scylla and Charybdis'][index]!,
+      name: ['No Better Ideas', 'Bring Down The Mountain', 'Scylla and Charybdis'][index]!,
       clueThreshold: 0,
       cluesPerInvestigator: false,
       advanceTiming: 'objective',

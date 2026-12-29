@@ -113,6 +113,14 @@ export const crystalParasiteFight = (state: GameState, enemy: Enemy) =>
     ? 2 * Math.floor(enemy.damageTaken / 2)
     : 0
 
+/** «Retira de la partida» una carta que acaba de ir a la pila de descartes de Encuentros. */
+export function removeDiscarded(state: GameState, code: string): GameState {
+  const index = state.encounterDiscard.map((c) => c.code).lastIndexOf(code)
+  return index < 0
+    ? state
+    : { ...state, encounterDiscard: state.encounterDiscard.filter((_, i) => i !== index) }
+}
+
 // Plaga cromática: tras robar cartas de tu mazo, 1 brillo; con 6, aparece un Parásito.
 registerTreachery({
   code: ROCK_CODES.chromaBlight,

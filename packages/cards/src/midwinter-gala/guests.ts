@@ -15,8 +15,10 @@ import {
   push,
   registerPlayerCard,
   scenarioBehavior,
+  placedLocation,
   shroudOf,
   shuffle,
+  skillValueFor,
   type AbilityOption,
   type Asset,
   type Choice,
@@ -26,9 +28,16 @@ import {
   type PlacedAsset,
   type SkillType,
 } from '@lcg/engine'
-import { CODES, isGuest, NAMING_TRAITS } from './cards'
+import { CODES, NAMING_TRAITS } from './cards'
 import { extendGala } from './gala'
-import { bloodlessMan, guestCountAt, perInv, spellbound } from './helpers'
+import {
+  bloodlessMan,
+  controlledGuestsAt,
+  guestCountAt,
+  perInv,
+  placedGuestsAt,
+  spellbound,
+} from './helpers'
 
 type Data = Record<string, string | number | boolean>
 
@@ -86,13 +95,11 @@ registerPlayerCard({
   abilities: (state, self, investigator) => {
     const here = getInvestigator(state, investigator).location
     if (self.exhausted || !here) return []
-    const others = Object.values(state.assets).filter(
-      (a) =>
-        a.id !== self.id &&
-        isGuest(a.code) &&
-        a.exhausted &&
-        getInvestigator(state, a.owner).location === here,
-    )
+    // Controlled or not: any other Guest asset at the location.
+    const others = [
+      ...controlledGuestsAt(state, here).filter((a) => a.id !== self.id),
+      ...placedGuestsAt(state, here),
+    ].filter((a) => a.exhausted)
     const bonus = guestCountAt(state, here)
     const targets = others.length ? others : [null]
     return targets.map((other) => ({
@@ -133,9 +140,14 @@ registerPlayerCard({
     // Gasta 1 recurso: mueve 1 daño de un apoyo de tu localización a un enemigo no Élite de aquí.
     const me = getInvestigator(state, investigator)
     if (me.resources >= 1 && me.location) {
-      const hurt = Object.values(state.assets).filter(
-        (a) => a.damage > 0 && getInvestigator(state, a.owner).location === me.location,
-      )
+      const hurt = [
+        ...Object.values(state.assets).filter(
+          (a) => getInvestigator(state, a.owner).location === me.location,
+        ),
+        ...Object.values(state.placedAssets ?? {}).filter(
+          (p) => !p.faceDown && placedLocation(state, p) === me.location,
+        ),
+      ].filter((a) => a.damage > 0)
       const enemies = Object.values(state.enemies).filter(
         (e) => e.location === me.location && !(e.traits ?? []).includes('Elite'),
       )
@@ -575,7 +587,8 @@ registerPlayerCard({
               skill: 'combat',
               difficulty: fight,
               source: self.id,
-              modifier: me.skills.willpower,
+              // Your [willpower] value, with its constant modifiers.
+              modifier: skillValueFor(state, investigator, 'willpower', { type: 'fight', enemy }),
               kind: { type: 'fight', enemy, extraDamage: n },
             },
           ],
@@ -877,6 +890,12 @@ function specific(state: GameState, key: string, data: Data): GameState {
   switch (key) {
     case 'readyAsset': {
       const a = state.assets[data.asset as string]
+      const placed = state.placedAssets?.[data.asset as string]
+      if (placed)
+        return {
+          ...state,
+          placedAssets: { ...state.placedAssets, [placed.id]: { ...placed, exhausted: false } },
+        }
       return a
         ? { ...state, assets: { ...state.assets, [a.id]: { ...a, exhausted: false } } }
         : state
