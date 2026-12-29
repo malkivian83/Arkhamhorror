@@ -3,6 +3,7 @@ import {
   actualDiscard,
   canCommitFrom,
   engagedEnemies,
+  evadeEnemies,
   immuneToPlayerCards,
   playerCardDef,
   registerInvestigator,
@@ -139,7 +140,7 @@ export function registerSilasWinifredCard(code: string): void {
       abilities: (s, a, by) =>
         code === '07014'
           ? fightOptions(s, a, by, 1)
-          : engagedEnemies(s, by).map((e) => ({
+          : evadeEnemies(s, by).map((e) => ({
               key: a.id + ':evade',
               label: 'ability.evadeWith',
               params: { card: cardName(code), enemy: e.name, skill: 'agility' },

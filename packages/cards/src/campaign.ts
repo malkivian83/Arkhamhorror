@@ -1398,14 +1398,17 @@ export function purchase(
     ).problems.some((p) => p.key === 'deck.problem.offClassLimit')
   )
     throw new Error(`Máximo ${offClassLimit} cartas de otras clases`)
-  if (
-    limitedOptionProblems(
-      investigator,
-      deck.flatMap((c) => byCode(c) ?? []),
-      deck.reduce((n, c) => n + (byCode(c)?.extraDeckOption?.count ?? 0), 0),
-    ).length
+  const problems = limitedOptionProblems(
+    investigator,
+    deck.flatMap((c) => byCode(c) ?? []),
+    deck.reduce((n, c) => n + (byCode(c)?.extraDeckOption?.count ?? 0), 0),
   )
-    throw new Error('deck.problem.secondaryClass')
+  if (problems.length)
+    throw new Error(
+      problems.some((p) => p.key === 'deck.problem.classChoice')
+        ? 'deck.problem.classChoice'
+        : 'deck.problem.secondaryClass',
+    )
   const record = campaign.log.investigators[investigator]
   if (!record) throw new Error(`Sin registro de campaña: ${investigator}`)
   const healing = card === '11098'

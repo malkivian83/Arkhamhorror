@@ -1,7 +1,7 @@
 import { healableBy, movableDiscard } from '@lcg/engine'
 // RR: Activate, Evade, Fight, Skill Tests ST.1–ST.8, Uses, Move, Lasting Effects.
 import {
-  engagedEnemies,
+  evadeEnemies,
   getInvestigator,
   getLocation,
   playerCardDef,
@@ -98,7 +98,7 @@ function nautical(s: GameState, a: Asset, fromHand: boolean): AbilityOption[] {
   const evade = a.code === '11081'
   return (
     evade
-      ? engagedEnemies(s, by).filter((e) => !e.cannotBeEvaded && !e.hasNoStats)
+      ? evadeEnemies(s, by).filter((e) => !e.cannotBeEvaded && !e.hasNoStats)
       : attackable(s, by)
   ).map((e) => ({
     ...common,
@@ -300,7 +300,7 @@ export function registerActionSupport(code: string): void {
       abilities: (s, a) =>
         a.exhausted
           ? []
-          : engagedEnemies(s, a.owner)
+          : evadeEnemies(s, a.owner)
               .filter((e) => !e.cannotBeEvaded && !e.hasNoStats)
               .map((e) => ({
                 key: a.id + ':evade:' + e.id,

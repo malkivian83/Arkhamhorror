@@ -1,5 +1,5 @@
 import {
-  engagedEnemies,
+  evadeEnemies,
   getInvestigator,
   registerPlayerCard,
   shroudOf,
@@ -101,7 +101,7 @@ export function basicTest(
 }
 
 export const targets = (spec: BasicEvent, state: GameState, investigator: InvestigatorId) =>
-  spec.action === 'evade' ? engagedEnemies(state, investigator) : attackable(state, investigator)
+  spec.action === 'evade' ? evadeEnemies(state, investigator) : attackable(state, investigator)
 
 /** One choice per target enemy; investigations start the test directly. */
 export function testChoices(

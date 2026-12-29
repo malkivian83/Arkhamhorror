@@ -7,7 +7,7 @@ import { healableBy, movableDiscard } from '@lcg/engine'
 import {
   assetTraits,
   assetVitals,
-  engagedEnemies,
+  evadeEnemies,
   getInvestigator,
   getLocation,
   shroudOf,
@@ -672,7 +672,7 @@ export function evadeEvent(
   investigator: InvestigatorId,
   build: (enemy: { id: string; evade: number }) => Message,
 ): Message[] {
-  const engaged = engagedEnemies(state, investigator)
+  const engaged = evadeEnemies(state, investigator)
   if (engaged.length === 1) return [build(engaged[0]!)]
   return [
     {
@@ -692,7 +692,7 @@ export function evadeEvent(
   ]
 }
 export const hasEngaged = (state: GameState, investigator: InvestigatorId) =>
-  engagedEnemies(state, investigator).length > 0
+  evadeEnemies(state, investigator).length > 0
 
 // Through the Cracks: Evitar ([agility]) +1 por cada pista tuya (máx. +3); si aciertas,
 // puedes desenfrentarte y moverte a una localización conectada revelada.

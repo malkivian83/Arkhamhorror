@@ -5,7 +5,7 @@ import {
   registerPlayerCard,
   enemyHasKeyword,
   fightEnemies,
-  engagedEnemies,
+  evadeEnemies,
   canEnter,
   investigationBlocked,
   shroudOf,
@@ -156,7 +156,7 @@ export function registerDoom(code: string): boolean {
                   e.location !== null &&
                   [i.location, ...getLocation(s, i.location!).connections].includes(e.location),
               )
-            : engagedEnemies(s, by)
+            : evadeEnemies(s, by)
         return enemies.flatMap((e) =>
           skills.map((skill): AbilityOption => ({
             key: a.id + ':' + e.id + ':' + skill + ':' + power,

@@ -9,7 +9,7 @@ import { observePlayerCluePlacement } from './clue-observation'
 import { settleStoredCards } from './stored-cards'
 import { EngineError } from './errors'
 import { settleBorrowedCards } from './borrowed-cards'
-import { handle, settleAttachedTreacheries, settleDepartures } from './handlers'
+import { handle, settleAttachedTreacheries, settleDepartures, settleEmptyDecks } from './handlers'
 import { settleShields } from './interrupts'
 import { influenceBarred } from './isolation'
 import { settleVictorySkills, settleMarks } from './test-outcomes'
@@ -133,7 +133,7 @@ function run(initial: GameState, observer?: EngineObserver): GameState {
       message,
     )
     state = settleBlankText(settleShields(settleAttachedTreacheries(before, state)))
-    state = settleDepartures(before, state, message)
+    state = settleEmptyDecks(before, settleDepartures(before, state, message))
     state = settleBorrowedCards(before, state, message)
     state = settleMarks(before, settleVictorySkills(before, state), message)
     state = settleResolvingEvents(before, settleCopies(before, state, message), message)

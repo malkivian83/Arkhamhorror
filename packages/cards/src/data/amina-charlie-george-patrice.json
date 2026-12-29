@@ -1,0 +1,188 @@
+[
+  {
+    "code": "06005",
+    "name": "Patrice Hathaway",
+    "subname": "The Violinist",
+    "type": "investigator",
+    "class": "survivor",
+    "traits": ["Performer", "Cursed"],
+    "unique": true,
+    "health": 7,
+    "sanity": 7,
+    "skills": { "willpower": 4, "intellect": 2, "combat": 2, "agility": 2 },
+    "deckSize": 42,
+    "deckOptions": [
+      { "classes": ["survivor", "neutral"], "maxLevel": 5 },
+      { "classes": ["mystic"], "maxLevel": 2 }
+    ],
+    "signatures": ["06016", "06017"]
+  },
+  {
+    "code": "06016",
+    "name": "Patrice's Violin",
+    "subname": "My Muse",
+    "type": "asset",
+    "class": "neutral",
+    "traits": ["Item", "Instrument"],
+    "unique": true,
+    "cost": 2,
+    "xp": 0,
+    "icons": { "willpower": 1, "agility": 1, "wild": 1 },
+    "slots": ["hand"]
+  },
+  {
+    "code": "06017",
+    "name": "Watcher from Another Dimension",
+    "type": "enemy",
+    "class": "neutral",
+    "traits": ["Monster", "Extradimensional"],
+    "unique": true,
+    "xp": 0,
+    "icons": {},
+    "slots": [],
+    "health": 2,
+    "weakness": "weakness"
+  },
+  {
+    "code": "09011",
+    "name": "Amina Zidane",
+    "subname": "The Operator",
+    "type": "investigator",
+    "class": "mystic",
+    "traits": ["Chosen", "Cursed"],
+    "unique": true,
+    "health": 5,
+    "sanity": 9,
+    "skills": { "willpower": 3, "intellect": 3, "combat": 3, "agility": 3 },
+    "deckSize": 30,
+    "deckOptions": [
+      { "classes": ["mystic", "neutral"], "maxLevel": 5 },
+      { "classes": [], "traits": ["Charm"], "maxLevel": 4 }
+    ],
+    "signatures": ["09012", "09013", "09014"]
+  },
+  {
+    "code": "09012",
+    "name": "Word of Woe",
+    "type": "event",
+    "class": "neutral",
+    "traits": ["Pact"],
+    "cost": 2,
+    "xp": 0,
+    "icons": {},
+    "slots": [],
+    "fast": true
+  },
+  {
+    "code": "09013",
+    "name": "Word of Weal",
+    "type": "event",
+    "class": "neutral",
+    "traits": ["Pact"],
+    "cost": 0,
+    "xp": 0,
+    "icons": {},
+    "slots": [],
+    "fast": true
+  },
+  {
+    "code": "09014",
+    "name": "Deafening Silence",
+    "type": "treachery",
+    "class": "neutral",
+    "traits": ["Omen"],
+    "xp": 0,
+    "icons": {},
+    "slots": [],
+    "weakness": "weakness"
+  },
+  {
+    "code": "09018",
+    "name": "Charlie Kane",
+    "subname": "The Politician",
+    "type": "investigator",
+    "class": "neutral",
+    "traits": ["Civic", "Socialite"],
+    "unique": true,
+    "health": 6,
+    "sanity": 6,
+    "skills": { "willpower": 1, "intellect": 1, "combat": 1, "agility": 1 },
+    "deckSize": 30,
+    "deckOptions": [
+      { "classes": ["neutral"], "maxLevel": 5 },
+      { "classes": [], "traits": ["Ally"], "maxLevel": 5 },
+      {
+        "classes": ["guardian", "seeker", "rogue", "mystic", "survivor"],
+        "maxLevel": 2,
+        "chosenClasses": 2
+      }
+    ],
+    "signatures": ["09019", "09020"]
+  },
+  {
+    "code": "09019",
+    "name": "Bonnie Walsh",
+    "subname": "Loyal Assistant",
+    "type": "asset",
+    "class": "neutral",
+    "traits": ["Ally", "Civic", "Assistant"],
+    "unique": true,
+    "cost": 3,
+    "xp": 0,
+    "icons": { "wild": 2 },
+    "slots": ["ally"],
+    "health": 2,
+    "sanity": 2
+  },
+  {
+    "code": "09020",
+    "name": "Burden of Leadership",
+    "type": "treachery",
+    "class": "neutral",
+    "traits": ["Flaw"],
+    "xp": 0,
+    "icons": {},
+    "slots": [],
+    "weakness": "weakness"
+  },
+  {
+    "code": "11017",
+    "name": "George Barnaby",
+    "subname": "The Lawyer",
+    "type": "investigator",
+    "class": "survivor",
+    "traits": ["Civic", "Drifter"],
+    "unique": true,
+    "health": 7,
+    "sanity": 7,
+    "skills": { "willpower": 2, "intellect": 4, "combat": 3, "agility": 3 },
+    "deckSize": 35,
+    "deckOptions": [
+      { "classes": ["survivor", "neutral"], "maxLevel": 5 },
+      { "classes": ["seeker", "rogue"], "maxLevel": 0, "limit": 10 }
+    ],
+    "signatures": ["11018", "11018", "11018", "11019"]
+  },
+  {
+    "code": "11018",
+    "name": "Grim Resolve",
+    "type": "skill",
+    "class": "neutral",
+    "traits": ["Innate", "Developed"],
+    "xp": 0,
+    "icons": { "wild": 1 },
+    "slots": [],
+    "deckLimit": 3
+  },
+  {
+    "code": "11019",
+    "name": "Cast Adrift",
+    "type": "treachery",
+    "class": "neutral",
+    "traits": ["Hardship"],
+    "xp": 0,
+    "icons": {},
+    "slots": [],
+    "weakness": "weakness"
+  }
+]

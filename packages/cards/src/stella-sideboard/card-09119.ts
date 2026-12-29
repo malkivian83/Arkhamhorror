@@ -2,7 +2,7 @@ import {
   canPlayByEffect,
   canAffordEntry,
   enemiesAt,
-  engagedEnemies,
+  evadeEnemies,
   getInvestigator,
   getLocation,
   investigationBlocked,
@@ -125,7 +125,7 @@ registerPlayerCard({
       const enemies =
         self.form === 'railshooter'
           ? attackable(s, by)
-          : engagedEnemies(s, by).filter((e) => !e.cannotBeEvaded && !e.hasNoStats)
+          : evadeEnemies(s, by).filter((e) => !e.cannotBeEvaded && !e.hasNoStats)
       choices = enemies.map((e) => ({
         label: 'choice.enemy',
         params: { enemy: e.name },
