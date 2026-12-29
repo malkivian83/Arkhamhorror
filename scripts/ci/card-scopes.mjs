@@ -56,6 +56,10 @@ const modules = {
     'apps/web/src/game/basic-weaknesses',
     'scripts/cards-import/basic-weaknesses.test.mjs',
   ],
+  'amina-charlie-george-patrice': [
+    'apps/web/src/game/amina-charlie-george-patrice',
+    'scripts/cards-import/amina-charlie-george-patrice.test.mjs',
+  ],
   'wilson-marion-kohaku-kymani': [
     'apps/web/src/game/wilson-marion-kohaku-kymani',
     'scripts/cards-import/wilson-marion-kohaku-kymani.test.mjs',

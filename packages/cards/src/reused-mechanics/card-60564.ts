@@ -1,6 +1,6 @@
 import {
   attackBlocked,
-  engagedEnemies,
+  evadeEnemies,
   getInvestigator,
   getLocation,
   immuneToPlayerCards,
@@ -44,7 +44,7 @@ export function registerGuerrillaTactics(code: string, modifier: number, damage 
   }
   const targets = (state: GameState, investigator: InvestigatorId, mode: 'fight' | 'evade') =>
     [
-      ...(mode === 'fight' ? attackable(state, investigator) : engagedEnemies(state, investigator)),
+      ...(mode === 'fight' ? attackable(state, investigator) : evadeEnemies(state, investigator)),
       ...connected(state, investigator),
     ].filter((e) =>
       mode === 'fight' ? !attackBlocked(state, investigator, e, code) : !immuneToPlayerCards(e),

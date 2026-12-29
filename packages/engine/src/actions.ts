@@ -27,6 +27,7 @@ import {
   currentAgendas,
   activeInvestigators,
   enemiesAt,
+  evadeEnemies,
   fightEnemies,
   findEnemy,
   enemyHasKeyword,
@@ -457,7 +458,7 @@ function permittedActions(state: GameState, id: InvestigatorId): Action[] {
     const evades: Action[] = investigator.extraEvade
       ? [
           ...playActions(state, id).filter((a) => actionKinds(a).includes('evade')),
-          ...engagedEnemies(state, id)
+          ...evadeEnemies(state, id)
             .filter((e) => !e.cannotBeEvaded)
             .map((e): Action => ({ kind: 'evade', enemy: e.id })),
         ]
@@ -498,7 +499,7 @@ function permittedActions(state: GameState, id: InvestigatorId): Action[] {
       .filter((e) => e.engagedWith !== null || !enemyHasKeyword(state, e, 'aloof'))
       .filter((e) => !attackBlocked(state, id, e))
       .map((e): Action => ({ kind: 'fight', enemy: e.id })),
-    ...engagedEnemies(state, id)
+    ...evadeEnemies(state, id)
       .filter((e) => !e.cannotBeEvaded)
       .map((e): Action => ({ kind: 'evade', enemy: e.id })),
     ...enemiesHere
@@ -1571,8 +1572,15 @@ export function playModifierOptions(
   code: CardCode,
   fast = printedFast(state, id, code),
 ) {
-  if (assetsBlocked(state, id)) return []
-  return Object.values(state.assets)
+  const self = getInvestigator(state, id)
+  const own = (frontBehavior(self)?.playModifiers?.(state, self, code) ?? []).map((o) => ({
+    skillBonus: undefined,
+    noOpportunity: undefined,
+    ...o,
+    asset: id,
+  }))
+  if (assetsBlocked(state, id)) return own
+  const assets = Object.values(state.assets)
     .filter((a) =>
       a.owner === id
         ? cardAllowed(state, id, a.code)
@@ -1582,10 +1590,12 @@ export function playModifierOptions(
     )
     .flatMap((a) =>
       (assetBehavior(state, a)?.playModifiers?.(state, a, code, fast) ?? []).map((o) => ({
+        doom: undefined,
         ...o,
         asset: a.id,
       })),
     )
+  return [...own, ...assets]
 }
 
 /** Una debilidad en su zona de amenaza le impide jugar o usar apoyos (The Necronomicon). */

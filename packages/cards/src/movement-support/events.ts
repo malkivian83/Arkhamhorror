@@ -2,6 +2,7 @@
 import {
   attackBlocked,
   engagedEnemies,
+  evadeEnemies,
   enemiesAt,
   getLocation,
   enemyHasKeyword,
@@ -251,7 +252,7 @@ export function registerMovementEvent(code: string): boolean {
   }
   if (code === '06164' || code === '10100') {
     const targets = (s: GameState, by: string) =>
-      engagedEnemies(s, by).filter(
+      evadeEnemies(s, by).filter(
         (e) => !e.cannotBeEvaded && !e.hasNoStats && !immuneToPlayerCards(e),
       )
     registerPlayerCard({

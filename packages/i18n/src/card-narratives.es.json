@@ -339,6 +339,11 @@
     "typeCode": "treachery",
     "flavor": "\"Esto... ¿Se va de caza, Sr. McGlen?\""
   },
+  "11017": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "backFlavor": "Después de pasar un mes en la cárcel a los 19 años, George Barnaby se sintió impelido a convertirse en abogado. Tuvo una carrera llena de éxitos y notoriedad, y a medida que se acercaba su jubilación, comenzó a hacer planes para navegar por el mundo con su exposa Maria. Sin embargo, la víspera de su jubilación, unos sectarios atacaron su hogar y asesinaron a Maria. Ahora, respaldado por una vida de riqueza y contactos, George ha seguido el rastro de los culpables hasta la ciudad de Arkham y ha jurado llevarlos ante la justicia por sus atroces crímenes."
+  },
   "11020": {
     "group": "player",
     "typeCode": "asset",
@@ -1907,5 +1912,37 @@
     "group": "investigators",
     "typeCode": "enemy",
     "flavor": "Sé quien eres realmente, Jones."
+  },
+  "06005": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "backFlavor": "Patrice ha vivido para la música toda la vida. Las elevadas sonatas, las gráciles arias y las estentóreas marchas siempre han sido sus compañeras más fieles. Pero a veces, cuando toca, nota una inteligencia alienígena en el límite de su percepción. Algo que la observa y espera. Algo hambriento. La presencia ha estado aumentando durante el último mes, y su nerviosismo creciente empieza a afectar su habilidad tocando el violín. Y eso no lo puede tolerar. Tras su último concierto en el Teatro Ward en Arkham, ha decidido tomar cartas en el asunto."
+  },
+  "09011": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "flavor": "\"¿Qué está tratando de decirme?\"",
+    "backFlavor": "Amina es una refugiada de la Argelia ocupada por los franceses que llegó a Arkham con tan sólo lo que podía llevar encima. Seis años después, la aguda mente de Amina y su habilidad técnica la llevaron a la centralista de la empresa de telefonía del Valle del Miskatonic. Poco después, empezó a percibir fragmentos de algo extraño mientras trabajaba: palabras distorsionadas en un idioma irreconocible, ruidos fuera de lugar, llamadas que no conectaban con ninguna parte y se cortaban casi de inmediato… Cuando la frecuencia de las llamadas espectrales empezó a aumentar, Amina buscó respuestas. Encontró la extensión apropiada, se conectó a la línea y escuchó. Pese a que no entendía ni una palabra del idioma alienígena del otro lado, percibía que las palabras arcanas contenían verdadero poder."
+  },
+  "09014": {
+    "group": "investigators",
+    "typeCode": "treachery",
+    "flavor": "\"GARABATOS ININTELIGIBLES\""
+  },
+  "09018": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "flavor": "\"Se puede arreglar. Es cuestión de encontrar unos términos aceptables.\"",
+    "backFlavor": "Charlie prometió un futuro más seguro a las gentes de Arkham. Hizo muchas promesas: menos impuestos, mejores escuelas, menos delincuencia… Al fin y al cabo, era parte de su trabajo. Y aunque a veces tuvo que hacer cosas de las que no se sentía orgulloso, Charlie siempre trabajó por el bien común. Así que cuando empezó a oír los informes, antepuso a la población. Por su puesto que no se lo contaría a nadie, porque el pánico generalizado no serviría al bien común. Además, ¿quién iba a creerlo? Aun así, Charlie siempre ha tenido contactos en la ciudad, así que hizo algunas llamadas, organizó una fuerza especial y se puso manos a la obra."
+  },
+  "09019": {
+    "group": "investigators",
+    "typeCode": "asset",
+    "flavor": "\"No olvide que tiene una cita con el Sr. Sanford a las 21:00. ¿Reservo su mesa habitual en La Bella Luna? También me ha comprado un reloj de pulsera por mi cumpleaños, muchísimas gracias.\""
+  },
+  "09020": {
+    "group": "investigators",
+    "typeCode": "treachery",
+    "flavor": "\"Quiero creer que ha sido por el bien común. ¿Lo ha sido, Bonnie?\""
   }
 }

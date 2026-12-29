@@ -1,0 +1,102 @@
+{
+  "sourceBundle": "3c8ee4b5d8100766",
+  "rulesRevision": 1,
+  "presentation": "rendered",
+  "sources": {
+    "en": "802912cced1cb2954f4b898144a8c461290984c87a8f0560c91ea89f8bf04214",
+    "es": "a55640fcf2d55b2b7750b5159c627cbf4318343c4488592a65797fe91e1a1b28"
+  },
+  "cards": [
+    {
+      "code": "06005",
+      "status": "verified",
+      "adapter": "amina-charlie-george-patrice-v1",
+      "module": "card-06005",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "06016",
+      "status": "verified",
+      "adapter": "amina-charlie-george-patrice-v1",
+      "module": "card-06016",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "06017",
+      "status": "verified",
+      "adapter": "amina-charlie-george-patrice-v1",
+      "module": "card-06017",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "09011",
+      "status": "verified",
+      "adapter": "amina-charlie-george-patrice-v1",
+      "module": "card-09011",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "09012",
+      "status": "verified",
+      "adapter": "amina-charlie-george-patrice-v1",
+      "module": "card-09012",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "09013",
+      "status": "verified",
+      "adapter": "amina-charlie-george-patrice-v1",
+      "module": "card-09013",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "09014",
+      "status": "verified",
+      "adapter": "amina-charlie-george-patrice-v1",
+      "module": "card-09014",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "09018",
+      "status": "verified",
+      "adapter": "amina-charlie-george-patrice-v1",
+      "module": "card-09018",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "09019",
+      "status": "verified",
+      "adapter": "amina-charlie-george-patrice-v1",
+      "module": "card-09019",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "09020",
+      "status": "verified",
+      "adapter": "amina-charlie-george-patrice-v1",
+      "module": "card-09020",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "11017",
+      "status": "verified",
+      "adapter": "amina-charlie-george-patrice-v1",
+      "module": "card-11017",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "11018",
+      "status": "verified",
+      "adapter": "amina-charlie-george-patrice-v1",
+      "module": "card-11018",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "11019",
+      "status": "verified",
+      "adapter": "amina-charlie-george-patrice-v1",
+      "module": "card-11019",
+      "test": "rules.test.ts"
+    }
+  ]
+}

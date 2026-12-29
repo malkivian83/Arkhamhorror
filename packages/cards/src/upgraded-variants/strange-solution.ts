@@ -1,6 +1,6 @@
 import {
   healableBy,
-  engagedEnemies,
+  evadeEnemies,
   getInvestigator,
   investigatorsAt,
   playerCardDef,
@@ -49,7 +49,7 @@ function options(s: GameState, a: Asset, by: InvestigatorId, variant: Variant): 
       then: [test(a, by, 'combat', e.fight, { type: 'fight', enemy: e.id, extraDamage: 2 })],
     }))
   if (variant === 'evade')
-    return engagedEnemies(s, by).map((e) => ({
+    return evadeEnemies(s, by).map((e) => ({
       key: a.id + ':evade',
       label: 'ability.evadeWith',
       params: { card: name(a), enemy: e.name, skill: 'agility' },

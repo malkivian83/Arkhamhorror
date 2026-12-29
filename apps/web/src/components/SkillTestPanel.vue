@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {
+  findEnemy,
   previewToken,
   printedCode,
   skillTestValue,
@@ -87,7 +88,7 @@ const source = computed(() => {
     return l ? { code: printedCode(l.id), name: l.name, back: !l.revealed } : null
   }
   if (kind.type === 'fight' || kind.type === 'evade') {
-    const e = props.state.enemies[kind.enemy]
+    const e = findEnemy(props.state, kind.enemy)
     return e ? { code: e.code, name: e.name, back: false } : null
   }
   const resolving = Object.values(props.state.treacheries).find(

@@ -428,7 +428,41 @@ export function getEnemy(state: GameState, id: EnemyId): Enemy {
   return enemy
 }
 
+const HAND_ENEMY = 'hand-enemy:'
+/** An enemy hidden in hand, out of play, for a fight or an evasion. */
+export const isHandEnemy = (id: EnemyId): boolean => id.startsWith(HAND_ENEMY)
+/** The card in hand that enemy is. */
+export function handEnemyCard(id: EnemyId): { investigator: InvestigatorId; code: CardCode } {
+  const at = id.lastIndexOf(':')
+  return { investigator: id.slice(HAND_ENEMY.length, at), code: id.slice(at + 1) }
+}
+/** Enemies hidden in that hand, treated as if they were at its owner's location. */
+export function handEnemies(state: GameState, investigator: InvestigatorId): Enemy[] {
+  const i = state.investigators.find((x) => x.id === investigator)
+  if (!i || i.eliminated || i.location === null) return []
+  const location = i.location
+  return [...new Set(i.hand)].flatMap((code) => {
+    const behavior = playerCardBehavior(code)
+    return behavior?.hiddenInHand && behavior.enemy
+      ? [
+          {
+            ...behavior.enemy,
+            id: HAND_ENEMY + i.id + ':' + code,
+            maxHealth: behavior.enemy.health,
+            damageTaken: 0,
+            location,
+            engagedWith: null,
+            exhausted: false,
+            owner: i.id,
+          },
+        ]
+      : []
+  })
+}
+
 export function findEnemy(state: GameState, id: EnemyId): Enemy | undefined {
+  if (isHandEnemy(id))
+    return handEnemies(state, handEnemyCard(id).investigator).find((e) => e.id === id)
   return (
     state.enemies[id] ??
     scenarioBehavior(state.scenarioId)
@@ -462,6 +496,8 @@ export function updateEnemy(
   id: EnemyId,
   update: (enemy: Enemy) => Enemy,
 ): GameState {
+  // It is not in play: nothing can be recorded on it.
+  if (isHandEnemy(id)) return state
   return { ...state, enemies: { ...state.enemies, [id]: update(getEnemy(state, id)) } }
 }
 
@@ -687,8 +723,15 @@ export function fightEnemies(state: GameState, investigator: InvestigatorId): En
   return [
     ...Object.values(state.enemies),
     ...(scenarioBehavior(state.scenarioId)?.attackableLocations?.(state) ?? []),
+    ...handEnemies(state, investigator),
   ].filter((e) => (!e.global && e.location === here) || activeEnemyBehavior(e)?.fightFromAnywhere)
 }
+
+/** Enemies that investigator may attempt to evade: those engaged and those hidden in hand. */
+export const evadeEnemies = (state: GameState, investigator: InvestigatorId): Enemy[] => [
+  ...engagedEnemies(state, investigator),
+  ...handEnemies(state, investigator),
+]
 
 /** RR Massive, printed or gained (Transmogrify). */
 export function isMassive(state: GameState, enemy: Enemy | EnemyCard): boolean {

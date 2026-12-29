@@ -339,6 +339,11 @@
     "typeCode": "treachery",
     "flavor": "\"You, uh... going hunting, Mr. McGlen?\""
   },
+  "11017": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "backFlavor": "After spending a month in jail at the age of 19, George Barnaby felt compelled to become a lawyer. He found great success and notoriety in his career, and as retirement approached he made plans to sail around the world with his wife Maria. On the eve of his retirement, however, his home was attacked and Maria was murdered by cultists. Now, with a lifetime of wealth and contacts at his back, George has tracked the culprits to the city of Arkham, vowing to bring them to justice for their hideous crimes."
+  },
   "11020": {
     "group": "player",
     "typeCode": "asset",
@@ -1777,5 +1782,37 @@
     "group": "investigators",
     "typeCode": "enemy",
     "flavor": "\"I know who you really are, Jones.\""
+  },
+  "06005": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "backFlavor": "All her life, Patrice has lived for music. The soaring sonatas, the graceful arias, and the booming marches have always been her closest companions. But sometimes when she plays, she can sense some alien intelligence at the edge of her awareness. Something that watches her and waits. Something that hungers. The presence has been growing over the last month and her increasing nervousness is starting to spoil her ability to play the violin. That's not something she can tolerate. After her last concert at the Ward Theatre in Arkham, she finally decided to take action."
+  },
+  "09011": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "flavor": "\"What is it trying to tell me?\"",
+    "backFlavor": "A refugee from French-occupied Algeria, Amina arrived in Arkham with nothing more than she could carry. Six years later, Amina's sharp mind and technical skill placed her at the switchboard for the Miskatonic Valley Telephone Company. Soon after, she began to catch snippets of something strange while at work - distorted words in an unrecognizable language, out-of-place noises, calls that connected to nowhere at all and dropped almost immediately. As the phantom calls grew in frequency, Amina sought answers. She found the right extension, connected to the line, and listened in. Despite not understanding a word of the alien language on the other side, she could tell the eldritch words held real power."
+  },
+  "09014": {
+    "group": "investigators",
+    "typeCode": "treachery",
+    "flavor": "<span class='tsk-glyphs'>I can hear you too, Amina.</span>"
+  },
+  "09018": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "flavor": "\"It can be arranged. It's just a matter of acceptable terms.\"",
+    "backFlavor": "Charlie Kane promised the people of Arkham a safer future. He made a lot of promises - lower taxes, better schools, less crime. It was part of the job, after all. And although he sometimes had to do things he wasn't proud of, Charlie always did work for the greater good. So when he started hearing the reports, he put the people first. Of course, he couldn't tell anyone. Widespread panic would not serve the public good. Besides, who'd believe him? Still, Charlie has always had connections in town. So he made a few calls, put a task force together, and went to work."
+  },
+  "09019": {
+    "group": "investigators",
+    "typeCode": "asset",
+    "flavor": "\"Don't forget you have a 9 p.m. appointment with Mr. Sanford. Shall I book your usual table at La Bella Luna? Also, you bought me a wristwatch for my birthday. Thank you very much.\""
+  },
+  "09020": {
+    "group": "investigators",
+    "typeCode": "treachery",
+    "flavor": "\"I tell myself it was for the greater good. Was it, Bonnie?\""
   }
 }

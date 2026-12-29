@@ -2,7 +2,7 @@
 import {
   registerPlayerCard,
   eventsToDeckBottom,
-  engagedEnemies,
+  evadeEnemies,
   attachedStat,
   scenarioBehavior,
   type GameState,
@@ -13,7 +13,7 @@ export function registerImprovised(code: string): void {
   const barrier = code === '04312'
   const targets = (s: GameState, by: string) =>
     barrier
-      ? engagedEnemies(s, by).filter((e) => !e.cannotBeEvaded && !e.hasNoStats)
+      ? evadeEnemies(s, by).filter((e) => !e.cannotBeEvaded && !e.hasNoStats)
       : attackable(s, by)
   registerPlayerCard({
     code,

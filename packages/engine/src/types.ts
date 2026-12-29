@@ -618,6 +618,8 @@ export interface DeckOption {
   limit?: number
   /** Every card relying on this option belongs to one chosen class of `classes`. */
   oneClass?: boolean
+  /** Every card relying on this option belongs to one of this many chosen `classes` (Charlie Kane). */
+  chosenClasses?: number
   /** The option only covers one trait of `traits`, chosen for the deck (Marion Tavares). */
   oneTrait?: boolean
   /** Empty: any class, when the option is defined by traits. */
@@ -1296,6 +1298,18 @@ type MessageBody =
   | { type: 'ChooseInvestigatorBeneath'; investigator: InvestigatorId; required?: CardCode }
   | { type: 'PlaceInvestigatorBeneath'; investigator: InvestigatorId; code: CardCode }
   | { type: 'DiscardInvestigatorBeneath'; investigator: InvestigatorId }
+  /** Place a card facedown beneath its owner, up to `maximum`; `then` only if it was placed. */
+  | {
+      type: 'StoreBeneath'
+      investigator: InvestigatorId
+      code: CardCode
+      from: 'hand' | 'discard'
+      maximum: number
+      then?: Message[]
+    }
+  | { type: 'SwapBeneath'; investigator: InvestigatorId; beneath: CardCode; hand: CardCode }
+  /** Result of fighting or evading an enemy hidden in hand (Watcher from Another Dimension). */
+  | { type: 'ResolveHandEnemy'; enemy: EnemyId; succeeded: boolean }
   | { type: 'SwapEventBeneath'; investigator: InvestigatorId; code: CardCode }
   | { type: 'DoubleBeneathIcons'; investigator: InvestigatorId }
   | { type: 'DrawInvestigatorBeneath'; investigator: InvestigatorId; index: number }
@@ -1752,6 +1766,8 @@ type MessageBody =
       noCost?: boolean
       /** An asset played this way enters play with these additional uses (Tommy Muldoon). */
       entryUses?: number
+      /** Doom the played asset enters play with (Amina Zidane). */
+      entryDoom?: number
     }
   | {
       type: 'ResolvePlayedCard'
@@ -1769,6 +1785,8 @@ type MessageBody =
       /** It was played from the discard pile (Winging It). */
       fromDiscard?: boolean
       entryUses?: number
+      /** Doom the played asset enters play with (Amina Zidane). */
+      entryDoom?: number
       /** Resolved as if its player were at this location (Miguel's Knapsack). */
       at?: LocationId
     }
@@ -1796,6 +1814,8 @@ type MessageBody =
       onEntered?: Extract<Message, { type: 'PlayerCardEffect' }>
       /** Additional uses it enters play with, on top of its printed uses (Tommy Muldoon). */
       entryUses?: number
+      /** Doom the played asset enters play with (Amina Zidane). */
+      entryDoom?: number
     }
   /**
    * Move the latest copy of a resolving event from its owner's discard pile and attach it
@@ -3337,6 +3357,7 @@ export type Trigger =
       amount: number
     }
   | { type: 'enemyExhausted'; enemy: EnemyId }
+  | { type: 'afterAssetExhausted'; asset: AssetId; investigator: InvestigatorId }
   | {
       type: 'afterCluesSpentOrPlaced'
       investigator: InvestigatorId

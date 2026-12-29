@@ -1,6 +1,12 @@
 // RR Setup; FAQ 2.6, replacing an opening hand; cards beneath investigators are out of play.
 import { investigatorBehavior, playerCardDef, scenarioBehavior } from './content'
-import { getInvestigator, push, updateInvestigator } from './state'
+import {
+  actualDiscardIndex,
+  discardLocked,
+  getInvestigator,
+  push,
+  updateInvestigator,
+} from './state'
 import { nextInt } from './rng'
 import type { GameState, Message, Choice, SkillTest } from './types'
 /** Remove only the copy this commitment took from beneath, preserving hand duplicates. */
@@ -52,6 +58,35 @@ export function handleBeneath(s: GameState, m: Message): GameState | undefined {
       ...x,
       hand: x.hand.filter((_, n) => n !== at),
       beneath: [m.code],
+    }))
+  }
+  if (m.type === 'StoreBeneath') {
+    const i = getInvestigator(s, m.investigator)
+    const at =
+      m.from === 'hand'
+        ? i.hand.indexOf(m.code)
+        : discardLocked(s, i.id)
+          ? -1
+          : actualDiscardIndex(s, i.id, m.code)
+    if (at < 0 || i.eliminated || (i.beneath ?? []).length >= m.maximum) return s
+    return push(
+      updateInvestigator(s, i.id, (x) => ({
+        ...x,
+        [m.from]: x[m.from].filter((_, n) => n !== at),
+        beneath: [...(x.beneath ?? []), m.code],
+      })),
+      ...(m.then ?? []),
+    )
+  }
+  if (m.type === 'SwapBeneath') {
+    const i = getInvestigator(s, m.investigator)
+    const below = (i.beneath ?? []).indexOf(m.beneath),
+      at = i.hand.indexOf(m.hand)
+    if (below < 0 || at < 0) return s
+    return updateInvestigator(s, i.id, (x) => ({
+      ...x,
+      hand: x.hand.map((c, n) => (n === at ? m.beneath : c)),
+      beneath: x.beneath!.map((c, n) => (n === below ? m.hand : c)),
     }))
   }
   if (m.type === 'SwapEventBeneath') {

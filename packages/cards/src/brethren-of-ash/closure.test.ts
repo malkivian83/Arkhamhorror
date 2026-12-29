@@ -45,9 +45,12 @@ function firstTurn(state: GameState, expectedHands = new Map<string, number>()):
   // debajo al comenzar Investigación. Resolver ambas decisiones antes del primer turno.
   while (
     started.pending &&
-    ['prompt.openingBeneath', 'prompt.openingDiscard', 'prompt.placeInvestigatorBeneath'].includes(
-      started.pending.question.prompt,
-    )
+    [
+      'prompt.openingBeneath',
+      'prompt.openingBeneathAny',
+      'prompt.openingDiscard',
+      'prompt.placeInvestigatorBeneath',
+    ].includes(started.pending.question.prompt)
   ) {
     if (started.pending.question.prompt === 'prompt.placeInvestigatorBeneath') {
       const investigator = started.investigators.find(
@@ -61,7 +64,7 @@ function firstTurn(state: GameState, expectedHands = new Map<string, number>()):
     started = throughSetup(
       choose(
         started,
-        started.pending.question.prompt === 'prompt.openingBeneath'
+        started.pending.question.prompt.startsWith('prompt.openingBeneath')
           ? 'choice.openingBeneathDone'
           : started.pending.question.prompt === 'prompt.openingDiscard'
             ? 'choice.openingDiscard'

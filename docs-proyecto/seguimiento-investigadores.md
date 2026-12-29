@@ -2,16 +2,16 @@
 
 Inventario 3c8ee4b5d8100766. Actualizar con `pnpm test investigator-tracking.test.ts -u` y revisar el cambio. La prueba ordinaria detecta diferencias.
 
-- 56 perfiles registrados y 56 mazos iniciales. 51 nombres disponibles en total.
-- 56 de 75 versiones principales disponibles. Faltan 19 códigos.
-- 16 de 67 personajes principales sin ninguna versión jugable.
-- 118 códigos distintos de exclusivas y debilidades declaradas en los perfiles.
+- 60 perfiles registrados y 60 mazos iniciales. 55 nombres disponibles en total.
+- 60 de 75 versiones principales disponibles. Faltan 15 códigos.
+- 12 de 67 personajes principales sin ninguna versión jugable.
+- 127 códigos distintos de exclusivas y debilidades declaradas en los perfiles.
 
 Se cuenta una vez cada nombre original del catálogo. Las versiones usan su código propio. La imagen indica presencia en el manifiesto por idioma y el audio solo indica narración de carta. El registro no acredita una revisión manual de todas las reglas.
 
 ## Personajes principales sin versión jugable
 
-Agatha Crane, Amina Zidane, Charlie Kane, Diana Stanley, George Barnaby, Gloria Goldberg, Hank Samson, Jacqueline Fine, Kate Winthrop, Lily Chen, Luke Robinson, Mandy Thompson, Norman Withers, Patrice Hathaway, Preston Fairmont, Vincent Lee.
+Agatha Crane, Diana Stanley, Gloria Goldberg, Hank Samson, Jacqueline Fine, Kate Winthrop, Lily Chen, Luke Robinson, Mandy Thompson, Norman Withers, Preston Fairmont, Vincent Lee.
 
 ## Catálogo por código
 
@@ -53,7 +53,7 @@ Agatha Crane, Amina Zidane, Charlie Kane, Diana Stanley, George Barnaby, Gloria 
 | 06002 | Mandy Thompson | tde | Principal | Sin perfil | — | — | — | — |
 | 06003 | Tony Morgan | tde | Principal | Disponible | tony | 06010, 06011, 06011, 06012 | en, es | — |
 | 06004 | Luke Robinson | tde | Principal | Sin perfil | — | — | — | — |
-| 06005 | Patrice Hathaway | tde | Principal | Sin perfil | — | — | — | — |
+| 06005 | Patrice Hathaway | tde | Principal | Disponible | patrice | 06016, 06017 | en, es | — |
 | 07001 | Sister Mary | tic | Principal | Disponible | mary | 07006, 07007 | en, es | — |
 | 07002 | Amanda Sharpe | tic | Principal | Disponible | amanda | 07008, 07009 | en, es | — |
 | 07003 | Trish Scarborough | tic | Principal | Disponible | trish-original | 07010, 07011 | en, es | — |
@@ -67,9 +67,9 @@ Agatha Crane, Amina Zidane, Charlie Kane, Diana Stanley, George Barnaby, Gloria 
 | 09001 | Carson Sinclair | tskp | Principal | Disponible | carson | 09002, 09002, 09003 | en, es | — |
 | 09004 | Vincent Lee | tskp | Principal | Sin perfil | — | — | — | — |
 | 09008 | Kymani Jones | tskp | Principal | Disponible | kymani | 09009, 09010 | en, es | — |
-| 09011 | Amina Zidane | tskp | Principal | Sin perfil | — | — | — | — |
+| 09011 | Amina Zidane | tskp | Principal | Disponible | amina | 09012, 09013, 09014 | en, es | — |
 | 09015 | Darrell Simmons | tskp | Principal | Disponible | darrell | 09016, 09017 | en, es | — |
-| 09018 | Charlie Kane | tskp | Principal | Sin perfil | — | — | — | — |
+| 09018 | Charlie Kane | tskp | Principal | Disponible | charlie | 09019, 09020 | en, es | — |
 | 10001 | Wilson Richards | fhvp | Principal | Disponible | wilson | 10002, 10003 | en, es | — |
 | 10004 | Kate Winthrop | fhvp | Principal | Sin perfil | — | — | — | — |
 | 10009 | Alessandra Zorzi | fhvp | Principal | Disponible | alessandra | 10010, 10010, 10010, 10011 | en, es | — |
@@ -81,7 +81,7 @@ Agatha Crane, Amina Zidane, Charlie Kane, Diana Stanley, George Barnaby, Gloria 
 | 11008 | Agatha Crane | tdcp | Principal | Sin perfil | — | — | — | — |
 | 11011 | Michael McGlen | tdcp | Principal | Disponible | mcglen | 11012, 11013 | en, es | — |
 | 11014 | Gloria Goldberg | tdcp | Principal | Sin perfil | — | — | — | — |
-| 11017 | George Barnaby | tdcp | Principal | Sin perfil | — | — | — | — |
+| 11017 | George Barnaby | tdcp | Principal | Disponible | george | 11018, 11018, 11018, 11019 | en, es | — |
 | 11068b | Lost Homunculus | tdcp | Cara vinculada | Sin perfil | — | — | en, es | — |
 | 12001 | Daniela Reyes | core_2026 | Principal | Disponible | daniela | 12002, 12003 | en, es | — |
 | 12004 | Joe Diamond | core_2026 | Principal | Disponible | joe | 12005, 12006 | en, es | — |

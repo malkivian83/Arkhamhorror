@@ -1,7 +1,7 @@
 // RR: Bonded, Set Aside, Automatic Success, Base Skill Value, Costs, Then.
 import {
   attackBlocked,
-  engagedEnemies,
+  evadeEnemies,
   fightEnemies,
   immuneToPlayerCards,
   enemyHasKeyword,
@@ -52,7 +52,7 @@ export function registerCats(code: string): boolean {
       if (a.exhausted || !here(s, a.owner)) return []
       const targets =
         code === '06031'
-          ? engagedEnemies(s, a.owner).filter(
+          ? evadeEnemies(s, a.owner).filter(
               (e) => !e.cannotBeEvaded && !e.hasNoStats && !immuneToPlayerCards(e),
             )
           : code === '06032'

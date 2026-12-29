@@ -350,6 +350,9 @@
     "11011": "/local-assets/cards/en/11011.avif",
     "11012": "/local-assets/cards/en/11012.avif",
     "11013": "/local-assets/cards/en/11013.avif",
+    "11017": "/local-assets/cards/en/11017.avif",
+    "11018": "/local-assets/cards/en/11018.avif",
+    "11019": "/local-assets/cards/en/11019.avif",
     "11020": "/local-assets/cards/en/11020.jpg",
     "11021": "/local-assets/cards/en/11021.avif",
     "11022": "/local-assets/cards/en/11022.jpg",
@@ -4442,7 +4445,17 @@
     "09128": "/local-assets/cards/en/09128.avif",
     "09008": "/local-assets/cards/en/09008.avif",
     "09009": "/local-assets/cards/en/09009.avif",
-    "09010": "/local-assets/cards/en/09010.avif"
+    "09010": "/local-assets/cards/en/09010.avif",
+    "06005": "/local-assets/cards/en/06005.avif",
+    "06016": "/local-assets/cards/en/06016.avif",
+    "06017": "/local-assets/cards/en/06017.avif",
+    "09011": "/local-assets/cards/en/09011.avif",
+    "09012": "/local-assets/cards/en/09012.avif",
+    "09013": "/local-assets/cards/en/09013.avif",
+    "09014": "/local-assets/cards/en/09014.avif",
+    "09018": "/local-assets/cards/en/09018.avif",
+    "09019": "/local-assets/cards/en/09019.avif",
+    "09020": "/local-assets/cards/en/09020.avif"
   },
   "es": {
     "10001": "/local-assets/cards/es/10001.avif",
@@ -4795,6 +4808,9 @@
     "11011": "/local-assets/cards/es/11011.avif",
     "11012": "/local-assets/cards/es/11012.avif",
     "11013": "/local-assets/cards/es/11013.avif",
+    "11017": "/local-assets/cards/es/11017.avif",
+    "11018": "/local-assets/cards/es/11018.avif",
+    "11019": "/local-assets/cards/es/11019.avif",
     "11020": "/local-assets/cards/es/11020.jpg",
     "11021": "/local-assets/cards/es/11021.avif",
     "11022": "/local-assets/cards/es/11022.jpg",
@@ -8515,6 +8531,16 @@
     "09128": "/local-assets/cards/es/09128.avif",
     "09008": "/local-assets/cards/es/09008.avif",
     "09009": "/local-assets/cards/es/09009.avif",
-    "09010": "/local-assets/cards/es/09010.avif"
+    "09010": "/local-assets/cards/es/09010.avif",
+    "06005": "/local-assets/cards/es/06005.avif",
+    "06016": "/local-assets/cards/es/06016.avif",
+    "06017": "/local-assets/cards/es/06017.avif",
+    "09011": "/local-assets/cards/es/09011.avif",
+    "09012": "/local-assets/cards/es/09012.avif",
+    "09013": "/local-assets/cards/es/09013.avif",
+    "09014": "/local-assets/cards/es/09014.avif",
+    "09018": "/local-assets/cards/es/09018.avif",
+    "09019": "/local-assets/cards/es/09019.avif",
+    "09020": "/local-assets/cards/es/09020.avif"
   }
 }

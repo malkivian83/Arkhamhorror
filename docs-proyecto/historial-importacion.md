@@ -1,5 +1,7 @@
 # Historial de la importación
 
+- Lote 213 (29/12): `amina-charlie-george-patrice`; cuatro investigadores, nueve exclusivas y cuatro mazos iniciales. Trece códigos nuevos, cero reediciones. Quedan 12 perfiles. [Detalle](213-amina-charlie-george-patrice.md).
+
 - Lote 212 (29/12): `wilson-marion-kohaku-kymani`; cuatro investigadores, ocho exclusivas y cuatro mazos iniciales. Doce códigos nuevos, cero reediciones. Quedan 16 perfiles. [Detalle](212-wilson-marion-kohaku-kymani.md).
 
 - Lote 162 (21/11): `minh-thi-phan`, `919ad11c`; investigadora, dos exclusivas y mazo FFG 6644. 30 investigadores habilitados, 38 pendientes y 134 cartas estándar pendientes. 693 casos del alcance, tipos engine/cards/server, build web, lint/formato, 7085 escaneos/miniaturas y fuentes verificados; lista final con cero pendientes. [Detalle](162-investigadora-minh-thi-phan.md).

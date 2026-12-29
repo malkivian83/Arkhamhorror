@@ -70,7 +70,7 @@ No quedan códigos estándar pendientes.
 
 ### Grupos siguientes
 
-No quedan grupos de cartas de jugador por empezar. Las debilidades básicas están completas ([lote 210](210-debilidades-basicas.md)). Siguen 16 perfiles de investigador, tras el [lote 212](212-wilson-marion-kohaku-kymani.md).
+No quedan grupos de cartas de jugador por empezar. Las debilidades básicas están completas ([lote 210](210-debilidades-basicas.md)). Siguen 12 perfiles de investigador, tras el [lote 213](213-amina-charlie-george-patrice.md).
 
 Los grupos organizan el trabajo por dependencia principal. Se pueden reunir varios en una entrega de 30–50 cartas si comparten infraestructura y pruebas. Si requieren reglas distintas, conviene avanzar en bloques de 10–20 y mantener abierto el lote hasta completar al menos cinco variantes nuevas mientras queden suficientes cartas viables. Las reediciones se cuentan aparte.
 

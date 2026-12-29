@@ -1,6 +1,12 @@
 /** Newest first. Add translated copy under app.changelog when publishing an update. */
 export const changelog = [
   {
+    id: 'amina-charlie-george-patrice',
+    date: '2026-12-29',
+    title: 'app.changelog.handProfiles.title',
+    items: ['app.changelog.handProfiles.cards', 'app.changelog.handProfiles.watcher'],
+  },
+  {
     id: 'wilson-marion-kohaku-kymani',
     date: '2026-12-29',
     title: 'app.changelog.toolProfiles.title',

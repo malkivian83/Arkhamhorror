@@ -1,5 +1,5 @@
 import {
-  engagedEnemies,
+  evadeEnemies,
   getInvestigator,
   getLocation,
   registerPlayerCard,
@@ -27,10 +27,10 @@ registerPlayerCard({
   evadeAction: true,
   noAttacksOfOpportunity: true,
   canPlay: (state, investigator) =>
-    engagedEnemies(state, investigator).length > 0 || distant(state, investigator).length > 0,
+    evadeEnemies(state, investigator).length > 0 || distant(state, investigator).length > 0,
   play: (state, investigator) =>
     ask(investigator, [
-      ...engagedEnemies(state, investigator).map((enemy) => ({
+      ...evadeEnemies(state, investigator).map((enemy) => ({
         label: 'action.evade',
         params: { enemy: enemy.name },
         target: { type: 'enemy' as const, id: enemy.id },

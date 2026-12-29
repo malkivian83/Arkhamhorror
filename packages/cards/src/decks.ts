@@ -178,12 +178,28 @@ export function limitedOptionProblems(
   return byTrait.reduce((best, problems) => (problems.length < best.length ? problems : best))
 }
 
+/** Whether some choice of `n` classes includes a class of every one of those cards. */
+function coveredBy(classes: string[], n: number, cards: PlayerCardDef[]): boolean {
+  if (!cards.length) return true
+  if (n < 1) return false
+  const [first, ...rest] = cards
+  return (first!.classes ?? [first!.class])
+    .filter((c) => classes.includes(c))
+    .some((chosen) =>
+      coveredBy(
+        classes,
+        n - 1,
+        rest.filter((c) => !(c.classes ?? [c.class]).includes(chosen)),
+      ),
+    )
+}
+
 function optionProblems(
   options: DeckOption[],
   cards: PlayerCardDef[],
   spare: number,
 ): DeckProblem[] {
-  const free = options.filter((o) => o.limit === undefined && !o.oneClass)
+  const free = options.filter((o) => o.limit === undefined && !o.oneClass && !o.chosenClasses)
   return options
     .filter((o) => !free.includes(o))
     .flatMap((o): DeckProblem[] => {
@@ -202,6 +218,9 @@ function optionProblems(
           ? [{ key: 'deck.problem.optionLimit' as const, params: { n: o.limit! } }]
           : []),
         ...(one ? [] : [{ key: 'deck.problem.secondaryClass' as const }]),
+        ...(o.chosenClasses && !coveredBy(o.classes, o.chosenClasses, relying)
+          ? [{ key: 'deck.problem.classChoice' as const }]
+          : []),
       ]
     })
 }
@@ -209,6 +228,7 @@ function optionProblems(
 export type DeckProblem =
   | { key: 'deck.problem.optionLimit'; params: { n: number } }
   | { key: 'deck.problem.secondaryClass' }
+  | { key: 'deck.problem.classChoice' }
   | { key: 'deck.problem.traitChoice' }
   | { key: 'deck.problem.customizations' }
   | { key: 'deck.problem.ancestralSkills' }

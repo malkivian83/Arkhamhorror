@@ -28,6 +28,8 @@ it.each(data)(
     const buyer = investigatorCards().find(
       (i) =>
         i.offClassLevelZeroLimit === undefined &&
+        // Their first cards may not fit in a legal deck.
+        !i.deckOptions?.some((o) => o.chosenClasses || o.limit) &&
         cardPool(i.code).some((c) => c.code === card.code),
     )!
     expect(buyer).toBeDefined()

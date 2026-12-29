@@ -158,6 +158,9 @@ import {
   restoreEnemyTexts,
   withPrintedText,
   findEnemy,
+  handEnemies,
+  handEnemyCard,
+  isHandEnemy,
   getEnemy,
   getInvestigator,
   spendableClues,
@@ -520,6 +523,8 @@ export function handle(state: GameState, message: Message): GameState {
     case 'ChooseInvestigatorBeneath':
     case 'PlaceInvestigatorBeneath':
     case 'DiscardInvestigatorBeneath':
+    case 'StoreBeneath':
+    case 'SwapBeneath':
     case 'SwapEventBeneath':
     case 'DoubleBeneathIcons':
       return handleBeneath(state, message) ?? state
@@ -3818,6 +3823,8 @@ export function handle(state: GameState, message: Message): GameState {
     }
 
     case 'DiscardFromHand': {
+      // RR Hidden: only the means described on the card discard it from hand.
+      if (playerCardBehavior(message.card)?.hiddenInHand) return state
       if (!getInvestigator(state, message.investigator).hand.includes(message.card)) return state
       const next = updateInvestigator(state, message.investigator, (i) => {
         const index = i.hand.indexOf(message.card)
@@ -4303,6 +4310,7 @@ export function handle(state: GameState, message: Message): GameState {
       const candidates = investigator.hand
         .map((card, index) => ({ card, index }))
         .filter((c) => !message.nonWeaknessOnly || !playerCardDef(c.card)?.weakness)
+        .filter((c) => !playerCardBehavior(c.card)?.hiddenInHand)
       if (!candidates.length)
         return afterHandDiscard(state, investigator.id, message.discarded ?? [])
       const [picked, rng] = nextInt(state.rng, candidates.length)
@@ -5296,7 +5304,7 @@ export function handle(state: GameState, message: Message): GameState {
             false,
           )
           const meaningful = options.filter(
-            (o) => (!message.noCost && actual > 0) || o.skillBonus || o.noOpportunity,
+            (o) => (!message.noCost && actual > 0) || o.skillBonus || o.noOpportunity || o.doom,
           )
           if (!meaningful.length) return handle(state, { ...message, modifiersResolved: true })
           return push(state, {
@@ -5319,7 +5327,8 @@ export function handle(state: GameState, message: Message): GameState {
                   label: 'choice.playEconomyModifier',
                   params: {
                     card: def.name,
-                    asset: playerCardDef(state.assets[o.asset]!.code)!.name,
+                    // An investigator's own ability is identified by the investigator.
+                    asset: playerCardDef(state.assets[o.asset]?.code ?? o.asset)?.name ?? '',
                     discount: o.discount ?? 0,
                     bonus: o.skillBonus ?? 0,
                   },
@@ -5331,6 +5340,7 @@ export function handle(state: GameState, message: Message): GameState {
                       discount: (message.discount ?? 0) + (o.discount ?? 0),
                       skillBonus: (message.skillBonus ?? 0) + (o.skillBonus ?? 0),
                       noOpportunity: !!(message.noOpportunity || o.noOpportunity),
+                      ...(o.doom ? { entryDoom: (message.entryDoom ?? 0) + o.doom } : {}),
                     },
                   ],
                 })),
@@ -5699,6 +5709,7 @@ export function handle(state: GameState, message: Message): GameState {
           ...(message.x !== undefined ? { x: message.x } : {}),
           ...(fromZone === 'discard' ? { fromDiscard: true } : {}),
           ...(message.entryUses ? { entryUses: message.entryUses } : {}),
+          ...(message.entryDoom ? { entryDoom: message.entryDoom } : {}),
         },
       )
     }
@@ -5766,6 +5777,7 @@ export function handle(state: GameState, message: Message): GameState {
           ...(owner !== controller ? { originalOwner: owner } : {}),
           ...(message.x !== undefined ? { tokens: { uses: message.x } } : {}),
           ...(message.entryUses ? { entryUses: message.entryUses } : {}),
+          ...(message.entryDoom ? { entryDoom: message.entryDoom } : {}),
         }
         return push(
           state,
@@ -5965,6 +5977,11 @@ export function handle(state: GameState, message: Message): GameState {
             ...playerCardBehavior(message.code)?.entersPlayWith,
             ...noSlot,
             ...message.tokens,
+            ...(message.entryDoom
+              ? {
+                  doom: message.entryDoom + (message.tokens?.doom ?? 0),
+                }
+              : {}),
           },
         },
       }
@@ -6138,13 +6155,19 @@ export function handle(state: GameState, message: Message): GameState {
             [message.asset]: { ...state.placedAssets[message.asset]!, exhausted: true },
           },
         }
-      if (!state.assets[message.asset]) return state
-      return {
-        ...state,
-        assets: {
-          ...state.assets,
-          [message.asset]: { ...(state.assets[message.asset] as Asset), exhausted: true },
-        },
+      {
+        const asset = state.assets[message.asset]
+        if (!asset) return state
+        const next = {
+          ...state,
+          assets: { ...state.assets, [asset.id]: { ...asset, exhausted: true } },
+        }
+        return !asset.exhausted && assetBehavior(state, asset)?.observesExhaust
+          ? push(next, {
+              type: 'Reactions',
+              trigger: { type: 'afterAssetExhausted', asset: asset.id, investigator: asset.owner },
+            })
+          : next
       }
 
     case 'RefineCard': {
@@ -6464,6 +6487,7 @@ export function handle(state: GameState, message: Message): GameState {
               ...testOptions(state, test).map((o): Choice => ({
                 label: o.label,
                 ...(o.params ? { params: o.params } : {}),
+                ...(o.target ? { target: o.target } : {}),
                 then: [
                   {
                     type: 'UseAbility',
@@ -6512,10 +6536,12 @@ export function handle(state: GameState, message: Message): GameState {
             .map((code) => ({ helper: o, code })),
         )
       const stored = storedCommits(state, test).filter(({ by }) => !noCommit(by))
+      const beneath = beneathCommits(state, test).filter(({ by }) => !noCommit(by))
       if (
         committable.length === 0 &&
         discardCommits.length === 0 &&
         stored.length === 0 &&
+        beneath.length === 0 &&
         helpers.length === 0 &&
         testOptions(state, test).length === 0 &&
         !state.interactive
@@ -6639,6 +6665,41 @@ export function handle(state: GameState, message: Message): GameState {
                 ],
               }
             }),
+            ...beneath.map(({ by, index, code }): Choice => {
+              const params = {
+                name: getInvestigator(state, by).name,
+                card: playerCardDef(code)?.name ?? code,
+                icons: commitIcons(state, test, code, by),
+              }
+              const commit: Message = {
+                type: 'CommitCard',
+                investigator: by,
+                code,
+                fromBeneath: index,
+              }
+              return {
+                label: 'choice.commitBeneath',
+                params,
+                then: [
+                  by === investigator.id
+                    ? commit
+                    : {
+                        type: 'Ask',
+                        investigator: by,
+                        question: {
+                          kind: 'chooseOne',
+                          alwaysAsk: true,
+                          prompt: 'prompt.commitCards',
+                          choices: [
+                            { label: 'choice.commitBeneath', params, then: [commit] },
+                            { label: 'choice.skip', then: [] },
+                          ],
+                        },
+                      },
+                  { type: 'CommitWindow' },
+                ],
+              }
+            }),
             ...helpers.map(({ helper, code }): Choice => ({
               label: 'choice.commitFrom',
               params: {
@@ -6673,6 +6734,7 @@ export function handle(state: GameState, message: Message): GameState {
             ...testOptions(state, test).map((o): Choice => ({
               label: o.label,
               ...(o.params ? { params: o.params } : {}),
+              ...(o.target ? { target: o.target } : {}),
               then: [
                 {
                   type: 'UseAbility',
@@ -6942,10 +7004,13 @@ export function handle(state: GameState, message: Message): GameState {
       const owner = message.fromInvestigator
         ? getInvestigator(state, message.fromInvestigator)
         : investigator
+      // "As if they were in your hand": the card leaves its place and is discarded as usual.
+      const asInHand = message.fromBeneath !== undefined && !!frontBehavior(owner)?.commitsBeneath
       const iconZone =
-        message.fromBeneath !== undefined ? 'beneath' : zone === 'deck' ? 'hand' : zone
+        message.fromBeneath !== undefined && !asInHand ? 'beneath' : zone === 'deck' ? 'hand' : zone
       const marks = phaseWildCards(state, investigator.id)
-      const bolstered = iconZone === 'hand' && zone === 'hand' && marks.includes(message.code)
+      const bolstered =
+        iconZone === 'hand' && zone === 'hand' && !asInHand && marks.includes(message.code)
       if (bolstered)
         state = updateInvestigator(state, investigator.id, (i) => ({
           ...i,
@@ -7006,7 +7071,12 @@ export function handle(state: GameState, message: Message): GameState {
       return push(
         {
           ...(message.fromBeneath !== undefined
-            ? state
+            ? asInHand
+              ? updateInvestigator(state, owner.id, (i) => ({
+                  ...i,
+                  beneath: (i.beneath ?? []).filter((_, n) => n !== index),
+                }))
+              : state
             : message.fromAsset
               ? {
                   ...state,
@@ -7026,7 +7096,9 @@ export function handle(state: GameState, message: Message): GameState {
               {
                 code: message.code,
                 by: investigator.id,
-                ...(message.fromBeneath !== undefined ? { fromBeneath: message.fromBeneath } : {}),
+                ...(message.fromBeneath !== undefined && !asInHand
+                  ? { fromBeneath: message.fromBeneath }
+                  : {}),
                 ...(message.returnAfterSuccess ? { returnAfterSuccess: true } : {}),
                 ...(message.returnAfterTest ? { returnAfterTest: true } : {}),
                 ...(message.research ? { research: true } : {}),
@@ -13218,6 +13290,8 @@ export function handle(state: GameState, message: Message): GameState {
           ...(scenarioBehavior(state.scenarioId)?.skipsUpkeepDraw?.(state, i.id)
             ? []
             : (() => {
+                const own = frontBehavior(i)?.upkeepDraw?.(state, i)
+                if (own) return own
                 const replacement = Object.values(state.assets)
                   .filter((a) => a.owner === i.id)
                   .map((a) => assetBehavior(state, a)?.upkeepDraw)
@@ -15976,6 +16050,28 @@ export function handle(state: GameState, message: Message): GameState {
       )
     }
 
+    case 'ResolveHandEnemy': {
+      const { investigator, code } = handEnemyCard(message.enemy)
+      const { hand, location } = getInvestigator(state, investigator)
+      const at = hand.indexOf(code)
+      const enemy = playerCardBehavior(code)?.enemy
+      if (at < 0 || !enemy || location === null) return state
+      const taken = updateInvestigator(state, investigator, (i) => ({
+        ...i,
+        hand: i.hand.filter((_, n) => n !== at),
+        ...(message.succeeded ? { discard: [...i.discard, code] } : {}),
+      }))
+      return message.succeeded
+        ? afterHandDiscard(taken, investigator, [code])
+        : push(taken, {
+            type: 'SpawnEnemy',
+            card: enemy,
+            location,
+            engageWith: investigator,
+            owner: investigator,
+          })
+    }
+
     case 'ResolveWeakness': {
       // Una debilidad robada se resuelve en vez de ir a la mano.
       const investigator = getInvestigator(state, message.investigator)
@@ -15987,6 +16083,14 @@ export function handle(state: GameState, message: Message): GameState {
       })
       // Baron Samedi: a weakness asset whose revelation puts it into play.
       const assetRevelation = playerCardBehavior(message.code)?.revelation
+      // "Secretly add this enemy to your hand."
+      if (playerCardBehavior(message.code)?.hiddenInHand)
+        return investigator.eliminated
+          ? state
+          : updateInvestigator(state, investigator.id, (i) => ({
+              ...i,
+              hand: [...i.hand, message.code],
+            }))
       if ((def?.type === 'asset' || def?.type === 'enemy') && assetRevelation)
         return push(named, ...assetRevelation(named, investigator.id))
       const enemy = playerCardBehavior(message.code)?.enemy
@@ -16663,6 +16767,7 @@ function resolvesWhenDrawn(code: string): boolean {
   const behavior = playerCardBehavior(code)
   return (
     !!def?.weakness &&
+    !behavior?.hiddenInHand &&
     (!!treacheryBehavior(code) ||
       !!behavior?.enemy ||
       (def.type === 'asset' && !!behavior?.revelation))
@@ -16744,7 +16849,10 @@ export function handSize(state: GameState, investigator: string): number {
         size +
         (assetBehavior(state, a)?.handSize ?? 0) +
         (assetBehavior(state, a)?.currentHandSize?.(state, a) ?? 0),
-      MAX_HAND_SIZE +
+      (frontBehavior(getInvestigator(state, investigator))?.baseHandSize?.(
+        state,
+        getInvestigator(state, investigator),
+      ) ?? MAX_HAND_SIZE) +
         getInvestigator(state, investigator).hand.reduce(
           (n, c) => n + (playerCardBehavior(c)?.handSizeInHand ?? 0),
           0,
@@ -16854,6 +16962,25 @@ function storedCommits(state: GameState, test: SkillTest) {
       canCommitFrom(state, by, code) &&
       !commitBlocked(state, by, playerCardDef(code)?.type ?? '')
         ? [{ by, asset, index, code }]
+        : [],
+    )
+  })
+}
+
+/** Cards beneath an investigator that may be committed as if in hand (George Barnaby). */
+function beneathCommits(state: GameState, test: SkillTest) {
+  return activeInvestigators(state).flatMap((i) => {
+    if (
+      !frontBehavior(i)?.commitsBeneath ||
+      (i.id !== test.investigator &&
+        (barredByPeril(state, i.id, test) || test.committed.some((c) => c.by === i.id)))
+    )
+      return []
+    return (i.beneath ?? []).flatMap((code, index, all) =>
+      all.indexOf(code) === index &&
+      canCommitFrom(state, i.id, code) &&
+      !commitBlocked(state, i.id, playerCardDef(code)?.type ?? '')
+        ? [{ by: i.id, index, code }]
         : [],
     )
   })
@@ -17752,6 +17879,25 @@ export function settleDepartures(before: GameState, after: GameState, message: M
     })),
   )
   return { ...after, queue }
+}
+
+/** "When your deck runs out of cards", with that enemy already in hand (Watcher). */
+export function settleEmptyDecks(before: GameState, after: GameState): GameState {
+  if (before.investigators === after.investigators) return after
+  const attacks = after.investigators.flatMap((i): Message[] => {
+    const was = before.investigators.find((x) => x.id === i.id)
+    return was?.deck.length && !i.deck.length && !i.eliminated
+      ? handEnemies(after, i.id)
+          .filter((e) => was.hand.includes(e.code))
+          .map((e) => ({
+            type: 'EnemyAttack',
+            enemy: e.id,
+            investigator: i.id,
+            exhaustAfter: false,
+          }))
+      : []
+  })
+  return attacks.length ? push(after, ...attacks) : after
 }
 
 /** "Fool me once...": the attached treachery is discarded when its host leaves play. */
@@ -18815,6 +18961,11 @@ function skillTestResults(state: GameState, succeeded: boolean, failBy: number):
   if (!test) return []
   if (test.replacementResults) return test.replacementResults
   const { kind, investigator } = test
+  if ((kind.type === 'fight' || kind.type === 'evade') && isHandEnemy(kind.enemy))
+    return [
+      { type: 'ResolveHandEnemy', enemy: kind.enemy, succeeded },
+      ...((succeeded ? kind.onSuccess : kind.onFail) ?? []),
+    ]
   switch (kind.type) {
     case 'effect':
       return succeeded

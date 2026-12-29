@@ -906,6 +906,10 @@ export interface PlayerCardBehavior {
     investigator: InvestigatorId,
   ) => ReactionOption[]
 
+  /** Opens a reaction window after it is exhausted (Bonnie Walsh). */
+  observesExhaust?: boolean
+  /** An enemy weakness that stays in hand, where its owner may fight or evade it (Watcher). */
+  hiddenInHand?: boolean
   /** Keep the top encounter card revealed while this asset is active. */
   revealsEncounterTop?: boolean
   /** Optional modifiers of the card being played; one choice per source asset. */
@@ -1467,6 +1471,18 @@ export interface InvestigatorBehavior {
   code: CardCode
   /** Receives `afterEventPlayed` for the events they play (Marion Tavares). */
   observesEventPlay?: boolean
+  /** Maximum hand size before modifiers, instead of 8 (George Barnaby, Patrice Hathaway). */
+  baseHandSize?: (state: GameState, self: Investigator) => number
+  /** They may commit the cards beneath them as if they were in hand (George Barnaby). */
+  commitsBeneath?: boolean
+  /** Instead of drawing 1 card in the upkeep phase (Patrice Hathaway). */
+  upkeepDraw?: (state: GameState, self: Investigator) => Message[]
+  /** Optional modifiers of the cards they play; see the same field of assets (Amina Zidane). */
+  playModifiers?: (
+    state: GameState,
+    self: Investigator,
+    code: CardCode,
+  ) => { discount?: number; doom?: number; costs: Message[] }[]
   /** Constant change to the cost of the cards they play (Wilson Richards). */
   playedCardCostModifier?: (state: GameState, self: Investigator, code: CardCode) => number
   /** More or fewer slots than usual (Marion Tavares: 1 fewer hand slot). */

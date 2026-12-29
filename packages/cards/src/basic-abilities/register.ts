@@ -1,6 +1,6 @@
 import {
   fightEnemies,
-  engagedEnemies,
+  evadeEnemies,
   getInvestigator,
   playerCardDef,
   registerPlayerCard,
@@ -123,7 +123,7 @@ export function basicAbilityOptions(
   }
   const enemies =
     ability.action === 'evade'
-      ? engagedEnemies(state, investigator)
+      ? evadeEnemies(state, investigator)
       : ability.ignoreAloof
         ? fightEnemies(state, investigator)
         : attackable(state, investigator)
