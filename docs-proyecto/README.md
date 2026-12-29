@@ -200,6 +200,7 @@ Documentos posteriores, por número:
 - [208 · Hermana Mary, Darrell, Lucius y Michael McGlen](208-mary-lucius-mcglen-darrell.md)
 - [209 · Tony Morgan, Alessandra Zorzi, Bob Jenkins y Carson Sinclair](209-tony-alessandra-bob-carson.md)
 - [210 · Todas las debilidades básicas](210-debilidades-basicas.md)
+- [212 · Wilson Richards, Marion Tavares, Kōhaku Narukami y Kymani Jones](212-wilson-marion-kohaku-kymani.md)
 - [182 y 183 · Interpretar las señales e Influencia hipnótica](182-183-senales-influencia.md)
 - [179–181 · Pruebas, acciones y trauma](179-181-pruebas-acciones-trauma.md)
 - [177 y 178 · Memoria eidética y Fortuna o destino](177-178-memoria-fortuna.md)

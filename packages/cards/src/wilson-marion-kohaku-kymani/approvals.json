@@ -1,0 +1,95 @@
+{
+  "sourceBundle": "3c8ee4b5d8100766",
+  "rulesRevision": 1,
+  "presentation": "rendered",
+  "sources": {
+    "en": "02d09d532e437419cf78727e78cbf705effd9e66a7861281ac0708d842d575de",
+    "es": "c6edde611e424ab61ab242898c5a8fac7c1f5d7ba5aa48f9490dc33a9d946d49"
+  },
+  "cards": [
+    {
+      "code": "09008",
+      "status": "verified",
+      "adapter": "wilson-marion-kohaku-kymani-v1",
+      "module": "card-09008",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "09009",
+      "status": "verified",
+      "adapter": "wilson-marion-kohaku-kymani-v1",
+      "module": "card-09009",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "09010",
+      "status": "verified",
+      "adapter": "wilson-marion-kohaku-kymani-v1",
+      "module": "card-09010",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "10001",
+      "status": "verified",
+      "adapter": "wilson-marion-kohaku-kymani-v1",
+      "module": "card-10001",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "10002",
+      "status": "verified",
+      "adapter": "wilson-marion-kohaku-kymani-v1",
+      "module": "card-10002",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "10003",
+      "status": "verified",
+      "adapter": "wilson-marion-kohaku-kymani-v1",
+      "module": "card-10003",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "10012",
+      "status": "verified",
+      "adapter": "wilson-marion-kohaku-kymani-v1",
+      "module": "card-10012",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "10013",
+      "status": "verified",
+      "adapter": "wilson-marion-kohaku-kymani-v1",
+      "module": "card-10013",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "10014",
+      "status": "verified",
+      "adapter": "wilson-marion-kohaku-kymani-v1",
+      "module": "card-10014",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "11001",
+      "status": "verified",
+      "adapter": "wilson-marion-kohaku-kymani-v1",
+      "module": "card-11001",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "11002",
+      "status": "verified",
+      "adapter": "wilson-marion-kohaku-kymani-v1",
+      "module": "card-11002",
+      "test": "rules.test.ts"
+    },
+    {
+      "code": "11003",
+      "status": "verified",
+      "adapter": "wilson-marion-kohaku-kymani-v1",
+      "module": "card-11003",
+      "test": "rules.test.ts"
+    }
+  ]
+}

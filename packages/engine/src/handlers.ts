@@ -2406,8 +2406,11 @@ export function handle(state: GameState, message: Message): GameState {
         Object.values(state.assets).some(
           (a) => a.owner === investigator.id && assetBehavior(state, a)?.engageWithoutOpportunity,
         )
+      const immediate = state.immediateActions?.at(-1)
+      const quietAction = immediate?.investigator === investigator.id && !!immediate.rule?.quiet
       const attacks =
         !quietEngage &&
+        !quietAction &&
         !(
           message.action.kind === 'play' && quietPlay(state, investigator.id, message.action.card)
         ) &&
@@ -5645,8 +5648,18 @@ export function handle(state: GameState, message: Message): GameState {
         type: 'Forced',
         trigger: { type: 'afterPlayCard', investigator: investigator.id, code: message.code },
       }
-      const additionalCosts =
-        playerCardBehavior(message.code)?.additionalPlayCosts?.(paid, investigator.id) ?? []
+      const additionalCosts = [
+        ...(playerCardBehavior(message.code)?.additionalPlayCosts?.(paid, investigator.id) ?? []),
+        ...Object.values(state.treacheries).flatMap(
+          (t) =>
+            activeTreacheryBehavior(state, t)?.playCosts?.(
+              state,
+              t,
+              investigator.id,
+              message.code,
+            ) ?? [],
+        ),
+      ]
       return push(
         paid,
         ...spentUses,
@@ -5763,6 +5776,7 @@ export function handle(state: GameState, message: Message): GameState {
       const after: Message[] =
         playerCardBehavior(message.code)?.afterEventPlayWindow ||
         scenarioBehavior(state.scenarioId)?.observesEventPlay ||
+        frontBehavior(investigator)?.observesEventPlay ||
         Object.values(state.assets).some(
           (a) => a.owner === investigator.id && assetBehavior(state, a)?.observesEventPlay,
         )
@@ -8014,7 +8028,10 @@ export function handle(state: GameState, message: Message): GameState {
         !message.skillSelected &&
         forced?.investigator === investigator.id &&
         forced.rule?.skill &&
-        message.kind.type === 'fight' &&
+        (message.kind.type === 'fight' ||
+          (message.kind.type === 'investigate' &&
+            !!message.basicAction &&
+            !!forced.rule.types?.includes('investigate'))) &&
         message.skill !== forced.rule.skill
       ) {
         // RR: modifiers to the replaced skill do not apply to the one used instead.
@@ -8293,6 +8310,13 @@ export function handle(state: GameState, message: Message): GameState {
       if (replacement && message.token === undefined) {
         const { nextTokenReplacement: _used, ...cleared } = state
         if (!sealed && state.chaosBag.length) {
+          if (replacement.search !== undefined)
+            return push(
+              cleared,
+              state.chaosBag.includes(replacement.search)
+                ? { type: 'RevealChaosToken', token: replacement.search, search: true }
+                : message,
+            )
           if (replacement.nested || (replacement.resolve ?? 1) > 1) {
             const drawn = drawReplacementTree(state, replacement)
             return push(
@@ -9073,21 +9097,7 @@ export function handle(state: GameState, message: Message): GameState {
                   alwaysAsk: true,
                   prompt: 'prompt.wouldRevealToken',
                   choices: [
-                    ...options.map((o): Choice => ({
-                      label: o.label,
-                      ...(o.params ? { params: o.params } : {}),
-                      then: [
-                        {
-                          type: 'UseAbility',
-                          investigator: o.investigator,
-                          key: o.key,
-                          actions: 0,
-                          provokes: false,
-                          ...(o.limit ? { limit: o.limit } : {}),
-                          then: o.then,
-                        },
-                      ],
-                    })),
+                    ...options.map(revealOptionChoice),
                     { label: 'choice.revealToken', then: [] },
                   ],
                 },
@@ -9095,9 +9105,40 @@ export function handle(state: GameState, message: Message): GameState {
               { ...message, offered: true },
             )
         }
+        // "When a chaos token would be revealed at your location": other investigators' cards.
+        const helper = helpersBeforeReveal(state, investigator).find(
+          (h) => !message.askedOthers?.includes(h.owner),
+        )
+        if (helper)
+          return push(
+            { ...state, wouldReveal: { investigator } },
+            {
+              type: 'Ask',
+              investigator: helper.owner,
+              question: {
+                kind: 'chooseOne',
+                alwaysAsk: true,
+                prompt: 'prompt.wouldRevealToken',
+                choices: [
+                  ...helper.options.map(revealOptionChoice),
+                  { label: 'choice.revealToken', then: [] },
+                ],
+              },
+            },
+            {
+              ...message,
+              offered: true,
+              askedOthers: [...(message.askedOthers ?? []), helper.owner],
+            },
+          )
         const replacement = state.nextTokenReplacement
         const { wouldReveal: _open, nextTokenReplacement: _used, ...closed } = state
         state = closed
+        if (replacement?.search !== undefined && state.chaosBag.includes(replacement.search))
+          return push(
+            { ...state, chaosBag: withoutEach(state.chaosBag, [replacement.search]) },
+            { ...message, offered: true, token: replacement.search },
+          )
         if (replacement && !replacement.untilSymbol && state.chaosBag.length) {
           if (replacement.nested || (replacement.resolve ?? 1) > 1) {
             const drawn = drawReplacementTree(state, replacement)
@@ -16000,11 +16041,21 @@ export function handle(state: GameState, message: Message): GameState {
                 ]),
           )
         }
+        // RR Aloof: it spawns unengaged.
+        const spawning: Enemy = {
+          ...enemy,
+          id: '',
+          maxHealth: enemy.health,
+          damageTaken: 0,
+          location: investigator.location,
+          engagedWith: null,
+          exhausted: false,
+        }
         return push(named, {
           type: 'SpawnEnemy',
           card: enemy,
           location: investigator.location,
-          engageWith: investigator.id,
+          engageWith: enemyHasKeyword(state, spawning, 'aloof') ? null : investigator.id,
           owner: investigator.id,
         })
       }
@@ -17162,6 +17213,7 @@ function testOptions(state: GameState, test: SkillTest): ReactionOption[] {
       ),
     ),
     ...wouldRevealAssetOptions(state, test.investigator),
+    ...wouldRevealAssetOptions(state, test.investigator, true),
     ...treacheries,
     ...(scenarioBehavior(state.scenarioId)?.testOptions?.(state, test) ?? []),
     ...fastInvestigatorOptions(state),
@@ -18233,17 +18285,59 @@ export function wouldRevealFor(state: GameState, investigator: InvestigatorId): 
 }
 
 /** "When you would reveal" reactions on the assets the revealing investigator controls. */
-function wouldRevealAssetOptions(state: GameState, investigator: InvestigatorId): ReactionOption[] {
+function wouldRevealAssetOptions(
+  state: GameState,
+  investigator: InvestigatorId,
+  others = false,
+): ReactionOption[] {
   const { nextTokenReplacement: _declared, ...preview } = state
   if (!wouldRevealFor(preview, investigator)) return []
+  const here = getInvestigator(state, investigator).location
   return Object.values(state.assets)
     .filter(
       (a) =>
-        a.owner === investigator &&
+        (others
+          ? a.owner !== investigator &&
+            here !== null &&
+            !!assetBehavior(state, a)?.wouldRevealForOthers &&
+            activeInvestigators(state).some((i) => i.id === a.owner && i.location === here)
+          : a.owner === investigator) &&
         !assetsBlocked(state, a.owner) &&
         cardAllowed(state, a.owner, a.code),
     )
     .flatMap((a) => assetBehavior(state, a)?.wouldRevealOptions?.(state, a) ?? [])
+}
+
+const revealOptionChoice = (o: ReactionOption): Choice => ({
+  label: o.label,
+  ...(o.params ? { params: o.params } : {}),
+  then: [
+    {
+      type: 'UseAbility',
+      investigator: o.investigator,
+      key: o.key,
+      actions: 0,
+      provokes: false,
+      ...(o.limit ? { limit: o.limit } : {}),
+      then: o.then,
+    },
+  ],
+})
+
+/** Outside a test: other investigators there who may replace that reveal, with their options. */
+function helpersBeforeReveal(
+  state: GameState,
+  investigator: InvestigatorId,
+): { owner: InvestigatorId; options: ReactionOption[] }[] {
+  const open: GameState = { ...state, wouldReveal: { investigator } }
+  if (!wouldRevealFor(open, investigator)) return []
+  const options = wouldRevealAssetOptions(open, investigator, true).filter((o) =>
+    withinLimit(state, o.key, o.investigator, o.limit),
+  )
+  return [...new Set(options.map((o) => o.investigator))].map((owner) => ({
+    owner,
+    options: options.filter((o) => o.investigator === owner),
+  }))
 }
 
 /** Outside a test: those reactions plus fast events played "when you would reveal". */
@@ -19215,7 +19309,8 @@ function baseSlotCapacity(state: GameState, investigator: InvestigatorId, slot: 
         (assetBehavior(state, a)?.currentExtraSlots?.(state, a)[slot] ?? 0),
       SLOT_CAPACITY[slot] -
         occupied +
-        (scenarioBehavior(state.scenarioId)?.slotModifier?.(state, investigator, slot) ?? 0),
+        (scenarioBehavior(state.scenarioId)?.slotModifier?.(state, investigator, slot) ?? 0) +
+        (frontBehavior(getInvestigator(state, investigator))?.slotModifier?.[slot] ?? 0),
     )
 }
 
@@ -19786,15 +19881,27 @@ export function skillTestValue(state: GameState): {
       .filter((a) => a.owner === investigator.id)
       .map((a) => assetBehavior(state, a)?.minimumSkillBase?.(state, a, test) ?? 0),
   )
+  const target =
+    test.kind.type === 'fight' || test.kind.type === 'evade'
+      ? findEnemy(state, test.kind.enemy)
+      : undefined
+  const setBase = [
+    ...Object.values(state.treacheries).map((t) =>
+      activeTreacheryBehavior(state, t)?.skillBase?.(state, t, test),
+    ),
+    target && activeEnemyBehavior(target)?.skillBase?.(state, target, test),
+  ].find((n) => n !== undefined)
   const base =
-    (test.skill === 'resource'
-      ? testBaseValue(state, test)
-      : (scenarioBehavior(state.scenarioId)?.skillBase?.(state, test) ??
-        (test.baseFromShroud && investigator.location
-          ? shroudOf(state, investigator.location)
-          : undefined) ??
-        test.baseSkill ??
-        Math.max(minimumBase, lasting?.bases?.[test.skill] ?? investigator.skills[test.skill]))) *
+    (setBase !== undefined
+      ? setBase
+      : test.skill === 'resource'
+        ? testBaseValue(state, test)
+        : (scenarioBehavior(state.scenarioId)?.skillBase?.(state, test) ??
+          (test.baseFromShroud && investigator.location
+            ? shroudOf(state, investigator.location)
+            : undefined) ??
+          test.baseSkill ??
+          Math.max(minimumBase, lasting?.bases?.[test.skill] ?? investigator.skills[test.skill]))) *
     (doubling.base ? 2 : 1)
   const scenario =
     bonus((t) => scenarioBehavior(state.scenarioId)?.skillModifier?.(state, t)) +

@@ -59,6 +59,7 @@ test('reviewed modules keep dynamic contracts and saves/online consumers without
     'finn-calvin',
     'trish-dexter',
     'mary-lucius-mcglen-darrell',
+    'wilson-marion-kohaku-kymani',
     'tony-alessandra-bob-carson',
     'basic-weaknesses',
     'field-research',

@@ -1,9 +1,25 @@
 {
+  "10001": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "backFlavor": "Wilson takes pride in always having the right tool for the job. Leaky plumbing? Pipe wrench. Fallen tree? Hand saw. Interior remodeling? Sledgehammer. But recently his jobs in and around Arkham have taken on a certain strangeness. Creaky floorboards give way to labyrinthine tunnels. A broken roof shows signs of bursting outward instead of collapsing inward. It's Wilson's job to fix problems, and when those problems involve bizarre and horrifying creatures and unexplained phenomena, well, then it's time to get creative with what he's got."
+  },
+  "10002": {
+    "group": "investigators",
+    "typeCode": "event",
+    "flavor": "\"This is one heckuva job.\""
+  },
   "10009": {
     "group": "investigators",
     "typeCode": "investigator",
     "flavor": "\"I love a good party.\"",
     "backFlavor": "Alessandra's life of carefree luxury enables her to hop from a stately gala in New York City to a banquet with the Maharaja of India with ease. The Countess has sampled every dish, drink, and dame from Marrakesh to Chicago. The regal title is just an act, however: behind the scenes, Alessandra uses her cover to pilfer from art galleries, banks, and the hearts and pocketbooks of the rich and frivolous. Her silver tongue has gotten her into and out of plenty of trouble. A new job with the shadowy Zamacona brought Alessandra to Arkham, Massachusetts, where the Countess learned that more lurks beyond the suggestible rich and frivolous excess than she previously thought."
+  },
+  "10012": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "flavor": "\"Why not greet the unknown with wonder rather than fear?\"",
+    "backFlavor": "Everyone in the Arkham Historical Society recognizes Kōhaku's booming laughter, and the haunting tales he tells of both the yōkai from his childhood home outside Tokyo and the strange creatures that haunt the Arkham Woods. The eccentric folklorist tells everyone that the chronicling and publication of these phenomena's existence will be his greatest work. It is only when he is home with his partner Gabriel that he hears the cries of the same spirit who haunted his father, and fears that his \"greatest work\" will never allow him a night's sleep."
   },
   "10026": {
     "group": "player",
@@ -78,10 +94,7 @@
     "flavor": "Either the house is alive, or the creature within its walls has grown to encompass it entirely. Your only hope now is to either secure all of the rooms, turn this place into rubble, or flee and make sure nobody ever ventures near this place ever again.",
     "backFlavor": "Wood cracks and splinters as the walls press in around you. Furniture topples, making way for more of the creature's slithering tentacles. They wrap around your limbs and pin you to the floor as the ceiling descends, warped and contorted. It is a pulsating organ, a stomach devouring its meal. Wood, caulk, and plaster enclose you as the house's rumblings dissolve into muffled gnashing.\nYour senses are flooded with a surge of adrenaline, and you shake out of the thing's grip. Head pounding, you sprint out of the house as its doors slam open and shut like hungry mouths."
   },
-  "10529": {
-    "group": "hemlock-vale",
-    "typeCode": "act"
-  },
+  "10529": { "group": "hemlock-vale", "typeCode": "act" },
   "10530": {
     "group": "hemlock-vale",
     "typeCode": "act",
@@ -302,6 +315,12 @@
     "typeCode": "agenda",
     "flavor": "You must gather Mother Rachel's flock, willing or not, to their place at the table.",
     "backFlavor": "\"Well done,\" Mother Rachel says to you. Lights dance in the sky overhead as the last of the Vale residents are led dutifully to their place at the table. Some look at you with rueful expressions, rightfully betrayed. As you move to assume your place at the table, Mother Rachel steps in your way.\n\"It is not your place to sit with us. You are our guest of honor,\" she smiles. You feel a sharp blow to the back of your head, and then nothing."
+  },
+  "11001": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "flavor": "\"People rely on me to do my job. A few odd fish in the water don't change that.\"",
+    "backFlavor": "After her father died, Marion moved to Arkham from Narragansett Bay. She purchased a boat with her friend, Annalise Taylor, and the two found a new home among the city's fishing community. One stormy night at sea, Annalise was pulled overboard by a strange fish-like creature. Marion leapt into the water and pulled Annalise from the creature's jaws - costing Marion her right arm. Since then, she keeps a weather eye on the choppy waters of the Atlantic and the strange creatures that hide in its depths."
   },
   "11004": {
     "group": "investigators",
@@ -1747,5 +1766,16 @@
     "group": "hemlock-vale",
     "typeCode": "act",
     "flavor": "There must be some trace or clue of Bertie in these woods. You only hope you aren't already too late."
+  },
+  "09008": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "flavor": "\"This doesn't belong to you.\"",
+    "backFlavor": "When the Taíno artifacts went missing from the Miskatonic Museum, Kymani was hired to assess the museum's liability. Of course, Kymani already knew who the thief was - it has been their own heist, all along. But Kymani had no interest in selling the relics. As far as Kymani was concerned, they weren't the one who really stole them. No; Kymani had sent the historical artifacts back home, where they truly belonged. The museum and the insurance company see only a villain to catch, but Kymani is faster, smarter, and better."
+  },
+  "09010": {
+    "group": "investigators",
+    "typeCode": "enemy",
+    "flavor": "\"I know who you really are, Jones.\""
   }
 }

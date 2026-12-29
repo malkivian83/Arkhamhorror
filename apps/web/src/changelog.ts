@@ -1,6 +1,12 @@
 /** Newest first. Add translated copy under app.changelog when publishing an update. */
 export const changelog = [
   {
+    id: 'wilson-marion-kohaku-kymani',
+    date: '2026-12-29',
+    title: 'app.changelog.toolProfiles.title',
+    items: ['app.changelog.toolProfiles.cards', 'app.changelog.toolProfiles.rules'],
+  },
+  {
     id: 'basic-weaknesses',
     date: '2026-12-25',
     title: 'app.changelog.basicWeaknesses.title',

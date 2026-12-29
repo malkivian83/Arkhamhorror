@@ -91,6 +91,11 @@
         "cards": "Ya están en el juego las 46 Debilidades básicas que faltaban, junto con las 5 cartas en las que se convierten algunas.",
         "rules": "Las Debilidades aleatorias respetan sus límites impresos: solo campaña, solo multijugador o solo una clase."
       },
+      "toolProfiles": {
+        "title": "Wilson, Marion, Kōhaku y Kymani",
+        "cards": "Ya se puede jugar con Wilson Richards, Marion Tavares, Kōhaku Narukami y Kymani Jones, con sus cartas exclusivas y un mazo inicial cada uno.",
+        "rules": "Kymani empieza la campaña con 5 puntos de experiencia adicionales."
+      },
       "bountyProfiles": {
         "title": "Tony, Alessandra, Bob y Carson",
         "cards": "Ya se puede jugar con Tony Morgan, Alessandra Zorzi, Bob Jenkins y Carson Sinclair, con sus cartas exclusivas y un mazo inicial cada uno.",
@@ -871,6 +876,15 @@
     "toThreatArea": "Poner {card} en juego en tu área de amenaza",
     "bobPay": "Gastar {n} de tus recursos en {card}",
     "bobPlay": "Jugar {card} bajo el control de {name}",
+    "swapTools": "Cambiar {card} por {other}",
+    "adHoc": "Ad hoc: descartar {card} para resolver una de sus capacidades",
+    "determinedReturn": "Devolver {card} a tu mano",
+    "discardEvent": "Descartar {card} (quedan {n})",
+    "kohakuAdd": {
+      "bless": "Añadir 1 ficha de Bendición",
+      "curse": "Añadir 1 ficha de Maldición"
+    },
+    "kohakuAction": "Quitar 2 Bendiciones y 2 Maldiciones para realizar una acción adicional",
     "bobReveal": "Revelar tus Apoyos Objeto a {name}",
     "bounties": "Mover {n}",
     "removeEvidence": "Retirar 1 prueba de {card} (quedan {n})",
@@ -1109,6 +1123,7 @@
     "extraActionClue": "{name} descubre una pista",
     "extraActionRepeat": "Realiza otra acción de combatir con un Apoyo Cuerpo a Cuerpo",
     "extraAction": {
+      "engage": "Enfrentarse",
       "move": "Moverse",
       "evade": "Evitar",
       "investigate": "Investigar"
@@ -1853,6 +1868,16 @@
     "downAndOutCards": "Descartar 3 cartas: descartar {card}",
     "downAndOutResources": "Gastar 3 recursos: descartar {card}",
     "wakeUp": "Despertar: descartar {card}",
+    "marionEvent": "Marion Tavares: robar 1 carta y poder jugar otro Evento",
+    "discardThreeEvents": "Descartar 3 Eventos: descartar {card}",
+    "kohakuTurn": "Kōhaku Narukami: añadir o quitar fichas de la bolsa",
+    "livingMyths": {
+      "bless": "{card}: resolver una Bendición en su lugar",
+      "curse": "{card}: resolver una Maldición en su lugar"
+    },
+    "kymaniEngage": "Kymani Jones: enfrentarse a {enemy}",
+    "kymaniEvade": "Kymani Jones: sumar tu intelecto para evitar a {enemy}",
+    "grapplingHook": "{card}: hasta 3 acciones básicas distintas",
     "carsonAction": "{name} realiza una acción inmediatamente",
     "bobAsk": "Pedir a {name} que revele sus Objetos",
     "beguileEvade": "Negociar (Cautivar): evitar a {enemy}",
@@ -4211,6 +4236,7 @@
       "unimplemented": "{card} aún no está implementada. No se puede iniciar la partida con ella.",
       "offClassLimit": "Máximo {n} cartas de otras clases de nivel 0.",
       "optionLimit": "Máximo {n} cartas de la opción de construcción limitada.",
+      "traitChoice": "Los Eventos de la opción de rasgo deben compartir un mismo rasgo: Improvisado, Gambito o Fortuna.",
       "secondaryClass": "Las cartas de la clase secundaria deben ser todas de la misma clase.",
       "classMinimum": "Al menos {min} cartas de cada una de {count} clases distintas.",
       "customizations": "La lista de mejoras no es válida."
@@ -4469,6 +4495,11 @@
   },
   "offlineCard": {
     "subnames": {
+      "11001": "La pescadora de arrastre",
+      "10013": "Crónica de maravillas",
+      "10012": "El folclorista",
+      "10001": "El manitas",
+      "09008": "El asesor de seguridad",
       "54015": "Tu sombra tiene hambre",
       "53012": "Transformación \"natural\"",
       "52013": "Cobardía",
@@ -4733,6 +4764,18 @@
       "scenario": "Escenario"
     },
     "traits": {
+      "11003": "Defecto.",
+      "11002": "Innato.",
+      "11001": "Vagabundo. Emprendedor.",
+      "10014": "Monstruo. Geist.",
+      "10013": "Objeto. Tomo. Bendecido. Maldito.",
+      "10012": "Erudito. Bendecido. Maldito.",
+      "10003": "Equivocación.",
+      "10002": "Improvisado. Mejora.",
+      "10001": "Vagabundo",
+      "09010": "Humanoide. Camarilla. Detective.",
+      "09009": "Objeto. Herramienta.",
+      "09008": "Criminal.",
       "60404": "Locura.",
       "54015": "Augurio. Tarot.",
       "54014": "Maldición. Augurio.",
@@ -6043,6 +6086,18 @@
       "01013": "Hechizo."
     },
     "summary": {
+      "11003": "<b>Revelación -</b> Pon \"Lo haré yo misma\" en juego en tu zona de amenaza.\nComo coste adicional para que juegues un Evento, recibe 1 punto de horror.\n[free] Descarta 3 Eventos de tu mano: Descarta \"Lo haré yo misma\".",
+      "11002": "Sólo para el mazo de Marion Tavares.\nSi esta prueba de habilidad tiene éxito y es de un Evento que hayas jugado, puedes devolver Decidida a tu mano en vez de descartarla.",
+      "11001": "Tienes 1 espacio de mano menos.\n[reaction] Después de que juegues un Evento durante tu turno: Roba 1 carta. A continuación, puedes jugar un Evento distinto. Límite de una vez por ronda.\nEfecto [elder_sign]: +1. Busca entre las 3 primeras cartas de tu mazo un Evento y robalo. Baraja tu mazo.",
+      "10014": "Indiferente. Escurridizo. Cazador.\n<b>Presa</b> - Sólo Kōhaku Narukami.\n<b>Obligado</b> - Después de que un investigador revele una ficha de [bless] o [curse] durante una prueba de habilidad en el Lugar de la Yurei plañidera, si ésta está preparada: La Yurei plañidera ataca a ese investigador. Límite de una vez por prueba.",
+      "10013": "Sólo para el mazo de Kōhaku Narukami.\n[reaction] Cuando fuese a ser revelada una ficha de Caos en tu Lugar, agota el Libro de los Mitos Vivientes: Busca en la bolsa de caos una ficha [bless] o [curse], de lo que haya más <i>(en caso de empate, eliges tú)</i>, y resuélvela en su lugar.",
+      "10012": "[reaction] Al comienzo de tu turno: Añade 1 ficha [bless] o 1 ficha [curse] a la bolsa del caos, de lo que haya menos <i>(en caso de empate, eliges tú)</i>, o bien quita 2 fichas [bless] y 2 fichas [curse] de la bolsa de caos para realizar una acción adicional este turno.\nEfecto [elder_sign]: +2. Añade 1 ficha [bless] y 1 ficha [curse] a la bolsa del caos.",
+      "10003": "<b>Revelación</b> - Pon Arreglo apresurado en juego en tu zona de amenaza.\nAl activar capacidades de Apoyos que controles, fija el valor básico de tu habilidad en 0.\n[action] [action]: Descarta Arreglo apresurado.",
+      "10002": "Sólo para el mazo de Wilson Richards.\nVincula Ad hoc a un apoyo [[Herramienta]] o [[Arma]] que controles.\n[reaction] Después de resolver una capacidad [action] del Apoyo vinculado, agota Ad Hoc y descarta un Apoyo [[Herramienta]] o [[Arma]] de tu mano: Resuelve una capacidad [action] del Apoyo descartado, ignorando todos los costes.",
+      "10001": "Reduce en 1 el coste de recursos del primer Apoyo [[Herramienta]] que juegues en cada ronda.\nRecibes +1 a tu valor de habilidad durante las pruebas de habilidad de Apoyos [[Herramienta]].\nEfecto [elder_sign]: +0. Puedes intercambiar un Apoyo [[Herramienta]] que esté en tu zona de juego con un Apoyo [[Herramienta]] que esté en tu mano y tenga un coste impreso igual o menor.",
+      "09010": "Alerta. Cazador.\n<b>Presa</b> - Sólo Kymani Jones.\nMientras Kymani Jones esté evitando al Agente Fletcher, reduce su valor de [intellect] a 0.",
+      "09009": "Sólo para el mazo de Kymani Jones.\nLas acciones realizadas usando el Gancho de arpeo no provocan ataques de oportunidad.\n[action][action] Agota el Gancho de arpeo: Realiza hasta 3 acciones básicas distintas de la siguiente lista, en cualquier orden (enfrentarte, evitar, investigar o moverte). Si investigas, usa tu [agility] en lugar de tu [intellect].",
+      "09008": "[free]: Enfréntate a un Enemigo agotado que esté en tu Lugar.\n[reaction] Cuando intentes evitar a un Enemigo agotado que no sea [[Élite]]: Añade tu [intellect] a tu valor de habilidad para este intento. Si tienes éxito por al menos X, descarta ese Enemigo. X es la salud restante de ese Enemigo.\nEfecto [elder_sign]: +1. Si hay un enemigo agotado en tu Lugar, en vez de eso tienes éxito automáticamente.",
       "60404": "<b>Revelación</b> - Pon Nihilismo en juego en tu zona de amenaza.\n<b>Obligado</b> - Después de que reveles, canceles o ignores una ficha [auto_fail]: Recibe 1 punto de daño y 1 punto de horror.\n[action][action]: Descarta Nihilismo.",
       "54015": "No puedes jugar Apoyos que no sean El Diablo • XV mientras éste esté en tu mano.\nSi robas El Diablo • XV en tu mano inicial durante la preparación <i>(antes o después de cambiar la mano inicial)</i>, no puedes cambiarlo. Debe quedarse en tu mano inicial.",
       "54014": "Permanente.\nAntes de preparar cada partida, roba una carta aleatoria del mazo de Tarot y colócala frente a ti, invertida. Cada uno de los demás investigadores ignora sus efectos.",
@@ -7760,6 +7815,10 @@
       "01013": "Coloca 1 ficha de Perdición sobre el plan en curso. Este efecto puede hacer que el plan en curso avance.\n<b>Obligado</b> - Si el Recuerdo oscuro está en tu mano al final del turno: Revélalo y recibe 2 puntos de horror."
     },
     "backSummary": {
+      "11001": "<b>Tamaño de mazo</b>: 30.\n<b>Elección de [[Rasgo]]</b>: Al crear el mazo, elige uno de los siguientes rasgos: [[Fortuna]], [[Gambito]] o [[Improvisado]].\n<b>Opciones de creación de mazos</b>: Cartas Guardián ([guardian]) de nivel 0-5, cartas neutrales de nivel 0-5, Eventos con tu [[Rasgo]] elegido de nivel 0-2, hasta otras 5 cartas Superviviente ([survivor]) de nivel 0.\n<b>Requisitos de creación de mazos</b> (no cuentan para el tamaño de mazo): 2 copias de Decidida, \"Lo haré yo misma\", 1 Debilidad básica aleatoria.",
+      "10012": "<b>Tamaño de mazo</b>: 30.\n<b>Opciones de creación de mazos</b>: Cartas [[Bendecido]] de nivel 0-5, Cartas [[Maldito]] de nivel 0-5, cartas [[Ocultismo]] de nivel 0, cartas Místico ([mystic]) de nivel 0-3, cartas neutrales de nivel 0-5.\n<b>Requisitos de creación de mazos</b> (no cuentan para el tamaño de mazo): Libro de los Mitos Vivientes, Yurei plañidera, 1 Debilidad básica aleatoria.",
+      "10001": "<b>Tamaño de mazo</b>: 30.\n<b>Opciones de creación de mazos</b>: Cartas de [[Herramienta]] de nivel 0-5, Cartas Guardián ([guardian]) de nivel 0-4, cartas neutrales de nivel 0-5, hasta otras 5 cartas [[Improvisado]] y/o [[Mejora]] de nivel 0-1.\n<b>Requisitos de creación de mazos</b> (no cuentan para el tamaño de mazo): Ad Hoc, Arreglo apresurado, 1 Debilidad básica aleatoria.",
+      "09008": "<b>Tamaño de mazo</b>: 30.\n<b>Opciones de creación de mazos</b>: Cartas Rebelde ([rogue]) de nivel 0-5, cartas [[Herramienta]] de nivel 0-4, cartas neutrales de nivel 0-5.\n<b>Requisitos de creación de mazos</b> (no cuentan para el tamaño de mazo): Gancho de arpeo, Agente Fletcher, 1 Debilidad básica aleatoria.\n<b>Experiencia extra</b>: Comienzas la campaña con 5 puntos de experiencia adicionales (no afecta a la cantidad de Debilidades que debes coger al jugar como escenario independiente).",
       "10009": "<b>Tamaño de mazo</b>: 30.\n<b>Opciones de creación de mazos</b>: Cartas Rebelde ([rogue]) de nivel 0-5, cartas con \"Negociar\" de nivel 0-5, cartas neutrales de nivel 0-5.\n<b>Requisitos de creación de mazos</b> (no cuentan para el tamaño de mazo): 3 copias de Cautivar, Zamacona, 1 Debilidad básica aleatoria.",
       "09001": "<b>Tamaño de mazo:</b> 30.\n<b>Elección de clase secundaria:</b> Elige entre Buscador ([seeker]), Místico ([mystic]) o Superviviente ([survivor]) al crear el mazo.\n<b>Opciones de creación de mazos:</b> Cartas Guardián ([guardian]) de nivel 0-5, cartas neutrales de nivel 0-5, hasta 10 Eventos y/o Habilidades de nivel 0-1 de la clase secundaria elegida.\n<b>Requisitos de creación de mazos</b> (no cuentan para el tamaño de mazo): 2 copias de \"Como desee\", Abnegado en exceso, 1 Debilidad básica aleatoria.",
       "08016": "<b>Tamaño de mazo</b>: 30.\n<b>Opciones de creación de mazos</b>: Cartas Superviviente ([survivor]) de nivel 0, cartas Rebelde ([rogue]) de nivel 1-5, cartas neutrales de nivel 0-5, hasta otras 5 cartas Rebelde ([rogue]) de nivel 0.\n<b>Requisitos de creación de mazos</b> (no cuentan para el tamaño de mazo): Transacciones astutas, Codicia, 1 Debilidad básica aleatoria.",
@@ -7817,6 +7876,18 @@
     },
     "victory": "Victoria {n}",
     "names": {
+      "11003": "\"Lo haré yo misma\"",
+      "11002": "Decidida",
+      "11001": "Marion Tavares",
+      "10014": "Yurei plañidera",
+      "10013": "Libro de los Mitos Vivientes",
+      "10012": "Kōhaku Narukami",
+      "10003": "Arreglo apresurado",
+      "10002": "Ad Hoc",
+      "10001": "Wilson Richards",
+      "09010": "Agente Fletcher",
+      "09009": "Gancho de arpeo",
+      "09008": "Kymani Jones",
       "60404": "Nihilismo",
       "54015": "El Diablo • XV",
       "54014": "Maldito",

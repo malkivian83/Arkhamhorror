@@ -2,16 +2,16 @@
 
 Inventario 3c8ee4b5d8100766. Actualizar con `pnpm test investigator-tracking.test.ts -u` y revisar el cambio. La prueba ordinaria detecta diferencias.
 
-- 52 perfiles registrados y 52 mazos iniciales. 47 nombres disponibles en total.
-- 52 de 75 versiones principales disponibles. Faltan 23 códigos.
-- 20 de 67 personajes principales sin ninguna versión jugable.
-- 110 códigos distintos de exclusivas y debilidades declaradas en los perfiles.
+- 56 perfiles registrados y 56 mazos iniciales. 51 nombres disponibles en total.
+- 56 de 75 versiones principales disponibles. Faltan 19 códigos.
+- 16 de 67 personajes principales sin ninguna versión jugable.
+- 118 códigos distintos de exclusivas y debilidades declaradas en los perfiles.
 
 Se cuenta una vez cada nombre original del catálogo. Las versiones usan su código propio. La imagen indica presencia en el manifiesto por idioma y el audio solo indica narración de carta. El registro no acredita una revisión manual de todas las reglas.
 
 ## Personajes principales sin versión jugable
 
-Agatha Crane, Amina Zidane, Charlie Kane, Diana Stanley, George Barnaby, Gloria Goldberg, Hank Samson, Jacqueline Fine, Kate Winthrop, Kymani Jones, Kōhaku Narukami, Lily Chen, Luke Robinson, Mandy Thompson, Marion Tavares, Norman Withers, Patrice Hathaway, Preston Fairmont, Vincent Lee, Wilson Richards.
+Agatha Crane, Amina Zidane, Charlie Kane, Diana Stanley, George Barnaby, Gloria Goldberg, Hank Samson, Jacqueline Fine, Kate Winthrop, Lily Chen, Luke Robinson, Mandy Thompson, Norman Withers, Patrice Hathaway, Preston Fairmont, Vincent Lee.
 
 ## Catálogo por código
 
@@ -66,16 +66,16 @@ Agatha Crane, Amina Zidane, Charlie Kane, Diana Stanley, George Barnaby, Gloria 
 | 08016 | Bob Jenkins | eoep | Principal | Disponible | bob | 08017, 08018 | en, es | — |
 | 09001 | Carson Sinclair | tskp | Principal | Disponible | carson | 09002, 09002, 09003 | en, es | — |
 | 09004 | Vincent Lee | tskp | Principal | Sin perfil | — | — | — | — |
-| 09008 | Kymani Jones | tskp | Principal | Sin perfil | — | — | — | — |
+| 09008 | Kymani Jones | tskp | Principal | Disponible | kymani | 09009, 09010 | en, es | — |
 | 09011 | Amina Zidane | tskp | Principal | Sin perfil | — | — | — | — |
 | 09015 | Darrell Simmons | tskp | Principal | Disponible | darrell | 09016, 09017 | en, es | — |
 | 09018 | Charlie Kane | tskp | Principal | Sin perfil | — | — | — | — |
-| 10001 | Wilson Richards | fhvp | Principal | Sin perfil | — | — | — | — |
+| 10001 | Wilson Richards | fhvp | Principal | Disponible | wilson | 10002, 10003 | en, es | — |
 | 10004 | Kate Winthrop | fhvp | Principal | Sin perfil | — | — | — | — |
 | 10009 | Alessandra Zorzi | fhvp | Principal | Disponible | alessandra | 10010, 10010, 10010, 10011 | en, es | — |
-| 10012 | Kōhaku Narukami | fhvp | Principal | Sin perfil | — | — | — | — |
+| 10012 | Kōhaku Narukami | fhvp | Principal | Disponible | kohaku | 10013, 10014 | en, es | — |
 | 10015 | Hank Samson | fhvp | Principal | Sin perfil | — | — | — | — |
-| 11001 | Marion Tavares | tdcp | Principal | Sin perfil | — | — | — | — |
+| 11001 | Marion Tavares | tdcp | Principal | Disponible | marion | 11002, 11002, 11003 | en, es | — |
 | 11004 | Lucius Galloway | tdcp | Principal | Disponible | lucius | 11005, 11006 | en, es | — |
 | 11007 | Agatha Crane | tdcp | Principal | Sin perfil | — | — | — | — |
 | 11008 | Agatha Crane | tdcp | Principal | Sin perfil | — | — | — | — |

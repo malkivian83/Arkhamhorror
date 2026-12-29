@@ -1,8 +1,14 @@
 {
   "en": {
+    "10001": "/local-assets/cards/en/10001.avif",
+    "10002": "/local-assets/cards/en/10002.avif",
+    "10003": "/local-assets/cards/en/10003.avif",
     "10009": "/local-assets/cards/en/10009.avif",
     "10010": "/local-assets/cards/en/10010.avif",
     "10011": "/local-assets/cards/en/10011.avif",
+    "10012": "/local-assets/cards/en/10012.avif",
+    "10013": "/local-assets/cards/en/10013.avif",
+    "10014": "/local-assets/cards/en/10014.avif",
     "10019": "/local-assets/cards/en/10019.avif",
     "10020": "/local-assets/cards/en/10020.avif",
     "10021": "/local-assets/cards/en/10021.avif",
@@ -335,6 +341,9 @@
     "10741": "/local-assets/cards/en/10741.avif",
     "10742": "/local-assets/cards/en/10742.avif",
     "10743": "/local-assets/cards/en/10743.avif",
+    "11001": "/local-assets/cards/en/11001.avif",
+    "11002": "/local-assets/cards/en/11002.avif",
+    "11003": "/local-assets/cards/en/11003.avif",
     "11004": "/local-assets/cards/en/11004.avif",
     "11005": "/local-assets/cards/en/11005.avif",
     "11006": "/local-assets/cards/en/11006.avif",
@@ -4430,12 +4439,21 @@
     "09125": "/local-assets/cards/en/09125.avif",
     "09126": "/local-assets/cards/en/09126.avif",
     "09127": "/local-assets/cards/en/09127.avif",
-    "09128": "/local-assets/cards/en/09128.avif"
+    "09128": "/local-assets/cards/en/09128.avif",
+    "09008": "/local-assets/cards/en/09008.avif",
+    "09009": "/local-assets/cards/en/09009.avif",
+    "09010": "/local-assets/cards/en/09010.avif"
   },
   "es": {
+    "10001": "/local-assets/cards/es/10001.avif",
+    "10002": "/local-assets/cards/es/10002.avif",
+    "10003": "/local-assets/cards/es/10003.avif",
     "10009": "/local-assets/cards/es/10009.avif",
     "10010": "/local-assets/cards/es/10010.avif",
     "10011": "/local-assets/cards/es/10011.avif",
+    "10012": "/local-assets/cards/es/10012.avif",
+    "10013": "/local-assets/cards/es/10013.avif",
+    "10014": "/local-assets/cards/es/10014.avif",
     "10019": "/local-assets/cards/es/10019.avif",
     "10020": "/local-assets/cards/es/10020.avif",
     "10021": "/local-assets/cards/es/10021.avif",
@@ -4768,6 +4786,9 @@
     "10741": "/local-assets/cards/es/10741.avif",
     "10742": "/local-assets/cards/es/10742.avif",
     "10743": "/local-assets/cards/es/10743.avif",
+    "11001": "/local-assets/cards/es/11001.avif",
+    "11002": "/local-assets/cards/es/11002.avif",
+    "11003": "/local-assets/cards/es/11003.avif",
     "11004": "/local-assets/cards/es/11004.avif",
     "11005": "/local-assets/cards/es/11005.avif",
     "11006": "/local-assets/cards/es/11006.avif",
@@ -8491,6 +8512,9 @@
     "09125": "/local-assets/cards/es/09125.avif",
     "09126": "/local-assets/cards/es/09126.avif",
     "09127": "/local-assets/cards/es/09127.avif",
-    "09128": "/local-assets/cards/es/09128.avif"
+    "09128": "/local-assets/cards/es/09128.avif",
+    "09008": "/local-assets/cards/es/09008.avif",
+    "09009": "/local-assets/cards/es/09009.avif",
+    "09010": "/local-assets/cards/es/09010.avif"
   }
 }

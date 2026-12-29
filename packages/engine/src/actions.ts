@@ -1497,7 +1497,9 @@ export function cardCost(
   const controlled = Object.values(state.assets).filter((a) => a.owner === id)
   const passive = controlled.reduce(
     (n, a) => n + (assetBehavior(state, a)?.playedCardCostModifier?.(state, a, code) ?? 0),
-    0,
+    investigator
+      ? (frontBehavior(investigator)?.playedCardCostModifier?.(state, investigator, code) ?? 0)
+      : 0,
   )
   const options = optionalModifiers
     ? playModifierOptions(state, id, code, asFast || printedFast(state, id, code))

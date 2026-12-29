@@ -1,9 +1,25 @@
 {
+  "10001": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "backFlavor": "Wilson se enorgullece de tener siempre la herramienta justa para el trabajo. ¿Cañerías que gotean? Llave inglesa. ¿Árbol caído? Sierra de mano. ¿Reforma interior? Almádena. Sin embargo, los trabajos que ha tenido en Arkham y alrededores últimamente han tomado un cierto cariz extraño. Suelos de madera que crujen y se abren a túneles laberínticos. Un tejado roto que muestra señales de explotar hacia fuera en lugar de colapsar hacia dentro. El trabajo de Wilson es arreglar los problemas, y cuando esos problemas incluyen criaturas extrañas y horripilantes y fenómenos inexplicables, es hora de aplicar la creatividad a los útiles que dispone."
+  },
+  "10002": {
+    "group": "investigators",
+    "typeCode": "event",
+    "flavor": "\"Menudo trabajito.\""
+  },
   "10009": {
     "group": "investigators",
     "typeCode": "investigator",
     "flavor": "\"Me encanta una buena fiesta.\"",
     "backFlavor": "La despreocupada vida de lujos de Alessandra le permite pasar de una elegante gala en Nueva York a un banquete con el maharajá de la India con total facilidad. La condesa ha probado todos los platos, bebidas y damas de Marrakech a Chicago. Sin embargo, el título nobiliario es pura fachada, porque entre bambalinas emplea su tapadera para saquear galerías de arte, bancos y los corazones y carteras de los ricos y frívolos. Su pico de oro la ha metido en tantos problemas como la ha sacado de ellos. Un trabajito con el turbio Zamacona ha traído a Alessandra a Arkham, Massachusetts, donde la condesa ha descubierto que tras los sugestionables ricos y frívolos excesos se oculta mucho más de lo que pensaba."
+  },
+  "10012": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "flavor": "\"¿Por qué no recibimos lo desconocido con asombro en lugar de miedo?\"",
+    "backFlavor": "No hay nadie en la Sociedad Histórica de Arkham que no reconozca la estentórea risa de Kōhaku y los aterradores relatos que cuenta tanto sobre los yōkai de su hogar de infancia a las afueras de Tokio como sobre las extrañas criaturas que moran en los Bosques de Arkham. El excéntrico folclorista afirma delante de todo el mundo que el registro y publicación de la existencia de estos fenómenos será su mayor obra. Sólo cuando está en casa con Gabriel, su pareja, oye los lloros del mismo espíritu que se le aparecía a su padre y teme que su \"mayor obra\" nunca le permita dormir una sola noche."
   },
   "10026": {
     "group": "player",
@@ -78,10 +94,7 @@
     "flavor": "Una de dos: o la casa está viva o la criatura que mora entre sus paredes ha crecido hasta abarcarla por completo. Vuestra única esperanza ahora es asegurar todas las estancias, convertirla en escombros o huir y aseguraros de que nadie vuelve a acercarse jamás a este sitio.",
     "backFlavor": "La madera cruje y se astilla mientras las paredes se cierran sobre vosotros. Los muebles se vuelcan, dejando sitio a más de los tentáculos reptantes de la criatura. Se enroscan en torno a vuestras extremidades y os aprisionan contra el suelo mientras el techo baja, deformado y contorsionado. Es un órgano palpitante, un estómago que devora su comida. Madera, sellador y yeso caen sobre vosotros mientras los ruidos de la casa se disuelven en un rechinar ahogado.\nExperimentáis una descarga de adrenalina que os permite zafaros del agarre de la cosa. Con la cabeza palpitándoos, salís a todo correr de la casa mientras sus puertas se abren y cierran como voraces bocas."
   },
-  "10529": {
-    "group": "hemlock-vale",
-    "typeCode": "act"
-  },
+  "10529": { "group": "hemlock-vale", "typeCode": "act" },
   "10530": {
     "group": "hemlock-vale",
     "typeCode": "act",
@@ -302,6 +315,12 @@
     "typeCode": "agenda",
     "flavor": "Debéis reunir al rebaño de la madre Rachel, quieran o no, y hacer que ocupen su sitio en la mesa.",
     "backFlavor": "–Bien hecho –os dice la madre Rachel. En el cielo bailan luces mientras el último de los habitantes del Valle acude obedientemente a su sitio en la mesa. Algunos os miran con expresiones tristes y verdaderamente traicionadas. Cuando os disponéis a ocupar vuestro sitio en la mesa, la madre Rachel se interpone en vuestro camino.\n–Vuestro sitio no es sentaros con nosotros. Sois invitados de honor –dice con una sonrisa.\nSentís un fuerte golpe en la parte posterior de la cabeza y luego nada."
+  },
+  "11001": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "flavor": "\"La gente confía en que haré mi trabajo. Que haya unos pocos peces raros en el agua no cambia eso.\"",
+    "backFlavor": "Después de la muerte de su padre, Marion se mudó a Arkham desde la bahía Narragansett. Compró un barco junto a su amiga Annalise Taylor y las dos encontraron un nuevo hogar en la comunidad pesquera de la ciudad. Una noche de tormenta en el mar, Annalise se vio arrastrada por la borda por una extraña criatura con aspecto de pez. Marion se lanzó al agua y sacó a Annalise de las fauces de la criatura, pero le costó el brazo derecho. Desde entonces, mantiene una vigilancia constante de las agitadas aguas del Atlántico y de las extrañas criaturas que se ocultan en sus profundidades."
   },
   "11004": {
     "group": "investigators",
@@ -1877,5 +1896,16 @@
     "group": "hemlock-vale",
     "typeCode": "act",
     "flavor": "Debe de haber algún rastro o pista de Bertie en este bosque. Esperáis no llegar demasiado tarde."
+  },
+  "09008": {
+    "group": "investigators",
+    "typeCode": "investigator",
+    "flavor": "\"Esto no te pertenece.\"",
+    "backFlavor": "Cuando desaparecieron los artefactos Taíno del museo Miskatonic, contrataron a Kymani para que evaluara la responsabilidad del museo. Por supuesto, Kymani ya sabía quién era el ladrón, porque el golpe lo había dado él. Pero Kymani no tenía ningún interés en vender las reliquias. En opinión de Kymani, él no las había robado <i>realmente</i>. No; Kymani había enviado los artefactos históricos de vuelta a casa, donde pertenecían. El museo y la aseguradora sólo ven un villano al que atrapar, pero Kymani es más rápido, inteligente y mejor."
+  },
+  "09010": {
+    "group": "investigators",
+    "typeCode": "enemy",
+    "flavor": "Sé quien eres realmente, Jones."
   }
 }

@@ -18,6 +18,7 @@ interface UpgradeOptions {
     | 'attachedAttackDamage'
     | 'attachedSparesOthers'
     | 'afterHostUpgraded'
+    | 'afterHostAction'
     | 'afterHostUsesByEvent'
     | 'attachedMonsterDamage'
     | 'attachedAbilities'

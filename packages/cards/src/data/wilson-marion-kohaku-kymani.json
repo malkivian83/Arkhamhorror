@@ -1,0 +1,183 @@
+[
+  {
+    "code": "09008",
+    "name": "Kymani Jones",
+    "subname": "The Security Consultant",
+    "type": "investigator",
+    "class": "rogue",
+    "traits": ["Criminal"],
+    "unique": true,
+    "health": 8,
+    "sanity": 6,
+    "skills": { "willpower": 3, "intellect": 2, "combat": 2, "agility": 5 },
+    "deckSize": 30,
+    "bonusExperience": 5,
+    "deckOptions": [
+      { "classes": ["rogue", "neutral"], "maxLevel": 5 },
+      { "classes": [], "traits": ["Tool"], "maxLevel": 4 }
+    ],
+    "signatures": ["09009", "09010"]
+  },
+  {
+    "code": "09009",
+    "name": "Grappling Hook",
+    "type": "asset",
+    "class": "neutral",
+    "traits": ["Item", "Tool"],
+    "cost": 3,
+    "xp": 0,
+    "icons": { "intellect": 1, "agility": 1, "wild": 1 },
+    "slots": ["hand"]
+  },
+  {
+    "code": "09010",
+    "name": "Agent Fletcher",
+    "type": "enemy",
+    "class": "neutral",
+    "traits": ["Humanoid", "Coterie", "Detective"],
+    "xp": 0,
+    "icons": {},
+    "slots": [],
+    "health": 3,
+    "weakness": "weakness"
+  },
+  {
+    "code": "10001",
+    "name": "Wilson Richards",
+    "subname": "The Handyman",
+    "type": "investigator",
+    "class": "guardian",
+    "traits": ["Drifter"],
+    "unique": true,
+    "health": 8,
+    "sanity": 6,
+    "skills": { "willpower": 3, "intellect": 3, "combat": 3, "agility": 3 },
+    "deckSize": 30,
+    "deckOptions": [
+      { "classes": [], "traits": ["Tool"], "maxLevel": 5 },
+      { "classes": ["guardian"], "maxLevel": 4 },
+      { "classes": ["neutral"], "maxLevel": 5 },
+      {
+        "classes": [],
+        "traits": ["Improvised", "Upgrade"],
+        "maxLevel": 1,
+        "limit": 5
+      }
+    ],
+    "signatures": ["10002", "10003"]
+  },
+  {
+    "code": "10002",
+    "name": "Ad Hoc",
+    "type": "event",
+    "class": "neutral",
+    "traits": ["Improvised", "Upgrade"],
+    "cost": 2,
+    "xp": 0,
+    "icons": { "wild": 2 },
+    "slots": []
+  },
+  {
+    "code": "10003",
+    "name": "Hasty Repairs",
+    "type": "treachery",
+    "class": "neutral",
+    "traits": ["Blunder"],
+    "xp": 0,
+    "icons": {},
+    "slots": [],
+    "weakness": "weakness"
+  },
+  {
+    "code": "10012",
+    "name": "Kōhaku Narukami",
+    "subname": "The Folklorist",
+    "type": "investigator",
+    "class": "mystic",
+    "traits": ["Scholar", "Blessed", "Cursed"],
+    "unique": true,
+    "health": 6,
+    "sanity": 8,
+    "skills": { "willpower": 4, "intellect": 4, "combat": 3, "agility": 1 },
+    "deckSize": 30,
+    "deckOptions": [
+      { "classes": [], "traits": ["Blessed", "Cursed"], "maxLevel": 5 },
+      { "classes": ["mystic"], "maxLevel": 3 },
+      { "classes": ["neutral"], "maxLevel": 5 },
+      { "classes": [], "traits": ["Occult"], "maxLevel": 0 }
+    ],
+    "signatures": ["10013", "10014"]
+  },
+  {
+    "code": "10013",
+    "name": "Book of Living Myths",
+    "subname": "Chronicle of Wonders",
+    "type": "asset",
+    "class": "neutral",
+    "traits": ["Item", "Tome", "Blessed", "Cursed"],
+    "unique": true,
+    "cost": 2,
+    "xp": 0,
+    "icons": { "willpower": 1, "intellect": 1, "wild": 1 },
+    "slots": ["hand"]
+  },
+  {
+    "code": "10014",
+    "name": "Weeping Yurei",
+    "type": "enemy",
+    "class": "neutral",
+    "traits": ["Monster", "Geist"],
+    "xp": 0,
+    "icons": {},
+    "slots": [],
+    "health": 2,
+    "weakness": "weakness"
+  },
+  {
+    "code": "11001",
+    "name": "Marion Tavares",
+    "subname": "The Trawler",
+    "type": "investigator",
+    "class": "guardian",
+    "traits": ["Drifter", "Entrepreneur"],
+    "unique": true,
+    "health": 8,
+    "sanity": 6,
+    "skills": { "willpower": 2, "intellect": 3, "combat": 4, "agility": 3 },
+    "deckSize": 30,
+    "deckOptions": [
+      { "classes": ["guardian", "neutral"], "maxLevel": 5 },
+      {
+        "classes": [],
+        "traits": ["Improvised", "Gambit", "Fortune"],
+        "type": "event",
+        "maxLevel": 2,
+        "oneTrait": true
+      },
+      { "classes": ["survivor"], "maxLevel": 0, "limit": 5 }
+    ],
+    "signatures": ["11002", "11002", "11003"]
+  },
+  {
+    "code": "11002",
+    "name": "Determined",
+    "type": "skill",
+    "class": "neutral",
+    "traits": ["Innate"],
+    "xp": 0,
+    "icons": { "wild": 1 },
+    "slots": [],
+    "deckLimit": 2
+  },
+  {
+    "code": "11003",
+    "name": "\"I'll do it myself\"",
+    "type": "treachery",
+    "class": "neutral",
+    "traits": ["Flaw"],
+    "xp": 0,
+    "icons": {},
+    "slots": [],
+    "weakness": "weakness"
+  }
+]

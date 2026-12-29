@@ -320,6 +320,15 @@ export interface TreacheryBehavior {
   blanksAssetTrait?: string
   /** Deja en blanco el texto de un apoyo concreto (Confianza rota, vinculada a un Aliado). */
   blanksAsset?: (state: GameState, self: Treachery, asset: Asset) => boolean
+  /** Additional costs for an investigator to play that card ("I'll do it myself"). */
+  playCosts?: (
+    state: GameState,
+    self: Treachery,
+    investigator: InvestigatorId,
+    code: CardCode,
+  ) => Message[]
+  /** Sets the base skill value of that test (Hasty Repairs). */
+  skillBase?: (state: GameState, self: Treachery, test: SkillTest) => number | undefined
   /** Additional cost to trigger an ability on the asset it is attached to (Whispers of Power). */
   attachedAbilityCost?: (
     state: GameState,
@@ -486,6 +495,8 @@ export interface EnemyBehavior {
   onAttack?: (state: GameState, self: Enemy, investigator: InvestigatorId) => Message[]
   /** Modificador a las habilidades de los investigadores de su localización (Whippoorwill). */
   skillModifier?: (state: GameState, self: Enemy, test: SkillTest) => number
+  /** Sets the base skill value of a test against it (Agent Fletcher). */
+  skillBase?: (state: GameState, self: Enemy, test: SkillTest) => number | undefined
   /**
    * Errante: localizaciones hacia las que se mueve en el paso 3.2 (vacío si ninguna).
    * `null`: ahora no tiene Errante (y, si lo tiene, resuelve Cazador).
@@ -1306,6 +1317,8 @@ export interface PlayerCardBehavior {
    * tests; they end with ReplaceNextTokenReveal (Grotesque Statue). See wouldRevealFor.
    */
   wouldRevealOptions?: (state: GameState, self: Asset) => ReactionOption[]
+  /** Those reactions also apply to reveals of investigators at its controller's location. */
+  wouldRevealForOthers?: boolean
   /** Fast event played from hand "when you would reveal a chaos token" (Dark Prophecy). */
   playWhenWouldReveal?: boolean
   /**
@@ -1452,6 +1465,12 @@ export interface InvestigatorBehavior {
     canStore: (code: CardCode) => boolean
   }
   code: CardCode
+  /** Receives `afterEventPlayed` for the events they play (Marion Tavares). */
+  observesEventPlay?: boolean
+  /** Constant change to the cost of the cards they play (Wilson Richards). */
+  playedCardCostModifier?: (state: GameState, self: Investigator, code: CardCode) => number
+  /** More or fewer slots than usual (Marion Tavares: 1 fewer hand slot). */
+  slotModifier?: Partial<Record<SlotType, number>>
   /** Preserve physical committed copies for investigator reactions and delayed returns. */
   observesCommitCopies?: boolean
   initialUsesBonus?: (code: CardCode) => number

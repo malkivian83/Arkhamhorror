@@ -56,6 +56,10 @@ const modules = {
     'apps/web/src/game/basic-weaknesses',
     'scripts/cards-import/basic-weaknesses.test.mjs',
   ],
+  'wilson-marion-kohaku-kymani': [
+    'apps/web/src/game/wilson-marion-kohaku-kymani',
+    'scripts/cards-import/wilson-marion-kohaku-kymani.test.mjs',
+  ],
   'tony-alessandra-bob-carson': [
     'apps/web/src/game/tony-alessandra-bob-carson',
     'scripts/cards-import/tony-alessandra-bob-carson.test.mjs',

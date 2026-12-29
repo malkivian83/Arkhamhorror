@@ -91,6 +91,11 @@
         "cards": "The 46 basic weaknesses that were missing are now in the game, along with the 5 cards some of them turn into.",
         "rules": "Random weaknesses respect their printed limits: campaign only, multiplayer only or one class only."
       },
+      "toolProfiles": {
+        "title": "Wilson, Marion, Kōhaku and Kymani",
+        "cards": "Wilson Richards, Marion Tavares, Kōhaku Narukami and Kymani Jones can be chosen, with their signature cards and a starter deck each.",
+        "rules": "Kymani begins the campaign with 5 additional experience."
+      },
       "bountyProfiles": {
         "title": "Tony, Alessandra, Bob and Carson",
         "cards": "Tony Morgan, Alessandra Zorzi, Bob Jenkins and Carson Sinclair can be chosen, with their signature cards and a starter deck each.",
@@ -871,6 +876,15 @@
     "toThreatArea": "Put {card} into play in your threat area",
     "bobPay": "Spend {n} of your resources on {card}",
     "bobPlay": "Play {card} under {name}'s control",
+    "swapTools": "Swap {card} with {other}",
+    "adHoc": "Ad Hoc: discard {card} to resolve one of its abilities",
+    "determinedReturn": "Return {card} to your hand",
+    "discardEvent": "Discard {card} ({n} left)",
+    "kohakuAdd": {
+      "bless": "Add 1 bless token",
+      "curse": "Add 1 curse token"
+    },
+    "kohakuAction": "Remove 2 bless and 2 curse tokens to take an additional action",
     "bobReveal": "Reveal your Item assets to {name}",
     "bounties": "Move {n}",
     "removeEvidence": "Remove 1 evidence from {card} ({n} left)",
@@ -1109,6 +1123,7 @@
     "extraActionClue": "{name} discovers a clue",
     "extraActionRepeat": "Take another melee fight action",
     "extraAction": {
+      "engage": "Engage",
       "move": "Move",
       "evade": "Evade",
       "investigate": "Investigate"
@@ -1853,6 +1868,16 @@
     "downAndOutCards": "Discard 3 cards: discard {card}",
     "downAndOutResources": "Spend 3 resources: discard {card}",
     "wakeUp": "Wake up: discard {card}",
+    "marionEvent": "Marion Tavares: draw 1 card, then you may play a different event",
+    "discardThreeEvents": "Discard 3 events: discard {card}",
+    "kohakuTurn": "Kōhaku Narukami: add or remove chaos bag tokens",
+    "livingMyths": {
+      "bless": "{card}: resolve a bless token instead",
+      "curse": "{card}: resolve a curse token instead"
+    },
+    "kymaniEngage": "Kymani Jones: engage {enemy}",
+    "kymaniEvade": "Kymani Jones: add your intellect to evade {enemy}",
+    "grapplingHook": "{card}: up to 3 different basic actions",
     "carsonAction": "{name} takes an action immediately",
     "bobAsk": "Ask {name} to reveal their Items",
     "beguileEvade": "Parley (Beguile): evade {enemy}",
@@ -4211,6 +4236,7 @@
       "unimplemented": "{card} is not implemented yet. A game cannot start with this card.",
       "offClassLimit": "At most {n} level 0 cards from other classes.",
       "optionLimit": "At most {n} cards from the limited deckbuilding options.",
+      "traitChoice": "The events from the trait option must all share one trait: Improvised, Gambit or Fortune.",
       "secondaryClass": "The cards from the secondary class option must all belong to one class.",
       "classMinimum": "At least {min} cards from each of {count} different classes.",
       "customizations": "The upgrade sheet is invalid."
@@ -4469,6 +4495,11 @@
   },
   "offlineCard": {
     "subnames": {
+      "11001": "The Trawler",
+      "10013": "Chronicle of Wonders",
+      "10012": "The Folklorist",
+      "10001": "The Handyman",
+      "09008": "The Security Consultant",
       "54015": "Your Shadow Hungers",
       "53012": "\"Natural\" Transformation",
       "52013": "Cowardice",
@@ -4733,6 +4764,18 @@
       "scenario": "Scenario"
     },
     "traits": {
+      "11003": "Flaw.",
+      "11002": "Innate.",
+      "11001": "Drifter. Entrepreneur.",
+      "10014": "Monster. Geist.",
+      "10013": "Item. Tome. Blessed. Cursed.",
+      "10012": "Scholar. Blessed. Cursed.",
+      "10003": "Blunder.",
+      "10002": "Improvised. Upgrade.",
+      "10001": "Drifter.",
+      "09010": "Humanoid. Coterie. Detective.",
+      "09009": "Item. Tool.",
+      "09008": "Criminal.",
       "60404": "Madness.",
       "54015": "Omen. Tarot.",
       "54014": "Curse. Omen.",
@@ -6043,6 +6086,18 @@
       "01013": "Spell."
     },
     "summary": {
+      "11003": "<b>Revelation</b> - Put \"I'll do it myself\" into play in your threat area.\nAs an additional cost for you to play an event, take 1 horror.\n[fast] Discard 3 events from your hand: Discard \"I'll do it myself.\"",
+      "11002": "Marion Tavares deck only.\nIf this skill test is successful and it is on an event you played, you may return Determined to your hand instead of discarding it.",
+      "11001": "You have 1 fewer hand slots.\n[reaction] After you play an event during your turn: Draw 1 card. Then, you may play a different event. (Limit once per round.)\n[elder_sign] effect: +1. Search the top 3 cards of your deck for an event and draw it. Shuffle your deck.",
+      "10014": "Aloof. Elusive. Hunter.\n<b>Prey</b> - Kōhaku Narukami only.\n<b>Forced</b> - After an investigator reveals a [bless] token or [curse] token during a skill test at Weeping Yurei's location, if it is ready: Weeping Yurei attacks that investigator. (Limit once per test).",
+      "10013": "Kōhaku Narukami deck only.\n[reaction] When a chaos token would be revealed at your location, exhaust Book of Living Myths: Search the chaos bag for a [bless] or [curse] token, whichever there are more of <i>(in case of a tie, you choose)</i>, and resolve it instead.",
+      "10012": "[reaction] At the start of your turn: Either add 1 [bless] token or 1 [curse] token to the chaos bag, whichever there are fewer of <i>(in case of a tie, you choose)</i>, or remove 2 [bless] tokens and 2 [curse] tokens from the chaos bag to take an additional action this turn.\n[elder_sign] effect: +2. Add 1 [bless] and 1 [curse] token to the chaos bag.",
+      "10003": "<b>Revelation</b> - Put Hasty Repairs into play in your threat area.\nWhile triggering abilities on assets you control, set your base skill value to 0.\n[action][action]: Discard Hasty Repairs.",
+      "10002": "Wilson Richards deck only.\nAttach Ad Hoc to a [[Tool]] or [[Weapon]] asset you control.\n[reaction] After resolving an [action] ability on attached asset, exhaust Ad Hoc and discard a [[Tool]] or [[Weapon]] asset from your hand: Resolve an [action] ability on the discarded asset, ignoring all costs.",
+      "10001": "Reduce the resource cost of the first [[Tool]] asset you play each round by 1.\nYou get +1 skill value during skill tests on [[Tool]] assets.\n[elder_sign] effect: +0. You may swap a [[Tool]] asset in your play area with a [[Tool]] asset in your hand with equal or lower printed cost.",
+      "09010": "Alert. Hunter.\n<b>Prey</b> - Kymani Jones only.\nWhile Kymani Jones is evading Agent Fletcher, reduce their [intellect] value to 0.",
+      "09009": "Kymani Jones deck only.\nActions performed using Grappling Hook do not provoke attacks of opportunity.\n[action][action] Exhaust Grappling Hook: Take up to 3 different basic actions from the following list, in any order (engage, evade, investigate, or move). If you investigate, use your [agility] instead of your [intellect].",
+      "09008": "[fast]: Engage an exhausted enemy at your location.\n[reaction] When you attempt to evade an exhausted non-[[Elite]] enemy: Add your [intellect] to your skill value for this attempt. If you succeed by at least X, discard that enemy. X is that enemy's remaining health.\n[elder_sign] effect: +1. If there is an exhausted enemy at your location, you automatically succeed instead.",
       "60404": "<b>Revelation</b> - Put Nihilism into play in your threat area.\n<b>Forced</b> - After you reveal, cancel, or ignore an [auto_fail] token: Take 1 damage and 1 horror.\n[action][action]: Discard Nihilism.",
       "54015": "You cannot play assets other than The Devil • XV while it is in your hand.\nIf The Devil • XV is drawn in your opening hand during setup <i>(before or after taking a mulligan)</i>, you cannot replace it. It must stay in your opening hand.",
       "54014": "Permanent.\nBefore setting up each game, draw a random card from the tarot deck and place the chosen card in front of you, in the reverse position. Each other investigator ignores its effects.",
@@ -7760,6 +7815,10 @@
       "01013": "Place 1 doom on the current agenda. This effect can cause the current agenda to advance.\n<b>Forced</b> - If Dark Memory is in your hand at the end of your turn, reveal it and take 2 horror."
     },
     "backSummary": {
+      "11001": "<b>Deck Size</b>: 30.\n<b><i>Trait</i> Choice</b>: At deck creation, choose one of the following traits: [[Fortune]], [[Gambit]], or [[Improvised]].\n<b>Deckbuilding Options</b>: Guardian cards ([guardian]) level 0-5, Neutral cards level 0-5, events with your chosen [[Trait]] level 0-2, up to 5 other level 0 Survivor cards ([survivor]).\n<b>Deckbuilding Requirements</b> (do not count toward deck size): Two copies of Determined, \"I'll do it myself,\" 1 random basic weakness.",
+      "10012": "<b>Deck Size</b>: 30.\n<b>Deckbuilding Options</b>: [[Blessed]] cards level 0-5, [[Cursed]] cards level 0-5, [[Occult]] cards level 0, Mystic cards ([mystic]) level 0-3, Neutral cards level 0-5.\n<b>Deckbuilding Requirements</b> (do not count toward deck size): Book of Living Myths, Weeping Yurei, 1 random basic weakness.",
+      "10001": "<b>Deck Size</b>: 30.\n<b>Deckbuilding Options</b>: [[Tool]] cards level 0-5, Guardian cards ([guardian]) level 0-4, Neutral cards level 0-5, up to 5 other [[Improvised]] and/or [[Upgrade]] cards level 0-1.\n<b>Deckbuilding Requirements</b> (do not count toward deck size): Ad Hoc, Hasty Repairs, 1 random basic weakness.",
+      "09008": "<b>Deck Size</b>: 30.\n<b>Deckbuilding Options</b>: Rogue cards ([rogue]) level 0-5, [[Tool]] cards level 0-4, Neutral cards level 0-5.\n<b>Deckbuilding Requirements</b> (do not count toward deck size): Grappling Hook, Agent Fletcher, 1 random basic weakness.\n<b>Bonus Experience</b>: You begin the campaign with 5 additional experience (does not affect the number of weaknesses you must take in Standalone Mode).",
       "10009": "<b>Deck Size</b>: 30.\n<b>Deckbuilding Options</b>: Rogue cards ([rogue]) level 0-5, cards with \"parley\" level 0-5, Neutral cards level 0-5.\n<b>Deckbuilding Requirements</b> (do not count toward deck size): 3 copies of Beguile, Zamacona, 1 random basic weakness.",
       "09001": "<b>Deck Size</b>: 30.\n<b>Secondary Class Choice</b>: At deck creation, choose Seeker ([seeker]), Mystic ([mystic]), or Survivor ([survivor]).\n<b>Deckbuilding Options</b>: Guardian cards ([guardian]) level 0-5, Neutral cards level 0-5, up to 10 level 0-1 events and/or skills of your chosen secondary class.\n<b>Deckbuilding Requirements</b> (do not count toward deck size): 2 copies of \"As you wish\", Selfless to a Fault, 1 random basic weakness.",
       "08016": "<b>Deck Size</b>: 30.\n<b>Deckbuilding Options</b>: Survivor cards ([survivor]) level 0, Rogue cards ([rogue]) level 1-5, Neutral cards level 0-5, up to 5 other Rogue cards ([rogue]) level 0.\n<b>Deckbuilding Requirements</b> (do not count toward deck size): Shrewd Dealings, Greed, 1 random basic weakness.",
@@ -7817,6 +7876,18 @@
     },
     "victory": "Victory {n}",
     "names": {
+      "11003": "\"I'll do it myself\"",
+      "11002": "Determined",
+      "11001": "Marion Tavares",
+      "10014": "Weeping Yurei",
+      "10013": "Book of Living Myths",
+      "10012": "Kōhaku Narukami",
+      "10003": "Hasty Repairs",
+      "10002": "Ad Hoc",
+      "10001": "Wilson Richards",
+      "09010": "Agent Fletcher",
+      "09009": "Grappling Hook",
+      "09008": "Kymani Jones",
       "60404": "Nihilism",
       "54015": "The Devil • XV",
       "54014": "Damned",
