@@ -373,6 +373,29 @@ describe('Survivor events and skills', () => {
     expect(stella(s).hand).toContain('01088')
   })
 
+  it('Lucky! (3): after an automatic failure the test still fails, but the card is drawn', () => {
+    let s = withStella(ready(['autoFail']), { hand: [LUCKY_3], deck: ['01088'] })
+    s = reveal(dispatch(s, effectTest(1)))
+    s = through(choose(s, 'ability.playCard', { card: 'Lucky!' }))
+    expect(result(s)).toBe('log.testFailure')
+    expect(stella(s).hand).toContain('01088')
+  })
+
+  it('Lucky! (2) is offered after an automatic failure and Lucky! (0) is not', () => {
+    for (const [code, offered] of [
+      ['01084', true],
+      ['01080', false],
+    ] as const) {
+      const s = reveal(
+        dispatch(
+          withStella(ready(['autoFail']), { hand: [code], deck: ['01088'], resources: 5 }),
+          effectTest(1),
+        ),
+      )
+      expect(s.pending?.question.prompt === 'prompt.commitAfterReveal', code).toBe(offered)
+    }
+  })
+
   it('Dumb Luck: the evaded enemy goes on top (level 2: bottom) of the encounter deck', () => {
     for (const [code, failBy, top] of [
       [DUMB_LUCK, 2, true],

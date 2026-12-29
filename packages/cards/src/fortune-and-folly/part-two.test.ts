@@ -139,7 +139,7 @@ describe('Fortune and Folly, Part II: setup from the checkpoint', () => {
     expect(s.locations[CODES.ownersOffice]?.enterCost).toBe(0)
     expect(s.locations[CODES.staffAccessHallway]?.enterCost).toBe(4)
     expect(enemyOf(s, '88035a').location).toBe(CODES.highRollersTableBusy)
-    expect(enemyOf(s, '88037a').location).toBe(CODES.casinoFloorBusy)
+    expect(enemyOf(s, '88037a').location).toBe(CODES.casinoLoungeBusy)
   })
 
   it('sets Isamara and the Cash Cart aside without their tasks', () => {
@@ -468,8 +468,12 @@ describe('Fortune and Folly, Part II: more encounter cards', () => {
 
   it('Dimensional Displacer replaces the nearest non-unique Casino enemy', () => {
     let s = table()
-    // La Patrulla de seguridad de la Zona de juego es la más cercana.
+    // Con la Patrulla de seguridad en la Zona de juego, es la más cercana.
     const patrol = enemyOf(s, '88037a')
+    s = during(s, (g) => ({
+      ...g,
+      enemies: { ...g.enemies, [patrol.id]: { ...patrol, location: CODES.casinoFloorBusy } },
+    }))
     s = reveal('88050a')(s)
     s = settle(s)
     expect(s.enemies[patrol.id]).toBeUndefined()

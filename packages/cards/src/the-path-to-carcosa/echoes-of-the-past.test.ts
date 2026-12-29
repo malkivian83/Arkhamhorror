@@ -559,7 +559,7 @@ describe('Echoes of the Past: encounter cards', () => {
     let state = readAll(prep(game(4), [], draw(cardOf(SETS.acolyte))))
     state = readAll(prep(state, [], draw(cardOf(SETS.wizardOfTheOrder))))
     expect(enemyOf(state, SETS.acolyte)!.doom).toBe(1)
-    state = during(state, keep, { type: 'Forced', trigger: { type: 'mythosPhaseEnds' } })
+    state = readAll(during(state, keep, { type: 'Forced', trigger: { type: 'mythosPhaseEnds' } }))
     expect(enemyOf(state, SETS.wizardOfTheOrder)!.doom).toBe(1)
   })
 

@@ -1794,7 +1794,7 @@ export function handle(state: GameState, message: Message): GameState {
         }
       }
       // Primero lo obligatorio; después, las reacciones que quieran usar los jugadores.
-      return push(state, ...forcedAbilities(state, message.trigger), {
+      return push(state, ...orderedForced(state, message.trigger), {
         type: 'Reactions',
         trigger: message.trigger,
       })
@@ -9479,6 +9479,29 @@ export function handle(state: GameState, message: Message): GameState {
       )
     }
 
+    // RR «Forced abilities»: el jefe de la investigación ordena los simultáneos.
+    case 'OrderForced': {
+      const lead = leadInvestigator(state)
+      if (message.groups.length < 2 || !lead)
+        return push(state, ...message.groups.flatMap((g) => g.then))
+      return push(state, {
+        type: 'Ask',
+        investigator: lead.id,
+        question: {
+          kind: 'chooseOne',
+          prompt: 'prompt.orderForced',
+          choices: message.groups.map((group, index) => ({
+            label: 'choice.forcedFirst',
+            params: { card: group.source },
+            then: [
+              ...group.then,
+              { type: 'OrderForced', groups: message.groups.filter((_, i) => i !== index) },
+            ],
+          })),
+        },
+      })
+    }
+
     case 'ResolveCancelableTestResults': {
       const test = state.skillTest
       if (!test || test.succeeded === null || (!message.ordered && test.succeeded !== false))
@@ -14837,16 +14860,17 @@ export function handle(state: GameState, message: Message): GameState {
               playerCardBehavior(code)?.commitAfterReveal &&
               canCommit(state, test, code, investigator.id),
           )
-      // Va a fallar, y no por la ficha de fallo automático.
+      // Va a fallar. Con la ficha de fallo automático solo sirven las que hacen algo más.
       const failing =
-        !test.autoFail &&
-        !test.forcedSuccess &&
-        Math.max(0, skillTestValue(state).total + test.tokenModifier) <
-          test.difficulty + (failsTies(state, test) ? 1 : 0)
+        test.autoFail ||
+        (!test.forcedSuccess &&
+          Math.max(0, skillTestValue(state).total + test.tokenModifier) <
+            test.difficulty + (failsTies(state, test) ? 1 : 0))
       const saves = failing
         ? [...new Set(playableHand(state, investigator.id))].filter(
             (code) =>
               playerCardBehavior(code)?.playWhenFailing &&
+              (!test.autoFail || playerCardBehavior(code)?.playWhenAutoFailing) &&
               !playBlocked(state, investigator.id, 'event') &&
               !scenarioBehavior(state.scenarioId)?.cannotPlay?.(state, investigator.id, code) &&
               cardAllowed(state, investigator.id, code) &&
@@ -18357,89 +18381,120 @@ function damageSource(state: GameState, enemy?: EnemyId): string | undefined {
   return undefined
 }
 
-function forcedAbilities(state: GameState, trigger: Trigger): Message[] {
+/** Mensajes obligados de una carta en juego. */
+interface ForcedGroup {
+  source: string
+  then: Message[]
+}
+
+const forcedAbilities = (state: GameState, trigger: Trigger): Message[] =>
+  forcedByTier(state, trigger)
+    .flat()
+    .flatMap((g) => g.then)
+
+/**
+ * Obligados de un desencadenante. Si coinciden los de cartas distintas, el jefe de la
+ * investigación elige su orden; las copias de una carta van juntas, porque no se distinguen.
+ */
+function orderedForced(state: GameState, trigger: Trigger): Message[] {
+  // Las partidas anteriores a la elección se rejuegan con el orden fijo.
+  if (!state.interactive || state.legacyReplay) return forcedAbilities(state, trigger)
+  return forcedByTier(state, trigger).flatMap((found) => {
+    const groups: ForcedGroup[] = []
+    for (const { source, then } of found) {
+      const same = groups.find((g) => g.source === source)
+      if (same) same.then.push(...then)
+      else groups.push({ source, then: [...then] })
+    }
+    const effects = new Set(groups.map((g) => plainEffects(g.then)))
+    return effects.size < 2 ? groups.flatMap((g) => g.then) : [{ type: 'OrderForced', groups }]
+  })
+}
+
+/** Los efectos sin la carta que los causa: si son iguales, su orden da lo mismo. */
+const plainEffects = (messages: Message[]): string =>
+  JSON.stringify(
+    messages.filter((m) => m.type !== 'Log'),
+    (key, value: unknown) => (key === 'effectSource' ? undefined : value),
+  )
+
+/** Primero los de las reglas y cartas de escenario; después, los de las de jugador. */
+function forcedByTier(state: GameState, trigger: Trigger): ForcedGroup[][] {
   state = supplementalWindowState(state, trigger)
+  const group = (source: string, then: Message[] | undefined): ForcedGroup[] =>
+    then?.length ? [{ source, then }] : []
+  const from = (source: string, messages: Message[] | undefined) =>
+    group(source, sourced(messages, source))
+  const cardTitle = (code: string) => playerCardDef(code)?.name ?? code
   // Las traiciones con dueño son cartas de jugador (debilidades).
   const treacheries = (fits: (t: Treachery) => boolean) =>
     Object.values(state.treacheries)
       .filter((t) => t.placement.type !== 'limbo' && fits(t))
-      .flatMap((t) =>
-        sourced(activeTreacheryBehavior(state, t)?.forced?.(state, trigger, t), t.name),
-      )
+      .flatMap((t) => from(t.name, activeTreacheryBehavior(state, t)?.forced?.(state, trigger, t)))
   const enemies = trigger.type === 'enemyDefeated' ? [trigger.enemy] : Object.values(state.enemies)
-  const fromEnemies = enemies.flatMap((e) =>
-    sourced(activeEnemyBehavior(e)?.forced?.(state, trigger, e), e.name),
-  )
-  const fromAgenda = currentAgendas(state).flatMap((agenda) =>
-    sourced(agendaBehavior(agenda.code)?.forced?.(state, trigger, agenda), agenda.name),
-  )
   const act = state.acts[state.actIndex]
-  const fromAct = act ? sourced(actBehavior(act.code)?.forced?.(state, trigger, act), act.name) : []
-  const fromLocations = Object.values(state.locations).flatMap((l) =>
-    optionalTestTrigger(
-      state,
-      l.name,
-      sourced(locationBehavior(l.id)?.forced?.(state, trigger, l), l.name),
-      'location',
-      l.id,
-    ),
-  )
   const assets = Object.values(state.assets)
   if (trigger.type === 'assetDefeated' && !state.assets[trigger.asset.id])
     assets.push(trigger.asset)
-  const fromAssets = assets.flatMap((a) =>
-    sourced(
-      trigger.type === 'afterRevealChaosToken' || trigger.type === 'whenRevealChaosToken'
-        ? inspireReveal(
+  return [
+    // Las reglas del escenario no son una carta: van antes, sin elegir.
+    group('', scenarioBehavior(state.scenarioId)?.forced?.(state, trigger)),
+    [
+      ...Object.values(state.stories ?? {}).flatMap((s) =>
+        from(s.name, storyBehavior(s.code)?.forced?.(state, trigger, s)),
+      ),
+      ...currentAgendas(state).flatMap((agenda) =>
+        from(agenda.name, agendaBehavior(agenda.code)?.forced?.(state, trigger, agenda)),
+      ),
+      ...(act ? from(act.name, actBehavior(act.code)?.forced?.(state, trigger, act)) : []),
+      ...enemies.flatMap((e) => from(e.name, activeEnemyBehavior(e)?.forced?.(state, trigger, e))),
+      ...Object.values(state.locations).flatMap((l) =>
+        group(
+          l.name,
+          optionalTestTrigger(
             state,
-            trigger.token,
-            a,
-            assetBehavior(state, a)?.forced?.(state, trigger, a) ?? [],
-          )
-        : assetBehavior(state, a)?.forced?.(state, trigger, a),
-      playerCardDef(a.code)?.name ?? a.code,
-    ),
-  )
-  const fromStories = Object.values(state.stories ?? {}).flatMap((s) =>
-    sourced(storyBehavior(s.code)?.forced?.(state, trigger, s), s.name),
-  )
-  const fromPlaced = Object.values(state.placedAssets ?? {})
-    .filter((p) => !p.faceDown)
-    .flatMap((p) => sourced(playerCardBehavior(p.code)?.placedForced?.(state, trigger, p), p.name))
-  const fromScenario = scenarioBehavior(state.scenarioId)?.forced?.(state, trigger) ?? []
-  const fromAttachments = Object.values(state.locationAttachments ?? {}).flatMap((a) =>
-    sourced(
-      playerCardBehavior(a.code)?.locationAttachmentForced?.(state, trigger, a),
-      playerCardDef(a.code)?.name ?? a.code,
-    ),
-  )
-  const fromHands = state.investigators
-    .filter((i) => !i.eliminated)
-    .flatMap((i) =>
-      i.hand.flatMap((code) =>
-        sourced(
-          playerCardBehavior(code)?.handForced?.(state, trigger, i.id),
-          playerCardDef(code)?.name ?? code,
+            l.name,
+            sourced(locationBehavior(l.id)?.forced?.(state, trigger, l), l.name),
+            'location',
+            l.id,
+          ),
         ),
       ),
-    )
-  // Primero los obligados de las cartas de escenario; después, los de las de jugador.
-  return [
-    ...fromScenario,
-    ...fromStories,
-    ...fromAgenda,
-    ...fromAct,
-    ...fromEnemies,
-    ...fromLocations,
-    ...treacheries((t) => !t.owner),
-    ...treacheries((t) => !!t.owner),
-    ...activeInvestigators(state).flatMap(
-      (i) => frontBehavior(i)?.forced?.(state, trigger, i) ?? [],
-    ),
-    ...fromHands,
-    ...fromPlaced,
-    ...fromAttachments,
-    ...fromAssets,
+      ...treacheries((t) => !t.owner),
+    ],
+    [
+      ...treacheries((t) => !!t.owner),
+      ...activeInvestigators(state).flatMap((i) =>
+        group(i.name, frontBehavior(i)?.forced?.(state, trigger, i)),
+      ),
+      ...state.investigators
+        .filter((i) => !i.eliminated)
+        .flatMap((i) =>
+          i.hand.flatMap((code) =>
+            from(cardTitle(code), playerCardBehavior(code)?.handForced?.(state, trigger, i.id)),
+          ),
+        ),
+      ...Object.values(state.placedAssets ?? {})
+        .filter((p) => !p.faceDown)
+        .flatMap((p) =>
+          from(p.name, playerCardBehavior(p.code)?.placedForced?.(state, trigger, p)),
+        ),
+      ...Object.values(state.locationAttachments ?? {}).flatMap((a) =>
+        from(
+          cardTitle(a.code),
+          playerCardBehavior(a.code)?.locationAttachmentForced?.(state, trigger, a),
+        ),
+      ),
+      ...assets.flatMap((a) => {
+        const effect = assetBehavior(state, a)?.forced?.(state, trigger, a)
+        return from(
+          cardTitle(a.code),
+          trigger.type === 'afterRevealChaosToken' || trigger.type === 'whenRevealChaosToken'
+            ? inspireReveal(state, trigger.token, a, effect ?? [])
+            : effect,
+        )
+      }),
+    ],
   ]
 }
 

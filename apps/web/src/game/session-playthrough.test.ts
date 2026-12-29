@@ -1,5 +1,6 @@
 import { startScenario, type Campaign } from '@lcg/cards'
 import { applyInput, type GameState, type PlayerInput } from '@lcg/engine'
+import { withForcedOrder } from '@lcg/engine/testing'
 import { describe, expect, it } from 'vitest'
 import spreading from '../../../../docs-proyecto/evidencias/spreading-flames-57.json'
 import smoke from '../../../../docs-proyecto/evidencias/smoke-and-mirrors-1.json'
@@ -17,7 +18,8 @@ describe('guardado y deshacer sobre los recorridos completos de aceptación', ()
     it(`escenario ${recording.campaign.scenarioIndex + 1}`, () => {
       const base = startScenario(recording.campaign, recording.seed)
       const states: GameState[] = [base]
-      for (const input of recording.inputs) states.push(applyInput(states.at(-1)!, input))
+      const played = withForcedOrder(base, recording.inputs)
+      for (const input of played) states.push(applyInput(states.at(-1)!, input))
       const important = new Set([states.length - 1])
       const seen = new Set<string>()
       states.forEach((state, n) => {
@@ -38,7 +40,7 @@ describe('guardado y deshacer sobre los recorridos completos de aceptación', ()
         if (n > 0 && states[n - 1]!.actIndex !== state.actIndex) important.add(n)
       })
       for (const point of important) {
-        const inputs = recording.inputs.slice(0, point)
+        const inputs = played.slice(0, point)
         const history = { base, inputs, marks: states.slice(0, point + 1).map(markOf) }
         const loaded = decodeSession(
           JSON.stringify(session(states[point]!, history, recording.campaign)),

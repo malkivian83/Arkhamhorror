@@ -1348,6 +1348,8 @@ type MessageBody =
     }
   | { type: 'ApplySkillTestResults'; prepared?: boolean }
   | { type: 'AttachSkillToVictory'; treachery: TreacheryId; commitId: number }
+  /** Obligados simultáneos por resolver; el jefe de la investigación elige el orden. */
+  | { type: 'OrderForced'; groups: { source: string; then: Message[] }[] }
   | {
       type: 'ResolveCancelableTestResults'
       /** Order successful effects without offering cancellation. */

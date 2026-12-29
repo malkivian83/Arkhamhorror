@@ -4,6 +4,7 @@
  */
 import {
   activeInvestigators,
+  enemyMaxHealth,
   getInvestigator,
   leadInvestigator,
   playerCardDef,
@@ -128,12 +129,15 @@ onSpecific('officerDoom', (state) => {
 // Plan 2: Investigación especial
 // ---------------------------------------------------------------------------
 
-/** Cada Policía preparado del Lugar se enfrenta al investigador y le ataca. */
+/**
+ * Cada Policía preparado del Lugar se enfrenta al investigador y le ataca. El que ese mismo
+ * daño ha derrotado ya no cuenta, aunque aún no haya salido del juego.
+ */
 function policeAttack(state: GameState, investigator: InvestigatorId): Message[] {
   const here = getInvestigator(state, investigator).location
   if (!here) return []
   return enemiesWith(state, 'Police')
-    .filter((e) => e.location === here && !e.exhausted)
+    .filter((e) => e.location === here && !e.exhausted && e.damageTaken < enemyMaxHealth(state, e))
     .flatMap((e): Message[] => [
       { type: 'EngageEnemy', enemy: e.id, investigator },
       { type: 'EnemyAttack', enemy: e.id, investigator, exhaustAfter: false },

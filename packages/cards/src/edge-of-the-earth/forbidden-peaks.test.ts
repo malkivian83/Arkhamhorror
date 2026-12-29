@@ -8,7 +8,7 @@ import {
   type GameState,
   type Message,
 } from '@lcg/engine'
-import { choose, throughSetup } from '@lcg/engine/testing'
+import { choose, inOfferedOrder, throughSetup } from '@lcg/engine/testing'
 import { describe, expect, it } from 'vitest'
 import { newCampaign, startScenario, type Campaign } from '../campaign'
 import { campaignDefinition } from '../campaign-definition'
@@ -193,7 +193,9 @@ describe('To the Forbidden Peaks', () => {
     game = dispatch(game, { type: 'MoveTo', investigator: me(game), location: high })
     expect(getInvestigator(game, me(game)).location).toBe(low)
     game = dispatch(clear(game, low), { type: 'GainClues', investigator: me(game), amount: 2 })
-    game = dispatch(game, { type: 'MoveTo', investigator: me(game), location: high })
+    game = inOfferedOrder(
+      dispatch(game, { type: 'MoveTo', investigator: me(game), location: high }),
+    )
     expect(getInvestigator(game, me(game))).toMatchObject({ location: high, clues: 0 })
   })
 
@@ -207,6 +209,7 @@ describe('To the Forbidden Peaks', () => {
       investigator: me(game),
       location: code,
     })
+    game = inOfferedOrder(game)
     expect(getInvestigator(game, me(game))).toMatchObject({ location: code, ...taken })
   })
 

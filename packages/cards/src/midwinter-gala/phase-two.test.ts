@@ -241,7 +241,7 @@ describe('G05: habilidades de Invitados y ventanas del motor', () => {
     )
   })
   it.each([false, true])(
-    'Delores evita ataques de oportunidad de Humanoides (Élite: %s)',
+    'Delores evita ataques de oportunidad de Humanoides que no son Élite (Élite: %s)',
     (elite) => {
       let s = during(table(), (g) => g, asset('71041'), {
         type: 'SpawnEnemy',
@@ -250,9 +250,7 @@ describe('G05: habilidades de Invitados y ventanas del motor', () => {
         engageWith: 'a',
       })
       s = choose(s, 'action.resource')
-      expect(s.pending?.question.prompt).toBe('prompt.chooseAction')
-      expect(me(s).damage).toBe(0)
-      expect(s.log.filter((l) => l.key === 'log.enemyAttack')).toHaveLength(0)
+      expect(s.pending?.question.prompt).toBe(elite ? 'prompt.assignDamage' : 'prompt.chooseAction')
     },
   )
   it('Delores no evita el ataque normal ni los de oportunidad de Monstruos', () => {

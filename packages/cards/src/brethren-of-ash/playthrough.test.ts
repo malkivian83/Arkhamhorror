@@ -1,7 +1,8 @@
 import spreading from '../../../../docs-proyecto/evidencias/spreading-flames-57.json'
 import smoke from '../../../../docs-proyecto/evidencias/smoke-and-mirrors-1.json'
 import queen from '../../../../docs-proyecto/evidencias/queen-of-ash-23.json'
-import { applyInput, type PlayerInput, type ScenarioOutcome } from '@lcg/engine'
+import { applyInput, type GameState, type PlayerInput, type ScenarioOutcome } from '@lcg/engine'
+import { inOfferedOrder } from '@lcg/engine/testing'
 import { describe, expect, it } from 'vitest'
 import { finishScenario, newCampaign, startScenario, type Campaign } from '../campaign'
 
@@ -15,6 +16,9 @@ interface Recording {
 }
 const recordings = [spreading, smoke, queen] as unknown as Recording[]
 
+// Las grabaciones son anteriores a la elección del orden de los obligados simultáneos.
+const step = (state: GameState, input: PlayerInput) => inOfferedOrder(applyInput(state, input))
+
 describe('aceptación: partidas completas con entradas normales', () => {
   for (const recording of recordings)
     it(`${recording.campaign.scenarioIndex + 1}: semilla ${recording.seed}`, () => {
@@ -26,7 +30,7 @@ describe('aceptación: partidas completas con entradas normales', () => {
           label: selected.label,
           params: selected.params ?? null,
         }).toEqual(recording.transcript[n])
-        state = applyInput(state, input)
+        state = step(state, input)
         expect(state.outcome || state.pending).toBeTruthy()
       })
       expect(state.outcome).toEqual(recording.outcome)
@@ -38,7 +42,7 @@ describe('aceptación: partidas completas con entradas normales', () => {
     for (const recording of recordings) {
       expect(campaign).toEqual(recording.campaign)
       const ended = recording.inputs.reduce(
-        (state, input) => applyInput(state, input),
+        (state, input) => step(state, input),
         startScenario(campaign, recording.seed),
       )
       campaign = finishScenario(campaign, ended)
@@ -60,7 +64,7 @@ describe('aceptación: partidas completas con entradas normales', () => {
     expect(fork).toBeGreaterThan(0)
     let game = recording.inputs
       .slice(0, fork)
-      .reduce((s, input) => applyInput(s, input), startScenario(recording.campaign, recording.seed))
+      .reduce((s, input) => step(s, input), startScenario(recording.campaign, recording.seed))
     const go = game.pending!.question.choices.findIndex(
       (c) => c.label === 'story.spreadingFlames.go',
     )
@@ -80,7 +84,7 @@ describe('aceptación: partidas completas con entradas normales', () => {
         game.pending?.question.choices.some((c) => c.label === 'ability.resign')
       )
         break
-      game = applyInput(game, input)
+      game = step(game, input)
     }
     const resign = game.pending!.question.choices.findIndex((c) => c.label === 'ability.resign')
     expect(resign).toBeGreaterThanOrEqual(0)

@@ -11,7 +11,7 @@ import {
   restfulNight,
 } from '@lcg/cards'
 import { dispatch, isPermanent } from '@lcg/engine'
-import { throughSetup } from '@lcg/engine/testing'
+import { throughSetup, withForcedOrder } from '@lcg/engine/testing'
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { showAutoSteps } from '../game/autoStepsPreference'
@@ -273,7 +273,7 @@ describe('deshacer desde puntos de control (doc 100, O3)', () => {
       inputs: PlayerInput[]
     }
     const base = startScenario(recording.campaign, recording.seed)
-    const played = replay(base, recording.inputs)
+    const played = replay(base, withForcedOrder(base, recording.inputs))
     expect(recording.inputs.length).toBeGreaterThan(100)
     const game = useGameStore()
     expect(game.importSession(JSON.stringify(session(played.state, played.history, null)))).toBe(

@@ -120,6 +120,28 @@ describe('Plan 2: Investigación especial', () => {
     expect(officer.engagedWith).toBe(DANIELA)
     expect(getInvestigator(game, DANIELA).damage).toBe(damage + 1)
   })
+
+  it('un Policía derrotado por ese mismo daño no llega a atacar', () => {
+    for (const [amount, attacks] of [
+      [1, true],
+      [arkhamOfficer.health, false],
+    ] as const) {
+      let game = actions(newGame(2))
+      game = during(game, (s) => ({ ...s, agendaIndex: 1 }), spawn(arkhamOfficer, CODES.room225))
+      const before = getInvestigator(game, DANIELA).damage
+      game = settle(
+        during(game, (s) => s, {
+          type: 'DamageEnemy',
+          enemy: enemy(game, CODES.arkhamOfficer)!.id,
+          amount,
+          by: DANIELA,
+        }),
+      )
+      while (game.pending?.question.prompt === 'prompt.assignDamage')
+        game = settle(choose(game, 'choice.assignToInvestigator'))
+      expect(getInvestigator(game, DANIELA).damage - before).toBe(attacks ? 1 : 0)
+    }
+  })
 })
 
 describe('Sargento Monroe', () => {

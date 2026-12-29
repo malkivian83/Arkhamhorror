@@ -221,7 +221,7 @@ abre una ventana.
 | Daño punto a punto | `handlers.ts:2739-2786` | Cada punto es un `TakeDamage` con su `CheckDefeat`. Con apoyos que puedan absorber daño, desaparece la elección de trauma ante una derrota simultánea. |
 | Horror negativo | `handlers.ts:5968-5971` | El horror de un ataque no se limita a 0 (el daño sí) y puede curar. |
 | Eliminado en su turno | `EliminateInvestigator` | No limpia `activeTurn` ni ejecuta `EndTurn`; no se disparan `turnEnds` ni `endOfTurn` (plausible). |
-| Orden decidido por el jefe | `handlers.ts:6383-6397`, `:8804` | Los ataques del enemigo masivo y los forzados simultáneos siguen un orden fijo; debería decidirlo el jefe. |
+| Orden decidido por el jefe | `handlers.ts:6383-6397`, `:8804` | Los ataques del enemigo masivo y los forzados simultáneos siguen un orden fijo; debería decidirlo el jefe. **Corregido** en diciembre de 2026. |
 | Ventanas de jugador | `handlers.ts:236-252` | Faltan al empezar la investigación, entre turnos y tras el movimiento de los cazadores. |
 | Presa por habilidad | `state.ts:504-506` | Compara la habilidad impresa, no la modificada (plausible). |
 | Bloqueo: bolsa vacía | `handlers.ts:4249`, `:4468` | Sin fichas, `ResolveSkillTest` lanza un error y la partida se atasca. |

@@ -6,7 +6,7 @@ import { applyInput, createGame, dispatch } from './engine'
 import { EngineError } from './errors'
 export { snapshotRegistries } from './content'
 import type { InvestigatorSetup, ScenarioDefinition } from './setup'
-import type { ChaosToken, EnemyCard, GameState, LabelParams, Message } from './types'
+import type { ChaosToken, EnemyCard, GameState, LabelParams, Message, PlayerInput } from './types'
 
 export const ghoul: EnemyCard = {
   kind: 'enemy',
@@ -169,6 +169,34 @@ export function during(
     type: 'PlayerWindow',
     investigator: pending.investigator,
   })
+}
+
+/** Resuelve los obligados simultáneos en el orden en que se ofrecen. */
+export function inOfferedOrder(state: GameState): GameState {
+  let s = state
+  while (s.pending?.question.prompt === 'prompt.orderForced')
+    s = applyInput(s, { investigator: s.pending.investigator, choice: 0 })
+  return s
+}
+
+/** Una grabación anterior a esa elección, con la decisión que falta donde se pregunta. */
+export function withForcedOrder(base: GameState, recorded: PlayerInput[]): PlayerInput[] {
+  const inputs: PlayerInput[] = []
+  let s = base
+  const add = (input: PlayerInput) => {
+    inputs.push(input)
+    s = applyInput(s, input)
+  }
+  const settle = () => {
+    while (s.pending?.question.prompt === 'prompt.orderForced')
+      add({ investigator: s.pending.investigator, choice: 0 })
+  }
+  settle()
+  for (const input of recorded) {
+    add(input)
+    settle()
+  }
+  return inputs
 }
 
 export function withBag(...tokens: ChaosToken[]) {

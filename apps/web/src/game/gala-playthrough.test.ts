@@ -1,5 +1,6 @@
 import { finishScenario, newCampaign, startScenario, validateDeck, type Campaign } from '@lcg/cards'
 import { applyInput, type PlayerInput, type ScenarioOutcome } from '@lcg/engine'
+import { withForcedOrder } from '@lcg/engine/testing'
 import { describe, expect, it } from 'vitest'
 import foundation from '../../../../docs-proyecto/evidencias/gala-foundation-420.json'
 import miskatonic from '../../../../docs-proyecto/evidencias/gala-miskatonic-6.json'
@@ -41,15 +42,19 @@ describe('Gala: victorias completas desde una preparación legal en normal', () 
           [],
         )
       const base = startScenario(r.campaign, r.seed)
+      // Las grabaciones son anteriores a la elección del orden de los obligados.
+      const played = withForcedOrder(base, r.inputs)
       const states = [base]
-      for (const [n, input] of r.inputs.entries()) {
+      let n = 0
+      for (const input of played) {
         const state = states.at(-1)!
         expect(state.pending?.investigator).toBe(input.investigator)
         const q = state.pending!.question
         const c = q.choices[input.choice]!
-        expect({ prompt: q.prompt, label: c.label, params: c.params ?? null }).toEqual(
-          r.transcript[n],
-        )
+        if (q.prompt !== 'prompt.orderForced')
+          expect({ prompt: q.prompt, label: c.label, params: c.params ?? null }).toEqual(
+            r.transcript[n++],
+          )
         states.push(applyInput(state, input))
       }
       const end = states.at(-1)!
@@ -67,7 +72,7 @@ describe('Gala: victorias completas desde una preparación legal en normal', () 
         if (s.pending?.question.prompt.startsWith('prompt.gala.')) important.add(n)
       })
       for (const point of important) {
-        const inputs = r.inputs.slice(0, point)
+        const inputs = played.slice(0, point)
         const history = { base, inputs, marks: states.slice(0, point + 1).map(markOf) }
         const loaded = decodeSession(JSON.stringify(session(states[point]!, history, r.campaign)))
         expect(loaded.state).toEqual(states[point])

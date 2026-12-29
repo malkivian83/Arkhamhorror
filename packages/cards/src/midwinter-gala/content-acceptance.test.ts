@@ -453,15 +453,26 @@ describe('Traiciones: contratos adicionales', () => {
     s = settle(s)
     expect(me(s).damage).toBe(1)
   })
-  it('71057 Extracción mental devuelve la Lámpara al Exangüe incluso con éxito', () => {
+  it('71057 Extracción mental conserva la Lámpara si se supera la prueba', () => {
     let s = during(table(), (g) => g, spawn(bloodlessMan), put('71046b'))
+    s = settle(reveal(s, '71057'))
+    expect(Object.values(s.assets)).toHaveLength(1)
+    expect(me(s).horror).toBe(0)
+  })
+  it('71057 Extracción mental devuelve la Lámpara al Exangüe al fracasar', () => {
+    let s = during(
+      table(),
+      (g) => ({ ...g, chaosBag: ['autoFail'] }),
+      spawn(bloodlessMan),
+      put('71046b'),
+    )
     s = settle(reveal(s, '71057'))
     expect(Object.values(s.assets)).toEqual([])
     expect(Object.values(s.placedAssets!)[0]!.placement).toEqual({
       type: 'enemy',
       enemy: Object.keys(s.enemies)[0],
     })
-    expect(me(s).horror).toBe(0)
+    expect(me(s).horror).toBe(2)
   })
   it('71058 Vapores nocivos permite aguantar la respiración y aplica daño por margen', () => {
     const s = settle(reveal(table(), '71058'), ['choice.gala.holdBreath'])

@@ -9,7 +9,7 @@ import {
   type GameState,
   type Message,
 } from '@lcg/engine'
-import { choose, withBag } from '@lcg/engine/testing'
+import { choose, inOfferedOrder, withBag } from '@lcg/engine/testing'
 import { describe, expect, it } from 'vitest'
 import { playRandomlyToEnd } from '../scenario-testing'
 import {
@@ -272,7 +272,7 @@ describe('Noche en la ciudad', () => {
     s = emit(s, { type: 'ResolveEncounterCard', investigator: 'a', card: walkingContagion })
     const e = Object.values(s.enemies)[0]!
     expect(e.location).toBe(HIBBS)
-    s = emit(s, { type: 'Forced', trigger: { type: 'roundEnds' } })
+    s = inOfferedOrder(emit(s, { type: 'Forced', trigger: { type: 'roundEnds' } }))
     expect(s.enemies[e.id]?.clues).toBe(1)
     expect(s.locations[HIBBS]?.clues).toBe(3)
     s = emit(s, { type: 'DefeatEnemy', enemy: e.id, by: 'a' })

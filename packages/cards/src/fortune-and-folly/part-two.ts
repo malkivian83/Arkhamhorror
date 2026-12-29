@@ -208,7 +208,7 @@ export function fortuneAndFollyPartTwo({
       {
         type: 'SpawnEnemy',
         card: securityPatrol(patrol),
-        location: CODES.casinoFloorBusy,
+        location: CODES.casinoLoungeBusy,
         engageWith: null,
       },
       ...(logNoted(log, 'fofConvincedIsamara')

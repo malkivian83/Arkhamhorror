@@ -10,6 +10,7 @@ import teamSmoke from '../../../../docs-proyecto/evidencias/equipo-normal-smoke-
 import teamQueen from '../../../../docs-proyecto/evidencias/equipo-normal-queen-of-ash-21.json'
 import { applyInput, type GameState, type PlayerInput, type ScenarioOutcome } from '@lcg/engine'
 import { describe, expect, it } from 'vitest'
+import { inOfferedOrder } from '@lcg/engine/testing'
 import { finishScenario, newCampaign, purchase, startScenario, type Campaign } from '../campaign'
 import { eliteCount } from './smoke-and-mirrors'
 import { validateDeck } from '../decks'
@@ -40,6 +41,8 @@ const files: Record<string, unknown> = {
   'equipo-normal-queen-of-ash-21': teamQueen,
 }
 const read = (name: string): Recording => files[name] as Recording
+// Las grabaciones son anteriores a la elección del orden de los obligados simultáneos.
+const step = (state: GameState, input: PlayerInput) => inOfferedOrder(applyInput(state, input))
 function play(r: Recording): GameState {
   let state = startScenario(r.campaign, r.seed)
   for (const [n, input] of r.inputs.entries()) {
@@ -47,7 +50,7 @@ function play(r: Recording): GameState {
     const q = state.pending!.question
     const c = q.choices[input.choice]!
     expect({ prompt: q.prompt, label: c.label, params: c.params ?? null }).toEqual(r.transcript[n])
-    state = applyInput(state, input)
+    state = step(state, input)
   }
   expect(state.outcome).toEqual(r.outcome)
   expect(state.campaignLog).toEqual(r.log)
@@ -118,7 +121,7 @@ describe('aceptación ampliada: objetivos completos, combate y equipos en normal
     const r = read('duo-normal-spreading-flames-286')
     let state = startScenario(r.campaign, r.seed)
     // Up to the decision where the old recording reached its resolution right away.
-    for (const input of r.inputs.slice(0, 183)) state = applyInput(state, input)
+    for (const input of r.inputs.slice(0, 183)) state = step(state, input)
     expect(state.outcome).toBeNull()
     expect(state.acts[state.actIndex]?.name).toBe('Blaze of Glory')
     expect(Object.values(state.enemies).map((e) => e.code)).toContain('12114')
