@@ -46,6 +46,37 @@ export function database(url: string) {
   return { db: new Database(pool), close: () => pool.end() }
 }
 
+/** Every .sql file must be numbered: a misnamed one would otherwise never be applied. */
+export function migrationFiles(names: string[]) {
+  const files = names.filter((name) => name.endsWith('.sql')).sort()
+  const misnamed = files.find((name) => !/^\d{3}_[a-z0-9_]+\.sql$/.test(name))
+  if (misnamed) throw new Error(`Invalid migration file name: ${misnamed}`)
+  return files
+}
+
+/**
+ * MySQL commits each ALTER on its own, so a run interrupted before recording its version
+ * finds the columns already there. The statement counts as done only when everything it
+ * adds exists; any other failure is a real one.
+ */
+async function alreadyAdded(connection: PoolConnection, statement: string, error: unknown) {
+  const code = (error as { code?: string }).code
+  if (code !== 'ER_DUP_FIELDNAME' && code !== 'ER_DUP_KEYNAME') return false
+  const table = /\bALTER TABLE (\w+)/i.exec(statement)?.[1]
+  if (!table) return false
+  const clauses = [...statement.matchAll(/\bADD (COLUMN|INDEX) (\w+)/gi)]
+  for (const [, kind, name] of clauses) {
+    const [rows] = await connection.execute<RowDataPacket[]>(
+      kind!.toUpperCase() === 'COLUMN'
+        ? 'SELECT 1 FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = ? AND column_name = ? LIMIT 1'
+        : 'SELECT 1 FROM information_schema.statistics WHERE table_schema = DATABASE() AND table_name = ? AND index_name = ? LIMIT 1',
+      [table, name!],
+    )
+    if (!rows.length) return false
+  }
+  return clauses.length > 0
+}
+
 /** Explicit deployment command. DDL is resumable; runtime credentials need no DDL privileges. */
 export async function migrate(db: Database) {
   const pool = db.connection as Pool
@@ -59,9 +90,7 @@ export async function migrate(db: Database) {
       'CREATE TABLE IF NOT EXISTS schema_migrations (version INT PRIMARY KEY, checksum CHAR(64) NOT NULL) ENGINE=InnoDB',
     )
     const directory = new URL('../../migrations/', import.meta.url)
-    const files = (await readdir(directory))
-      .filter((file) => /^\d{3}_[a-z_]+\.sql$/.test(file))
-      .sort()
+    const files = migrationFiles(await readdir(directory))
     for (const file of files) {
       const version = Number(file.slice(0, 3))
       const source = (await readFile(new URL(file, directory), 'utf8')).replace(/\r\n/g, '\n')
@@ -79,7 +108,11 @@ export async function migrate(db: Database) {
         .split(';')
         .map((s) => s.trim())
         .filter(Boolean))
-        await connection.query(statement)
+        try {
+          await connection.query(statement)
+        } catch (error) {
+          if (!(await alreadyAdded(connection, statement, error))) throw error
+        }
       await connection.execute('INSERT INTO schema_migrations (version, checksum) VALUES (?, ?)', [
         version,
         checksum,
