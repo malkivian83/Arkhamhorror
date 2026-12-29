@@ -168,6 +168,7 @@ export {
   SLOT_CAPACITY,
   emptyArcaneSlots,
   emptySlots,
+  enemyEvade,
   enemyFight,
   slotCapacity,
   restrictedSlotCapacity,

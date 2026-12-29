@@ -1,0 +1,1 @@
+export{t as default}from"./GameView-vKZ6i9dc.js";

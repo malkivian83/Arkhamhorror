@@ -117,7 +117,12 @@ export function registerFieldParley(code: string): boolean {
                     code,
                     effect: [
                       continuation(code, by, 'bounty', {
-                        remaining: Math.min(6, t.enemy.health),
+                        // Printed health "N per investigator" counts as its resulting value.
+                        remaining: Math.min(
+                          6,
+                          t.enemy.health *
+                            (t.enemy.healthPerInvestigator ? s.startingInvestigatorCount : 1),
+                        ),
                         assigned: '{}',
                       }),
                     ],

@@ -4,6 +4,7 @@ import {
   getInvestigator,
   playerCardDef,
   registerPlayerCard,
+  totalDoom,
 } from '@lcg/engine'
 import approvals from './approvals.json'
 
@@ -36,15 +37,7 @@ export function registerVariableIcons(code: string): void {
           return { intellect: n, agility: n }
         }
         case 'prophesy': {
-          const doom =
-            s.doom +
-            [
-              ...s.investigators,
-              ...Object.values(s.assets),
-              ...Object.values(s.placedAssets ?? {}),
-              ...Object.values(s.enemies),
-            ].reduce((sum, c) => sum + (c.doom ?? 0), 0)
-          return { wild: tier(doom, 3, 6) }
+          return { wild: tier(totalDoom(s), 3, 6) }
         }
         case 'able': {
           const items = assets.filter((a) => playerCardDef(a.code)?.traits.includes('Item')).length

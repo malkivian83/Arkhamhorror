@@ -5,6 +5,7 @@ import {
   cardCost,
   distancesFrom,
   enemiesAt,
+  engagedEnemies,
   enemyMaxHealth,
   getInvestigator,
   getLocation,
@@ -372,8 +373,8 @@ function registerAlessandra(code: string): boolean {
               ]
             : []),
           // RR Evade: only an enemy engaged with that investigator.
-          ...enemiesAt(s, at.id)
-            .filter((x) => x.engagedWith === by && !x.cannotBeEvaded)
+          ...engagedEnemies(s, by)
+            .filter((x) => x.location === at.id && !x.cannotBeEvaded)
             .map((x): AbilityOption => ({
               ...base,
               key: self.id + ':evade:' + x.id,

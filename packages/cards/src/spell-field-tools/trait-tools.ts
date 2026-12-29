@@ -2,6 +2,7 @@
 import {
   enemiesAt,
   getInvestigator,
+  isMassive,
   registerPlayerCard,
   playerCardDef,
   type Message,
@@ -114,7 +115,7 @@ export function registerTraitTool(code: string): boolean {
                 const here = getInvestigator(s, a.owner).location
                 return (
                   here !== null &&
-                  ((e.location === here && e.engagedWith !== a.owner) ||
+                  ((e.location === here && e.engagedWith !== a.owner && !isMassive(s, e)) ||
                     destinations(s, a.owner).includes(e.location ?? ''))
                 )
               })
