@@ -58,6 +58,7 @@ export function registerEvents(code: string): boolean {
       code,
       canPlay: () => false,
       playWhenFailing: true,
+      playWhenAutoFailing: true,
       play: (_s, by) => [
         { type: 'BoostSkillTest', amount: 2 },
         { type: 'DrawCards', investigator: by, amount: 1 },

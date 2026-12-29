@@ -1007,14 +1007,23 @@ registerTreachery({
 registerTreachery({
   code: CODES.mindExtraction,
   // [willpower] (1 + plan actual); si fallas, 2 horrores. Después, si El Exangüe está en juego y
-  // un investigador controla La Lámpara, vuelve a vincularse a él.
+  // un investigador controla La Lámpara, vuelve a vincularse a él. RR «Then»: depende de haber
+  // fallado, así que superar la prueba conserva la Lámpara.
   revelation: (state, investigator) => [
     effectTest(investigator, 'Mind Extraction', 'willpower', 1 + agendaNumber(state), {
-      onFail: [damage(investigator, 0, 2)],
+      onFail: [
+        damage(investigator, 0, 2),
+        ...(bloodlessMan(state) && lantern(state).asset
+          ? [
+              {
+                type: 'ScenarioSpecific',
+                key: 'lanternBack',
+                data: { toBloodless: true },
+              } as Message,
+            ]
+          : []),
+      ],
     }),
-    ...(bloodlessMan(state) && lantern(state).asset
-      ? [{ type: 'ScenarioSpecific', key: 'lanternBack', data: { toBloodless: true } } as Message]
-      : []),
   ],
 })
 

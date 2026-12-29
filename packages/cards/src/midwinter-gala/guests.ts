@@ -664,7 +664,8 @@ registerPlayerCard({
 
 registerPlayerCard({
   code: '71041',
-  ignoresOpportunityAttacks: (_state, _self, enemy) => (enemy.traits ?? []).includes('Humanoid'),
+  ignoresOpportunityAttacks: (_state, _self, enemy) =>
+    (enemy.traits ?? []).includes('Humanoid') && !(enemy.traits ?? []).includes('Elite'),
   // Delores Gadling: al investigar o negociar, +1 [intellect] por cada enemigo Humanoide de tu localización.
   skillModifier: (state, self, test) => {
     if (test.investigator !== self.owner || test.skill !== 'intellect') return 0

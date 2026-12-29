@@ -1333,6 +1333,8 @@ export interface PlayerCardBehavior {
   commitAfterReveal?: boolean
   /** Evento que se juega cuando vas a fallar una prueba (Scrape By); su efecto es `play`. */
   playWhenFailing?: boolean
+  /** Además, tras un fallo automático: su efecto hace algo aunque la prueba no se salve. */
+  playWhenAutoFailing?: boolean
   /**
    * Permanente: empieza en juego (fuera del mazo) y da estas ventajas al
    * empezar la partida: cartas extra en la mano inicial, recursos y ranuras.
