@@ -16,6 +16,7 @@ function at(code: string, players = 1): GameState {
       investigators: ['a', 'b'].slice(0, players).map((id) => testInvestigator(id)),
     }),
   )
+  while (s.pending?.question.prompt === 'prompt.investigatorFast') s = choose(s, 'choice.skip')
   while (s.pending?.question.prompt === 'prompt.chooseNextInvestigator')
     s = choose(s, 'choice.investigator', { name: 'A' })
   return during(s, (state) => ({

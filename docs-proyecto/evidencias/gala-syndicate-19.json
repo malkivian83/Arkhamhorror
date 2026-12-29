@@ -144,14 +144,6 @@
     },
     {
       "investigator": "12007",
-      "choice": 1
-    },
-    {
-      "investigator": "12007",
-      "choice": 1
-    },
-    {
-      "investigator": "12007",
       "choice": 11
     },
     {
@@ -193,14 +185,6 @@
     {
       "investigator": "12007",
       "choice": 0
-    },
-    {
-      "investigator": "12007",
-      "choice": 1
-    },
-    {
-      "investigator": "12007",
-      "choice": 1
     },
     {
       "investigator": "12007",
@@ -272,15 +256,7 @@
     },
     {
       "investigator": "12007",
-      "choice": 1
-    },
-    {
-      "investigator": "12007",
       "choice": 0
-    },
-    {
-      "investigator": "12007",
-      "choice": 1
     },
     {
       "investigator": "12007",
@@ -348,10 +324,6 @@
     },
     {
       "investigator": "12007",
-      "choice": 1
-    },
-    {
-      "investigator": "12007",
       "choice": 0
     },
     {
@@ -369,10 +341,6 @@
     {
       "investigator": "12007",
       "choice": 0
-    },
-    {
-      "investigator": "12007",
-      "choice": 1
     },
     {
       "investigator": "12007",
@@ -440,10 +408,6 @@
     },
     {
       "investigator": "12007",
-      "choice": 1
-    },
-    {
-      "investigator": "12007",
       "choice": 0
     },
     {
@@ -465,10 +429,6 @@
     {
       "investigator": "12007",
       "choice": 0
-    },
-    {
-      "investigator": "12007",
-      "choice": 1
     },
     {
       "investigator": "12007",
@@ -536,15 +496,7 @@
     },
     {
       "investigator": "12007",
-      "choice": 1
-    },
-    {
-      "investigator": "12007",
       "choice": 0
-    },
-    {
-      "investigator": "12007",
-      "choice": 1
     },
     {
       "investigator": "12007",
@@ -620,19 +572,11 @@
     },
     {
       "investigator": "12007",
-      "choice": 2
-    },
-    {
-      "investigator": "12007",
       "choice": 1
     },
     {
       "investigator": "12007",
       "choice": 1
-    },
-    {
-      "investigator": "12007",
-      "choice": 2
     },
     {
       "investigator": "12007",
@@ -771,16 +715,6 @@
       "params": null
     },
     {
-      "prompt": "prompt.investigatorFast",
-      "label": "choice.skip",
-      "params": null
-    },
-    {
-      "prompt": "prompt.investigatorFast",
-      "label": "choice.skip",
-      "params": null
-    },
-    {
       "prompt": "prompt.reaction",
       "label": "choice.skip",
       "params": null
@@ -884,16 +818,6 @@
       "params": null
     },
     {
-      "prompt": "prompt.investigatorFast",
-      "label": "choice.skip",
-      "params": null
-    },
-    {
-      "prompt": "prompt.investigatorFast",
-      "label": "choice.skip",
-      "params": null
-    },
-    {
       "prompt": "prompt.commitCards",
       "label": "choice.revealToken",
       "params": null
@@ -960,22 +884,12 @@
       "params": null
     },
     {
-      "prompt": "prompt.investigatorFast",
-      "label": "choice.skip",
-      "params": null
-    },
-    {
       "prompt": "prompt.chooseHunterPath",
       "label": "choice.moveEnemyTo",
       "params": {
         "enemy": "The Bloodless Man",
         "location": "Art Gallery"
       }
-    },
-    {
-      "prompt": "prompt.investigatorFast",
-      "label": "choice.skip",
-      "params": null
     },
     {
       "prompt": "prompt.investigatorFast",
@@ -1064,11 +978,6 @@
       "params": null
     },
     {
-      "prompt": "prompt.investigatorFast",
-      "label": "choice.skip",
-      "params": null
-    },
-    {
       "prompt": "prompt.chooseHunterPath",
       "label": "choice.moveEnemyTo",
       "params": {
@@ -1097,11 +1006,6 @@
       "params": {
         "card": "12047"
       }
-    },
-    {
-      "prompt": "prompt.investigatorFast",
-      "label": "choice.skip",
-      "params": null
     },
     {
       "prompt": "prompt.commitCards",
@@ -1188,11 +1092,6 @@
       "params": null
     },
     {
-      "prompt": "prompt.investigatorFast",
-      "label": "choice.skip",
-      "params": null
-    },
-    {
       "prompt": "prompt.reaction",
       "label": "choice.skip",
       "params": null
@@ -1231,11 +1130,6 @@
       "params": {
         "card": "12089"
       }
-    },
-    {
-      "prompt": "prompt.investigatorFast",
-      "label": "choice.skip",
-      "params": null
     },
     {
       "prompt": "prompt.reaction",
@@ -1327,11 +1221,6 @@
       "params": null
     },
     {
-      "prompt": "prompt.investigatorFast",
-      "label": "choice.skip",
-      "params": null
-    },
-    {
       "prompt": "prompt.reaction",
       "label": "choice.skip",
       "params": null
@@ -1343,11 +1232,6 @@
         "enemy": "The Bloodless Man",
         "location": "Barroom"
       }
-    },
-    {
-      "prompt": "prompt.investigatorFast",
-      "label": "choice.skip",
-      "params": null
     },
     {
       "prompt": "prompt.investigatorFast",
@@ -1450,22 +1334,12 @@
       "params": null
     },
     {
-      "prompt": "prompt.investigatorFast",
-      "label": "choice.skip",
-      "params": null
-    },
-    {
       "prompt": "prompt.reaction",
       "label": "choice.skip",
       "params": null
     },
     {
       "prompt": "prompt.reaction",
-      "label": "choice.skip",
-      "params": null
-    },
-    {
-      "prompt": "prompt.investigatorFast",
       "label": "choice.skip",
       "params": null
     },

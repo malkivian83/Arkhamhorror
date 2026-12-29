@@ -218,6 +218,7 @@ describe('Queen: el códex del Servant conserva el efecto de los seis heraldos p
           4,
           false,
         )
+        if (g.pending?.question.prompt === 'prompt.investigatorFast') g = choose(g, 'choice.skip')
         if (g.pending?.question.prompt === 'prompt.chooseNextInvestigator')
           g = choose(g, 'choice.investigator')
         g = settle(

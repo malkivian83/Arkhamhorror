@@ -636,14 +636,6 @@
     },
     {
       "investigator": "12007",
-      "choice": 1
-    },
-    {
-      "investigator": "12007",
-      "choice": 1
-    },
-    {
-      "investigator": "12007",
       "choice": 0
     },
     {
@@ -688,15 +680,7 @@
     },
     {
       "investigator": "12007",
-      "choice": 1
-    },
-    {
-      "investigator": "12007",
       "choice": 0
-    },
-    {
-      "investigator": "12007",
-      "choice": 1
     },
     {
       "investigator": "12007",
@@ -1531,16 +1515,6 @@
       "params": null
     },
     {
-      "prompt": "prompt.investigatorFast",
-      "label": "choice.skip",
-      "params": null
-    },
-    {
-      "prompt": "prompt.investigatorFast",
-      "label": "choice.skip",
-      "params": null
-    },
-    {
       "prompt": "prompt.story",
       "label": "choice.continue",
       "params": null
@@ -1598,21 +1572,11 @@
       "params": null
     },
     {
-      "prompt": "prompt.investigatorFast",
-      "label": "choice.skip",
-      "params": null
-    },
-    {
       "prompt": "prompt.discardDownToHandSize",
       "label": "choice.discard",
       "params": {
         "card": "12086"
       }
-    },
-    {
-      "prompt": "prompt.investigatorFast",
-      "label": "choice.skip",
-      "params": null
     },
     {
       "prompt": "prompt.gala.objective",

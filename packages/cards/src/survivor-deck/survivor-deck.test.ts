@@ -326,11 +326,9 @@ describe('At a Crossroads', () => {
     expect(s.immediateActions).toBeUndefined()
     expect(me(s).discard).toContain('09109')
   })
-  it('resolves a weakness first in a multi-card draw and ignores a third Dilemma across all investigators', () => {
-    let s = patch({ hand: [], deck: ['09109', 'dilemma-test-weakness'], discard: [] })(bare())
+  it('resolves a multi-card draw in the order the cards entered the hand and ignores a third Dilemma across all investigators', () => {
+    let s = patch({ hand: [], deck: ['dilemma-test-weakness', '09109'], discard: [] })(bare())
     s = dispatch(s, { type: 'DrawCards', investigator: 'a', amount: 2 })
-    expect(s.pending?.question.prompt).toBe('prompt.playerRevelationOrder')
-    s = choose(s, 'choice.card', { card: 'Dilemma test weakness' })
     expect(s.pending).toBeNull()
     expect(me(s).discard).toContain('09109')
     expect(s.dilemmasResolved).toBeUndefined()

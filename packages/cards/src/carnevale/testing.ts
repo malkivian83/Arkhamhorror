@@ -13,6 +13,8 @@ export function game(players = 1, difficulty: Difficulty = 'standard'): GameStat
         .map((id) => testInvestigator(id, { health: 30, sanity: 30 })),
     }),
   )
+  // The masks can already be looked at in the window that opens the investigation phase.
+  while (s.pending?.question.prompt === 'prompt.investigatorFast') s = choose(s, 'choice.skip')
   while (s.pending?.question.prompt === 'prompt.chooseNextInvestigator')
     s = choose(s, 'choice.investigator', { name: 'A' })
   return s

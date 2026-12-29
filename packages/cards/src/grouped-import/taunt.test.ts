@@ -70,7 +70,7 @@ it('level three is offered in an actual enemy phase player window', () => {
   const initial = open('60130')
   let s = dispatch(
     { ...initial, pending: null, queue: [], phase: 'enemy', activeTurn: null },
-    { type: 'Step', step: 'enemyBegins' },
+    { type: 'Step', step: 'resolveAttacks' },
   )
   s = choose(s, 'ability.playFastFor', { name: 'A', card: 'Taunt' })
   s = choose(s, 'ability.playCard', { card: 'Taunt' })

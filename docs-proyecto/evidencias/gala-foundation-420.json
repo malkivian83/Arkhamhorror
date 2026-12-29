@@ -460,10 +460,6 @@
     },
     {
       "investigator": "12004",
-      "choice": 1
-    },
-    {
-      "investigator": "12004",
       "choice": 0
     },
     {
@@ -477,10 +473,6 @@
     {
       "investigator": "12004",
       "choice": 0
-    },
-    {
-      "investigator": "12004",
-      "choice": 1
     },
     {
       "investigator": "12004",
@@ -1073,11 +1065,6 @@
       "params": null
     },
     {
-      "prompt": "prompt.investigatorFast",
-      "label": "choice.skip",
-      "params": null
-    },
-    {
       "prompt": "prompt.chooseAttackOrder",
       "label": "choice.attackFirst",
       "params": {
@@ -1100,11 +1087,6 @@
       "params": {
         "card": "12018"
       }
-    },
-    {
-      "prompt": "prompt.investigatorFast",
-      "label": "choice.skip",
-      "params": null
     },
     {
       "prompt": "prompt.gala.objective",

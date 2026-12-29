@@ -93,16 +93,19 @@ describe('debilidades', () => {
     expect(me(s).deck).toHaveLength(0)
   })
 
-  it('offers the order of two drawn weaknesses after the complete draw', () => {
+  it('resolves two drawn weaknesses in the order they entered the hand, after the complete draw', () => {
     const s = during(game('a'), set({ hand: [], deck: [code(97), code(101)], resources: 7 }), {
       type: 'DrawCards',
       investigator: 'a',
       amount: 2,
     })
-    expect(s.pending?.question.prompt).toBe('prompt.playerRevelationOrder')
+    expect(s.pending?.question.prompt).not.toBe('prompt.playerRevelationOrder')
     expect(me(s).deck).toHaveLength(0)
-    expect(me(s).resources).toBe(7)
-    expect(s.pending?.question.choices).toHaveLength(2)
+    expect(me(s).resources).toBe(0)
+    expect(me(s).discard.filter((c) => [code(97), code(101)].includes(c))).toEqual([
+      code(97),
+      code(101),
+    ])
   })
   it('las de la mano inicial se apartan y se barajan en el mazo', () => {
     const s = game('a', { deck: [code(101), ...filler(20)] })

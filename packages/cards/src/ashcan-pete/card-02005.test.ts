@@ -65,7 +65,7 @@ it('offers Pete in a skill test and at the enemy player window', () => {
     },
   )
   expect(s.pending!.question.choices.some((c) => c.label === 'ability.peteReady')).toBe(true)
-  s = dispatch(clear(s), { type: 'Step', step: 'enemyBegins' })
+  s = dispatch(clear(s), { type: 'Step', step: 'resolveAttacks' })
   expect(s.pending!.question.prompt).toBe('prompt.investigatorFast')
 })
 

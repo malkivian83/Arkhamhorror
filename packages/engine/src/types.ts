@@ -2429,6 +2429,8 @@ type MessageBody =
   | { type: 'HuntersMove'; enemies?: EnemyId[] }
   | { type: 'MoveHuntingEnemy'; enemy: EnemyId; windowResolved?: boolean }
   | { type: 'EnemiesAttack' }
+  /** Enemy phase attacks of a massive enemy against everyone engaged with it. */
+  | { type: 'MassiveAttacks'; enemy: EnemyId; attacked?: InvestigatorId[] }
   | { type: 'ReadyAll'; boundResolved?: boolean }
   /** `direct`: solo puede asignarse a la carta de investigador. */
   | {

@@ -140,7 +140,7 @@ it.each(['mythos', 'enemy', 'upkeep'] as const)(
   'offers and resolves the event in a %s player window',
   (phase) => {
     const before = open()
-    const steps = { mythos: 'mythosEnds', enemy: 'enemyBegins', upkeep: 'upkeepBegins' } as const
+    const steps = { mythos: 'mythosEnds', enemy: 'resolveAttacks', upkeep: 'upkeepBegins' } as const
     let s = dispatch(clear({ ...before, phase }), { type: 'Step', step: steps[phase] })
     s = confirm(propose(s))
     expect(me(s).resources).toBe(11)
