@@ -3386,6 +3386,8 @@ export type Trigger =
       enemy?: EnemyId
       location?: LocationId
       source?: AssetId
+      /** Card of the source asset, kept even if it was discarded as a cost. */
+      sourceCode?: CardCode
     }
   | { type: 'afterPlayAsset'; investigator: InvestigatorId; code: CardCode; asset?: AssetId }
   /** Se ha jugado una carta (pagado su coste), de cualquier tipo (Acordes tortuosos). */

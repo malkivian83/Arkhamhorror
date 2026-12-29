@@ -288,7 +288,7 @@ export function registerDanielaMontereyCard(code: string): void {
                 key: t.id + ':investigate',
                 label: 'ability.buriedInvestigate',
                 actions: 1,
-                provokes: false,
+                provokes: true,
                 actionKind: 'investigate',
                 then: [
                   {

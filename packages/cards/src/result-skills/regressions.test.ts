@@ -87,7 +87,7 @@ it('does not add Vicious Blow damage to a failed attack hitting another investig
   expect(s.investigators[1]!.damage).toBe(2)
 })
 
-it('Eureka searches only the top three, excludes weaknesses and actually draws its selected card', () => {
+it('Eureka searches only the top three, offers a weakness among them and actually draws its selected card', () => {
   const weakness = allPlayerCardDefs().find((d) => !!d.weakness)!.code
   let s = open('03231', (s) =>
     withAsset(
@@ -97,7 +97,7 @@ it('Eureka searches only the top three, excludes weaknesses and actually draws i
   )
   s = commit(s)
   const names = s.pending!.question.choices.map((c) => c.params?.card)
-  expect(names).not.toContain(playerCardDef(weakness)!.name)
+  expect(names).toContain(playerCardDef(weakness)!.name)
   expect(names).not.toContain(playerCardDef('60171')!.name)
   s = choose(s, 'choice.takeCard', { card: playerCardDef('01075')!.name })
   expect(me(s).hand).toContain('01075')

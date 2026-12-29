@@ -1,4 +1,4 @@
-import { attackDamage, getInvestigator, registerPlayerCard } from '@lcg/engine'
+import { attackDamage, engagedEnemies, getInvestigator, registerPlayerCard } from '@lcg/engine'
 import { ask, cardName } from './effects'
 registerPlayerCard({
   code: '02113',
@@ -16,7 +16,8 @@ registerPlayerCard({
       return []
     const attacked = state.enemies[test.kind.enemy],
       here = getInvestigator(state, investigator).location
-    if (!attacked || attacked.engagedWith !== investigator || here === null) return []
+    if (!attacked || here === null) return []
+    if (!engagedEnemies(state, investigator).some((e) => e.id === attacked.id)) return []
     const damage = attackDamage(state, test)
     const targets = Object.values(state.enemies).filter(
       (e) => e.location === here && e.id !== attacked.id,

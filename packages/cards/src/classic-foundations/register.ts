@@ -84,6 +84,10 @@ export function registerClassicCard(
           key: a.id + ':discard-fight',
           label: 'ability.classicKnifeDiscard',
           costs: [{ type: 'DiscardAsset' as const, asset: a.id }],
+          // Paying discards the knife: the test keeps its card for later effects.
+          then: option.then.map((m) =>
+            m.type === 'BeginSkillTest' ? { ...m, sourceSnapshot: a } : m,
+          ),
         })),
       ],
     })

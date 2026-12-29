@@ -5,6 +5,7 @@ import {
   discardLocked,
   enemyHasKeyword,
   enemiesAt,
+  engagedEnemies,
   getInvestigator,
   getLocation,
   playerCardDef,
@@ -114,12 +115,14 @@ export function registerFinnCalvinCard(code: string): void {
   if (code === '04011') {
     registerPlayerCard({
       code,
-      effectAttackDamage: (s, test) =>
-        test.kind.type === 'fight' &&
-        s.enemies[test.kind.enemy] &&
-        s.enemies[test.kind.enemy]!.engagedWith !== test.investigator
+      effectAttackDamage: (s, test) => {
+        if (test.kind.type !== 'fight') return 0
+        const target = test.kind.enemy
+        return s.enemies[target] &&
+          !engagedEnemies(s, test.investigator).some((e) => e.id === target)
           ? 1
-          : 0,
+          : 0
+      },
       abilities: (s, a, by) =>
         a.owner === by && a.uses > 0
           ? fightOptions(s, a, by, 2).map((o) => {

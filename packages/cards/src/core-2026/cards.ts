@@ -5,6 +5,7 @@ import { healableBy, movableDiscard } from '@lcg/engine'
  * de prueba o de búsqueda.
  */
 import {
+  assetTraits,
   assetVitals,
   engagedEnemies,
   getInvestigator,
@@ -394,7 +395,7 @@ registerPlayerCard({
       : self.uses > 0
         ? [{ type: 'RemoveUses', asset: self.id, amount: 1 }]
         : [
-            { type: 'TakeDamage', investigator: self.owner, damage: 0, horror: 1, direct: true },
+            { type: 'TakeDamage', investigator: self.owner, damage: 0, horror: 1 },
             { type: 'DiscardAsset', asset: self.id },
           ],
 })
@@ -503,7 +504,7 @@ registerPlayerCard({
     }
     if (trigger.type === 'afterAssetDamaged' && trigger.damage > 0) {
       const ally = state.assets[trigger.asset]
-      if (!ally || !(playerCardDef(ally.code)?.slots ?? []).includes('ally')) return []
+      if (!ally || !assetTraits(ally).includes('Ally')) return []
       if (getInvestigator(state, ally.owner).location !== here) return []
       return [
         reaction(

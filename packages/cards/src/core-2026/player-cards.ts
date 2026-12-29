@@ -1416,7 +1416,7 @@ registerPlayerCard({
       : self.uses > 0
         ? [{ type: 'RemoveUses', asset: self.id, amount: 1 }]
         : [
-            { type: 'TakeDamage', investigator: self.owner, damage: 1, horror: 0, direct: true },
+            { type: 'TakeDamage', investigator: self.owner, damage: 1, horror: 0 },
             { type: 'DiscardAsset', asset: self.id },
           ],
 })

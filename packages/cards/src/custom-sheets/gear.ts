@@ -4,6 +4,7 @@ import {
   engagedEnemies,
   enemiesAt,
   getInvestigator,
+  isMassive,
   playerCardDef,
   shroudOf,
   testMargin,
@@ -79,7 +80,9 @@ const INSCRIPTIONS: Record<string, string | null> = {
 const axe = (by: InvestigatorId, step: string, d: Data) => continuation(AXE, by, step, d)
 const engageable = (s: GameState, by: InvestigatorId) => {
   const here = hereOf(s, by)
-  return here === null ? [] : enemiesAt(s, here).filter((e) => e.engagedWith !== by && !e.global)
+  return here === null
+    ? []
+    : enemiesAt(s, here).filter((e) => e.engagedWith !== by && !e.global && !isMassive(s, e))
 }
 const target = (s: GameState, by: InvestigatorId) =>
   attackable(s, by).filter((e) => !attackBlocked(s, by, e, AXE))

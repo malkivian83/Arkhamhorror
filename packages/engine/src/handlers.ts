@@ -18400,6 +18400,10 @@ function patrolSteps(state: GameState, enemy: Enemy, targets: LocationId[]): Loc
 export const enemyFight = (state: GameState, enemy: Enemy): number =>
   Math.max(0, enemy.fight + enemyStatBonus(state, { type: 'fight', enemy: enemy.id }))
 
+/** Evade value of an enemy with every modifier in effect. */
+export const enemyEvade = (state: GameState, enemy: Enemy): number =>
+  Math.max(0, enemy.evade + enemyStatBonus(state, { type: 'evade', enemy: enemy.id }))
+
 function enemyStatBonus(
   state: GameState,
   kind: SkillTestKind,
@@ -18989,6 +18993,7 @@ function skillTestTrigger(
     ...(test.kind.type === 'fight' || test.kind.type === 'evade' ? { enemy: test.kind.enemy } : {}),
     ...(test.kind.type === 'investigate' ? { location: test.kind.location } : {}),
     ...(test.source ? { source: test.source } : {}),
+    ...(test.sourceSnapshot ? { sourceCode: test.sourceSnapshot.code } : {}),
   }
 }
 

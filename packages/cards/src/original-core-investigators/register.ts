@@ -132,6 +132,7 @@ export function registerOriginalCore(code: string): void {
       reactions: (_s, t, self) =>
         t.type === 'whenWouldDiscoverClues' &&
         self.owner === t.investigator &&
+        t.location === getInvestigator(_s, t.investigator).location &&
         (self.tokens ?? 0) > 0
           ? [
               {

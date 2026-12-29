@@ -388,10 +388,10 @@ function registerGrievousWound(code: string) {
         !t.source
       )
         return []
-      const asset = s.assets[t.source]
+      // The weapon may have been discarded to pay for the attack (Knife).
+      const weapon = s.assets[t.source]?.code ?? t.sourceCode
       const e = s.enemies[t.enemy]
-      if (!asset || !playerCardDef(asset.code)?.traits.includes('Melee') || !e || elite(e))
-        return []
+      if (!weapon || !playerCardDef(weapon)?.traits.includes('Melee') || !e || elite(e)) return []
       return [
         {
           key: 'hand:' + code,

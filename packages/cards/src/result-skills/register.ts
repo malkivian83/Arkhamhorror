@@ -33,6 +33,7 @@ export function registerResultSkill(code: string): void {
             top: 3,
             traits: [],
             anyCard: true,
+            includeWeaknesses: true,
             drawFound: true,
             to: 'hand',
           },
