@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount } from 'vue'
+import { computed, ref, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useModalFocus } from '../game/modal'
 import { openPile } from '../game/pile'
 import GameCard from './GameCard.vue'
 
@@ -16,19 +17,33 @@ const cards = computed(() => {
 function close() {
   openPile.value = null
 }
-function escape(event: KeyboardEvent) {
-  if (event.key === 'Escape') close()
-}
-document.addEventListener('keydown', escape)
-onBeforeUnmount(() => document.removeEventListener('keydown', escape))
+const title = useId()
+const panel = ref<HTMLElement | null>(null)
+useModalFocus(panel, { escape: close })
 </script>
 
 <template>
   <div v-if="openPile" class="overlay" @click.self="close">
-    <section class="pile">
+    <section
+      ref="panel"
+      class="pile"
+      role="dialog"
+      aria-modal="true"
+      :aria-labelledby="title"
+      tabindex="-1"
+    >
       <header>
-        <h2>{{ t(openPile.title, openPile.params ?? {}) }} ({{ openPile.cards.length }})</h2>
-        <button type="button" :title="t('table.close')" @click="close">✕</button>
+        <h2 :id="title">
+          {{ t(openPile.title, openPile.params ?? {}) }} ({{ openPile.cards.length }})
+        </h2>
+        <button
+          type="button"
+          :title="t('table.close')"
+          :aria-label="t('table.close')"
+          @click="close"
+        >
+          ✕
+        </button>
       </header>
       <p v-if="!cards.length" class="empty">{{ t('table.emptyPile') }}</p>
       <div v-else class="cards">

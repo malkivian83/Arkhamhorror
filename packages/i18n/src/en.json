@@ -4439,6 +4439,20 @@
       "text": "Upkeep phase ends (and the round)"
     }
   },
+  "gameError": {
+    "generic": "The action could not be completed. The game is unchanged.",
+    "scenarioOver": "The scenario has already ended.",
+    "staleChoice": "That option is no longer available.",
+    "noActions": "Not enough actions left.",
+    "repeatedInvestigator": "Each investigator can only take part once.",
+    "campaignOver": "The campaign has ended.",
+    "noInvestigators": "No investigators are able to continue.",
+    "replacementMissing": "Choose a replacement investigator first.",
+    "heirMissing": "Choose who receives a story card first.",
+    "scenarioNotOver": "The scenario has not ended yet.",
+    "removeCard": "Choose a card to remove so the deck does not exceed its size.",
+    "thickOfItTrauma": "Choose two physical and/or mental trauma to use In the Thick of It."
+  },
   "session": {
     "issue": {
       "unavailable": "The browser could not keep your game. It remains open, but progress may be lost on reload. Save it to your library.",
@@ -9740,6 +9754,13 @@
     "startedDetail": "The server has prepared the scenario for {count} investigator. | The server has prepared the scenario for {count} investigators.",
     "nextStage": "The game is saved. Online game decisions and the game board will be available in the next release.",
     "errors": {
+      "not_found": "That table was not found or no longer exists.",
+      "invalid_campaign": "The chosen campaign is not available online.",
+      "deck_required": "Choose a deck before continuing.",
+      "unauthorized": "Your session expired. Sign in again.",
+      "account_changed": "The account changed or the session expired. Reload and sign in again.",
+      "rate_limit": "Too many attempts. Wait a few minutes.",
+      "internal": "The service could not complete the operation. Please try again.",
       "too_many_lobbies": "You already have 10 lobbies. Close one to create another.",
       "seat_absent": "That player has left the game.",
       "owner_cannot_leave": "The lobby owner cannot leave: hand it over or close it.",

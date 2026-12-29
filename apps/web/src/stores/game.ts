@@ -104,6 +104,8 @@ export const useGameStore = defineStore('game', () => {
   /** Datos del error de campaña cuando `error` es una clave de texto (`deck.problem.*`). */
   const errorParams = shallowRef<Record<string, string | number>>({})
   function failed(e: unknown) {
+    // La interfaz solo muestra textos traducidos: el original queda para depurar.
+    console.error(e)
     error.value = e instanceof Error ? e.message : String(e)
     errorParams.value =
       e instanceof DeckProblemError && 'params' in e.problem ? e.problem.params : {}
@@ -348,7 +350,7 @@ export const useGameStore = defineStore('game', () => {
       persist()
       error.value = null
     } catch (e) {
-      error.value = e instanceof Error ? e.message : String(e)
+      failed(e)
     }
   }
 
@@ -368,7 +370,7 @@ export const useGameStore = defineStore('game', () => {
       persist()
       error.value = null
     } catch (e) {
-      error.value = e instanceof Error ? e.message : String(e)
+      failed(e)
     }
   }
 
@@ -424,7 +426,7 @@ export const useGameStore = defineStore('game', () => {
       )
       error.value = null
     } catch (e) {
-      error.value = e instanceof Error ? e.message : String(e)
+      failed(e)
     }
   }
 
@@ -490,7 +492,7 @@ export const useGameStore = defineStore('game', () => {
       })
       error.value = null
     } catch (e) {
-      error.value = e instanceof Error ? e.message : String(e)
+      failed(e)
     }
   }
 

@@ -10,6 +10,7 @@ import AnalyticsConsent from './components/AnalyticsConsent.vue'
 import { scanLocale } from './game/cards'
 import { useCardLocale } from './game/localized'
 import './game/playmats'
+import { useErrorText } from './game/errorText'
 import { useGameStore } from './stores/game'
 import { setAppLocale } from './i18n'
 import { account } from './account/api'
@@ -19,6 +20,7 @@ const { t, locale } = useI18n()
 const route = useRoute()
 const router = useRouter()
 const game = useGameStore()
+const errorText = useErrorText()
 const reloadPage = () => location.reload()
 const isTable = computed(() => route.name === 'game' || route.name === 'online-game')
 const gameMenu = ref<HTMLDialogElement>()
@@ -138,7 +140,7 @@ function setLocale(value: Locale) {
       role="alert"
     >
       <p v-if="game.storageIssue">{{ t(`session.issue.${game.storageIssue}`) }}</p>
-      <p v-if="game.error">{{ game.error }}</p>
+      <p v-if="game.error">{{ errorText(game.error, game.errorParams) }}</p>
     </div>
     <div v-if="screenUnavailable" class="session-warning" role="alert">
       <p>{{ t('app.screenUnavailable') }}</p>

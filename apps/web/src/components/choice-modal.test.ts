@@ -23,6 +23,7 @@ it('keeps companion previews separate from the numbered answers on a saved setup
     } as unknown as TableController)
   const html = await renderToString(app)
   expect(html).toContain('Ver el anverso de Danforth')
+  expect(html).toContain('role="dialog" aria-modal="true"')
   expect(html.match(/aria-expanded="false"/g)).toHaveLength(9)
   expect(html.match(/data-choice-index=/g)).toHaveLength(10)
   expect(html).not.toContain('Ver el anverso de No llevar compañero')

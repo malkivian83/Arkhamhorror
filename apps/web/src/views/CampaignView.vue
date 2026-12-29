@@ -45,7 +45,9 @@ import SaveGame from '../components/SaveGame.vue'
 import SitePage from '../components/SitePage.vue'
 import SiteAction from '../components/SiteAction.vue'
 import { cardName, classColor } from '../game/cards'
+import { useErrorText } from '../game/errorText'
 import { localName } from '../game/localized'
+import { roman } from '../game/roman'
 import { useDecksStore } from '../stores/decks'
 import { useGameStore } from '../stores/game'
 
@@ -68,7 +70,6 @@ const deckChangesAllowed = computed(
       false,
 )
 /** Números romanos de los escenarios. */
-const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']
 const next = computed(() => (campaign.value ? currentScenario(campaign.value) : null))
 const disappearanceCheckpoint = computed(() => campaign.value && disappearance(campaign.value))
 const checkpoint = computed(() =>
@@ -101,14 +102,8 @@ const interludeWeaknesses = computed(() =>
 const playable = computed(() => !!campaign.value && canPlayNext(campaign.value))
 /** Mazos que no pueden empezar el siguiente escenario, con el motivo. */
 const issues = computed(() => (campaign.value ? deckIssues(campaign.value) : []))
-/** Errores de campaña: claves de texto con sus datos o mensajes ya escritos. */
-const errorText = computed(() =>
-  !game.error
-    ? ''
-    : /^(customization|deck\.problem)\./.test(game.error)
-      ? t(game.error, game.errorParams)
-      : game.error,
-)
+const gameErrorText = useErrorText()
+const errorText = computed(() => gameErrorText(game.error, game.errorParams))
 /** Nadie puede seguir ni ser sustituido: la campaña se ha perdido. */
 const lost = computed(() => !!campaign.value && campaignLost(campaign.value))
 const nobodyActive = computed(() => !!campaign.value && !activeMembers(campaign.value).length)
@@ -258,7 +253,7 @@ function abandon() {
             :key="id"
             :class="{ done: n < campaign.scenarioIndex, current: id === next }"
           >
-            <span class="numeral">{{ ROMAN[n] }}</span>
+            <span class="numeral">{{ roman(n + 1) }}</span>
             <span class="title">{{ scenarioName(id) }}</span>
             <span v-if="resultByScenario[id]" class="outcome">
               {{

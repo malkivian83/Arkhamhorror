@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { expeditionChoiceCard, type GameState } from '@lcg/engine'
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref, useId, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useLabels } from '../game/labels'
+import { useModalFocus } from '../game/modal'
 import { useTableGame } from '../game/tableController'
 import CardDetails from './CardDetails.vue'
 
@@ -50,18 +51,53 @@ watch(question, () => {
   minimized.value = false
   preview.value = null
 })
+
+const title = useId()
+const panel = ref<HTMLElement | null>(null)
+const restore = ref<HTMLButtonElement | null>(null)
+async function minimize() {
+  minimized.value = true
+  await nextTick()
+  restore.value?.focus({ preventScroll: true })
+}
+// La pregunta no se puede descartar: Escape deja ver la mesa. Se compara su contenido
+// porque en línea cada actualización trae otro objeto con la misma pregunta.
+useModalFocus(panel, {
+  content: () =>
+    show.value
+      ? JSON.stringify([
+          question.value?.prompt,
+          question.value?.promptParams,
+          options.value.map((o) => [o.title, o.code]),
+        ])
+      : null,
+  escape: () => void minimize(),
+})
 </script>
 
 <template>
   <template v-if="show && question">
     <div v-if="!minimized" class="overlay">
-      <section class="choice">
+      <section
+        ref="panel"
+        class="choice"
+        role="dialog"
+        aria-modal="true"
+        :aria-labelledby="title"
+        tabindex="-1"
+      >
         <header>
           <div>
-            <h2>{{ label(question.prompt, question.promptParams ?? {}) }}</h2>
+            <h2 :id="title">{{ label(question.prompt, question.promptParams ?? {}) }}</h2>
             <small>{{ t('game.waitingFor', { name: decider }) }}</small>
           </div>
-          <button type="button" class="min" :title="t('table.viewTable')" @click="minimized = true">
+          <button
+            type="button"
+            class="min"
+            :title="t('table.viewTable')"
+            :aria-label="t('table.viewTable')"
+            @click="minimize"
+          >
             —
           </button>
         </header>
@@ -101,7 +137,7 @@ watch(question, () => {
         </div>
       </section>
     </div>
-    <button v-else type="button" class="restore" @click="minimized = false">
+    <button v-else ref="restore" type="button" class="restore" @click="minimized = false">
       {{ t('table.choose') }}: {{ label(question.prompt, question.promptParams ?? {}) }}
     </button>
   </template>

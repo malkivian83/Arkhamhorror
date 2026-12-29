@@ -2,10 +2,11 @@
 import StoryIcon from './StoryIcon.vue'
 import StoryNarration from './StoryNarration.vue'
 import type { GameState, LabelParams } from '@lcg/engine'
-import { computed, ref, watch } from 'vue'
+import { computed, ref, useId, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { useLabels } from '../game/labels'
+import { useModalFocus } from '../game/modal'
 import { storyBody, toggleOfficial } from '../game/story'
 import { useTableGame } from '../game/tableController'
 
@@ -40,6 +41,16 @@ const ending = computed(
   () => !game.online && !entry.value && !!props.state.outcome && !endDismissed.value,
 )
 
+const title = useId()
+const panel = ref<HTMLElement | null>(null)
+// La historia pide continuar o decidir; solo el aviso del final se puede cerrar.
+useModalFocus(panel, {
+  content: () => entry.value?.title ?? ending.value,
+  escape: () => {
+    if (ending.value) endDismissed.value = true
+  },
+})
+
 function newGame() {
   game.quit()
   void router.push('/')
@@ -54,8 +65,15 @@ function toCampaign() {
 
 <template>
   <div v-if="entry && body" class="overlay">
-    <article class="story">
-      <h1>{{ t(entry.title) }}</h1>
+    <article
+      ref="panel"
+      class="story"
+      role="dialog"
+      aria-modal="true"
+      :aria-labelledby="title"
+      tabindex="-1"
+    >
+      <h1 :id="title">{{ t(entry.title) }}</h1>
       <StoryNarration v-if="body.narration" :key="body.narration" :src="body.narration" />
       <div class="body">
         <p v-for="(paragraph, i) in body.paragraphs" :key="i" :class="paragraph.kind">
@@ -97,8 +115,15 @@ function toCampaign() {
   </div>
 
   <div v-else-if="ending && state.outcome" class="overlay">
-    <article class="story end">
-      <h1>{{ t('table.scenarioOver') }}</h1>
+    <article
+      ref="panel"
+      class="story end"
+      role="dialog"
+      aria-modal="true"
+      :aria-labelledby="title"
+      tabindex="-1"
+    >
+      <h1 :id="title">{{ t('table.scenarioOver') }}</h1>
       <p class="result">
         {{
           state.scenarioMeta?.skipped === 1

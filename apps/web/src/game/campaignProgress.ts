@@ -3,6 +3,7 @@ import type { CampaignLog, ValleyResident } from '@lcg/engine'
 import { i18n } from '../i18n'
 import { fallbackCards } from './fallbackCards'
 import { localizedCards } from './localized'
+import { roman } from './roman'
 
 const cardTitle = (code: string) =>
   localizedCards.value.get(code)?.name ??
@@ -52,8 +53,6 @@ export function campaignNoteValue(note: string, value: string): string {
     .join(', ')
 }
 
-const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X']
-
 /**
  * «Escenario II: Smoke and Mirrors» para el escenario en curso de una campaña.
  * Vacío en una campaña de un solo escenario (el título ya lo dice todo) o si la
@@ -72,7 +71,7 @@ export function scenarioLabel(campaign: Campaign, scenarioId: string | null): st
     return ''
   }
   return t('library.scenario', {
-    n: ROMAN[campaign.scenarioIndex] ?? campaign.scenarioIndex + 1,
+    n: roman(campaign.scenarioIndex + 1),
     name: t(`campaign.scenario.${scenarioId}`),
   })
 }

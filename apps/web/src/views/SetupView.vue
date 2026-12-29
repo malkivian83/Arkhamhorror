@@ -27,6 +27,7 @@ import { useDecksStore } from '../stores/decks'
 import { useGameStore, type DeckKey } from '../stores/game'
 import { account } from '../account/api'
 import { localName } from '../game/localized'
+import { roman } from '../game/roman'
 
 /**
  * Portada «Vitrina»: la historia en un carril de portadas, el equipo en una
@@ -475,9 +476,7 @@ function start() {
               :aria-label="t('setup.chapters')"
             >
               <li v-for="(scenario, index) in selectedScenarios" :key="scenario.id">
-                <span aria-hidden="true">{{
-                  ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][index]
-                }}</span
+                <span aria-hidden="true">{{ roman(index + 1) }}</span
                 >{{ t(`campaign.scenario.${scenario.id}`) }}
               </li>
             </ol>

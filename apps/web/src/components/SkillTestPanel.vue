@@ -16,6 +16,7 @@ import { useTableGame } from '../game/tableController'
 import ChaosTokenView from './ChaosTokenView.vue'
 import ChaosTokenHelp from './ChaosTokenHelp.vue'
 import GameCard from './GameCard.vue'
+import { useErrorText } from '../game/errorText'
 import SkillIcon from './SkillIcon.vue'
 import ScenarioSymbol from './ScenarioSymbol.vue'
 
@@ -26,6 +27,7 @@ import ScenarioSymbol from './ScenarioSymbol.vue'
  */
 const props = defineProps<{ state: GameState }>()
 const game = useTableGame()
+const errorText = useErrorText()
 const { t } = useI18n()
 const label = useLabels()
 const minimized = ref(false)
@@ -333,7 +335,7 @@ const fmt = (n: number) => (n > 0 ? `+${n}` : `${n}`)
           {{ t('skillTest.wait') }}
         </button>
       </p>
-      <p v-if="game.error" class="error" role="alert">{{ game.error }}</p>
+      <p v-if="game.error" class="error" role="alert">{{ errorText(game.error) }}</p>
       <p v-else-if="committing" class="hint">{{ t('skillTest.commitHint') }}</p>
 
       <footer>

@@ -4439,6 +4439,20 @@
       "text": "Termina la fase de mantenimiento (y la ronda)"
     }
   },
+  "gameError": {
+    "generic": "No se ha podido completar la acción. La partida sigue como estaba.",
+    "scenarioOver": "El escenario ya ha terminado.",
+    "staleChoice": "Esa opción ya no está disponible.",
+    "noActions": "No quedan acciones suficientes.",
+    "repeatedInvestigator": "Cada investigador solo puede participar una vez.",
+    "campaignOver": "La campaña ha terminado.",
+    "noInvestigators": "No quedan investigadores que puedan continuar.",
+    "replacementMissing": "Falta elegir un investigador sustituto.",
+    "heirMissing": "Falta elegir quién recibe una carta de la historia.",
+    "scenarioNotOver": "El escenario aún no ha terminado.",
+    "removeCard": "Elige una carta que quitar para no superar el tamaño del mazo.",
+    "thickOfItTrauma": "Reparte dos traumas, físicos o mentales, para usar En el meollo."
+  },
   "session": {
     "issue": {
       "unavailable": "No se pudo guardar en el navegador. La partida sigue abierta, pero podrías perder progreso al recargar. Guárdala en tu biblioteca.",
@@ -9740,6 +9754,13 @@
     "startedDetail": "El servidor ha preparado el escenario para {count} investigador. | El servidor ha preparado el escenario para {count} investigadores.",
     "nextStage": "La partida está guardada. Las decisiones y la mesa de juego online estarán disponibles en la siguiente entrega.",
     "errors": {
+      "not_found": "No se ha encontrado esa mesa o ya no existe.",
+      "invalid_campaign": "La campaña elegida no está disponible en línea.",
+      "deck_required": "Elige un mazo antes de continuar.",
+      "unauthorized": "Tu sesión ha caducado. Vuelve a entrar.",
+      "account_changed": "La cuenta ha cambiado o la sesión ha caducado. Recarga y vuelve a entrar.",
+      "rate_limit": "Demasiados intentos. Espera unos minutos.",
+      "internal": "El servicio no ha podido completar la operación. Inténtalo de nuevo.",
       "too_many_lobbies": "Ya tienes 10 salas. Cierra alguna para crear otra.",
       "seat_absent": "Esa persona ha dejado la partida.",
       "owner_cannot_leave": "Quien crea la sala no puede salir: cédela o ciérrala.",

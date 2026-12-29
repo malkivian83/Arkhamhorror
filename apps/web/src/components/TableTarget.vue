@@ -123,7 +123,7 @@ function contextMenu(event: Event) {
   if (longPressed || pressStart) event.preventDefault()
 }
 
-async function click() {
+async function click(event?: Event) {
   if (longPressed) {
     longPressed = false
     return
@@ -141,11 +141,20 @@ async function click() {
     place()
     await nextTick()
     place()
+    // Con el teclado, el menú (fuera del tablero) recibe el foco.
+    if (event?.type === 'keydown')
+      menu.value?.querySelector('button')?.focus({ preventScroll: true })
   }
 }
 
-function pick(index: number) {
+/** Cierra el menú y, si tenía el foco, lo devuelve a su elemento. */
+function closeMenu() {
+  const focused = menu.value?.contains(document.activeElement)
   open.value = false
+  if (focused) root.value?.focus({ preventScroll: true })
+}
+function pick(index: number) {
+  closeMenu()
   game.answer(index)
 }
 
@@ -158,7 +167,7 @@ function outside(event: MouseEvent) {
   open.value = false
 }
 function escape(event: KeyboardEvent) {
-  if (event.key === 'Escape') open.value = false
+  if (event.key === 'Escape' && open.value) closeMenu()
 }
 function reposition() {
   if (open.value) place()

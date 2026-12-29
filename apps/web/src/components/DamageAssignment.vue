@@ -13,6 +13,7 @@ import {
   type Recipient,
 } from '../game/damagePlan'
 import { localName } from '../game/localized'
+import { useModalFocus } from '../game/modal'
 import { useTableGame } from '../game/tableController'
 
 /**
@@ -71,6 +72,9 @@ function move(key: string, kind: DamageKind, delta: 1 | -1) {
   if (assignment.value && plan.value)
     plan.value = movePoint(assignment.value, plan.value, key, kind, delta)
 }
+const panel = ref<HTMLElement | null>(null)
+// Escape equivale a «punto por punto»: el reparto sigue pendiente sobre la mesa.
+useModalFocus(panel, { escape: () => (dismissed.value = true) })
 function confirm() {
   if (!assignment.value || !plan.value) return
   // If the plan stops early (another question, a choice no longer offered), the rest is
@@ -82,7 +86,14 @@ function confirm() {
 
 <template>
   <div v-if="assignment && plan && !dismissed" class="overlay">
-    <section class="split" role="dialog" :aria-labelledby="title">
+    <section
+      ref="panel"
+      class="split"
+      role="dialog"
+      aria-modal="true"
+      :aria-labelledby="title"
+      tabindex="-1"
+    >
       <h2 :id="title">{{ t('table.damagePlan.title') }}</h2>
       <p class="remaining">
         {{
