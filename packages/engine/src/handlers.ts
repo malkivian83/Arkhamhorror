@@ -814,16 +814,17 @@ export function handle(state: GameState, message: Message): GameState {
           )
         }
         if (state.agendaEvents) next = { ...next, agendaEvents: {} }
-        return push(next, { type: 'Forced', trigger: { type: 'investigationPhaseBegins' } })
+        return push(
+          next,
+          { type: 'Forced', trigger: { type: 'investigationPhaseBegins' } },
+          // With one investigator the turn menu follows at once and offers the same abilities.
+          ...(activeInvestigators(state).length > 1
+            ? [{ type: 'InvestigatorFastWindow' } as Message]
+            : []),
+        )
       }
-      return [
-        'mythosEnds',
-        'enemyBegins',
-        'resolveAttacks',
-        'enemyEnds',
-        'upkeepBegins',
-        'upkeepEnds',
-      ].includes(message.step)
+      // RR Appendix II: the player windows printed in the phase charts.
+      return ['mythosEnds', 'resolveAttacks', 'enemyEnds', 'upkeepBegins'].includes(message.step)
         ? push(next, { type: 'InvestigatorFastWindow' })
         : next
     }
@@ -1531,6 +1532,15 @@ export function handle(state: GameState, message: Message): GameState {
         )
       return push(
         next,
+        // RR Unique: a unique player card leaves play as a scenario card with its title enters.
+        ...(message.owner
+          ? []
+          : Object.values(state.assets)
+              .filter((a) => {
+                const def = playerCardDef(a.code)
+                return !!def?.unique && def.name === card.name
+              })
+              .map((a): Message => ({ type: 'DiscardAsset', asset: a.id }))),
         ...(card.startingDoom
           ? [{ type: 'PlaceDoomOnEnemy', enemy: id, amount: card.startingDoom } as Message]
           : []),
@@ -2939,23 +2949,14 @@ export function handle(state: GameState, message: Message): GameState {
 
     case 'ResolveDrawnRevelations': {
       const hand = getInvestigator(state, message.investigator).hand
-      const cards = message.cards.filter((code) => hand.includes(code))
-      if (!cards.length) return state
-      const choices = [...new Set(cards)].map((code): Choice => ({
-        label: 'choice.card',
-        params: { card: playerCardDef(code)?.name ?? code },
-        then: [
-          { type: 'ResolvePlayerRevelation', investigator: message.investigator, code },
-          { ...message, cards: cards.filter((_, n) => n !== cards.indexOf(code)) },
-        ],
-      }))
-      return choices.length === 1
-        ? push(state, ...choices[0]!.then)
-        : push(state, {
-            type: 'Ask',
-            investigator: message.investigator,
-            question: { kind: 'chooseOne', prompt: 'prompt.playerRevelationOrder', choices },
-          })
+      // RR Draw: several weaknesses drawn at once resolve in the order they entered the hand.
+      const [code, ...cards] = message.cards.filter((c) => hand.includes(c))
+      if (!code) return state
+      return push(
+        state,
+        { type: 'ResolvePlayerRevelation', investigator: message.investigator, code },
+        { ...message, cards },
+      )
     }
 
     case 'ResolvePlayerRevelation': {
@@ -9215,7 +9216,14 @@ export function handle(state: GameState, message: Message): GameState {
 
     case 'ResolveSkillTest': {
       const test = state.skillTest
-      if (!test || (test.tokens.length === 0 && !test.noTokens && !test.canceledReveal))
+      // With an empty chaos bag there is nothing to reveal: the test resolves without a token.
+      if (
+        !test ||
+        (test.tokens.length === 0 &&
+          !test.noTokens &&
+          !test.canceledReveal &&
+          state.chaosBag.length > 0)
+      )
         throw new EngineError('Prueba sin ficha revelada')
       const investigator = getInvestigator(state, test.investigator)
       // RR "Skills and Skill Tests": la ficha de fallo automático deja el valor en 0.
@@ -10972,10 +10980,16 @@ export function handle(state: GameState, message: Message): GameState {
       )
     }
 
-    case 'ForceSkillTestFailure':
-      return state.skillTest
-        ? { ...state, skillTest: { ...state.skillTest, autoFail: true } }
-        : state
+    case 'ForceSkillTestFailure': {
+      const test = state.skillTest
+      if (!test) return state
+      // RR Automatic Failure: known before revealing any token, it skips steps 3 and 4.
+      const before = test.tokens.length === 0 && !test.revealing
+      return {
+        ...state,
+        skillTest: { ...test, autoFail: true, ...(before ? { noTokens: true } : {}) },
+      }
+    }
 
     case 'ReturnCommittedToHand': {
       const test = state.skillTest
@@ -13024,14 +13038,6 @@ export function handle(state: GameState, message: Message): GameState {
           type: 'AttacksAgainst',
           investigator: i.id,
         })),
-        ...Object.values(state.enemies)
-          .filter(
-            (e) =>
-              isMassive(state, e) &&
-              !e.exhausted &&
-              activeInvestigators(state).some((i) => i.location === e.location),
-          )
-          .map((e): Message => ({ type: 'ExhaustEnemy', enemy: e.id })),
       )
 
     case 'AttacksAgainst': {
@@ -13043,14 +13049,24 @@ export function handle(state: GameState, message: Message): GameState {
         : engagedEnemies(state, investigator.id).filter(
             (e) => !e.exhausted && !attacked.includes(e.id),
           )
-      if (investigator.eliminated || ready.length === 0) return state
+      if (ready.length === 0) {
+        // RR 3.3: a player window opens before the next investigator resolves their attacks.
+        const others = state.queue.some(
+          (m) =>
+            m.type === 'AttacksAgainst' &&
+            engagedEnemies(state, m.investigator).some((e) => !e.exhausted),
+        )
+        return attacked.length && others ? push(state, { type: 'InvestigatorFastWindow' }) : state
+      }
       const attack = (e: Enemy): Message[] => [
-        {
-          type: 'EnemyAttack',
-          enemy: e.id,
-          investigator: investigator.id,
-          exhaustAfter: !isMassive(state, e),
-        },
+        isMassive(state, e)
+          ? { type: 'MassiveAttacks', enemy: e.id }
+          : {
+              type: 'EnemyAttack',
+              enemy: e.id,
+              investigator: investigator.id,
+              exhaustAfter: true,
+            },
         { ...message, attacked: [...attacked, e.id] },
       ]
       const [only] = ready
@@ -13066,6 +13082,43 @@ export function handle(state: GameState, message: Message): GameState {
             params: { enemy: e.name },
             target: { type: 'enemy', id: e.id },
             then: attack(e),
+          })),
+        },
+      })
+    }
+
+    // RR Massive: it attacks each investigator engaged with it, one at a time, in an order
+    // chosen by the lead investigator, and exhausts after the last attack. Being exhausted
+    // before that stops the remaining attacks; whoever becomes engaged meanwhile is added.
+    case 'MassiveAttacks': {
+      const enemy = findEnemy(state, message.enemy)
+      if (!enemy || enemy.exhausted) return state
+      const attacked = message.attacked ?? []
+      const targets = activeInvestigators(state).filter(
+        (i) =>
+          !attacked.includes(i.id) && engagedEnemies(state, i.id).some((e) => e.id === enemy.id),
+      )
+      const [first] = targets
+      if (!first)
+        return attacked.length ? push(state, { type: 'ExhaustEnemy', enemy: enemy.id }) : state
+      const attack = (investigator: InvestigatorId): Message[] => [
+        { type: 'EnemyAttack', enemy: enemy.id, investigator, exhaustAfter: false },
+        { ...message, attacked: [...attacked, investigator] },
+      ]
+      const lead = leadInvestigator(state)
+      if (targets.length === 1 || !lead || !state.interactive)
+        return push(state, ...attack(first.id))
+      return push(state, {
+        type: 'Ask',
+        investigator: lead.id,
+        question: {
+          kind: 'chooseOne',
+          prompt: 'prompt.chooseMassiveTarget',
+          promptParams: { enemy: enemy.name },
+          choices: targets.map((i): Choice => ({
+            label: 'choice.investigator',
+            params: { name: i.name },
+            then: attack(i.id),
           })),
         },
       })
