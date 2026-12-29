@@ -18,6 +18,7 @@ import {
   playerCardBehavior,
   seedRng,
   type CardCode,
+  type DeckOption,
   type GameState,
   type ExtraDeckOption,
   type PlayerCardDef,
@@ -155,7 +156,33 @@ export function limitedOptionProblems(
   cards: PlayerCardDef[],
   spare = 0,
 ): DeckProblem[] {
-  const options = byCode(investigator)?.deckOptions ?? []
+  const all = byCode(investigator)?.deckOptions ?? []
+  const choice = all.find((o) => o.oneTrait)
+  if (!choice) return optionProblems(all, cards, spare)
+  // The chosen trait is any one with which the deck is legal.
+  const others = all.filter((o) => o !== choice)
+  const byTrait = choice.traits!.map((trait) => {
+    const options = [...others, { ...choice, traits: [trait] }]
+    const outside = cards.filter(
+      (c) =>
+        isStandard(c.code) &&
+        !c.reward &&
+        deckOptionAllows(choice, c) &&
+        !options.some((o) => deckOptionAllows(o, c)),
+    ).length
+    return [
+      ...(outside > spare ? [{ key: 'deck.problem.traitChoice' as const }] : []),
+      ...optionProblems(options, cards, Math.max(0, spare - outside)),
+    ]
+  })
+  return byTrait.reduce((best, problems) => (problems.length < best.length ? problems : best))
+}
+
+function optionProblems(
+  options: DeckOption[],
+  cards: PlayerCardDef[],
+  spare: number,
+): DeckProblem[] {
   const free = options.filter((o) => o.limit === undefined && !o.oneClass)
   return options
     .filter((o) => !free.includes(o))
@@ -182,6 +209,7 @@ export function limitedOptionProblems(
 export type DeckProblem =
   | { key: 'deck.problem.optionLimit'; params: { n: number } }
   | { key: 'deck.problem.secondaryClass' }
+  | { key: 'deck.problem.traitChoice' }
   | { key: 'deck.problem.customizations' }
   | { key: 'deck.problem.ancestralSkills' }
   | { key: 'deck.problem.unimplemented'; params: { card: string } }

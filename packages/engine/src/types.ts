@@ -618,6 +618,8 @@ export interface DeckOption {
   limit?: number
   /** Every card relying on this option belongs to one chosen class of `classes`. */
   oneClass?: boolean
+  /** The option only covers one trait of `traits`, chosen for the deck (Marion Tavares). */
+  oneTrait?: boolean
   /** Empty: any class, when the option is defined by traits. */
   classes: string[]
   maxLevel: number
@@ -914,6 +916,8 @@ export interface TokenRevealReplacement {
   reveal: number
   prefer?: ChaosToken[]
   untilSymbol?: boolean
+  /** Search the bag for this token and resolve it instead (Book of Living Myths). */
+  search?: ChaosToken
   /** Card whose effect made the choice (Breath of the Sleeper checks its own choice). */
   source?: string
   nested?: Record<number, TokenRevealReplacement>
@@ -1145,6 +1149,8 @@ export interface ImmediateActionRule {
   /** The action must not be of any of these types. */
   excludes?: string[]
   basic?: boolean
+  /** The action does not provoke attacks of opportunity (Grappling Hook). */
+  quiet?: boolean
   asset?: AssetId
   traits?: string[]
   skillBonus?: number
@@ -2020,6 +2026,8 @@ type MessageBody =
       used?: string[]
       /** The "when you would reveal" window was already offered for this reveal. */
       offered?: boolean
+      /** Other investigators there who were already offered to replace it. */
+      askedOthers?: InvestigatorId[]
       /** Tokens revealed with the chosen one and ignored (Grotesque Statue). */
       ignored?: ChaosToken[]
     }

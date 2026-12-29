@@ -1,1 +1,0 @@
-export{t as default}from"./GameView-Cg_hmBmO.js";
